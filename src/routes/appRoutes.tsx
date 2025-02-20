@@ -351,7 +351,6 @@ const appRoutes: RouteType[] = [
       },
     ],
   },
-  
 
 
 
@@ -695,7 +694,6 @@ const appRoutes: RouteType[] = [
 
 
 
-      
 
 
     ],
@@ -802,7 +800,6 @@ const appRoutes: RouteType[] = [
         path: "/vehiclemanagement/trackerdata",
         element: <TrackingReportData />,
         state: "vehiclemaster.trackerdata",
-       
       },
 
 
@@ -838,7 +835,6 @@ const appRoutes: RouteType[] = [
 
 
 
-     
 
 
       {
@@ -1033,7 +1029,6 @@ const appRoutes: RouteType[] = [
             path: "/Admin/masters/BinKudagharAdd",
             element: <BinKudagharAdd />,
             state: "masters.BinKudagharAdd",
-           
           },
 
 
@@ -1042,7 +1037,6 @@ const appRoutes: RouteType[] = [
             path: "/Admin/masters/BinKudagharEdit",
             element: <BinKudagharEdit />,
             state: "masters.BinKudagharEdit",
-           
           },
 
 
@@ -1078,14 +1072,12 @@ const appRoutes: RouteType[] = [
             path: "/Admin/masters/VehicleDetailAdd",
             element: <VehicleDetailAdd />,
             state: "masters.VehicleDetailAdd",
-            
           },
 
           {
             path: "/Admin/masters/VehicleDetailEdit",
             element: <VehicleDetailEdit />,
             state: "masters.VehicleDetailEdit",
-            
           },
 
 
@@ -1105,22 +1097,21 @@ const appRoutes: RouteType[] = [
             path: "/Admin/masters/BrandMasterAdd",
             element: <BrandMasterAdd />,
             state: "masters.BrandMasterAdd",
-            
           },
 
           {
             path: "/Admin/masters/BrandMasterEdit",
-            element: <BrandMasterEdit/>,
+            element: <BrandMasterEdit />,
             state: "masters.BrandMasterEdit",
-            
+
           },
 
 
           {
             path: "/Admin/masters/menumaster",
-            element: <MenuMaster/>,
+            element: <MenuMaster />,
             state: "masters.menucreate",
-            
+
           },
 
 
@@ -1154,7 +1145,6 @@ const appRoutes: RouteType[] = [
 
 
 
-          
           {
             path: "/Admin/masters/VehicleType",
             element: <VehicleType />,
@@ -1189,7 +1179,6 @@ const appRoutes: RouteType[] = [
 
 
 
-          
           {
             path: "/Admin/masters/VehicleAudit",
             element: <VehicleAudit />,
@@ -1216,7 +1205,6 @@ const appRoutes: RouteType[] = [
 
 
 
-          
           {
             path: "/Admin/masters/VehicleTypeInfo",
             element: <VehicleTypeInfo />,
@@ -1243,8 +1231,8 @@ const appRoutes: RouteType[] = [
 
 
 
-          
-         
+
+
           {
             path: "/Admin/masters/FuelBalCorrection",
             element: <FuelBalCorrection />,
@@ -1294,7 +1282,6 @@ const appRoutes: RouteType[] = [
               displayText: "Jurisdiction",
             }
           },
-         
         ],
       },
       {
@@ -1305,7 +1292,6 @@ const appRoutes: RouteType[] = [
           displayText: "User Permission",
         }
       },
-     
 
 
     ]
@@ -1313,7 +1299,7 @@ const appRoutes: RouteType[] = [
   {
     path: "*",
     element: <PageNotFound />,
-    state:"pageNotFound"
+    state: "PageNotFound",
   }
 
 ];

@@ -37,6 +37,7 @@ import {
   InfoWindow,
   LoadScript,
   Marker,
+  useJsApiLoader
 } from "@react-google-maps/api";
 import CustomLabel from "../../CustomLable";
 import { styled } from "@mui/system";
@@ -154,7 +155,7 @@ export default function Tracking() {
     };
 
     api.post(`NTRead/GetDashData`, collectData).then((res) => {
-      const arr = res?.data?.data?.listNTSumm.map((item: any) => ({
+      const arr = res?.data?.data?.listNTSumm?.map((item: any) => ({
         vehicleNo: item.vehicleno || "No ID",
         lat: item.lattitude,
         lng: item.longitude,
@@ -178,12 +179,12 @@ export default function Tracking() {
   };
 
   const calculateCenter = (vehicles: any) => {
-    if (vehicles.length === 0) {
+    if (vehicles?.length === 0) {
       return { lat: 26.447965, lng: 80.3432 }; // Default center if no vehicles
     }
 
-    const latitudes = vehicles.map((vehicle: any) => vehicle.lat);
-    const longitudes = vehicles.map((vehicle: any) => vehicle.lng);
+    const latitudes = vehicles?.map((vehicle: any) => vehicle.lat);
+    const longitudes = vehicles?.map((vehicle: any) => vehicle.lng);
 
     const avgLat =
       latitudes.reduce((sum: any, lat: any) => sum + lat, 0) / latitudes.length;
@@ -316,7 +317,7 @@ export default function Tracking() {
               //     ) || null
               // }
               onChange={(event: any, newValue: any) => {
-                // console.log(newValue?.value);
+                console.log(newValue?.value);
 
                 const selectedValues = newValue.map((item: any) => item.value);
                 //console.log(selectedValues);
@@ -369,14 +370,14 @@ export default function Tracking() {
               boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
             }}
           >
-            {/* <LoadScript googleMapsApiKey="AIzaSyDxp8MamOh_0gBNHBq4m3bgCIgksc4YYgQ"> */}
+            <LoadScript googleMapsApiKey="AIzaSyDxp8MamOh_0gBNHBq4m3bgCIgksc4YYgQ">
               <GoogleMap
                 mapContainerStyle={containerStyle}
                 center={center}
                 zoom={70} // Default zoom, will be adjusted by `fitBounds`
                 onLoad={(map: any) => (mapRef.current = map)}
               >
-                {vehicles.map((vehicle: any) => (
+                {vehicles && vehicles.map((vehicle: any) => (
                   <Marker
                     key={vehicle.id}
                     position={{ lat: vehicle.lat, lng: vehicle.lng }}
@@ -427,7 +428,7 @@ export default function Tracking() {
                   </Marker>
                 ))}
               </GoogleMap>
-            {/* </LoadScript> */}
+            </LoadScript>
           </div>
         </Grid>
       </Grid>

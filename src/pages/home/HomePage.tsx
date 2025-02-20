@@ -300,13 +300,13 @@ export default function HomePage() {
   const [center, setCenter] = useState({ lat: 26.447965, lng: 80.3432 });
   const mapRef: any = useRef(null);
 
-  useEffect(() => {
-    if (window.google && window.google.maps) {
-      console.log("Google Maps API loaded");
-    } else {
-      console.error("Google Maps API not loaded");
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (window.google && window.google.maps) {
+  //     console.log("Google Maps API loaded");
+  //   } else {
+  //     console.error("Google Maps API not loaded");
+  //   }
+  // }, []);
   // Fetch the vehicle data from API
   const getCurrentData = (row: any) => {
     const collectData = {

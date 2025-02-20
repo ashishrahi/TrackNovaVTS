@@ -262,7 +262,7 @@ export default function MiniDrawer({ items }: any) {
 
 
   const handleSubMenuClick = (index: any) => {
-    // console.log(index);
+    console.log(index);
     setSelectedSubMenu(index);
   };
   const resetHomeColor = () => {
@@ -311,7 +311,7 @@ export default function MiniDrawer({ items }: any) {
     // console.log("Main " + item);
 
     let path = item.path;
-    if (path === "" || path == null || path === "undefind") {
+    if (path == "" || path == null || path == "undefind") {
       window.alert("Path Not Found ????");
     } else {
       navigate(path);
@@ -343,7 +343,7 @@ export default function MiniDrawer({ items }: any) {
 
   const collapsehamndle = (index: any) => {
     // console.log(index);
-    if (index === collapseIndex) {
+    if (index == collapseIndex) {
       setCollapseIndex(-1);
     } else {
       setCollapseIndex(index);
@@ -449,7 +449,7 @@ export default function MiniDrawer({ items }: any) {
               <MenuIcon fontSize="large" />
             </IconButton>
 
-            {!openlogo && <img src={logo}/>}
+            {!openlogo && <img src={logo} width={60} height={60} />}
           </div>
 
           <div style={{ fontSize: "25px" }}>
@@ -510,7 +510,7 @@ export default function MiniDrawer({ items }: any) {
               <ListItemIcon>
                 <img src={logged} width={40} height={40} />
               </ListItemIcon>{" "}
-              {username ? username : "Guest"}
+              {username}
             </MenuItem>
             {/* <MenuItem > */}
             <MenuItem onClick={handleMyProfileClick}>
