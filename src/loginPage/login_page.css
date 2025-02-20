@@ -1,0 +1,151 @@
+.login-bg {
+  width: 100%;
+  background: url(./images/background.jpeg);
+}
+
+.login-div {
+  background-color: #fff;
+  color: #844ef2;
+  text-align: center;
+
+  width: 70%;
+  margin: auto;
+  margin-bottom: 4rem;
+  margin-top: 3rem;
+  position: relative;
+  box-shadow: 0.2rem 0.2rem #888888;
+}
+
+.img-grid {
+  background-image: url(./images/watermark.jpg);
+}
+
+.corner-design1 {
+  height: 4rem;
+  width: 4rem;
+  position: absolute;
+  background-color: #844ef2;
+  top: 0;
+  border-bottom-right-radius: 3rem;
+}
+
+.corner-design2 {
+  height: 4rem;
+  width: 4rem;
+  position: absolute;
+  background-color: #844ef2;
+  bottom: 0;
+  border-top-right-radius: 3rem;
+}
+
+.corner-design3 {
+  height: 4rem;
+  width: 4rem;
+  position: absolute;
+  background-color: #844ef2;
+  top: 0;
+  right: 0;
+  border-bottom-left-radius: 3rem;
+  display: none;
+}
+
+.corner-design4 {
+  height: 4rem;
+  width: 4rem;
+  position: absolute;
+  background-color: #844ef2;
+  bottom: 0;
+  right: 0;
+  border-top-left-radius: 3rem;
+  display: none;
+}
+
+.text-input {
+  border-radius: 3rem;
+  border-color: #844ef2;
+  padding: 0.8rem;
+  box-shadow: inset;
+  margin: 0.5rem;
+  text-shadow: 1rem;
+  width: 50%;
+}
+
+input:active{
+  border-color: #fff;
+}
+
+form a {
+  text-decoration: none;
+  font-size: small;
+}
+@media (min-width: 300px) and (max-width: 599px) {
+  .login-img {
+    height: 15rem;
+    width: 12rem;
+  }
+}
+@media (min-width: 600px) and (max-width: 1199px) {
+  .login-img {
+    height: 18rem;
+    width: 15rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .login-img {
+    height: 32rem;
+    width: 28rem;
+  }
+}
+
+@media (min-width: 300px) and (max-width: 739px) {
+  .imgBox {
+    height: 25rem;
+    width: 25rem;
+  }
+  .formBox {
+    height: 21rem;
+    width: 21rem;
+  }
+}
+
+@media (min-width: 740px) and (max-width: 850px) {
+  .imgBox {
+    height: 28rem;
+    width: 28rem;
+  }
+  .formBox {
+    height: 23rem;
+    width: 23rem;
+  }
+}
+@media (min-width: 850px) and (max-width: 924px) {
+  .imgBox {
+    height: 29rem;
+    width: 29rem;
+  }
+  .formBox {
+    height: 25rem;
+    width: 25rem;
+  }
+}
+@media (min-width: 925px) and (max-width: 1199px) {
+  .imgBox {
+    height: 32rem;
+    width: 32rem;
+  }
+  .formBox {
+    height: 28rem;
+    width: 28rem;
+  }
+}
+@media (min-width: 1200px) {
+  .imgBox {
+    height: 35rem;
+    width: 35rem;
+  }
+  .formBox {
+    height: 30rem;
+    width: 30rem;
+  }
+}
