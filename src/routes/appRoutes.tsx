@@ -81,6 +81,7 @@ import BinKudagharAdd from "../pages/master/BinKudaghar/BinKudagharAdd";
 import BinKudagharEdit from "../pages/master/BinKudaghar/BinKudagharEdit";
 import TrackingReportData from "../pages/Reports/TrackingReportData/TrackingReportData";
 import WardMaster from "../pages/master/WardMaster/WardMaster";
+import PageNotFound from "../pages/PageNotFound/PageNotFound";
 
 
 
@@ -1304,10 +1305,15 @@ const appRoutes: RouteType[] = [
           displayText: "User Permission",
         }
       },
-      
+     
 
 
     ]
+  },
+  {
+    path: "*",
+    element: <PageNotFound />,
+    state:"pageNotFound"
   }
 
 ];

@@ -18,6 +18,7 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import { useNavigate, Navigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import {  MdAccountCircle, MdTranslate, MdSettings, MdColorLens, MdHelp, MdExitToApp } from "react-icons/md";
 import {
   Avatar,
   Checkbox,
@@ -28,6 +29,8 @@ import {
   Modal,
   Stack,
 } from "@mui/material";
+// import { Box, IconButton } from "@mui/material";
+import { MdClose, MdPerson, MdWork, MdCall, MdEmail, MdCake, MdCheckCircle, MdCancel, MdWc } from "react-icons/md";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import call from "../../assets/images/phone-call.png";
@@ -223,6 +226,9 @@ export default function MiniDrawer({ items }: any) {
   const [openlogo, setOpenlogo] = React.useState(true);
   const [homeColor, setHomeColor] = React.useState("inherit");
   const { t } = useTranslation();
+  const iconStyle = { color: "#42aeee", size: 24,fontSize: "24px" }
+  // const iconStyle = { color: "whitesmoke",  };
+
 
   const [selectedSubMenu, setSelectedSubMenu] = React.useState(null);
 
@@ -286,7 +292,7 @@ export default function MiniDrawer({ items }: any) {
     // console.log("value", searchValue);
     const filtered = searchMenuItems(items, searchValue);
     setFilteredItems(filtered);
-    console.log("filtered", filtered);
+    // console.log("filtered", filtered);
   };
 
   const handleNavigation = (path: any) => {
@@ -574,7 +580,7 @@ export default function MiniDrawer({ items }: any) {
     middlE_NAME: any,
     suR_NAME: any
   ) => {
-    const firstLetter = firsT_NAME ? firsT_NAME.charAt(0).toUpperCase() : "";
+    const firstLetter = firsT_NAME ? firsT_NAME.charAt(0).toUpperCase() : "FirstName";
     const secondLetter = middlE_NAME ? middlE_NAME.charAt(0).toUpperCase() : "";
     const thirdLetter = suR_NAME ? suR_NAME.charAt(0).toUpperCase() : "";
     return `${firstLetter}${secondLetter}${thirdLetter}`;
@@ -640,7 +646,7 @@ export default function MiniDrawer({ items }: any) {
   });
 
   React.useEffect(() => {
-    console.log(selectedTheme);
+    // console.log(selectedTheme);
     document.body.className = selectedTheme;
 
     localStorage.setItem("theme", selectedTheme);
@@ -763,7 +769,7 @@ export default function MiniDrawer({ items }: any) {
     if (nodeId !== 0 || nodeNames !== "") {
       localStorage.setItem("id", nodeId);
       localStorage.setItem("nodeName", nodeNames);
-      console.log("Checked Save:", { nodeId, nodeNames });
+      // console.log("Checked Save:", { nodeId, nodeNames });
 
       handleCloseModal();
     } else {
@@ -863,115 +869,101 @@ export default function MiniDrawer({ items }: any) {
           </IconButton>
 
           <Menu
-            anchorEl={anchorEl}
-            id="account-menu"
-            open={menuOpen}
-            // onClose={handleClose}
-            onClick={handleClose}
-            PaperProps={{
-              elevation: 0,
-              sx: {
-                backgroundColor: `var(--menu-background)`,
-                color: `var(--menu-color)`,
-                overflow: "auto",
-                filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.32))",
-                paddingRight: "10px",
-                paddingLeft: "10px",
-                mt: 1.5,
-                "& .MuiAvatar-root": {
-                  width: 32,
-                  height: 32,
-                  ml: -0.5,
-                  mr: 1,
-                },
-                "&::before": {
-                  content: '""',
-                  display: "block",
-                  position: "absolute",
-                  top: 0,
-                  right: 14,
-                  width: 10,
-                  height: 10,
-                  bgcolor: "background.paper",
-                  transform: "translateY(-50%) rotate(45deg)",
-                  zIndex: 0,
-                },
-              },
-            }}
-            transformOrigin={{ horizontal: "right", vertical: "top" }}
-            anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
-          >
-            <MenuItem onClick={handleClose}>
-              <ListItemIcon>
-                <img src={logged} width={40} height={40} />
-              </ListItemIcon>{" "}
-              {/* {username} */}
-            </MenuItem>
-            {/* <MenuItem > */}
-            <MenuItem onClick={handleMyProfileClick}>
-              <ListItemIcon>
-                <img src={id} width={30} height={30} />
-              </ListItemIcon>
-              My Profile
-            </MenuItem>
+  anchorEl={anchorEl}
+  id="account-menu"
+  open={menuOpen}
+  onClick={handleClose}
+  PaperProps={{
+    elevation: 0,
+    sx: {
+      backgroundColor: `var(--menu-background)`,
+      color: `var(--menu-color)`,
+      overflow: "auto",
+      filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.32))",
+      paddingX: "10px",
+      mt: 1.5,
+      "&::before": {
+        content: '""',
+        display: "block",
+        position: "absolute",
+        top: 0,
+        right: 14,
+        width: 10,
+        height: 10,
+        bgcolor: "background.paper",
+        transform: "translateY(-50%) rotate(45deg)",
+        zIndex: 0,
+      },
+    },
+  }}
+  transformOrigin={{ horizontal: "right", vertical: "top" }}
+  anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
+>
+  <MenuItem onClick={handleClose}>
+    <ListItemIcon>
+      <MdPerson {...iconStyle} />
+    </ListItemIcon>
+    Guest
+  </MenuItem>
 
-            <Divider />
+  <MenuItem onClick={handleMyProfileClick}>
+    <ListItemIcon>
+      <MdAccountCircle {...iconStyle} />
+    </ListItemIcon>
+    My Profile
+  </MenuItem>
 
-            <MenuItem
-              onClick={() => {
-                localStorage.getItem("preferredLanguage") == "hi"
-                  ? changeLanguage("en")
-                  : changeLanguage("hi");
-              }}
-            >
-              <ListItemIcon>
-                <img src={trans} width={30} height={30} />
-              </ListItemIcon>
-              Translate -- {newLanguage}
-            </MenuItem>
-            <MenuItem onClick={handleClose}>
-              <ListItemIcon>
-                <img src={settings} width={30} height={30} />
-              </ListItemIcon>
-              Settings
-            </MenuItem>
+  <Divider />
 
-            {/* <MenuItem onClick={handlePermissionClick}>
-              <ListItemIcon>
-                <img src={logged} width={40} height={40} alt="Permission" />
-              </ListItemIcon>
-              Permission
-            </MenuItem> */}
+  <MenuItem
+    onClick={() => {
+      localStorage.getItem("preferredLanguage") === "hi"
+        ? changeLanguage("en")
+        : changeLanguage("hi");
+    }}
+  >
+    <ListItemIcon>
+      <MdTranslate size={24} />
+    </ListItemIcon>
+    Translate -- {newLanguage}
+  </MenuItem>
 
-            <MenuItem onClick={() => setShowThemeMenu(!showThemeMenu)}>
-              <ListItemIcon>
-                <img src={ThemeIcon} width={30} height={30} />
-              </ListItemIcon>
-              Select Theme
-            </MenuItem>
+  <MenuItem onClick={handleClose}>
+    <ListItemIcon>
+      <MdSettings size={24} />
+    </ListItemIcon>
+    Settings
+  </MenuItem>
 
+  <MenuItem onClick={() => setShowThemeMenu(!showThemeMenu)}>
+    <ListItemIcon>
+      <MdColorLens size={24} />
+    </ListItemIcon>
+    Select Theme
+  </MenuItem>
 
-            <MenuItem
-              onClick={() => {
-                let path = "/help/HelpDesk";
-                // localStorage.setItem("menuData", menuData.toString());
-                window.open(path, "_blank");
-              }}
-            >
-              <ListItemIcon>
-                <img src={help} width={30} height={30} alt="Help Desk" />
-              </ListItemIcon>
-              Help Desk
-            </MenuItem>
+  <MenuItem
+    onClick={() => {
+      let path = "/help/HelpDesk";
+      window.open(path, "_blank");
+    }}
+  >
+    <ListItemIcon>
+      <MdHelp size={24}/>
+    </ListItemIcon>
+    Help Desk
+  </MenuItem>
 
-            <Divider />
-            <MenuItem onClick={Logout}>
-              <ListItemIcon>
-                <img src={logout} width={30} height={30} />
-              </ListItemIcon>
-              Logout
-            </MenuItem>
-          </Menu>
+  <Divider />
+
+  <MenuItem onClick={Logout}>
+    <ListItemIcon>
+      <MdExitToApp color="red" size={24} />
+    </ListItemIcon>
+    Logout
+  </MenuItem>
+</Menu>
+
         </Toolbar>
 
         <Dialog open={showThemeMenu} onClose={handleCloseSelect}>
@@ -1302,186 +1294,127 @@ export default function MiniDrawer({ items }: any) {
         }}
       >
         <Box sx={{ width: drawerWidth }} role="presentation">
-          <IconButton
-            edge="end"
-            onClick={() => setProfileDrawerOpen(false)}
-            aria-label="close"
-            sx={{ color: "white", position: "absolute", right: 15, top: 2 }}
-          >
-            <CloseIcon />
-          </IconButton>
+  <IconButton
+    edge="end"
+    onClick={() => setProfileDrawerOpen(false)}
+    aria-label="close"
+    sx={{ color: "white", position: "absolute", right: 15, top: 2 }}
+  >
+    <MdClose />
+  </IconButton>
 
-{/* ////////////////////////////////////////////  User Details  //////////////////////////////////////////////////////////// */}
+  {/* User Details Header */}
+  <p
+    style={{
+      padding: "5vh 0",
+      textAlign: "center",
+      backgroundImage:
+        "linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d)",
+      color: "whitesmoke",
+      borderBottomLeftRadius: "10px",
+      borderBottomRightRadius: "10px",
+      fontSize: "20px",
+    }}
+  >
+    User Details
+  </p>
 
-          <p
-            style={{
-              paddingTop: "5vh",
-              paddingBottom: "5vh",
-              textAlign: "center",
-              backgroundImage:
-                "linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d)",
-              color: "whitesmoke",
-              borderBottomLeftRadius: "10px",
-              borderBottomRightRadius: "10px",
-              fontSize: "20px",
-            }}
-          >
-            User Details
-          </p>
-          {userDetail.map((user: any, index: any) => (
-            <div key={index}>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  marginTop: "10px",
-                  marginBottom: "10px",
-                }}
-              >
-                <div
-                  style={{
-                    textAlign: "center",
-                    borderRadius: "50%",
-                    height: "90px",
-                    width: "90px",
-                    borderColor:
-                      "linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d)",
-                    backgroundColor: "red",
-                    padding: "13px",
-                    paddingTop: "30px",
-                    paddingLeft: "13px",
-                    color: "whitesmoke",
-                    fontSize: "20px",
-                  }}
-                >
-                  {getImageForFirstName(
-                    user.firsT_NAME,
-                    user.middlE_NAME,
-                    user.suR_NAME
-                  )}
-                </div>
-              </div>
-              <div style={{ marginLeft: "15px" }}>
-                {user.logiN_NAME && user.logiN_NAME.trim() !== "" && (
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 20,
-                    }}
-                  >
-                    <img src={log} width={25} />
-                    {user.logiN_NAME}
-                  </div>
-                )}
-                <br />
-                {user.rolename && user.rolename.trim() !== "" ? (
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 10,
-                    }}
-                  >
-                    <img src={roles} width={25} />
-                    {user.rolename}
-                  </div>
-                ) : (
-                  ""
-                )}
-                <br />
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 20,
-                  }}
-                >
-                  <img src={names} width={25} />
-                  {user.firsT_NAME} {user.middlE_NAME} {user.suR_NAME}
-                </div>
-                <br />
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 10,
-                  }}
-                >
-                  {" "}
-                  <img src={dobs} width={22} />{" "}
-                  {dayjs(user.dob).format("YYYY-MM-DD")}
-                </div>
-                <br />
-                {user.gendeR_ID !== 0 ? (
-                  <>
-                    {user.gendeR_ID && getGenderText(user.gendeR_ID) && (
-                      <div
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 10,
-                        }}
-                      >
-                        {" "}
-                        <img src={genders} width={22} />{" "}
-                        {getGenderText(user.gendeR_ID)}
-                      </div>
-                    )}
-                  </>
-                ) : (
-                  " "
-                )}
+  {userDetail.map((user: any, index: any) => (
+    <div key={index}>
+      {/* User Avatar */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          margin: "10px 0",
+        }}
+      >
+        <div
+          style={{
+            textAlign: "center",
+            borderRadius: "50%",
+            height: "90px",
+            width: "90px",
+            background: "linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d)",
+            padding: "30px 13px",
+            color: "whitesmoke",
+            fontSize: "20px",
+          }}
+        >
+          {getImageForFirstName(user.firsT_NAME, user.middlE_NAME, user.suR_NAME)}
+        </div>
+      </div>
 
-                <br />
+      <div style={{ marginLeft: "15px" }}>
+        {/* Login Name */}
+        {user.logiN_NAME?.trim() ? (
+          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+            <MdPerson style={iconStyle} />
+            {user.logiN_NAME}
+          </div>
+        ) : "Login Name"}
+        <br />
 
-                {user.cuR_MOBILE && user.cuR_MOBILE.trim() !== "" && (
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 20,
-                    }}
-                  >
-                    <img src={call} width={25} />
-                    {user.cuR_MOBILE}
-                  </div>
-                )}
-                <br />
+        {/* Role Name */}
+        {user.rolename?.trim() ? (
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <MdWork style={iconStyle} />
+            {user.rolename}
+          </div>
+        ) : "Role Name"}
+        <br />
 
-                {user.email && user.email.trim() !== "" && (
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 20,
-                    }}
-                  >
-                    <img src={emails} width={25} />
-                    {user.email}
-                  </div>
-                )}
-                <br />
+        {/* Full Name */}
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          <MdPerson style={iconStyle} />
+          {user.firsT_NAME} {user.middlE_NAME} {user.suR_NAME}
+        </div>
+        <br />
 
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 10,
-                  }}
-                >
-                  Account Status :{" "}
-                  {user.iS_ACTIVE === true ? (
-                    <img src={tick} width={25} />
-                  ) : (
-                    <img src={crs} width={25} />
-                  )}
-                </div>
-              </div>
-            </div>
-          ))}
-        </Box>
+        {/* Date of Birth */}
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <MdCake style={iconStyle} />
+          {dayjs(user.dob).format("YYYY-MM-DD")}
+        </div>
+        <br />
+
+        {/* Gender */}
+        {user.gendeR_ID !== 0 && user.gendeR_ID && getGenderText(user.gendeR_ID) ? (
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <MdWc style={iconStyle} />
+            {getGenderText(user.gendeR_ID)}
+          </div>
+        ) : null}
+        <br />
+
+        {/* Mobile Number */}
+        {user.cuR_MOBILE?.trim() ? (
+          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+            <MdCall style={iconStyle} />
+            {user.cuR_MOBILE}
+          </div>
+        ) : null}
+        <br />
+
+        {/* Email */}
+        {user.email?.trim() ? (
+          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+            <MdEmail style={iconStyle} />
+            {user.email}
+          </div>
+        ) : null}
+        <br />
+
+        {/* Account Status */}
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          Account Status :
+          {user.iS_ACTIVE ? <MdCheckCircle color="green" size={25} /> : <MdCancel color="red" size={25} />}
+        </div>
+      </div>
+    </div>
+  ))}
+</Box>;
       </SwipeableDrawer>
     </Box>
   );
