@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import {
   Grid,
-  TextField,
-  Button,
-  Typography,
+  // TextField,
+  // Button,
+  // Typography,
   Box,
   CircularProgress,
 } from "@mui/material";
@@ -13,42 +13,48 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import api from "../utils/Url"; // Make sure this is your API utility file
 import logo from "../assets/images/qq.png";
-import api2 from "../utils/Url2";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import useLocalStorage from "use-local-storage";
-import loginImg from "./images/login-hero-img.png";
+// import api2 from "../utils/Url2";
+// import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+// import useLocalStorage from "use-local-storage";
+// import loginImg from "./images/login-hero-img.png";
 import "./login_page.css";
 import VtsLoginImg from "./images/vts-login-img.jpg";
-import BgImg from "./images/background.jpeg";
+// import BgImg from "./images/background.jpeg";
 import "./index.css";
 
-const Login_Page = () => {
-  const [isSignUpMode, setIsSignUpMode] = useState<boolean>(false);
-  const [userID, setUserID] = useState("");
-  const [password, setPassword] = useState("");
 
-  const [loading, setLoading] = React.useState(false);
-  const [success, setSuccess] = React.useState(false);
+
+
+const Login_Page = () => {
+  // const [isSignUpMode, setIsSignUpMode] = useState<boolean>(false);
+  // const [userID, setUserID] = useState("");
+  // const [password, setPassword] = useState("");
+
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
   const timer = React.useRef<ReturnType<typeof setTimeout>>();
 
-  const buttonSx = {
-    ...(success && {
-      bgcolor: " green[500]",
-      "&:hover": {
-        bgcolor: "green[700]",
-      },
-    }),
-  };
+  const dispatch = useDispatch();
 
-  const handleSignUpClick = () => {
-    setIsSignUpMode(true);
-  };
-
-  const handleSignInClick = () => {
-    setIsSignUpMode(false);
-  };
-  const [tokenKey, setTokenKey] = useLocalStorage("name", "");
   const navigate = useNavigate();
+  // const buttonSx = {
+  //   ...(success && {
+  //     bgcolor: " green[500]",
+  //     "&:hover": {
+  //       bgcolor: "green[700]",
+  //     },
+  //   }),
+  // };
+
+  // const handleSignUpClick = () => {
+  //   setIsSignUpMode(true);
+  // };
+
+  // const handleSignInClick = () => {
+  //   setIsSignUpMode(false);
+  // };
+  // const [tokenKey, setTokenKey] = useLocalStorage("name", "");
+  
 
   const handleButtonClick = async () => {
     if (!loading) {
@@ -56,10 +62,9 @@ const Login_Page = () => {
       setLoading(true);
       try {
         const response = await formik.submitForm();
-        if (response.data?.status === 1) {
-          console.log("response", response.data);
-
+        if ( response && response?.data?.status === 1) {
           localStorage.setItem("userdata", JSON.stringify(response.data?.data?.permissions));
+          
           localStorage.setItem(
             "userName",
             JSON.stringify(response.data?.data?.responseData?.userName)
@@ -74,16 +79,27 @@ const Login_Page = () => {
             "token",
             JSON.stringify(response.data?.data?.token)
           );
+
+          // // Saurabh's
+          // localStorage.setItem(
+          //   "userDataa",
+          //   JSON.stringify({
+          //     permissions: response.data?.data?.permissions,
+          //     userName: response.data?.data?.responseData?.userName,
+          //     loginSuccess : true
+          //   })
+          // );
+          // dispatch(addAuthData(response));
           navigate(`/home`);
           toast.success(response?.data?.message);
           formik.resetForm();
 
-          timer.current = setTimeout(() => {
-            setSuccess(true);
-            setLoading(false);
-          }, 1000);
+          // timer.current = setTimeout(() => {
+          //   setSuccess(true);
+          //   setLoading(false);
+          // }, 1000);
         } else {
-          toast.error(response.data.mesg);
+          toast.error(response.ErrorMessage);
           setLoading(false);
         }
       } catch (error) {
@@ -102,15 +118,15 @@ const Login_Page = () => {
   // Formik hook for form management
   const formik = useFormik({
     initialValues: {
-      email: "",
+      // email: "",
       password: "",
       rememberMe: true,
       username: "",
-      id: "",
+      // id: "",
     },
     validationSchema: validationSchema,
     onSubmit: async (values) => {
-      const response = await api.post(`Auth/login`, values);
+      const response = await api.post("Auth/login", values);
       return response;
     },
   });

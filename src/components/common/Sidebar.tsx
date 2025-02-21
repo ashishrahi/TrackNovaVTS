@@ -102,6 +102,9 @@ import DescriptionIcon from '@mui/icons-material/Description';
 import { FaFileLines } from "react-icons/fa6";
 import { Tooltip } from '@mui/material';
 
+import { useDispatch } from "react-redux";
+import { removeAuthData } from "../../redux/features/authSlice";
+
 
 
 const drawerWidth = 280;
@@ -258,6 +261,7 @@ export default function MiniDrawer({ items }: any) {
   const greeting = getGreeting();
 
   let navigate = useNavigate();
+  const dispatch = useDispatch();
 
   function searchMenuItems(items: any, query: string) {
     const results = [];
@@ -527,7 +531,8 @@ export default function MiniDrawer({ items }: any) {
   };
 
   const Logout = () => {
-    localStorage.removeItem("userdata");
+    // localStorage.removeItem("userdata");
+    dispatch(removeAuthData())
     navigate("/");
   };
 

@@ -13,6 +13,10 @@ import ChatBotIcon from "../../assets/images/chatBot1.png";
 import ChatBot from "../../pages/ChatBot/ChatBot";
 import Draggable from "react-draggable";
 import CookieConsent from "../../utils/CookieConsent";
+import { useSelector } from "react-redux";
+
+// import { toast, ToastContainer } from "react-toastify";
+// import { useSelector } from "react-redux";
 
 const MainLayout = () => {
   const location = useLocation();
@@ -20,16 +24,24 @@ const MainLayout = () => {
   const [menuItems, setMenuItems] = useState<any>([]);
   const [isHovered, setIsHovered] = useState(false);
   const [isChatBotOpen, setIsChatBotOpen] = useState(false);
+  // const [loginSuccess, setLoginSuccess] = useState(0)
 
+  const permissions = useSelector((state: any)=> state?.authSlice?.
+   authUserData?.data?.data?.permissions
+  );
 
+  // console.log("loginSuccessStatus from main layout", loginSuccessStatus)
+  
   const fetchMenu = () => {
-    const storedPermissions = JSON.parse(localStorage.getItem("userdata") || "[]");
+
+    console.log("i am from fetchMenu")
+    const storedPermissions = permissions;
 
     const buildMenuHierarchy = (permissions: any[]) => {
       const menuMap = new Map<number, any>();
 
       // ✅ Step 1: Store all menus in a map
-      permissions.forEach((perm: any) => {
+      permissions?.forEach((perm: any) => {
         menuMap.set(perm.menuId, {
           menuId: perm.menuId,
           parentId: perm.parentId,
@@ -109,9 +121,8 @@ const MainLayout = () => {
   };
 
 
-
-
   useEffect(() => {
+    
     fetchMenu(); // Initial fetch
 
     // ✅ Listen for permission updates from login
@@ -119,7 +130,7 @@ const MainLayout = () => {
     window.addEventListener("permissionsUpdated", updateMenu);
 
     return () => window.removeEventListener("permissionsUpdated", updateMenu);
-  }, []);
+  }, [permissions]);
 
   const handleMenuClick = (e: any, item: any) => {
     const menuId = item.menuId;
@@ -134,9 +145,22 @@ const MainLayout = () => {
       navigate(path);
     }
   };
+ 
+  // useEffect(() => {
+  // console.log("I am from mainLayput", loginSuccess)
+  // setLoginSuccess(loginSuccessStatus)
+  //   if (loginSuccess && loginSuccess === 1) {
+  //     toast.success("Login Successful");
+  //   }
+
+  //   return ()=>{
+
+  //   }
+  // }, [loginSuccessStatus, loginSuccess]);
 
   return (
     <div>
+      
       {location.pathname === "/" ? (
         <Outlet />
       ) : (
@@ -209,6 +233,7 @@ const MainLayout = () => {
 
           <CookieConsent/>
           <ChatBot open={isChatBotOpen} onClose={() => setIsChatBotOpen(false)} />
+    
         </div>
       )}
     </div>

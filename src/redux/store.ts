@@ -1,9 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
 import appStateSlice from "./features/appStateSlice";
-
+import  authSliceReducer  from "./features/authSlice";
 export const store = configureStore({
   reducer: {
-    appState: appStateSlice
+    appState: appStateSlice,
+    authSlice : authSliceReducer,
   }
 });
 

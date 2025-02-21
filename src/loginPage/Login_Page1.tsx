@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import {
   Grid,
-  TextField,
-  Button,
-  Typography,
+  // TextField,
+  // Button,
+  // Typography,
   Box,
   CircularProgress,
 } from "@mui/material";
@@ -13,16 +13,19 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import api from "../utils/Url"; // Make sure this is your API utility file
 import logo from "../assets/images/qq.png";
-import api2 from "../utils/Url2";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+// import api2 from "../utils/Url2";
+// import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import useLocalStorage from "use-local-storage";
 import "./login_page.css";
-import VtsLoginImg from "./images/vtsLoginImg.jpg";
-import VtsLoginImage from "./images/vtsLoginImage.png";
-import BgImg from "./images/Mantle.jpg";
-import LoginImg from "./images/newLoginimg.png";
+// import VtsLoginImg from "./images/vtsLoginImg.jpg";
+// import VtsLoginImage from "./images/vtsLoginImage.png";
+// import BgImg from "./images/Mantle.jpg";
+// import LoginImg from "./images/newLoginimg.png";
 import BgImg1 from "./images/bgVTS1.png"
 import "./index.css"
+
+import { useDispatch } from "react-redux";
+import { addAuthData } from "../redux/features/authSlice";
 
 const Login_Page1 = () => {
   const [isSignUpMode, setIsSignUpMode] = useState<boolean>(false);
@@ -31,7 +34,12 @@ const Login_Page1 = () => {
 
   const [loading, setLoading] = React.useState(false);
   const [success, setSuccess] = React.useState(false);
-  const timer = React.useRef<ReturnType<typeof setTimeout>>();
+  // const timer = React.useRef<ReturnType<typeof setTimeout>>();
+
+  // getting data from AuthSlice
+
+  const dispatch = useDispatch();
+
 
   const buttonSx = {
     ...(success && {
@@ -70,14 +78,25 @@ const Login_Page1 = () => {
             "token",
             JSON.stringify(response.data?.data?.token)
           );
+          // Saurabh's
+          localStorage.setItem(
+            "userDataa",
+            JSON.stringify({
+              permissions: response.data?.data?.permissions,
+              userName: response.data?.data?.responseData?.userName,
+              loginSuccess : true
+            })
+          );
+          dispatch(addAuthData(response?.data));
+       
           navigate(`/home`);
-          toast.success(response?.data?.message);
+          // toast.success(response?.data?.message);
           formik.resetForm();
 
-          timer.current = setTimeout(() => {
-            setSuccess(true);
-            setLoading(false);
-          }, 1000);
+          // timer.current = setTimeout(() => {
+          //   setSuccess(true);
+          //   setLoading(false);
+          // }, 1000);
         } else {
           toast.error(response.data.mesg);
           setLoading(false);
