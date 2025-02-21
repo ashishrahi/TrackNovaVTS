@@ -5,7 +5,7 @@ import MuiDrawer from "@mui/material/Drawer";
 import MuiAppBar, { AppBarProps as MuiAppBarProps } from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import List from "@mui/material/List";
-import CssBaseline from "@mui/material/CssBaseline";
+// import CssBaseline from "@mui/material/CssBaseline";
 import Typography from "@mui/material/Typography";
 import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
@@ -220,6 +220,7 @@ function getGreeting() {
 }
 
 export default function MiniDrawer({ items }: any) {
+
   const theme = useTheme();
   const [open, setOpen] = React.useState(true);
   const [menuOpen, setMenuOpen] = React.useState(false);
@@ -247,6 +248,8 @@ export default function MiniDrawer({ items }: any) {
   const [filteredItems, setFilteredItems] = React.useState<MenuItem[]>([]);
   const [activeMenu, setActiveMenu] = React.useState<number | null>(null)
   const [openMenus, setOpenMenus] = React.useState<Set<number>>(new Set());
+  var [date, setDate] = React.useState(new Date());
+
 
 
   const themes = [
@@ -346,7 +349,6 @@ export default function MiniDrawer({ items }: any) {
     setFilteredItems(filtered); // Store filtered menu items, NOT rendered JSX
   };
 
-  var [date, setDate] = React.useState(new Date());
 
   const options: Intl.DateTimeFormatOptions = {
     day: "2-digit",
@@ -398,15 +400,14 @@ export default function MiniDrawer({ items }: any) {
     });
   };
 
+{/*//////////////////////////////////////////////////// Menu Item ///////////////////////////////////////////////// */}
 
 
-  const renderMenu = (menus: any[], level = 0) => {
-    return menus.map((menu: any) => (
+const renderMenu = (menus: any[], level = 0) => {
+  return openlogo ? ( // Check openLogo state to show/hide the menu
+    menus.map((menu: any) => (
       <List key={menu.menuId} sx={{ paddingY: 0.5, paddingX: 0 }}>
         <Divider />
-
-{/*//////////////////////////////////////////////////// Menu Item ///////////////////////////////////////////////// */}
-      
         <ListItem
           sx={{
             display: "flex",
@@ -414,7 +415,7 @@ export default function MiniDrawer({ items }: any) {
             alignItems: "center",
             backgroundColor: activeMenu === menu.menuId ? "#dfe6f5" : "inherit",
             paddingLeft: `${level * 14}px`,
-            paddingY: 0.3, // Reduced vertical padding
+            paddingY: 0.3,
             cursor: "pointer",
             "&:hover": { backgroundColor: "#f8f9fa" },
             borderRadius: "6px",
@@ -432,11 +433,11 @@ export default function MiniDrawer({ items }: any) {
                 fontWeight: 600,
               }}
               onClick={(e) => {
-                e.stopPropagation(); // Prevents ListItem click event
+                e.stopPropagation();
                 toggleMenu(menu.menuId);
               }}
             >
-              {menu.children && menu.children.length > 0 ? (
+              {menu.children?.length ? (
                 openMenus.has(menu.menuId) ? (
                   <FaRegFolderOpen style={{ color: "#42AEEE", fontSize: "18px" }} />
                 ) : (
@@ -447,7 +448,7 @@ export default function MiniDrawer({ items }: any) {
               )}
             </ListItemIcon>
 
-            {/* Tooltip added here for full menu name */}
+            {/* Tooltip for full menu name */}
             <Tooltip title={menu.menuName} arrow>
               <ListItemText
                 primary={menu.menuName}
@@ -456,7 +457,6 @@ export default function MiniDrawer({ items }: any) {
                   fontSize: "13px",
                   color: activeMenu === menu.menuId ? "#0056b3" : "#333",
                   transition: "color 0.2s ease-in-out",
-                  // Styling for truncation when menu name is long
                   overflow: "hidden",
                   whiteSpace: "nowrap",
                   textOverflow: "ellipsis",
@@ -465,9 +465,8 @@ export default function MiniDrawer({ items }: any) {
             </Tooltip>
           </Box>
 
-          {/* ✅ Right Section: Caret for Expand/Collapse */}
-
-          {menu.children && menu.children.length > 0 && (
+          {/* Right Section: Caret for Expand/Collapse */}
+          {menu.children?.length ? (
             <ListItemIcon
               sx={{
                 paddingRight: "16px",
@@ -476,28 +475,29 @@ export default function MiniDrawer({ items }: any) {
                 cursor: "pointer",
                 color: "#42AEEE",
                 transition: "transform 1s ease-in-out",
-
               }}
-              onClick={(e:any) => {
+              onClick={(e: any) => {
                 e.stopPropagation();
                 toggleMenu(menu.menuId);
               }}
             >
               {openMenus.has(menu.menuId) ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
             </ListItemIcon>
-          )}
+          ) : null}
         </ListItem>
 
-        {/* Recursive Rendering for Submenus */}
-        {openMenus.has(menu.menuId) && menu.children && menu.children.length > 0 && (
+        {/* Use ternary operator for submenu rendering */}
+        {openMenus.has(menu.menuId) && menu.children?.length ? (
           <List sx={{ paddingLeft: 2, backgroundColor: "inherit" }}>
             {renderMenu(menu.children, level + 1)}
           </List>
-        )}
+        ) : null}
       </List>
-    ));
-  };
+    ))
+  ) : null; // Hide menu if openLogo is false
+};
 
+// {openlogo ? renderMenu(menus) :<Box sx={{padding:0}}></Box>}
 
   const backgroundStyle = {
     background: "linear-gradient(45deg, #fff, #f0f)",
@@ -603,7 +603,7 @@ export default function MiniDrawer({ items }: any) {
         return "Unknown";
     }
   };
-
+// Function of Profile
   const handleMyProfileClick = () => {
     // console.log("My Profile clicked" + profileDrawerOpen);
     setProfileDrawerOpen(!profileDrawerOpen);
@@ -613,6 +613,8 @@ export default function MiniDrawer({ items }: any) {
   const segments = currentPathname.split("/").filter(Boolean);
   const isHomePage = segments.length === 0;
 
+
+  // Function of 
   function handleClicked(event: React.MouseEvent<HTMLDivElement, MouseEvent>) {
     event.preventDefault();
     // console.info("You clicked a breadcrumb.");
@@ -769,7 +771,7 @@ export default function MiniDrawer({ items }: any) {
   };
 
   const handleSave = () => {
-    console.log("handleSave function called");
+    // console.log("handleSave function called");
 
     if (nodeId !== 0 || nodeNames !== "") {
       localStorage.setItem("id", nodeId);
@@ -872,6 +874,7 @@ export default function MiniDrawer({ items }: any) {
               {/* {username[0].toUpperCase()} */}
             </Avatar>
           </IconButton>
+{/* /////////////////////////////////////////////////// UserDetails ///////////////////////////////////////////////////////// */}
 
           <Menu
   anchorEl={anchorEl}
@@ -1117,12 +1120,14 @@ export default function MiniDrawer({ items }: any) {
           },
         }}
       >
+{/*/////////////////////////////////////////  Menu_List  /////////////////////////////////////////////////*/}
         <DrawerHeader>
           <>
             <Stack
               sx={{ width: "100%", height: "16vh" }}
               direction="row"
               justifyContent="center"
+              
             >
               {openlogo ? (
                 <div
@@ -1153,6 +1158,7 @@ export default function MiniDrawer({ items }: any) {
         <br />
         <br />
         <Divider />
+  {/*///////////////////////////////////////////////// Search ///////////////////////////////////////////////////  */}
         {openlogo && (
           <Paper
             component="form"
@@ -1195,7 +1201,7 @@ export default function MiniDrawer({ items }: any) {
           </Paper>
         )}
         <Divider />
-
+{/* /////////////////////////////////////////////// Home ////////////////////////////////////////////////////// */}
         <React.Fragment>
           {/* Home List */}
           <List sx={{ padding: 0 }}>
@@ -1287,140 +1293,121 @@ export default function MiniDrawer({ items }: any) {
         </Box>
       </Modal>
 
-      <SwipeableDrawer
-        anchor="left"
-        open={profileDrawerOpen}
-        onClose={() => {
-          setProfileDrawerOpen(false);
-        }}
-        onOpen={() => { }}
-        style={{
-          zIndex: 1300,
-        }}
-      >
-        <Box sx={{ width: drawerWidth }} role="presentation">
-  <IconButton
-    edge="end"
-    onClick={() => setProfileDrawerOpen(false)}
-    aria-label="close"
-    sx={{ color: "white", position: "absolute", right: 15, top: 2 }}
-  >
-    <MdClose />
-  </IconButton>
+  {/*/////////////////////////////////////// User Details Header /////////////////////////////////////////////*/}
 
-  {/* User Details Header */}
-  <p
-    style={{
-      padding: "5vh 0",
-      textAlign: "center",
-      backgroundImage:
-        "linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d)",
-      color: "whitesmoke",
-      borderBottomLeftRadius: "10px",
-      borderBottomRightRadius: "10px",
-      fontSize: "20px",
+  <SwipeableDrawer
+  anchor="left"
+  open={profileDrawerOpen}
+  onClose={() => setProfileDrawerOpen(false)}
+  sx={{ zIndex: 1300 }}
+>
+  <Box
+    sx={{
+      width: 340,
+      minHeight: "100vh",
+      background: "linear-gradient(to bottom, #2196F3, #E3F2FD)", // Blue to white gradient
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      p: 3,
     }}
+    role="presentation"
   >
-    User Details
-  </p>
+    {/* Header */}
+    <Box
+      sx={{
+        width: "100%",
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        mb: 2,
+      }}
+    >
+      <Typography variant="h6" fontWeight="bold" color="black">
+        User Details
+      </Typography>
+      <IconButton onClick={() => setProfileDrawerOpen(false)} sx={{ color: "black" }}>
+        <MdClose size={24} />
+      </IconButton>
+    </Box>
 
-  {userDetail.map((user: any, index: any) => (
-    <div key={index}>
-      {/* User Avatar */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          margin: "10px 0",
-        }}
-      >
-        <div
-          style={{
-            textAlign: "center",
-            borderRadius: "50%",
-            height: "90px",
-            width: "90px",
-            background: "linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d)",
-            padding: "30px 13px",
-            color: "whitesmoke",
-            fontSize: "20px",
-          }}
-        >
-          {getImageForFirstName(user.firsT_NAME, user.middlE_NAME, user.suR_NAME)}
-        </div>
-      </div>
+    {/* User Profile */}
+    {(userDetail && userDetail.length > 0 ? userDetail : [
+      {
+        firsT_NAME: "Guest",
+        middlE_NAME: "",
+        suR_NAME: "User",
+        logiN_NAME: "guest_user",
+        rolename: "Viewer",
+        dob: "2000-01-01",
+        gendeR_ID: 1,
+        cuR_MOBILE: "0000000000",
+        email: "guest@example.com",
+        iS_ACTIVE: false,
+      },
+    ]).map((user, index) => (
+      <Box key={index} sx={{ textAlign: "center", width: "100%" }}>
+        {/* Avatar */}
+        <Avatar sx={{ width: 90, height: 90, bgcolor: "primary.main", mx: "auto", fontSize: 24 }}>
+          {user.firsT_NAME.charAt(0).toUpperCase()}
+        </Avatar>
 
-      <div style={{ marginLeft: "15px" }}>
-        {/* Login Name */}
-        {user.logiN_NAME?.trim() ? (
-          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            <MdPerson style={iconStyle} />
-            {user.logiN_NAME}
-          </div>
-        ) : "Login Name"}
-        <br />
+        {/* User Information */}
+        <Typography variant="h6" sx={{ mt: 1, fontWeight: "500", color: "black" }}>
+          {`${user.firsT_NAME} ${user.middlE_NAME} ${user.suR_NAME}`.trim() || "Guest User"}
+        </Typography>
+        <Typography variant="body2" color="black">
+          {user.rolename || "Viewer"}
+        </Typography>
 
-        {/* Role Name */}
-        {user.rolename?.trim() ? (
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <MdWork style={iconStyle} />
-            {user.rolename}
-          </div>
-        ) : "Role Name"}
-        <br />
+        <Divider sx={{ my: 2, bgcolor: "black", width: "100%" }} />
 
-        {/* Full Name */}
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <MdPerson style={iconStyle} />
-          {user.firsT_NAME} {user.middlE_NAME} {user.suR_NAME}
-        </div>
-        <br />
+        {/* Details List */}
+        <Box sx={{ width: "100%" }}>
+          {[
+            { icon: <MdPerson size={20} />, label: "Login Name", value: user.logiN_NAME || "Guest User" },
+            { icon: <MdWork size={20} />, label: "Role", value: user.rolename || "Viewer" },
+            { icon: <MdCake size={20} />, label: "Date of Birth", value: user.dob ? dayjs(user.dob).format("YYYY-MM-DD") : "Unknown" },
+            { icon: <MdWc size={20} />, label: "Gender", value: user.gendeR_ID ? getGenderText(user.gendeR_ID) : "Unknown" },
+            { icon: <MdCall size={20} />, label: "Mobile", value: user.cuR_MOBILE || "0000000000" },
+            { icon: <MdEmail size={20} />, label: "Email", value: user.email || "guest@example.com" },
+          ].map((info, i) => (
+            <Box
+              key={i}
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                backgroundColor: "rgba(255, 255, 255, 0.6)", // Light transparent white background
+                p: 1.5,
+                borderRadius: "8px",
+                my: 0.5,
+              }}
+            >
+              <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+                {React.cloneElement(info.icon, { color: "black" })}
+                <Typography sx={{ fontSize: "16px", fontWeight: "500", color: "black" }}>
+                  {info.label}
+                </Typography>
+              </Box>
+              <Typography sx={{ fontSize: "16px", fontWeight: "500", color: "black" }}>
+                {info.value}
+              </Typography>
+            </Box>
+          ))}
+        </Box>
 
-        {/* Date of Birth */}
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <MdCake style={iconStyle} />
-          {dayjs(user.dob).format("YYYY-MM-DD")}
-        </div>
-        <br />
-
-        {/* Gender */}
-        {user.gendeR_ID !== 0 && user.gendeR_ID && getGenderText(user.gendeR_ID) ? (
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <MdWc style={iconStyle} />
-            {getGenderText(user.gendeR_ID)}
-          </div>
-        ) : null}
-        <br />
-
-        {/* Mobile Number */}
-        {user.cuR_MOBILE?.trim() ? (
-          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            <MdCall style={iconStyle} />
-            {user.cuR_MOBILE}
-          </div>
-        ) : null}
-        <br />
-
-        {/* Email */}
-        {user.email?.trim() ? (
-          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            <MdEmail style={iconStyle} />
-            {user.email}
-          </div>
-        ) : null}
-        <br />
+        <Divider sx={{ my: 2, bgcolor: "black", width: "100%" }} />
 
         {/* Account Status */}
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          Account Status :
-          {user.iS_ACTIVE ? <MdCheckCircle color="green" size={25} /> : <MdCancel color="red" size={25} />}
-        </div>
-      </div>
-    </div>
-  ))}
-</Box>;
-      </SwipeableDrawer>
+        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 2, mt: 2, color: "black" }}>
+          <Typography sx={{ fontSize: "16px", fontWeight: "500" }}>Account Status:</Typography>
+          {user.iS_ACTIVE ? <MdCheckCircle color="green" size={24} /> : <MdCancel color="red" size={24} />}
+        </Box>
+      </Box>
+    ))}
+  </Box>
+</SwipeableDrawer>
     </Box>
   );
 }
