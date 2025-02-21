@@ -44,7 +44,7 @@ import CustomLabel from "../../CustomLable";
 import { useFormik } from "formik";
 import PrintIcon from "@mui/icons-material/Print";
 import dustIcon from "../../assets/images/kudaghr.png";
-import { styled } from "@mui/system";
+import { styled } from "@mui/material/styles";;
 
 const containerStyle = {
   width: "100%",

@@ -34,7 +34,7 @@ import Box from "@mui/material/Box";
 import { toast } from "react-toastify";
 import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 import CustomLabel from "../../CustomLable";
-import { styled } from "@mui/system";
+import { styled } from "@mui/material/styles";;
 import { useFormik } from "formik";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import { BarChart } from "@mui/x-charts/BarChart";

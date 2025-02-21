@@ -428,7 +428,7 @@ export default function ZoneMaster() {
       };
       const response = await api.post(`Comm/GetAllEmailSetting`, collectData);
       const data = response.data.data;
-      // console.log("🚀 ~ fetchZonesData ~ response.data.data:", response.data.data)
+      console.log("🚀 ~ fetchZonesData ~ response.data.data:", response.data.data)
       const zonesWithIds = data.map((zone: any, index: any) => ({
         ...zone,
         serialNo: index + 1,
