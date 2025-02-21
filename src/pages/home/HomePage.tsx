@@ -23,6 +23,7 @@ import {
   DialogTitle,
   DialogContent,
   IconButton,
+  Box,
 } from "@mui/material";
 
 import "./style.css";
@@ -1455,6 +1456,10 @@ export default function HomePage() {
                     borderRadius: "10px",
                   }}
                 >
+ 
+{/* /////////////////////////////////////    Zone   ////////////////////////////////////////////// */}
+ 
+
                   <Grid
                     style={{
                       width: "100%",
@@ -1505,68 +1510,76 @@ export default function HomePage() {
                 </Card>
               </motion.div>
             </Grid>
+{/* /////////////////////////////////////    Vehicles Ignition Status   ////////////////////////////////////////////// */}
+           
+<Grid item xs={12} sm={4} md={4}>
+  <motion.div initial="hidden" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+    <Card
+      elevation={4}
+      sx={{
+        marginLeft: "1%",
+        border: "0.5px solid transparent",
+        borderRadius: "10px",
+      }}
+    >
+      <Box
+        sx={{
+          width: "100%",
+          height: "50vh",
+          backgroundColor: "#e9f4f7",
+          display: "flex",
+          flexDirection: "column",
+        }}
+      >
+        {/* Title */}
+        <Typography
+          variant="h6"
+          component="div"
+          sx={{
+            padding: "17px",
+            background: "#7fd1eb",
+            marginBottom: "4.5%",
+            textAlign: "center",
+          }}
+        >
+          Vehicles Ignition Status
+        </Typography>
 
-            <Grid xs={12} sm={4} md={4} item>
-              <motion.div
-                initial="hidden"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Card
-                  elevation={4}
-                  style={{
-                    marginLeft: "1%",
-                    border: ".5px solid transparent",
-                    borderRadius: "10px",
-                  }}
-                >
-                  <Grid
-                    style={{
-                      width: "100%",
-                      height: "50vh",
-                      backgroundColor: "#e9f4f7",
-                    }}
-                  >
-                    <Typography
-                      variant="h6"
-                      component="div"
-                      sx={{
-                        padding: "17px",
-                        background: "#7fd1eb",
+        {/* Chart */}
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            flexGrow: 1,
+          }}
+        >
+          {labelsData && labelsData.length > 0 ? (
+            <PieChart
+              series={[{ data: labelsData }]}
+              width={300}
+              height={200}
+              onItemClick={(e: any, d: any) => {
+                const clickedData = labelsData[d.dataIndex];
+                if (clickedData.label === "On") {
+                  IgnitionData(true);
+                } else if (clickedData.label === "Off") {
+                  IgnitionData(false);
+                }
+              }}
+            />
+          ) : (
+            <Typography variant="body2" color="textSecondary">
+              No data found
+            </Typography>
+          )}
+        </Box>
+      </Box>
+    </Card>
+  </motion.div>
+</Grid>
 
-                        // background: "linear-gradient(to right, #7fd1eb, blue )",
-                        marginBottom: "4.5%",
-                      }}
-                    >
-                      Vehicles Ignition Status
-                    </Typography>
-
-                    {labelsData && labelsData.length > 0 ? (
-                      <PieChart
-                        series={[{ data: labelsData }]}
-                        width={400}
-                        height={200}
-                        onItemClick={(e: any, d: any) => {
-                          console.log(d);
-                          console.log(d.dataIndex);
-
-                          const clickedData = labelsData[d.dataIndex];
-                          console.log("ID:", clickedData.id);
-
-                          if (clickedData.label === "On") {
-                            IgnitionData(true);
-                          } else if (clickedData.label === "Off") {
-                            IgnitionData(false);
-                          }
-                        }}
-                      />
-                    ) : (
-                      <div>No data found</div> // Message when no data is present
-                    )}
-                  </Grid>
-                </Card>
-              </motion.div>
-            </Grid>
+{/* /////////////////////////////////////    Vehicles Running Status   ////////////////////////////////////////////// */}
 
             <Grid xs={12} sm={4} md={4} item>
               <motion.div
@@ -1696,6 +1709,8 @@ export default function HomePage() {
               </motion.div>
             </Grid>
 
+{/* /////////////////////////////////////   Fuel Consumed   ////////////////////////////////////////////// */}
+      
             <Grid xs={12} lg={6} sm={6} item style={{ marginBottom: "2px" }}>
               <Accordion
                 expanded={accordionExpanded[0]}
@@ -1806,9 +1821,10 @@ export default function HomePage() {
               <br />
             </Grid>
 
-            <Grid xs={12} lg={6} sm={6} item style={{ marginBottom: "2px" }}
+{/* /////////////////////////////////////   Long Idle Vehicle   ////////////////////////////////////////////// */}
 
-            >
+
+            <Grid xs={12} lg={6} sm={6} item style={{ marginBottom: "2px" }} >
               <Accordion
                 expanded={accordionExpanded[1]}
                 onChange={(e, expended) => {
@@ -1929,6 +1945,9 @@ export default function HomePage() {
               </Accordion>
               <br />
             </Grid>
+
+{/* /////////////////////////////////////    Today Vehicle Status   ////////////////////////////////////////////// */}
+
 
             <Grid xs={12} lg={12} sm={12} item style={{ marginBottom: "0" }}>
               <Accordion
@@ -2116,6 +2135,9 @@ export default function HomePage() {
               <br />
             </Grid>
 
+{/* /////////////////////////////////////   Probable Wire Tempering   ////////////////////////////////////////////// */}
+
+
             <Grid xs={12} lg={6} sm={6} item style={{ marginBottom: "0px" }}>
               <Accordion
                 expanded={accordionExpanded[3]}
@@ -2202,6 +2224,8 @@ export default function HomePage() {
               </Accordion>
               <br />
             </Grid>
+
+{/* /////////////////////////////////////   Vehicle Status   ////////////////////////////////////////////// */}
 
             <Grid xs={12} lg={12} sm={12} item>
               <Dialog
@@ -2315,6 +2339,9 @@ export default function HomePage() {
                 </DialogContent>
               </Dialog>
             </Grid>
+
+{/* /////////////////////////////////////   Vehicle Ignition   ////////////////////////////////////////////// */}
+
 
             <Grid xs={12} lg={12} sm={12} item>
               <Dialog
@@ -2430,6 +2457,9 @@ export default function HomePage() {
               </Dialog>
             </Grid>
 
+{/* /////////////////////////////////////      ////////////////////////////////////////////// */}
+ 
+ 
             <Grid xs={12} lg={12} sm={12} item>
               <Dialog
                 open={isVisible}
