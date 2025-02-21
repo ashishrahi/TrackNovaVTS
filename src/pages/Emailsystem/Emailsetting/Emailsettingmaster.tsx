@@ -371,7 +371,7 @@ export default function ZoneMaster() {
       // user_ID: Userid,
       // sortOrder: value.sortOrder,
     };
-    console.log("collect Data addUpdate", collectData)
+    // console.log("collect Data addUpdate", collectData)
     api.post(`Comm/UpsertEmailSetting`, collectData).then((response) => {
       if (response.data.status===1) {
         toast.success(response.data.message);
@@ -383,7 +383,7 @@ export default function ZoneMaster() {
   };
 
   const routeChangeEdit = (row: any) => {
-    console.log(row);
+    // console.log(row);
     formik.setFieldValue("id", row.id);
     formik.setFieldValue("name", row.name);
     formik.setFieldValue("email", row.email);
@@ -428,7 +428,7 @@ export default function ZoneMaster() {
       };
       const response = await api.post(`Comm/GetAllEmailSetting`, collectData);
       const data = response.data.data;
-      console.log("🚀 ~ fetchZonesData ~ response.data.data:", response.data.data)
+      // console.log("🚀 ~ fetchZonesData ~ response.data.data:", response.data.data)
       const zonesWithIds = data.map((zone: any, index: any) => ({
         ...zone,
         serialNo: index + 1,
@@ -541,7 +541,7 @@ export default function ZoneMaster() {
         setColumns(columns as any);
       }
     } catch (error) {
-      console.error("Error fetching data:", error);
+      // console.error("Error fetching data:", error);
     }
   };
 
@@ -578,7 +578,7 @@ export default function ZoneMaster() {
     onSubmit: async (values) => {
       values.id = editId;
 
-      console.log("before submitting value check", values);
+      // console.log("before submitting value check", values);
       const response = await api.post(`Comm/UpsertEmailSetting`, values);
       if (response.data.isSuccess) {
         formik.setFieldValue("name", "");
