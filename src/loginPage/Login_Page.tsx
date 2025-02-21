@@ -37,23 +37,7 @@ const Login_Page = () => {
   const dispatch = useDispatch();
 
   const navigate = useNavigate();
-  // const buttonSx = {
-  //   ...(success && {
-  //     bgcolor: " green[500]",
-  //     "&:hover": {
-  //       bgcolor: "green[700]",
-  //     },
-  //   }),
-  // };
 
-  // const handleSignUpClick = () => {
-  //   setIsSignUpMode(true);
-  // };
-
-  // const handleSignInClick = () => {
-  //   setIsSignUpMode(false);
-  // };
-  // const [tokenKey, setTokenKey] = useLocalStorage("name", "");
   
 
   const handleButtonClick = async () => {

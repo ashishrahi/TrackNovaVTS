@@ -9,10 +9,12 @@ import { routes } from "./routes";
 import { toast, ToastContainer } from "react-toastify";
 import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
+// import { useNavigate } from "react-router-dom";
 
 function App() {
 
   const [loginSuccess, setLoginSuccess] = useState(0)
+  // const navigate = useNavigate();
 
   const loginSuccessStatus = useSelector((state: any)=> state?.authSlice?.
    authUserData?.status
@@ -23,7 +25,7 @@ function App() {
   // );
 
  
-  console.log("loginSuccessStatus from app layout", loginSuccessStatus)
+  // console.log("loginSuccessStatus from app layout", loginSuccessStatus)
   
   useEffect(() => {
     // console.log("I am from mainLayput", loginSuccess)
@@ -37,6 +39,8 @@ function App() {
       }
     }, [loginSuccessStatus, loginSuccess]);
 
+  
+ 
 
   return (
     <BrowserRouter>

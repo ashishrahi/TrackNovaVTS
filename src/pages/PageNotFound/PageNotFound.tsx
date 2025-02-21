@@ -61,7 +61,7 @@ const PageNotFound = () => {
         >
           <Button
             component={Link}
-            to="/"
+            to="/home"
             variant="contained"
             color="primary"
             size="large"

@@ -29,13 +29,15 @@ const MainLayout = () => {
   const permissions = useSelector((state: any)=> state?.authSlice?.
    authUserData?.data?.data?.permissions
   );
-
+  const loginSuccessStatus = useSelector((state: any)=> state?.authSlice?.
+   authUserData?.status
+  );
   // console.log("loginSuccessStatus from main layout", loginSuccessStatus)
   
   const fetchMenu = () => {
 
-    console.log("i am from fetchMenu")
-    const storedPermissions = permissions;
+    // console.log("i am from fetchMenu")
+    const storedPermissions = permissions || [];
 
     const buildMenuHierarchy = (permissions: any[]) => {
       const menuMap = new Map<number, any>();
@@ -131,6 +133,14 @@ const MainLayout = () => {
 
     return () => window.removeEventListener("permissionsUpdated", updateMenu);
   }, [permissions]);
+
+   useEffect(()=>{
+      if(loginSuccessStatus === 1){
+          navigate("/home")
+      }else{
+        navigate("/")
+      }
+    }, [loginSuccessStatus])
 
   const handleMenuClick = (e: any, item: any) => {
     const menuId = item.menuId;
