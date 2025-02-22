@@ -16,6 +16,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import api from "../utils/Url"; // Assuming this is your Axios instance
 import logo from "../assets/images/qq.png";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import { useDispatch } from "react-redux";
@@ -45,40 +46,31 @@ const Login_Page1 = () => {
     onSubmit: async (values, { setErrors, resetForm }) => {
       setLoading(true);
       try {
-        const response = await fetch("http://localhost:5000/api/Auth/login", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-          },
-          body: JSON.stringify(values),
-        });
+        const response = await api.post("/Auth/login", values);
+        console.log("Login response:", response);
 
-        const data = await response.json();
-        console.log("Login response:", data);
-
-        if (data?.data?.isSuccess) {
+        if (response.data?.data?.isSuccess) {
           // Store data in localStorage and sessionStorage
-          const permissions = JSON.stringify(data.data?.data?.permissions);
-          const userName = JSON.stringify(data.data?.responseData?.userName);
-          const token = JSON.stringify(data.data?.token);
+          const permissions = JSON.stringify(response.data.data?.permissions);
+          const userName = JSON.stringify(response.data.data?.responseData?.userName);
+          const token = JSON.stringify(response.data.data?.token);
 
           localStorage.setItem("userdata", permissions);
           localStorage.setItem("userName", userName);
           sessionStorage.setItem("token", token);
-          
+
           // Combined user data for localStorage
           localStorage.setItem(
             "userDataa",
             JSON.stringify({
-              permissions: data.data?.permissions,
-              userName: data.data?.responseData?.userName,
+              permissions: response.data.data?.permissions,
+              userName: response.data.data?.responseData?.userName,
               loginSuccess: true,
             })
           );
 
           // Dispatch to Redux
-          dispatch(addAuthData(data?.data));
+          dispatch(addAuthData(response?.data?.data));
 
           // Handle "Remember Me"
           if (values.rememberMe) {
@@ -90,15 +82,15 @@ const Login_Page1 = () => {
           // Navigate and reset
           navigate("/home");
           resetForm();
-          toast.success(data?.message || "Login Successful");
+          toast.success(response.data?.message || "Login Successful");
         } else {
-          toast.error(data?.mesg || "Login Failed");
-          setErrors({ username: data?.mesg || "Invalid credentials" });
+          toast.error(response.data?.mesg || "Login Failed");
+          setErrors({ username: response.data?.mesg || "Invalid credentials" });
         }
-      } catch (error) {
+      } catch (error: any) {
         console.error("Login error:", error);
-        toast.error("Login Failed");
-        setErrors({ username: "Login failed. Please try again." });
+        toast.error(error.response?.data?.mesg || "Login Failed");
+        setErrors({ username: error.response?.data?.mesg || "Login failed. Please try again." });
       } finally {
         setLoading(false);
       }
