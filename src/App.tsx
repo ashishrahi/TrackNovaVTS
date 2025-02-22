@@ -40,7 +40,7 @@ function App() {
       return ()=>{
         
       }
-    }, [loginSuccessStatus, loginSuccess]);
+    }, [loginSuccess]);
 
   
  
