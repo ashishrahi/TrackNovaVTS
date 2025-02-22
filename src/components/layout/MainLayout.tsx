@@ -1,22 +1,14 @@
-
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Box, IconButton, Toolbar, Typography } from "@mui/material";
 import sizeConfigs from "../../configs/sizeConfigs";
 import Sidebar from "../common/Sidebar";
-// import FolderIcon from "@mui/icons-material/Folder";
-// import TouchAppIcon from "@mui/icons-material/TouchApp";
-// import backgroundimage from "../../assets/images/backgroundimage.jpg";
 import { useEffect, useState } from "react";
 import "../common/ThemeStyle.css";
-// import ChatIcon from "@mui/icons-material/Chat";
 import ChatBotIcon from "../../assets/images/chatBot1.png";
 import ChatBot from "../../pages/ChatBot/ChatBot";
 import Draggable from "react-draggable";
 import CookieConsent from "../../utils/CookieConsent";
 import { useSelector } from "react-redux";
-
-// import { toast, ToastContainer } from "react-toastify";
-// import { useSelector } from "react-redux";
 
 const MainLayout = () => {
   const location = useLocation();
@@ -24,26 +16,24 @@ const MainLayout = () => {
   const [menuItems, setMenuItems] = useState<any>([]);
   const [isHovered, setIsHovered] = useState(false);
   const [isChatBotOpen, setIsChatBotOpen] = useState(false);
-  // const [loginSuccess, setLoginSuccess] = useState(0)
 
-  const permissions = useSelector((state: any)=> state?.authSlice?.
-   authUserData?.data?.data?.permissions
+  const permissions = useSelector((state: any) => 
+    state?.authSlice?.authUserData?.data?.permissions
   );
-  const loginSuccessStatus = useSelector((state: any)=> state?.authSlice?.
-   authUserData?.status
+  const loginSuccessStatus = useSelector((state: any) => 
+    state?.authSlice?.authUserData?.isSuccess
   );
-  // console.log("loginSuccessStatus from main layout", loginSuccessStatus)
-  
+
+  console.log("permissions", permissions);
+
   const fetchMenu = () => {
-
-    // console.log("i am from fetchMenu")
     const storedPermissions = permissions || [];
 
     const buildMenuHierarchy = (permissions: any[]) => {
       const menuMap = new Map<number, any>();
 
       // ✅ Step 1: Store all menus in a map
-      permissions?.forEach((perm: any) => {
+      permissions.forEach((perm: any) => {
         menuMap.set(perm.menuId, {
           menuId: perm.menuId,
           parentId: perm.parentId,
@@ -55,13 +45,15 @@ const MainLayout = () => {
 
       let rootMenus: any[] = [];
 
-      // ✅ Step 2: Assign children to their parents
+      // ✅ Step 2: Correctly assign children to parents
       menuMap.forEach((menu) => {
-        if ((menu.parentId === null) && menuMap.has(menu.menuId)) {
+        // If parentId is null or undefined, it's a root menu
+        if (menu.parentId === null || menu.parentId === undefined) {
           rootMenus.push(menu);
         } else {
+          // Find parent and add this menu as a child
           const parentMenu = menuMap.get(menu.parentId);
-          if (parentMenu && menuMap.has(parentMenu.menuId)) {
+          if (parentMenu) {
             parentMenu.children.push(menu);
           }
         }
@@ -74,15 +66,13 @@ const MainLayout = () => {
         "Email System",
         "Reports",
         "Help",
-
         "Admin",
       ];
 
-      // ✅ Step 4: Filter root menus based on permissions & sort them in the given order
+      // ✅ Step 4: Filter and sort root menus
       rootMenus = rootMenus.filter((menu) =>
         permissions.some((perm) => perm.menuName === menu.menuName)
       );
-      
 
       rootMenus.sort((a, b) => {
         const indexA = parentMenuOrder.indexOf(a.menuName);
@@ -90,10 +80,10 @@ const MainLayout = () => {
         return indexA - indexB;
       });
 
-      // ✅ Step 5: Sort child items alphabetically & remove empty parents
-      const filterAndSortChildren: any = (menus: any[]) => {
+      // ✅ Step 5: Sort children alphabetically and filter invalid menus
+      const filterAndSortChildren = (menus: any[]) => {
         return menus
-          .filter((menu) => menuMap.has(menu.menuId)) // Remove non-existing menus
+          .filter((menu) => menuMap.has(menu.menuId)) // Ensure menu exists
           .map((menu) => ({
             ...menu,
             children: filterAndSortChildren(menu.children).sort((a: any, b: any) =>
@@ -116,31 +106,33 @@ const MainLayout = () => {
 
       generatePaths(sortedMenus);
 
+      console.log("Final menu hierarchy:", sortedMenus); // Debug output
       return sortedMenus;
     };
 
     setMenuItems(buildMenuHierarchy(storedPermissions));
   };
 
-
   useEffect(() => {
-    
-    fetchMenu(); // Initial fetch
+    console.log("useEffect running with permissions:", permissions);
+    fetchMenu();
 
-    // ✅ Listen for permission updates from login
-    const updateMenu = () => fetchMenu();
+    const updateMenu = () => {
+      console.log("permissionsUpdated event triggered");
+      fetchMenu();
+    };
     window.addEventListener("permissionsUpdated", updateMenu);
 
     return () => window.removeEventListener("permissionsUpdated", updateMenu);
   }, [permissions]);
 
-   useEffect(()=>{
-      if(loginSuccessStatus === 1){
-          navigate("/home")
-      }else{
-        navigate("/")
-      }
-    }, [loginSuccessStatus])
+  useEffect(() => {
+    if (loginSuccessStatus) {
+      navigate("/home");
+    } else {
+      navigate("/");
+    }
+  }, [loginSuccessStatus]);
 
   const handleMenuClick = (e: any, item: any) => {
     const menuId = item.menuId;
@@ -155,22 +147,9 @@ const MainLayout = () => {
       navigate(path);
     }
   };
- 
-  // useEffect(() => {
-  // console.log("I am from mainLayput", loginSuccess)
-  // setLoginSuccess(loginSuccessStatus)
-  //   if (loginSuccess && loginSuccess === 1) {
-  //     toast.success("Login Successful");
-  //   }
-
-  //   return ()=>{
-
-  //   }
-  // }, [loginSuccessStatus, loginSuccess]);
 
   return (
     <div>
-      
       {location.pathname === "/" ? (
         <Outlet />
       ) : (
@@ -228,9 +207,7 @@ const MainLayout = () => {
                       width: 60,
                       height: 60,
                       cursor: "pointer",
-                      "&:hover": {
-                        opacity: 0.8,
-                      },
+                      "&:hover": { opacity: 0.8 },
                     }}
                     onMouseEnter={() => setIsHovered(true)}
                     onMouseLeave={() => setIsHovered(false)}
@@ -240,10 +217,8 @@ const MainLayout = () => {
               </Draggable>
             </Box>
           </Box>
-
-          <CookieConsent/>
+          <CookieConsent />
           <ChatBot open={isChatBotOpen} onClose={() => setIsChatBotOpen(false)} />
-    
         </div>
       )}
     </div>
@@ -251,9 +226,3 @@ const MainLayout = () => {
 };
 
 export default MainLayout;
-
-
-
-
-
-

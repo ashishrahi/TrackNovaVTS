@@ -8,6 +8,8 @@ import {
   CircularProgress,
   InputAdornment,
   IconButton,
+  TextField,
+  Button,
 } from "@mui/material";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -31,9 +33,9 @@ import { useDispatch } from "react-redux";
 import { addAuthData } from "../redux/features/authSlice";
 
 const Login_Page1 = () => {
-  const [isSignUpMode, setIsSignUpMode] = useState<boolean>(false);
-  const [userID, setUserID] = useState("");
-  const [password, setPassword] = useState("");
+  // const [isSignUpMode, setIsSignUpMode] = useState<boolean>(false);
+  // const [userID, setUserID] = useState("");
+  // const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
   const [loading, setLoading] = React.useState(false);
@@ -43,6 +45,7 @@ const Login_Page1 = () => {
   // getting data from AuthSlice
 
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
 
   const buttonSx = {
@@ -54,23 +57,23 @@ const Login_Page1 = () => {
     }),
   };
 
-  const handleSignUpClick = () => {
-    setIsSignUpMode(true);
-  };
+  // const handleSignUpClick = () => {
+  //   setIsSignUpMode(true);
+  // };
 
-  const handleSignInClick = () => {
-    setIsSignUpMode(false);
-  };
-  const [tokenKey, setTokenKey] = useLocalStorage("name", "");
-  const navigate = useNavigate();
-
+  // const handleSignInClick = () => {
+  //   setIsSignUpMode(false);
+  // };
+  // const [tokenKey, setTokenKey] = useLocalStorage("name", "");
+ 
   const handleButtonClick = async () => {
     if (!loading) {
       setSuccess(false);
       setLoading(true);
       try {
         const response = await formik.submitForm();
-        if (response.data?.status === 1) {
+        console.log("login response: ", response)
+        if (response.data?.isSuccess) {
           console.log("response", response.data);
 
           localStorage.setItem("userdata", JSON.stringify(response?.data?.data?.data?.permissions));
@@ -88,11 +91,11 @@ const Login_Page1 = () => {
             JSON.stringify({
               permissions: response.data?.data?.permissions,
               userName: response.data?.data?.responseData?.userName,
-              loginSuccess : true
+              loginSuccess: true
             })
           );
           dispatch(addAuthData(response?.data));
-       
+
           navigate(`/home`);
           // toast.success(response?.data?.message);
           formik.resetForm();
@@ -102,7 +105,7 @@ const Login_Page1 = () => {
           //   setLoading(false);
           // }, 1000);
         } else {
-          toast.error(response.data.mesg);
+          toast.error("response.data.mesg");
           setLoading(false);
         }
       } catch (error) {
@@ -128,11 +131,33 @@ const Login_Page1 = () => {
       id: "",
     },
     validationSchema: validationSchema,
-    onSubmit: async (values: any) => {
-      const response = await api.post(`Auth/login`, values);
-      return response;
+    onSubmit: async (values, { setErrors }) => { // ✅ Correct parameter destructuring
+      try {
+        console.log("values", values);
+        const data = await fetch("http://localhost:5000/api/Auth/login", {
+          method: "POST",  // Set method to POST
+          headers: {
+            "Content-Type": "application/json", // Tell server we're sending JSON data
+            "Accept": "application/json"  // (Optional) Tell server we expect JSON response
+          },
+          body: JSON.stringify(values) // Convert object to JSON
+        });
+        const response = await data.json()
+        console.log("inside formik on submit", response);
+        // console.log(response);
+        return response;
+      } catch (error) {
+        console.log("error inside formik", error);
+        setErrors("Failed")
+        // if (error.response && error.response.data) {
+        //   setErrors(error.response.data); // ✅ Correctly setting form errors
+        // } else {
+        //   setErrors({ username: "Login failed. Try again." }); // ✅ Example of handling error
+        // }
+      }
     },
   });
+  
 
   return (
     <Grid container sx={{ justifyContent: "center", height: "100vh", backgroundImage: `url(${BgImg1})`, backgroundSize: "cover", alignContent: "center" }}>
@@ -147,83 +172,83 @@ const Login_Page1 = () => {
           <h3 className="loginh3" style={{ color: "#fff", fontSize: "1.6rem" }}>Vehicle Tracking System</h3>
           <i className="title" style={{ color: "#fff", marginBottom: ".5rem", fontSize: ".8rem", fontWeight: "bold" }}>"Engage & Analyze: Your Tracking Made Simple!"</i>
 
-<TextField
-  id="username"
-  name="username"
-  type="text"
-  variant="outlined"
-  placeholder="Username"
-  value={formik.values.username}
-  onChange={formik.handleChange}
-  onBlur={formik.handleBlur}
-  fullWidth
-  sx={{
-    width: "80%",
-    margin: ".6rem",
-    "& .MuiOutlinedInput-root": {
-      borderRadius: "3rem",
-      backgroundColor: "#fff", // Ensure contrast for visibility
-      "& fieldset": {
-        borderColor: "#fff", // Border color
-      },
-      "&:hover fieldset": {
-        borderColor: "#ccc", // Border color on hover
-      },
-      "&.Mui-focused fieldset": {
-        borderColor: "#1976d2", // Focus color
-      },
-    },
-    input: {
-      color: "#000", // Text color for visibility
-      padding: ".7rem",
-    },
-  }}
-/>
+          <TextField
+            id="username"
+            name="username"
+            type="text"
+            variant="outlined"
+            placeholder="Username"
+            value={formik.values.username}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            fullWidth
+            sx={{
+              width: "80%",
+              margin: ".6rem",
+              "& .MuiOutlinedInput-root": {
+                borderRadius: "3rem",
+                backgroundColor: "#fff", // Ensure contrast for visibility
+                "& fieldset": {
+                  borderColor: "#fff", // Border color
+                },
+                "&:hover fieldset": {
+                  borderColor: "#ccc", // Border color on hover
+                },
+                "&.Mui-focused fieldset": {
+                  borderColor: "#1976d2", // Focus color
+                },
+              },
+              input: {
+                color: "#000", // Text color for visibility
+                padding: ".7rem",
+              },
+            }}
+          />
           {formik.touched.username && formik.errors.username && (
             <Box sx={{ color: "red", marginTop: "-10px", marginBottom: "-20px" }}>Username is required*</Box>
           )}
           <br />
           <TextField
-      id="password"
-      name="password"
-      type={showPassword ? "text" : "password"}
-      variant="outlined"
-      placeholder="Password"
-      value={formik.values.password}
-      onChange={formik.handleChange}
-      onBlur={formik.handleBlur}
-      fullWidth
-      sx={{
-        width: "80%",
-        margin: ".6rem",
-        "& .MuiOutlinedInput-root": {
-          borderRadius: "3rem",
-          backgroundColor: "#fff",
-          "& fieldset": {
-            borderColor: "#fff",
-          },
-          "&:hover fieldset": {
-            borderColor: "#ccc",
-          },
-          "&.Mui-focused fieldset": {
-            borderColor: "#1976d2",
-          },
-        },
-        input: {
-          color: "#000",
-          padding: ".7rem",
-        },
-      }}
-      InputProps={{
-        endAdornment: (
-          <InputAdornment position="end">
-            <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
-              {showPassword ? <VisibilityOff /> : <Visibility />}
-            </IconButton>
-          </InputAdornment>
-        ),
-      }}
-    />
+            id="password"
+            name="password"
+            type={showPassword ? "text" : "password"}
+            variant="outlined"
+            placeholder="Password"
+            value={formik.values.password}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            fullWidth
+            sx={{
+              width: "80%",
+              margin: ".6rem",
+              "& .MuiOutlinedInput-root": {
+                borderRadius: "3rem",
+                backgroundColor: "#fff",
+                "& fieldset": {
+                  borderColor: "#fff",
+                },
+                "&:hover fieldset": {
+                  borderColor: "#ccc",
+                },
+                "&.Mui-focused fieldset": {
+                  borderColor: "#1976d2",
+                },
+              },
+              input: {
+                color: "#000",
+                padding: ".7rem",
+              },
+            }}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
+                    {showPassword ? <VisibilityOff /> : <Visibility />}
+                  </IconButton>
+                </InputAdornment>
+              ),
+            }}
+          />
           {formik.touched.password && formik.errors.password && (
             <div style={{ color: "#e7d215", marginTop: "-10px", marginBottom: "-20px" }}>Password is required</div>
           )}
@@ -232,26 +257,28 @@ const Login_Page1 = () => {
             <CircularProgress size={24} style={{ color: "green" }} />
           ) : (
             <Button
-  id="submit"
-  variant="contained"
-  onClick={handleButtonClick}
-  fullWidth={false}
-  sx={{
-    borderRadius: "3rem",
-    backgroundColor: "#003380",
-    color: "#fff",
-    fontWeight: "bold",
-    width: "50%",
-    margin: ".6rem",
-    padding: ".7rem",
-    cursor: "pointer",
-    "&:hover": {
-      backgroundColor: "#002766", // Darker shade on hover
-    },
-  }}
->
-  Login
-</Button>
+              id="submit"
+              // id="submit"
+              type="submit" // ✅ This mak
+              variant="contained"
+              onClick={handleButtonClick}
+              fullWidth={false}
+              sx={{
+                borderRadius: "3rem",
+                backgroundColor: "#003380",
+                color: "#fff",
+                fontWeight: "bold",
+                width: "50%",
+                margin: ".6rem",
+                padding: ".7rem",
+                cursor: "pointer",
+                "&:hover": {
+                  backgroundColor: "#002766", // Darker shade on hover
+                },
+              }}
+            >
+              Login
+            </Button>
           )}
         </form>
       </Box>

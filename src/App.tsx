@@ -13,11 +13,14 @@ import { useEffect, useState } from "react";
 
 function App() {
 
-  const [loginSuccess, setLoginSuccess] = useState(0)
+  const [loginSuccess, setLoginSuccess] = useState(false)
   // const navigate = useNavigate();
 
   const loginSuccessStatus = useSelector((state: any)=> state?.authSlice?.
-   authUserData?.status
+   authUserData?.isSuccess
+  );
+  const loginMessage = useSelector((state: any)=> state?.authSlice?.
+   authUserData?.message
   );
 
   // const authSliceData = useSelector((state: any)=> state?.authSlice?.
@@ -30,8 +33,8 @@ function App() {
   useEffect(() => {
     // console.log("I am from mainLayput", loginSuccess)
     setLoginSuccess(loginSuccessStatus)
-      if (loginSuccess && loginSuccess === 1) {
-        toast.success("Login Successful");
+      if (loginSuccess) {
+        toast.success(loginMessage);
       }
   
       return ()=>{
