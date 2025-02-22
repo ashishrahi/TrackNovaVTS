@@ -400,98 +400,121 @@ export default function MiniDrawer({ items }: any) {
 
 
 const renderMenu = (menus: any[], level = 0) => {
-  return openlogo ? ( // Check openLogo state to show/hide the menu
-    menus.map((menu: any) => (
-      <List key={menu.menuId} sx={{ paddingY: 0.5, paddingX: 0 }}>
-        <Divider />
-        <ListItem
-          sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            backgroundColor: activeMenu === menu.menuId ? "#dfe6f5" : "inherit",
-            paddingLeft: `${level * 14}px`,
-            paddingY: 0.3,
-            cursor: "pointer",
-            "&:hover": { backgroundColor: "#f8f9fa" },
-            borderRadius: "6px",
-            transition: "background 1s ease-in-out",
-          }}
-          onClick={() => handleMenuClick(menu)}
-        >
-          {/* Left Section: Icon + Menu Name */}
-          <Box sx={{ display: "flex", alignItems: "center", flexGrow: 1 }}>
-            <ListItemIcon
-              sx={{
-                minWidth: "32px",
-                justifyContent: "center",
-                color: activeMenu === menu.menuId ? "#FF0000" : "#333",
-                fontWeight: 600,
-              }}
-              onClick={(e) => {
-                e.stopPropagation();
-                toggleMenu(menu.menuId);
-              }}
-            >
-              {menu.children?.length ? (
-                openMenus.has(menu.menuId) ? (
-                  <FaRegFolderOpen style={{ color: "#42AEEE", fontSize: "18px" }} />
-                ) : (
-                  <FolderIcon style={{ color: "#42AEEE", fontSize: "18px" }} />
-                )
-              ) : (
-                <DescriptionIcon style={{ color: "#42AEEE", fontSize: "18px" }} />
-              )}
-            </ListItemIcon>
-
-            {/* Tooltip for full menu name */}
-            <Tooltip title={menu.menuName} arrow>
-              <ListItemText
-                primary={menu.menuName}
+  return openlogo ? ( 
+    <Box sx={{
+      position:'relative',
+      overflowY: "auto",
+      maxHeight: "calc(100vh - 64px)",
+      "&::-webkit-scrollbar": {
+        width: "6px", 
+      },
+      "&::-webkit-scrollbar-thumb": {
+        backgroundColor: "#888", 
+        borderRadius: "6px",
+      },
+      "&::-webkit-scrollbar-thumb:hover": {
+        backgroundColor: "#555", 
+      },
+      "&::-webkit-scrollbar-track": {
+        backgroundColor: "#f1f1f1", 
+      },
+      scrollbarWidth: "bold", 
+      scrollbarColor: "#888rgb(82, 15, 227)", 
+    }}>
+      {menus.map((menu: any) => (
+        <List key={menu.menuId} sx={{ paddingY: 0.5, paddingX: 0 }}>
+          <Divider />
+          <ListItem
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              backgroundColor: activeMenu === menu.menuId ? "#dfe6f5" : "inherit",
+              paddingLeft: `${level * 12}px`,
+              paddingY: 0.1,
+              cursor: "pointer",
+              "&:hover": { backgroundColor: "#f8f9fa" },
+              borderRadius: "6px",
+              minHeight: 52,
+              transition: "background 0.3s ease-in-out",
+            }}
+            onClick={() => handleMenuClick(menu)}
+          >
+            {/* Left Section: Icon + Menu Name */}
+            <Box sx={{ display: "flex", alignItems: "center", flexGrow: 1, marginLeft: "3%" }}>
+              <ListItemIcon
                 sx={{
-                  fontWeight: "bold",
-                  fontSize: "13px",
-                  color: activeMenu === menu.menuId ? "#0056b3" : "#333",
-                  transition: "color 0.2s ease-in-out",
-                  overflow: "hidden",
-                  whiteSpace: "nowrap",
-                  textOverflow: "ellipsis",
+                  minWidth: "32px",
+                  justifyContent: "center",
+                  color: activeMenu === menu.menuId ? "#FF0000" : "#333",
+                  fontWeight: 600,
                 }}
-              />
-            </Tooltip>
-          </Box>
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleMenu(menu.menuId);
+                }}
+              >
+                {menu.children?.length ? (
+                  openMenus.has(menu.menuId) ? (
+                    <FaRegFolderOpen style={{ color: "#42AEEE", fontSize: "18px" }} />
+                  ) : (
+                    <FolderIcon style={{ color: "#42AEEE", fontSize: "18px" }} />
+                  )
+                ) : (
+                  <DescriptionIcon style={{ color: "#42AEEE", fontSize: "18px" }} />
+                )}
+              </ListItemIcon>
 
-          {/* Right Section: Caret for Expand/Collapse */}
-          {menu.children?.length ? (
-            <ListItemIcon
-              sx={{
-                paddingRight: "16px",
-                minWidth: "32px",
-                justifyContent: "flex-end",
-                cursor: "pointer",
-                color: "#42AEEE",
-                transition: "transform 1s ease-in-out",
-              }}
-              onClick={(e: any) => {
-                e.stopPropagation();
-                toggleMenu(menu.menuId);
-              }}
-            >
-              {openMenus.has(menu.menuId) ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
-            </ListItemIcon>
+              {/* Tooltip for full menu name */}
+              <Tooltip title={menu.menuName} arrow>
+                <ListItemText
+                  primary={menu.menuName}
+                  sx={{
+                    fontWeight: "bold",
+                    fontSize: "13px",
+                    color: activeMenu === menu.menuId ? "#0056b3" : "#333",
+                    transition: "color 0.2s ease-in-out",
+                    overflow: "hidden",
+                    whiteSpace: "nowrap",
+                    textOverflow: "ellipsis",
+                  }}
+                />
+              </Tooltip>
+            </Box>
+
+            {/* Right Section: Caret for Expand/Collapse */}
+            {menu.children?.length ? (
+              <ListItemIcon
+                sx={{
+                  paddingRight: "16px",
+                  minWidth: "32px",
+                  justifyContent: "flex-end",
+                  cursor: "pointer",
+                  color: "#42AEEE",
+                  transition: "transform 0.3s ease-in-out",
+                }}
+                onClick={(e: any) => {
+                  e.stopPropagation();
+                  toggleMenu(menu.menuId);
+                }}
+              >
+                {openMenus.has(menu.menuId) ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
+              </ListItemIcon>
+            ) : null}
+          </ListItem>
+
+          {/* Submenu rendering */}
+          {openMenus.has(menu.menuId) && menu.children?.length ? (
+            <List sx={{ paddingLeft: 2, backgroundColor: "inherit" }}>
+              {renderMenu(menu.children, level + 1)}
+            </List>
           ) : null}
-        </ListItem>
-
-        {/* Use ternary operator for submenu rendering */}
-        {openMenus.has(menu.menuId) && menu.children?.length ? (
-          <List sx={{ paddingLeft: 2, backgroundColor: "inherit" }}>
-            {renderMenu(menu.children, level + 1)}
-          </List>
-        ) : null}
-      </List>
-    ))
-  ) : null; // Hide menu if openLogo is false
+        </List>
+      ))}
+    </Box>
+  ) : null;
 };
+
 
 // {openlogo ? renderMenu(menus) :<Box sx={{padding:0}}></Box>}
 

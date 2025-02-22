@@ -107,15 +107,15 @@ export default function Geofacing() {
 
     api.post(`NTRead/GetDashData`, collectData).then((res) => {
       const arr = res?.data?.data?.listNTSumm.map((item: any) => ({
-        vehicleNo: item.vehicleno || "No ID",
-        lat: item.lattitude,
-        lng: item.longitude,
-        id: item.id,
+        vehicleNo: item?.vehicleno || "No ID",
+        lat: item?.lattitude,
+        lng: item?.longitude,
+        id: item?.id,
         speed: item.speed,
         tracktime: formatTrackTime(item.tracktime),
-        departmentname: item.departmentname,
-        empName: item.empName,
-        vehicleTypename: item.vehicleTypename,
+        departmentname: item?.departmentname,
+        empName: item?.empName,
+        vehicleTypename: item?.vehicleTypename,
 
         icon:
           item.speed === 0
@@ -201,11 +201,11 @@ export default function Geofacing() {
           formik.setFieldValue("longitude", center.lng()); // Set longitude
           formik.setFieldValue("radius", radius); // Set radius
   
-          console.log("Circle drawn:", {
-            latitude: center.lat(),
-            longitude: center.lng(),
-            radius: radius,
-          });
+          // console.log("Circle drawn:", {
+          //   latitude: center.lat(),
+          //   longitude: center.lng(),
+          //   radius: radius,
+          // });
         }
       );
   
@@ -230,11 +230,11 @@ export default function Geofacing() {
           // Update Formik values for the polygon
           formik.setFieldValue("polycord", coordinatesString);
   
-          console.log("Polygon drawn:", coordinatesString);
+          // console.log("Polygon drawn:", coordinatesString);
         }
       );
   
-      console.log("Drawing Manager initialized");
+      // console.log("Drawing Manager initialized");
     }
   };
 
@@ -243,7 +243,7 @@ export default function Geofacing() {
     if (drawingManagerRef.current) {
       drawingManagerRef.current.setMap(null); // Detach DrawingManager from the map
       drawingManagerRef.current = null; // Clear the reference
-      console.log("Drawing Manager cleaned up");
+      // console.log("Drawing Manager cleaned up");
     }
   };
 
@@ -480,7 +480,7 @@ export default function Geofacing() {
               onUnmount={cleanupDrawingManager}
             >
               {vehicles.map((vehicle: any) => (
-                <Marker
+                <Marker 
                   key={vehicle.id}
                   position={{ lat: vehicle.lat, lng: vehicle.lng }}
                   icon={{
