@@ -8,12 +8,12 @@ export default defineConfig({
     port: 3000,
     // proxy: {
     //   "/api": {
-    //     target: "http://localhost:6000", // Change this to your backend server URL
+    //     target: "http://localhost:5000", 
     //     changeOrigin: true,
-    //     secure: false, // Set to true if using HTTPS
-    //     rewrite: (path) => path.replace(/^\/api/, ""), // Removes '/api' prefix before forwarding
+    //     secure: false, 
+    //     rewrite: (path) => path.replace(/^\/api/, ""),
     //   },
-    // },
+    // }  
   }
 
 });

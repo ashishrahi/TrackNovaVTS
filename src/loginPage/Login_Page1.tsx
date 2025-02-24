@@ -82,7 +82,7 @@ const Login_Page1 = () => {
           // Navigate and reset
           navigate("/home");
           resetForm();
-          toast.success(response.data?.message || "Login Successful");
+          // toast.success(response.data?.message || "Login Successful");
         } else {
           toast.error(response.data?.mesg || "Login Failed");
           setErrors({ username: response.data?.mesg || "Invalid credentials" });

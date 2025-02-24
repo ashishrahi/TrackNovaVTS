@@ -1,15 +1,15 @@
 import { useEffect } from "react";
 import useRefreshToken from "./useRefreshToken";
-import { axiosPrivate } from "../utils/Url";
+import api from "../utils/Url";
 import { useSelector } from "react-redux";
 
-function useAxiosPrivate(){
+async function useAxiosPrivate(){
     // to generate refreshToken fn
     const accessToken = useSelector((state)=> state?.authSlice?.authUserData?.token)
     const refresh = useRefreshToken();
     useEffect(()=>{
         // it ensures every request has a accessToken 
-        const requestIntercept = axiosPrivate.interceptors.response.use(
+        const requestIntercept = api.interceptors.response.use(
            // first arugument
             config => { 
                 if(!config.headers["Authorization"]){
@@ -21,8 +21,8 @@ function useAxiosPrivate(){
             (error) => Promise.reject(error)
         );
 
-        // it runs after response send 403 status
-        const responseIntercept = axiosPrivate.interceptors.response.use(
+        // it runs after response got 403 status
+        const responseIntercept = api.interceptors.response.use(
             response => response,
             async (error)=> {
                 const prevRequest = error?.config;
@@ -38,11 +38,11 @@ function useAxiosPrivate(){
             }
         );
         return ()=>{
-            axiosPrivate.interceptors.response.eject(responseIntercept);
-            axiosPrivate.interceptors.response.eject(requestIntercept);
+            api.interceptors.response.eject(responseIntercept);
+            api.interceptors.response.eject(requestIntercept);
 
         }
-    }, [accessToken, ])
+    }, [ accessToken, refresh ])
 
 }
 
