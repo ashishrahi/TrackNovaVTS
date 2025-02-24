@@ -690,6 +690,9 @@ const renderMenu = (menus: any[], level = 0) => {
             alignItems: "center",
             backgroundColor: headerColor1,
             borderBottomRightRadius: "15px",
+            height:'25px',
+            padding:'8px 10px',
+
           }}
         >
           <Breadcrumbs aria-label="breadcrumb" sx={{ color: "#fff", pl: 2 }}>

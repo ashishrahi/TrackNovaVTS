@@ -24,7 +24,7 @@ const MainLayout = () => {
     state?.authSlice?.authUserData?.isSuccess
   );
 
-  console.log("permissions", permissions);
+  // console.log("permissions", permissions);
 
   const fetchMenu = () => {
     const storedPermissions = permissions || [];
