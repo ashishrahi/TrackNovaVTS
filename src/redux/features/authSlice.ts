@@ -2,7 +2,11 @@ import { createSlice } from "@reduxjs/toolkit";
 
 export interface AuthDataState  {
     authUserData : {
-        // userName:string | null;
+        token:string | null;
+        expiration?: string| null;
+        isSuccess: boolean;
+        message: string;
+        data: any;
         // userId:string | null;
         // userPermissions:string[];
     }
@@ -10,9 +14,11 @@ export interface AuthDataState  {
 
 const initialState: AuthDataState = {
     authUserData : {
-        // userName: null,
-        // userId: null,
-        // userPermissions: []
+        token: "",
+        expiration: "",
+        isSuccess: false,
+        message: "",
+        data: null,
     }
 }
 
@@ -23,14 +29,16 @@ export const authSlice = createSlice({
         addAuthData : (state, action) => {
             state.authUserData = action.payload;
         },
-        removeAuthData: (state, action)=>{
-            state.authUserData = {};
+        removeAuthData: (state)=>{
+            state.authUserData = { token: null, expiration: null, isSuccess: false, message: "", data: null };
+
+        },
+        updateAccessToken: (state, action) => {
+            state.authUserData.token = action.payload;
         }
-        // addLoginStatus: (state, action)=>{
-        //     state.authUserData.loginSuccess = action.payload.status;
-        // }
+        
     }
 })
 
-export const { addAuthData, removeAuthData } = authSlice.actions;
+export const { addAuthData, removeAuthData, updateAccessToken } = authSlice.actions;
 export default authSlice.reducer

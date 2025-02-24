@@ -5,29 +5,29 @@ import { toast } from 'react-toastify';
 
 
 export const HOST_URL = 'http://103.12.1.132:8204/api/';
-
 export const Bot_URL = 'http://103.12.1.132:8171/';
+export const NodeApi_URL = 'http://103.12.1.132:8204/api/';
+
+
 export const Chat = axios.create({
   baseURL: Bot_URL,
 });
 
-
-
-//export const HOST_URL = 'https://localhost:44370/api/';
-
-export const NodeApi_URL = 'http://103.12.1.132:8204/api/';
 export const Node = axios.create({
   baseURL: NodeApi_URL,
 });
 
-
-
-
-
-
 const api = axios.create({
   baseURL: HOST_URL,
 });
+
+// Saurabh
+
+export const axiosPrivate = axios.create({
+  baseURL: HOST_URL,
+  headers: { "Content-Type" : "application/json" },
+  withCredentials: true,
+})
 
 api.interceptors.request.use(
   (config) => {
