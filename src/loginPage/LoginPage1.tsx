@@ -44,20 +44,21 @@ const LoginPage1 = () => {
          setLoading(true);
          try {
             const response = await formik.submitForm();
+            console.log("response is", response)
             if (response.isSuccess) {
                if (response.data[0]["userPermission"] == null) {
                   toast.error("User Permission is null");
                } else {
-                  localStorage.setItem("userdata", JSON.stringify(response.data));
-                  localStorage.setItem(
-                     "useR_ID",
-                     JSON.stringify(response.data[0]["userdetail"][0]["useR_ID"])
-                  );
-                  sessionStorage.setItem(
-                     "token",
-                     JSON.stringify(response.data[0]["token"])
-                  );
-                  navigate(`/home`);
+                  // localStorage.setItem("userdata", JSON.stringify(response.data));
+                  // localStorage.setItem(
+                  //    "useR_ID",
+                  //    JSON.stringify(response.data[0]["userdetail"][0]["useR_ID"])
+                  // );
+                  // sessionStorage.setItem(
+                  //    "token",
+                  //    JSON.stringify(response.data[0]["token"])
+                  // );
+                  navigate("/home");
                   toast.success(response.data.mesg);
                   formik.resetForm();
                }

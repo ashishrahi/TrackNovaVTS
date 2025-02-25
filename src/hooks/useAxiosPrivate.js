@@ -4,8 +4,10 @@ import api from "../utils/Url";
 import { useSelector } from "react-redux";
 
 async function useAxiosPrivate(){
+
     // to generate refreshToken fn
     const accessToken = useSelector((state)=> state?.authSlice?.authUserData?.token)
+    console.log("AccessToekn from state", accessToken)
     const refresh = useRefreshToken();
     useEffect(()=>{
         // it ensures every request has a accessToken 
@@ -15,6 +17,7 @@ async function useAxiosPrivate(){
                 if(!config.headers["Authorization"]){
                     config.headers["Authorization"] = `Bearer ${accessToken}`
                 }
+                console.log("🚀 Request Config Headers:", config.headers);
                 return config;
             },
             // 2nd argument
@@ -30,9 +33,10 @@ async function useAxiosPrivate(){
                     // basically we again hit the request with freshAccessToken
                     prevRequest.sent = true;
                     const newAccessToken = await refresh();
+                    console.log("NewAccessToken", newAccessToken)
                     prevRequest.headers["Authorization"] = `Bearer ${newAccessToken}`
                     // again making call with updated token
-                    return axiosPrivate(prevRequest);
+                    return api(prevRequest);
                 }
                 return Promise.reject(error);
             }
@@ -43,7 +47,7 @@ async function useAxiosPrivate(){
 
         }
     }, [ accessToken, refresh ])
-
+    return api;
 }
 
 export default useAxiosPrivate;
