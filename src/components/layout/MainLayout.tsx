@@ -106,7 +106,7 @@ const MainLayout = () => {
 
       generatePaths(sortedMenus);
 
-      console.log("Final menu hierarchy:", sortedMenus); // Debug output
+      // console.log("Final menu hierarchy:", sortedMenus); // Debug output
       return sortedMenus;
     };
 
@@ -114,11 +114,11 @@ const MainLayout = () => {
   };
 
   useEffect(() => {
-    console.log("useEffect running with permissions:", permissions);
+    // console.log("useEffect running with permissions:", permissions);
     fetchMenu();
 
     const updateMenu = () => {
-      console.log("permissionsUpdated event triggered");
+      // console.log("permissionsUpdated event triggered");
       fetchMenu();
     };
     window.addEventListener("permissionsUpdated", updateMenu);
@@ -149,11 +149,11 @@ const MainLayout = () => {
   };
 
   return (
-    <div>
+    <Box>
       {location.pathname === "/" ? (
         <Outlet />
       ) : (
-        <div>
+        <Box>
           <Box sx={{ display: "flex" }}>
             <Sidebar items={menuItems} onClick={handleMenuClick} />
             <Box
@@ -219,9 +219,9 @@ const MainLayout = () => {
           </Box>
           <CookieConsent />
           <ChatBot open={isChatBotOpen} onClose={() => setIsChatBotOpen(false)} />
-        </div>
+        </Box>
       )}
-    </div>
+    </Box>
   );
 };
 

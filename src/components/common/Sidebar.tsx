@@ -216,21 +216,21 @@ const TimeDateDisplay = React.memo(() => {
   );
 
   return (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        gap: 15,
-        paddingRight: "15px",
-      }}
-    >
-      <p style={{ fontSize: "1.2vw", color: greeting.color }}>
-        {greeting.icon} {greeting.text}
-      </p>
-      <p>Time: {date.toLocaleTimeString()}</p>
-      <p>Date: {formattedDate}</p>
-    </div>
+    <Box
+    sx={{
+      display: "flex",
+      alignItems: "center",
+      gap: 2, 
+      paddingRight: "15px",
+    }}
+  >
+    <Typography sx={{ fontSize: "1.2vw", color: greeting.color }}>
+      {greeting.icon} {greeting.text}
+    </Typography>
+    <Typography>Time: {date.toLocaleTimeString()}</Typography>
+    <Typography>Date: {formattedDate}</Typography>
+  </Box>
+  
   );
 });
 
@@ -359,120 +359,129 @@ export default function MiniDrawer({ items }: any) {
 
 
 const renderMenu = (menus: any[], level = 0) => {
-  return openlogo ? ( 
-    <Box sx={{
-      position:'relative',
-      overflowY: "auto",
-      maxHeight: "calc(100vh - 64px)",
-      "&::-webkit-scrollbar": {
-        width: "6px", 
-      },
-      "&::-webkit-scrollbar-thumb": {
-        backgroundColor: "#888", 
-        borderRadius: "6px",
-      },
-      "&::-webkit-scrollbar-thumb:hover": {
-        backgroundColor: "#555", 
-      },
-      "&::-webkit-scrollbar-track": {
-        backgroundColor: "#f1f1f1", 
-      },
-      scrollbarWidth: "bold", 
-      scrollbarColor: "#888rgb(82, 15, 227)", 
-    }}>
-      {menus.map((menu: any) => (
-        <List key={menu.menuId} sx={{ paddingY: 0.5, paddingX: 0 }}>
-          <Divider />
-          <ListItem
-            sx={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              backgroundColor: activeMenu === menu.menuId ? "#dfe6f5" : "inherit",
-              paddingLeft: `${level * 12}px`,
-              paddingY: 0.1,
-              cursor: "pointer",
-              "&:hover": { backgroundColor: "#f8f9fa" },
-              borderRadius: "6px",
-              minHeight: 52,
-              transition: "background 0.3s ease-in-out",
-            }}
-            onClick={() => handleMenuClick(menu)}
-          >
-            {/* Left Section: Icon + Menu Name */}
-            <Box sx={{ display: "flex", alignItems: "center", flexGrow: 1, marginLeft: "3%" }}>
-              <ListItemIcon
-                sx={{
-                  minWidth: "32px",
-                  justifyContent: "center",
-                  color: activeMenu === menu.menuId ? "#FF0000" : "#333",
-                  fontWeight: 600,
-                }}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  toggleMenu(menu.menuId);
-                }}
-              >
-                {menu.children?.length ? (
-                  openMenus.has(menu.menuId) ? (
-                    <FaRegFolderOpen style={{ color: "#42AEEE", fontSize: "18px" }} />
-                  ) : (
-                    <FolderIcon style={{ color: "#42AEEE", fontSize: "18px" }} />
-                  )
-                ) : (
-                  <DescriptionIcon style={{ color: "#42AEEE", fontSize: "18px" }} />
-                )}
-              </ListItemIcon>
-
-              {/* Tooltip for full menu name */}
-              <Tooltip title={menu.menuName} arrow>
-                <ListItemText
-                  primary={menu.menuName}
+  return openlogo ? (
+    <Box
+      sx={{
+        position: "relative",
+        overflowY: "auto",
+        maxHeight: "calc(100vh - 64px)",
+        "&::-webkit-scrollbar": {
+          width: "2px",
+        },
+        "&::-webkit-scrollbar-thumb": {
+          backgroundColor: "#888",
+          borderRadius: "6px",
+        },
+        "&::-webkit-scrollbar-thumb:hover": {
+          backgroundColor: "#555",
+        },
+        "&::-webkit-scrollbar-track": {
+          backgroundColor: "#f1f1f1",
+        },
+        scrollbarWidth: "bold",
+        scrollbarColor: "#888 rgb(82, 15, 227)",
+      }}
+    >
+      {menus.map((menu: any, index: number) => (
+        <React.Fragment key={menu.menuId}>
+          {/* Parent Menu List */}
+          <List sx={{ paddingY: 0, margin: 0 }}>
+            <ListItem
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                paddingLeft: `${level * 8}px`,
+                paddingY: 1,
+                cursor: "pointer",
+                "&:hover": { backgroundColor: "#f8f9fa" },
+                borderRadius: "6px",
+                minHeight: 36,
+                transition: "background 0.3s ease-in-out",
+              }}
+              onClick={() => handleMenuClick(menu)}
+            >
+              {/* Left Section: Icon + Menu Name */}
+              <Box sx={{ display: "flex", alignItems: "center", flexGrow: 1, marginLeft: "2vh" }}>
+                <ListItemIcon
                   sx={{
-                    fontWeight: "bold",
-                    fontSize: "13px",
-                    color: activeMenu === menu.menuId ? "#0056b3" : "#333",
-                    transition: "color 0.2s ease-in-out",
-                    overflow: "hidden",
-                    whiteSpace: "nowrap",
-                    textOverflow: "ellipsis",
+                    minWidth: 32,
+                    justifyContent: "center",
+                    color: activeMenu === menu.menuId ? "#FF0000" : "#333",
+                    fontWeight: 600,
                   }}
-                />
-              </Tooltip>
-            </Box>
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleMenu(menu.menuId);
+                  }}
+                >
+                  {menu.children?.length ? (
+                    openMenus.has(menu.menuId) ? (
+                      <FaRegFolderOpen style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "18px" }} />
+                    ) : (
+                      <FolderIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "18px" }} />
+                    )
+                  ) : (
+                    <DescriptionIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "18px" }} />
+                  )}
+                </ListItemIcon>
 
-            {/* Right Section: Caret for Expand/Collapse */}
-            {menu.children?.length ? (
-              <ListItemIcon
-                sx={{
-                  paddingRight: "16px",
-                  minWidth: "32px",
-                  justifyContent: "flex-end",
-                  cursor: "pointer",
-                  color: "#42AEEE",
-                  transition: "transform 0.3s ease-in-out",
-                }}
-                onClick={(e: any) => {
-                  e.stopPropagation();
-                  toggleMenu(menu.menuId);
-                }}
-              >
-                {openMenus.has(menu.menuId) ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
-              </ListItemIcon>
-            ) : null}
-          </ListItem>
+                {/* Tooltip for full menu name */}
+                <Tooltip title={menu.menuName} arrow>
+                  <ListItemText
+                    primary={menu.menuName}
+                    sx={{
+                      fontWeight: "bold",
+                      fontSize: "13px",
+                      color: activeMenu === menu.menuId ? "#FF0000" : "#333",
+                      transition: "color 0.2s ease-in-out",
+                      overflow: "hidden",
+                      whiteSpace: "nowrap",
+                      textOverflow: "ellipsis",
+                    }}
+                  />
+                </Tooltip>
+              </Box>
+
+              {/* Right Section: Caret for Expand/Collapse */}
+              {menu.children?.length ? (
+                <ListItemIcon
+                  sx={{
+                    paddingRight: "16px",
+                    minWidth: "32px",
+                    justifyContent: "flex-end",
+                    cursor: "pointer",
+                    color: "#42AEEE",
+                    transition: "transform 0.3s ease-in-out",
+                  }}
+                  onClick={(e: any) => {
+                    e.stopPropagation();
+                    toggleMenu(menu.menuId);
+                  }}
+                >
+                  {openMenus.has(menu.menuId) ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
+                </ListItemIcon>
+              ) : null}
+            </ListItem>
+          </List>
 
           {/* Submenu rendering */}
           {openMenus.has(menu.menuId) && menu.children?.length ? (
-            <List sx={{ paddingLeft: 2, backgroundColor: "inherit" }}>
+            <List sx={{ backgroundColor: "inherit", paddingY: 0, margin: 0 }}>
               {renderMenu(menu.children, level + 1)}
             </List>
           ) : null}
-        </List>
+
+          {/* Divider only for parent menu items */}
+          {index < menus.length - 1 && level === 0 && (
+            <Divider sx={{ marginY: 1, backgroundColor: "#ccc" }} />
+          )}
+        </React.Fragment>
       ))}
     </Box>
   ) : null;
 };
+
 
 
 // {openlogo ? renderMenu(menus) :<Box sx={{padding:0}}></Box>}
@@ -567,8 +576,8 @@ const renderMenu = (menus: any[], level = 0) => {
             color: `var(--header-color1)`,
           }}
         >
-          <div
-            style={{
+          <Box
+            sx={{
               display: "flex",
               justifyContent: "flex-start",
               alignItems: "center",
@@ -586,8 +595,8 @@ const renderMenu = (menus: any[], level = 0) => {
               <MenuIcon fontSize="large" />
             </IconButton>
             {!openlogo && <img src={logo} width={60} height={60} />}
-          </div>
-          <div style={{ fontSize: "3vw" }}>Vehicle Tracking System</div>
+          </Box>
+          <Box sx={{ fontSize: "3vw" }}>Vehicle Tracking System</Box>
           <IconButton
             onClick={handleClick}
             size="small"
@@ -683,8 +692,8 @@ const renderMenu = (menus: any[], level = 0) => {
             </MenuItem>
           </Menu>
         </Toolbar>
-        <div
-          style={{
+        <Box
+          sx={{
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
@@ -695,39 +704,50 @@ const renderMenu = (menus: any[], level = 0) => {
 
           }}
         >
-          <Breadcrumbs aria-label="breadcrumb" sx={{ color: "#fff", pl: 2 }}>
-            <Link
-              underline="hover"
-              sx={{ display: "flex", alignItems: "center", cursor: "pointer" }}
-              color="inherit"
-              onClick={routeChangeHome}
-            >
-              <HomeIcon sx={{ ml: 1, mr: 1 }} fontSize="inherit" />
-              Home
-            </Link>
-            {segments.slice(1).map((segment, index) => (
-              <Typography
-                key={index}
-                sx={{ display: "flex", color: "#fff", alignItems: "center" }}
-              >
-                {index > 0 && " / "}
-                {index === segments.length - 2 ? (
-                  <span>{segment}</span>
-                ) : (
-                  <Link
-                    underline="hover"
-                    sx={{ display: "flex", color: "#fff", alignItems: "center" }}
-                    color="inherit"
-                    href={`/${segments.slice(0, index + 1).join("/")}`}
-                  >
-                    {segment}
-                  </Link>
-                )}
-              </Typography>
-            ))}
-          </Breadcrumbs>
+
+         {/* Breadcrumbs */}
+
+         <Breadcrumbs aria-label="breadcrumb" sx={{ color: "#fff", pl: 2 }}>
+  {/* Home Link */}
+  <Link
+    underline="hover"
+    sx={{ display: "flex", alignItems: "center", cursor: "pointer" }}
+    color="inherit"
+    onClick={routeChangeHome}
+  >
+    <HomeIcon sx={{ ml: 1, mr: 1 }} fontSize="inherit" />
+    Home
+  </Link>
+
+  {/* Dynamic Breadcrumb Segments */}
+  {segments.slice(1).map((segment, index) => {
+    const formattedSegment = segment.charAt(0).toUpperCase() + segment.slice(1); // Capitalizing First Letter
+
+    return (
+      <Typography
+        key={index}
+        sx={{ display: "flex", color: "#fff", alignItems: "center" }}
+      >
+        {index > 0 && " / "}
+        {index === segments.length - 2 ? (
+          <span>{formattedSegment}</span>
+        ) : (
+          <Link
+            underline="hover"
+            sx={{ display: "flex", color: "#fff", alignItems: "center" }}
+            color="inherit"
+            href={`/${segments.slice(0, index + 1).join("/")}`}
+          >
+            {formattedSegment}
+          </Link>
+        )}
+      </Typography>
+    );
+  })}
+</Breadcrumbs>
+
           <TimeDateDisplay />
-        </div>
+        </Box>
       </AppBar>
       <Drawer
         variant="permanent"
@@ -746,11 +766,11 @@ const renderMenu = (menus: any[], level = 0) => {
         <DrawerHeader>
           <Stack sx={{ width: "100%", height: "16vh" }} direction="row" justifyContent="center">
             {openlogo ? (
-              <div style={{ paddingTop: "25px", paddingBottom: "25px" }}>
+              <Box sx={{ paddingTop: "25px", paddingBottom: "25px" }}>
                 <img src={loged} width={100} height={100} />
-              </div>
+              </Box>
             ) : (
-              <div style={{ padding: 0 }}></div>
+              <Box sx={{ padding: 0 }}></Box>
             )}
           </Stack>
           <IconButton onClick={handleDrawerClose}>
@@ -818,27 +838,99 @@ const renderMenu = (menus: any[], level = 0) => {
         </List>
         {renderMenu(filteredItems)}
       </Drawer>
-      <Dialog open={showThemeMenu} onClose={() => setShowThemeMenu(false)}>
-        <DialogTitle>Select a Theme</DialogTitle>
-        <DialogContent>
-          <List>
-            {themes.map((theme) => (
+     
+      {/* Settings */}
+     
+      <Dialog
+      open={showThemeMenu}
+      onClose={() => setShowThemeMenu(false)}
+      sx={{
+        "& .MuiDialog-paper": {
+          borderRadius: "12px",
+          width: "360px",
+          padding: "10px",
+          background: "linear-gradient(to bottom, #e0f2ff, #ffffff)", // Gradient Background
+        },
+      }}
+    >
+      {/* Dialog Title */}
+      <DialogTitle 
+        sx={{ 
+          fontWeight: 600, 
+          textAlign: "center", 
+          fontSize: "18px",
+          color: "#0a66c2",
+        }}
+      >
+        Select a Theme
+      </DialogTitle>
+
+      <DialogContent>
+        <List>
+          {themes.map((theme, index) => (
+            <div key={theme.name}>
               <ListItem
                 button
-                key={theme.name}
                 onClick={() => handleThemeChange(theme.name)}
                 selected={selectedTheme === theme.name}
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  borderRadius: "8px",
+                  transition: "all 0.3s ease-in-out",
+                  paddingY: "10px",
+                  backgroundColor: selectedTheme === theme.name ? "#e8f0fe" : "transparent",
+                  "&:hover": {
+                    backgroundColor: "#f3f2ef",
+                    transform: "scale(1.02)",
+                  },
+                  "&.Mui-selected": {
+                    backgroundColor: "#d0e1fc",
+                    color: "#0a66c2",
+                    fontWeight: 600,
+                    "&:hover": {
+                      backgroundColor: "#c0d8fc",
+                    },
+                  },
+                }}
               >
-                {theme.icon}
-                <span style={{ marginLeft: "10px" }}>{theme.name}</span>
+                <ListItemIcon sx={{ minWidth: 40, color: selectedTheme === theme.name ? "#0a66c2" : "#6b6b6b" }}>
+                  {theme.icon}
+                </ListItemIcon>
+                <ListItemText 
+                  primary={theme.name} 
+                  sx={{ fontSize: "14px", fontWeight: 500 }} 
+                />
               </ListItem>
-            ))}
-          </List>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setShowThemeMenu(false)}>Cancel</Button>
-        </DialogActions>
-      </Dialog>
+              
+              {/* Add Divider Except for Last Item */}
+              {index !== themes.length - 1 && <Divider />}
+            </div>
+          ))}
+        </List>
+      </DialogContent>
+
+      {/* Dialog Actions */}
+      <DialogActions sx={{ justifyContent: "center", paddingBottom: "12px" }}>
+        <Button
+          onClick={() => setShowThemeMenu(false)}
+          variant="contained"
+          sx={{
+            background: "linear-gradient(to right, #0a66c2, #004182)",
+            color: "#fff",
+            textTransform: "none",
+            fontWeight: 600,
+            paddingX: "20px",
+            borderRadius: "8px",
+            "&:hover": { background: "#004182" },
+          }}
+        >
+          Cancel
+        </Button>
+      </DialogActions>
+    </Dialog>
+{/* User Details */}
+
       <SwipeableDrawer
         anchor="left"
         open={profileDrawerOpen}
