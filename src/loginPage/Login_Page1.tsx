@@ -47,27 +47,27 @@ const Login_Page1 = () => {
       setLoading(true);
       try {
         const response = await api.post("/Auth/login", values);
-        console.log("Login response:", response);
+        // console.log("Login response:", response);
 
         if (response.data?.data?.isSuccess) {
           // Store data in localStorage and sessionStorage
-          const permissions = JSON.stringify(response.data.data?.permissions);
-          const userName = JSON.stringify(response.data.data?.responseData?.userName);
-          const token = JSON.stringify(response.data.data?.token);
+          // const permissions = JSON.stringify(response.data.data?.permissions);
+          // const userName = JSON.stringify(response.data.data?.responseData?.userName);
+          // const token = JSON.stringify(response.data.data?.token);
 
-          localStorage.setItem("userdata", permissions);
-          localStorage.setItem("userName", userName);
-          sessionStorage.setItem("token", token);
+          // localStorage.setItem("userdata", permissions);
+          // localStorage.setItem("userName", userName);
+          // sessionStorage.setItem("token", token);
 
           // Combined user data for localStorage
-          localStorage.setItem(
-            "userDataa",
-            JSON.stringify({
-              permissions: response.data.data?.permissions,
-              userName: response.data.data?.responseData?.userName,
-              loginSuccess: true,
-            })
-          );
+          // localStorage.setItem(
+          //   "userDataa",
+          //   JSON.stringify({
+          //     permissions: response.data.data?.permissions,
+          //     userName: response.data.data?.responseData?.userName,
+          //     loginSuccess: true,
+          //   })
+          // );
 
           // Dispatch to Redux
           dispatch(addAuthData(response?.data?.data));

@@ -24,7 +24,7 @@ const MainLayout = () => {
     state?.authSlice?.authUserData?.isSuccess
   );
 
-  console.log("permissions", permissions);
+  // console.log("permissions", permissions);
 
   const fetchMenu = () => {
     const storedPermissions = permissions || [];
@@ -106,7 +106,7 @@ const MainLayout = () => {
 
       generatePaths(sortedMenus);
 
-      console.log("Final menu hierarchy:", sortedMenus); // Debug output
+      // console.log("Final menu hierarchy:", sortedMenus); // Debug output
       return sortedMenus;
     };
 
@@ -114,11 +114,11 @@ const MainLayout = () => {
   };
 
   useEffect(() => {
-    console.log("useEffect running with permissions:", permissions);
+    // console.log("useEffect running with permissions:", permissions);
     fetchMenu();
 
     const updateMenu = () => {
-      console.log("permissionsUpdated event triggered");
+      // console.log("permissionsUpdated event triggered");
       fetchMenu();
     };
     window.addEventListener("permissionsUpdated", updateMenu);

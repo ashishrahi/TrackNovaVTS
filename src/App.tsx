@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import MainLayout from "./components/layout/MainLayout";
 import { routes } from "./routes";
-
+import { useAxiosPrivate } from "./utils/Url";
 // import LoginPage from "./loginPage/LoginPage";
 // import { Provider } from "react-redux";
 
@@ -12,6 +12,8 @@ import { useEffect, useState } from "react";
 // import { useNavigate } from "react-router-dom";
 
 function App() {
+
+  useAxiosPrivate() // so that axios intercept can do their work
 
   const [loginSuccess, setLoginSuccess] = useState(false)
   // const navigate = useNavigate();
@@ -42,7 +44,7 @@ function App() {
       }
     }, [loginSuccess]);
 
-  
+
  
 
   return (
