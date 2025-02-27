@@ -24,17 +24,22 @@ const MainLayout = () => {
     state?.authSlice?.authUserData?.isSuccess
   );
 
-  // console.log("permissions", permissions);
+  console.log("permissions", permissions);
 
   const fetchMenu = () => {
     const storedPermissions = permissions || [];
 
+    
+    
+    // buildMenuHierarchy
+
     const buildMenuHierarchy = (permissions: any[]) => {
+
       const menuMap = new Map<number, any>();
 
       // ✅ Step 1: Store all menus in a map
-      permissions.forEach((perm: any) => {
-        menuMap.set(perm.menuId, {
+        permissions.forEach((perm: any) => {
+        menuMap.set(perm.menuId, { // key=2 => values={}
           menuId: perm.menuId,
           parentId: perm.parentId,
           menuName: perm.menuName,
@@ -42,22 +47,38 @@ const MainLayout = () => {
           children: [],
         });
       });
+//key = 123
+      console.log("menuMap", menuMap);
+
+    //  console.log("menuMap keys:", Array.from(menuMap.keys()));
+
+
 
       let rootMenus: any[] = [];
 
       // ✅ Step 2: Correctly assign children to parents
       menuMap.forEach((menu) => {
         // If parentId is null or undefined, it's a root menu
+          
         if (menu.parentId === null || menu.parentId === undefined) {
+        console.log('If:menu.parentId:',menu.parentId)
+
           rootMenus.push(menu);
         } else {
           // Find parent and add this menu as a child
+          console.log('else:menu.parentId:',menu.parentId)
+          console.log("menu in else block", menu);
           const parentMenu = menuMap.get(menu.parentId);
+          console.log('parentMenu:',parentMenu)
           if (parentMenu) {
             parentMenu.children.push(menu);
+            
           }
         }
       });
+
+      console.log("rootMenus", rootMenus);
+
 
       // ✅ Step 3: Define the fixed order for parent menus
       const parentMenuOrder = [
@@ -67,20 +88,23 @@ const MainLayout = () => {
         "Reports",
         "Help",
         "Admin",
-      ];
+        ];
 
       // ✅ Step 4: Filter and sort root menus
       rootMenus = rootMenus.filter((menu) =>
         permissions.some((perm) => perm.menuName === menu.menuName)
       );
 
-      rootMenus.sort((a, b) => {
-        const indexA = parentMenuOrder.indexOf(a.menuName);
-        const indexB = parentMenuOrder.indexOf(b.menuName);
-        return indexA - indexB;
-      });
+      // rootMenus.sort((a, b) => {
+      //   const indexA = parentMenuOrder.indexOf(a.menuName);
+      //   const indexB = parentMenuOrder.indexOf(b.menuName);
+      //   return indexA - indexB;
+      // });
 
-      // ✅ Step 5: Sort children alphabetically and filter invalid menus
+      console.log("Filtered rootMenus:",rootMenus)
+      
+// ✅ Step 5: Sort children alphabetically and filter invalid menus
+
       const filterAndSortChildren = (menus: any[]) => {
         return menus
           .filter((menu) => menuMap.has(menu.menuId)) // Ensure menu exists
@@ -95,6 +119,7 @@ const MainLayout = () => {
       const sortedMenus = filterAndSortChildren(rootMenus);
 
       // ✅ Step 6: Generate Paths Recursively
+      
       const generatePaths = (menus: any[], parentPath = "") => {
         menus.forEach((menu) => {
           menu.path = `${parentPath}/${menu.menuName.replace(/\s+/g, "").toLowerCase()}`;
@@ -154,7 +179,7 @@ const MainLayout = () => {
         <Outlet />
       ) : (
         <Box>
-          <Box sx={{ display: "flex" }}>
+          <Box sx={{ display: "flex" }}>  
             <Sidebar items={menuItems} onClick={handleMenuClick} />
             <Box
               sx={{

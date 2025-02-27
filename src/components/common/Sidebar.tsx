@@ -217,19 +217,31 @@ const TimeDateDisplay = React.memo(() => {
 
   return (
     <Box
+  sx={{
+    display: "flex",
+    alignItems: "center",
+    gap: { xs: 1, sm: 2 }, // Smaller gap for mobile, larger for bigger screens
+    flexDirection: { xs: "column", sm: "row" }, // Stack items on small screens
+    paddingRight: { xs: "8px", sm: "15px" }, // Adjust padding for different screen sizes
+    textAlign: { xs: "center", sm: "left" }, // Center text on smaller screens
+  }}
+>
+  <Typography
     sx={{
-      display: "flex",
-      alignItems: "center",
-      gap: 2, 
-      paddingRight: "15px",
+      fontSize: { xs: "4vw", sm: "1.5vw", md: "1.2vw" }, // Scales based on screen width
+      color: greeting.color,
     }}
   >
-    <Typography sx={{ fontSize: "1.2vw", color: greeting.color }}>
-      {greeting.icon} {greeting.text}
-    </Typography>
-    <Typography>Time: {date.toLocaleTimeString()}</Typography>
-    <Typography>Date: {formattedDate}</Typography>
-  </Box>
+    {greeting.icon} {greeting.text}
+  </Typography>
+  <Typography sx={{ fontSize: { xs: "3.5vw", sm: "1vw" },color:'white' }}>
+    Time: {date.toLocaleTimeString()}
+  </Typography>
+  <Typography sx={{ fontSize: { xs: "3.5vw", sm: "1vw" },color:'white' }}>
+    Date: {formattedDate}
+  </Typography>
+</Box>
+
   
   );
 });
@@ -766,7 +778,7 @@ const renderMenu = (menus: any[], level = 0) => {
         <DrawerHeader>
           <Stack sx={{ width: "100%", height: "16vh" }} direction="row" justifyContent="center">
             {openlogo ? (
-              <Box sx={{ paddingTop: "25px", paddingBottom: "25px" }}>
+              <Box sx={{marginTop:'10px'}}>
                 <img src={loged} width={100} height={100} />
               </Box>
             ) : (
