@@ -219,31 +219,60 @@ const TimeDateDisplay = React.memo(() => {
     <Box
   sx={{
     display: "flex",
+    justifyContent: "flex-end", // Align content to the right
     alignItems: "center",
-    gap: { xs: 1, sm: 2 }, // Smaller gap for mobile, larger for bigger screens
-    flexDirection: { xs: "column", sm: "row" }, // Stack items on small screens
-    paddingRight: { xs: "8px", sm: "15px" }, // Adjust padding for different screen sizes
-    textAlign: { xs: "center", sm: "left" }, // Center text on smaller screens
+    gap: { xs: 1, sm: 2 },
+    padding: { xs: "8px", sm: "15px" },
+    textAlign: { xs: "center", sm: "right" }, // Align text to the right on larger screens
+    width: "100%", // Full width for proper alignment
   }}
 >
   <Typography
     sx={{
-      fontSize: { xs: "4vw", sm: "1.5vw", md: "1.2vw" }, // Scales based on screen width
+      fontSize: { xs: "4vw", sm: "1.5vw", md: "1.2vw" },
       color: greeting.color,
+      whiteSpace: "nowrap",
     }}
   >
     {greeting.icon} {greeting.text}
   </Typography>
-  <Typography sx={{ fontSize: { xs: "3.5vw", sm: "1vw" },color:'white' }}>
-    Time: {date.toLocaleTimeString()}
-  </Typography>
-  <Typography sx={{ fontSize: { xs: "3.5vw", sm: "1vw" },color:'white' }}>
-    Date: {formattedDate}
-  </Typography>
+  <Box
+    sx={{
+      display: "flex",
+      flexDirection: { xs: "column", sm: "row" }, // Stack in small screens, row in larger screens
+      alignItems: "center",
+      justifyContent: "center",
+      gap: { xs: "5px", sm: "15px" }, // Adjust gap dynamically
+    }}
+  >
+    <Typography
+      sx={{
+        fontSize: { xs: "3.5vw", sm: "1vw" },
+        color: "white",
+        minWidth: "130px", // Ensures stability
+        textAlign: "center",
+        fontFamily: "monospace",
+      }}
+    >
+      Time: {date.toLocaleTimeString()}
+    </Typography>
+    <Typography
+      sx={{
+        fontSize: { xs: "3.5vw", sm: "1vw" },
+        color: "white",
+        minWidth: "130px",
+        textAlign: "center",
+        fontFamily: "monospace",
+      }}
+    >
+      Date: {formattedDate}
+    </Typography>
+  </Box>
 </Box>
 
-  
-  );
+
+
+);
 });
 
 export default function MiniDrawer({ items }: any) {
@@ -381,17 +410,17 @@ const renderMenu = (menus: any[], level = 0) => {
           width: "2px",
         },
         "&::-webkit-scrollbar-thumb": {
-          backgroundColor: "#888",
+          backgroundColor: "white",
           borderRadius: "6px",
         },
         "&::-webkit-scrollbar-thumb:hover": {
-          backgroundColor: "#555",
+          backgroundColor: "white",
         },
         "&::-webkit-scrollbar-track": {
           backgroundColor: "#f1f1f1",
         },
         scrollbarWidth: "bold",
-        scrollbarColor: "#888 rgb(82, 15, 227)",
+        scrollbarColor: "#888",
       }}
     >
       {menus.map((menu: any, index: number) => (
