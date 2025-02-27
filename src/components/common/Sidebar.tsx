@@ -219,57 +219,48 @@ const TimeDateDisplay = React.memo(() => {
     <Box
   sx={{
     display: "flex",
-    justifyContent: "flex-end", // Align content to the right
+    justifyContent: "flex-end",
     alignItems: "center",
     gap: { xs: 1, sm: 2 },
     padding: { xs: "8px", sm: "15px" },
-    textAlign: { xs: "center", sm: "right" }, // Align text to the right on larger screens
-    width: "100%", // Full width for proper alignment
+    textAlign: "right", // Ensuring consistent text alignment
+    width: "100%",
+    flexWrap: "wrap", // Allow wrapping on smaller screens
   }}
 >
   <Typography
     sx={{
       fontSize: { xs: "4vw", sm: "1.5vw", md: "1.2vw" },
       color: greeting.color,
-      whiteSpace: "nowrap",
+      minWidth: "150px", // Ensures consistent width
+      textAlign: "right", // Keep alignment consistent
     }}
   >
     {greeting.icon} {greeting.text}
   </Typography>
-  <Box
+  <Typography
     sx={{
-      display: "flex",
-      flexDirection: { xs: "column", sm: "row" }, // Stack in small screens, row in larger screens
-      alignItems: "center",
-      justifyContent: "center",
-      gap: { xs: "5px", sm: "15px" }, // Adjust gap dynamically
+      fontSize: { xs: "3.5vw", sm: "1vw" },
+      color: "white",
+      minWidth: "120px",
+      textAlign: "right", // Align with other elements
+      fontFamily: "monospace",
     }}
   >
-    <Typography
-      sx={{
-        fontSize: { xs: "3.5vw", sm: "1vw" },
-        color: "white",
-        minWidth: "130px", // Ensures stability
-        textAlign: "center",
-        fontFamily: "monospace",
-      }}
-    >
-      Time: {date.toLocaleTimeString()}
-    </Typography>
-    <Typography
-      sx={{
-        fontSize: { xs: "3.5vw", sm: "1vw" },
-        color: "white",
-        minWidth: "130px",
-        textAlign: "center",
-        fontFamily: "monospace",
-      }}
-    >
-      Date: {formattedDate}
-    </Typography>
-  </Box>
+    Time: {date.toLocaleTimeString()}
+  </Typography>
+  <Typography
+    sx={{
+      fontSize: { xs: "3.5vw", sm: "1vw" },
+      color: "white",
+      minWidth: "70px",
+      textAlign: "right",
+      fontFamily: "monospace",
+    }}
+  >
+    Date: {formattedDate}
+  </Typography>
 </Box>
-
 
 
 );
@@ -380,6 +371,7 @@ export default function MiniDrawer({ items }: any) {
   };
 
   const handleMenuClick = React.useCallback((menu: any) => {
+    // event.preventDefault()
     setActiveMenu(menu.menuId);
     if (menu.children && menu.children.length > 0) {
       toggleMenu(menu.menuId);
@@ -400,12 +392,14 @@ export default function MiniDrawer({ items }: any) {
 
 
 const renderMenu = (menus: any[], level = 0) => {
+
   return openlogo ? (
-    <Box
+    <Box 
       sx={{
+
         position: "relative",
-        overflowY: "auto",
-        maxHeight: "calc(100vh - 64px)",
+        overflowY: "visible",
+        maxHeight: "calc(100vh - 64vh)",
         "&::-webkit-scrollbar": {
           width: "2px",
         },
@@ -426,7 +420,7 @@ const renderMenu = (menus: any[], level = 0) => {
       {menus.map((menu: any, index: number) => (
         <React.Fragment key={menu.menuId}>
           {/* Parent Menu List */}
-          <List sx={{ paddingY: 0, margin: 0 }}>
+          <List sx={{ paddingY: 0, margin: 0}}>
             <ListItem
               sx={{
                 display: "flex",
@@ -472,8 +466,8 @@ const renderMenu = (menus: any[], level = 0) => {
                   <ListItemText
                     primary={menu.menuName}
                     sx={{
-                      fontWeight: "bold",
-                      fontSize: "13px",
+                      fontWeight: level === 0 ? "bold" : "normal",
+                      fontSize: `${level === 0 ? 13 : 11}px`,
                       color: activeMenu === menu.menuId ? "#FF0000" : "#333",
                       transition: "color 0.2s ease-in-out",
                       overflow: "hidden",
@@ -507,6 +501,7 @@ const renderMenu = (menus: any[], level = 0) => {
           </List>
 
           {/* Submenu rendering */}
+          
           {openMenus.has(menu.menuId) && menu.children?.length ? (
             <List sx={{ backgroundColor: "inherit", paddingY: 0, margin: 0 }}>
               {renderMenu(menu.children, level + 1)}
@@ -753,13 +748,25 @@ const renderMenu = (menus: any[], level = 0) => {
         >
 
          {/* Breadcrumbs */}
-
-         <Breadcrumbs aria-label="breadcrumb" sx={{ color: "#fff", pl: 2 }}>
+         <Breadcrumbs
+  aria-label="breadcrumb"
+  sx={{
+    color: "#fff",
+    pl: 2,
+    display: "flex",
+    alignItems: "center",
+    flexWrap: "nowrap", // Prevents wrapping to a new line
+  }}
+>
   {/* Home Link */}
   <Link
     underline="hover"
-    sx={{ display: "flex", alignItems: "center", cursor: "pointer" }}
-    color="inherit"
+    sx={{
+      display: "inline-flex",
+      alignItems: "center",
+      cursor: "pointer",
+      color: "inherit",
+    }}
     onClick={routeChangeHome}
   >
     <HomeIcon sx={{ ml: 1, mr: 1 }} fontSize="inherit" />
@@ -768,22 +775,36 @@ const renderMenu = (menus: any[], level = 0) => {
 
   {/* Dynamic Breadcrumb Segments */}
   {segments.slice(1).map((segment, index) => {
-    const formattedSegment = segment.charAt(0).toUpperCase() + segment.slice(1); // Capitalizing First Letter
+    const formattedSegment =
+      segment.charAt(0).toUpperCase() + segment.slice(1); // Capitalizing first letter
+    const isLast = index === segments.length - 2; // Corrected last segment detection
+    const hrefPath = `/${segments.slice(0, index + 2).join("/")}`;
 
     return (
       <Typography
-        key={index}
-        sx={{ display: "flex", color: "#fff", alignItems: "center" }}
+        key={index + segment}
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          color: "#fff",
+        }}
       >
-        {index > 0 && " / "}
-        {index === segments.length - 2 ? (
+        {/* Separator */}
+        <span style={{ margin: "0 5px" }}>/</span>
+
+        {/* Breadcrumb Item */}
+        {isLast ? (
           <span>{formattedSegment}</span>
         ) : (
           <Link
             underline="hover"
-            sx={{ display: "flex", color: "#fff", alignItems: "center" }}
-            color="inherit"
-            href={`/${segments.slice(0, index + 1).join("/")}`}
+            sx={{
+              display: "inline-flex",
+              alignItems: "center",
+              color: "#fff",
+              cursor: "pointer",
+            }}
+            href={hrefPath} // Ensures correct navigation path
           >
             {formattedSegment}
           </Link>
@@ -793,7 +814,12 @@ const renderMenu = (menus: any[], level = 0) => {
   })}
 </Breadcrumbs>
 
+
+
+
+<Box>
           <TimeDateDisplay />
+          </Box>
         </Box>
       </AppBar>
       <Drawer
