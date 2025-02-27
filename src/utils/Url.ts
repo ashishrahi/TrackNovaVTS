@@ -1,10 +1,11 @@
 import axios from "axios";
-import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
+import { useDispatch, useSelector } from "react-redux";
+// import { useNavigate } from "react-router-dom";
+// import { toast } from "react-toastify";
 import useRefreshToken from "../hooks/useRefreshToken.js";
 import { useEffect } from "react";
-
+import { addAuthData } from "../redux/features/authSlice.js";
+// import { store } from "../redux/store.ts"
 export const HOST_URL = "http://localhost:5000/api/";
 export const Bot_URL = "http://103.12.1.132:8171/";
 export const NodeApi_URL = "http://103.12.1.132:8204/api/";
@@ -23,20 +24,32 @@ const api = axios.create({
   withCredentials: true, // Ensures cookies like refreshToken are sent
 });
 
-// ✅ Hook to Attach Token Dynamically (Runs Only Once in `App.js`)
+// (Runs Only Once in `App.js`)
 export function useAxiosPrivate() {
-  const accessToken = useSelector((state) => state?.authSlice?.authUserData?.token);
+  const accessToken = useSelector((state: any) => state?.authSlice?.authUserData?.token);
   const refresh = useRefreshToken();
+  const dispatch = useDispatch()
+
+  // const state = store.getState();
+  // const accessToken = state.authSlice?.authUserData?.token;
+  // console.log("AccessToken", accessToken)
+  
 
   useEffect(() => {
     console.log("🚀 useAxiosPrivate Hook Mounted");
-
+    // console.log("AccessToken from redux", accessToken);
+    // if (!accessToken) {
+    //   console.log("Access token is not present");
+    //   return
+    // };
     const requestIntercept = api.interceptors.request.use(
       (config) => {
-        if (!config.headers["Authorization"] && accessToken) {
-          config.headers["Authorization"] = `Bearer ${accessToken}`;
-        }
-        console.log("🔍 Request Headers (Updated):", config.headers);
+        // console.log("🔍 Before Setting Headers:", config.headers); // Debugging before setting
+        config.headers["Authorization"] = `Bearer ${accessToken || null}`;
+        // console.log("✅ After Setting Headers:", config.headers); // Debugging after setting
+        // } else {
+    //   console.warn("⚠️ No Access Token Found!");
+    // }
         return config;
       },
       (error) => Promise.reject(error)
@@ -46,11 +59,19 @@ export function useAxiosPrivate() {
       (response) => response,
       async (error) => {
         const prevRequest = error?.config;
-        if (error?.response?.StatusCode === 401 && !prevRequest?.sent) {
+        if (error?.response?.status === 401 && !prevRequest?.sent) {
+          console.log("🔄 Access Token Expired, Fetching New rgdfgg Token...");
           prevRequest.sent = true;
-          const newAccessToken = await refresh();
-          console.log("🔄 New Access Token:", newAccessToken);
-          prevRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
+          const data = await refresh();
+          console.log("data is",data)
+          if(!data?.data?.token){
+            return Promise.reject(error);
+          }
+          console.log("token when intercerter", data?.data?.token)
+          dispatch(addAuthData(data?.data || null));
+          // console.log("user data in interceptor",newAccessToken)
+          // console.log("🔄 New Access Token:", newAccessToken);
+          prevRequest.headers["Authorization"] = `Bearer ${data?.data?.token}`;
           return api(prevRequest);
         }
         return Promise.reject(error);
@@ -67,12 +88,12 @@ export function useAxiosPrivate() {
 }
 
 // ✅ Logout Function
-function Logout() {
-  localStorage.clear();
-  sessionStorage.clear();
-  toast.success("Token expired. Logging out...");
-  const navigate = useNavigate();
-  navigate("/");
-}
+// function Logout() {
+//   localStorage.clear();
+//   sessionStorage.clear();
+//   toast.success("Token expired. Logging out...");
+//   const navigate = useNavigate();
+//   navigate("/");
+// }
 
 export default api;

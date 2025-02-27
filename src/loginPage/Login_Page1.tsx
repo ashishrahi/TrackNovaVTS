@@ -46,7 +46,7 @@ const Login_Page1 = () => {
     onSubmit: async (values, { setErrors, resetForm }) => {
       setLoading(true);
       try {
-        const response = await api.post("/Auth/login", values);
+        const response = await api.post("Auth/login", values);
         // console.log("Login response:", response);
 
         if (response.data?.data?.isSuccess) {
@@ -70,6 +70,8 @@ const Login_Page1 = () => {
           // );
 
           // Dispatch to Redux
+          localStorage.setItem("loginSuccessStatus", "true");
+          localStorage.setItem("isLoggedIn", "true");
           dispatch(addAuthData(response?.data?.data));
 
           // Handle "Remember Me"

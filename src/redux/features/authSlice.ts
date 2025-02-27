@@ -34,7 +34,8 @@ export const authSlice = createSlice({
 
         },
         updateAccessToken: (state, action) => {
-            state.authUserData.token = action.payload;
+            console.log("from redux",action?.payload)
+            state.authUserData.token = action.payload || null;
         }
         
     }

@@ -834,26 +834,26 @@ export default function HomePage() {
     api
       .get("NTRead/VehCurrStat")
       .then((res) => {
-        const data = res.data.data;
+        const data = res?.data?.data;
 
-        setRunn(data.runningveh);
-        setIdle(data.idleveh);
-        setStop(data.stopveh);
-        setTotalVeh(data.vehtotal);
+        setRunn(data?.runningveh);
+        setIdle(data?.idleveh);
+        setStop(data?.stopveh);
+        setTotalVeh(data?.vehtotal);
         setOnRoadVeh(
           data.totalveh
           //data.onRoadZone.reduce((sum: number, value: number) => sum + value, 0)
         ); // Example for total on-road vehicles
-        setGpsStatus(data.vehtotal);
-        setTotalDistance(data.totDistance);
+        setGpsStatus(data?.vehtotal);
+        setTotalDistance(data?.totDistance);
 
         // Ensure that the lengths of coT3 and labels3 match
         if (
-          data.coT3 &&
-          data.labels3 &&
-          data.coT3.length === data.labels3.length
+          data?.coT3 &&
+          data?.labels3 &&
+          data?.coT3?.length === data?.labels3?.length
         ) {
-          const chartData = data.coT3.map((value: any, index: any) => ({
+          const chartData = data?.coT3.map((value: any, index: any) => ({
             value: value,
             label: data.labels3[index],
           }));

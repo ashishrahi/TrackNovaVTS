@@ -1,51 +1,67 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import MainLayout from "./components/layout/MainLayout";
 import { routes } from "./routes";
-import { useAxiosPrivate } from "./utils/Url";
+import api, { useAxiosPrivate } from "./utils/Url";
 // import LoginPage from "./loginPage/LoginPage";
 // import { Provider } from "react-redux";
 
 
 import { toast, ToastContainer } from "react-toastify";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
+import { addAuthData } from "./redux/features/authSlice";
+// import { useDispatch } from "react-redux";
+// import { addAuthData } from "./redux/features/authSlice";
 // import { useNavigate } from "react-router-dom";
 
 function App() {
 
-  useAxiosPrivate() // so that axios intercept can do their work
+  // useAxiosPrivate();
+   // so that axios intercept can do their work
+  // const dispatch = useDispatch();
+  const [showLoginSuccessMessage, setShowLoginSuccessMessage] = useState(false);
 
-  const [loginSuccess, setLoginSuccess] = useState(false)
+  const dispatch = useDispatch();
+
   // const navigate = useNavigate();
 
-  const loginSuccessStatus = useSelector((state: any)=> state?.authSlice?.
-   authUserData?.isSuccess
-  );
-  const loginMessage = useSelector((state: any)=> state?.authSlice?.
-   authUserData?.message
+  const { isSuccess: loginSuccessStatus, message: loginMessage } = useSelector(
+    (state: any) => state?.authSlice?.authUserData || {}
   );
 
-  // const authSliceData = useSelector((state: any)=> state?.authSlice?.
-  //  authUserData?.data
-  // );
-
- 
-  // console.log("loginSuccessStatus from app layout", loginSuccessStatus)
-  
+  // ✅ Step 2: Set sessionStorage only if login success
   useEffect(() => {
-    // console.log("I am from mainLayput", loginSuccess)
-    setLoginSuccess(loginSuccessStatus)
-      if (loginSuccess) {
-        toast.success(loginMessage);
-      }
+    if (showLoginSuccessMessage && localStorage.getItem("loginSuccessStatus") === "true") {
+      toast.success(loginMessage);
+      localStorage.setItem("loginSuccessStatus", "false");
+      // setShowLoginSuccessMessage(true);
+    }
+  }, [showLoginSuccessMessage]);
+
+  useEffect(()=>{
+    if (localStorage.getItem("loginSuccessStatus") === "true") {
+      setShowLoginSuccessMessage(true)
+    }
+  },[showLoginSuccessMessage, localStorage.getItem("loginSuccessStatus")])
   
-      return ()=>{
-        
+
+  useEffect(()=>{
+    async function reloadVerifyUser(){
+      try {
+        const response:any = await api.get("Auth/Refresh")
+        // console.log("response when user reload the page", response)
+        if (response?.data?.data?.token) {
+          dispatch(addAuthData(response.data.data)); // Store full user data
+        }
+      } catch (error) {
+        console.error(error);
       }
-    }, [loginSuccess]);
+    } 
+    reloadVerifyUser().then(() => {
+      console.log("✅ Token Refreshed Before Initial Requests");
+    });;
+  }, [dispatch])
 
-
- 
 
   return (
     <BrowserRouter>

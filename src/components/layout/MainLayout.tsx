@@ -8,7 +8,9 @@ import ChatBotIcon from "../../assets/images/chatBot1.png";
 import ChatBot from "../../pages/ChatBot/ChatBot";
 import Draggable from "react-draggable";
 import CookieConsent from "../../utils/CookieConsent";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+// import { addAuthData } from "../../redux/features/authSlice";
+// import api from "../../utils/Url";
 
 const MainLayout = () => {
   const location = useLocation();
@@ -16,7 +18,8 @@ const MainLayout = () => {
   const [menuItems, setMenuItems] = useState<any>([]);
   const [isHovered, setIsHovered] = useState(false);
   const [isChatBotOpen, setIsChatBotOpen] = useState(false);
-
+  // const dispatch = useDispatch();
+  
   const permissions = useSelector((state: any) => 
     state?.authSlice?.authUserData?.data?.permissions
   );
@@ -31,7 +34,7 @@ const MainLayout = () => {
 
     const buildMenuHierarchy = (permissions: any[]) => {
       const menuMap = new Map<number, any>();
-
+      console.log("Raw permissions", permissions)
       // ✅ Step 1: Store all menus in a map
       permissions.forEach((perm: any) => {
         menuMap.set(perm.menuId, {
@@ -42,11 +45,12 @@ const MainLayout = () => {
           children: [],
         });
       });
-
+      console.log("MenuMap drived from Permission", menuMap);
       let rootMenus: any[] = [];
 
       // ✅ Step 2: Correctly assign children to parents
       menuMap.forEach((menu) => {
+        console.log("menu inside menuMap forEach", menu);
         // If parentId is null or undefined, it's a root menu
         if (menu.parentId === null || menu.parentId === undefined) {
           rootMenus.push(menu);
@@ -127,7 +131,7 @@ const MainLayout = () => {
   }, [permissions]);
 
   useEffect(() => {
-    if (loginSuccessStatus) {
+    if (localStorage.getItem("isLoggedIn") === "true") {
       navigate("/home");
     } else {
       navigate("/");
@@ -147,6 +151,22 @@ const MainLayout = () => {
       navigate(path);
     }
   };
+
+  // useEffect(()=>{
+  //   async function reloadVerifyUser(){
+  //     try {
+  //       const response:any = await api.get("Auth/Refresh")
+  //       console.log("response when user reload the page", response)
+  //       if (response?.data?.data?.token) {
+  //         dispatch(addAuthData(response.data.data)); // Store full user data
+  //       }
+  //     } catch (error) {
+  //       console.error(error);
+  //     }
+  //   } 
+  //   reloadVerifyUser();
+  // }, [dispatch])
+   
 
   return (
     <div>

@@ -497,8 +497,14 @@ const renderMenu = (menus: any[], level = 0) => {
     navigate("/home");
   };
 
-  const Logout = () => {
+  const Logout = async () => {
+    console.log("logout clicked")
+    await api.get("Auth/Logout")
+    localStorage.setItem("loginSuccessStatus", "false");
+    localStorage.setItem("isLoggedIn", "false");
     dispatch(removeAuthData());
+
+    navigate("/")
   };
 
   const { i18n } = useTranslation();
