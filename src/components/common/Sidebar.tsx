@@ -383,8 +383,15 @@ export default function MiniDrawer({ items }: any) {
   const toggleMenu = React.useCallback((menuId: number) => {
     setOpenMenus((prev) => {
       const newOpenMenus = new Set(prev);
-      newOpenMenus.has(menuId) ? newOpenMenus.delete(menuId) : newOpenMenus.add(menuId);
-      return newOpenMenus;
+  
+      if (newOpenMenus.has(menuId)) {
+        newOpenMenus.delete(menuId); // Close if already open
+      } else {
+        newOpenMenus.clear(); // Close all others
+        newOpenMenus.add(menuId); // Open the new one
+      }
+  
+      return new Set(newOpenMenus); // Return a new Set to trigger re-render
     });
   }, []);
 
@@ -398,7 +405,7 @@ const renderMenu = (menus: any[], level = 0) => {
       sx={{
 
         position: "relative",
-        overflowY: "visible",
+        overflowY: "overflow",
         maxHeight: "calc(100vh - 64vh)",
         "&::-webkit-scrollbar": {
           width: "2px",
@@ -423,6 +430,7 @@ const renderMenu = (menus: any[], level = 0) => {
           <List sx={{ paddingY: 0, margin: 0}}>
             <ListItem
               sx={{
+                // position:'relative',
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
@@ -503,7 +511,30 @@ const renderMenu = (menus: any[], level = 0) => {
           {/* Submenu rendering */}
           
           {openMenus.has(menu.menuId) && menu.children?.length ? (
-            <List sx={{ backgroundColor: "inherit", paddingY: 0, margin: 0 }}>
+            <List  sx={{
+              backgroundColor: "inherit",
+              paddingY: 0,
+              margin: 0,
+              overflow: "auto",
+              maxHeight: "300px", // Adjust as needed
+              "&::-webkit-scrollbar": {
+                width: "6px", // Slightly increased for better UX
+              },
+              "&::-webkit-scrollbar-thumb": {
+                backgroundColor: "#b0b0b0", // Soft gray for a premium look
+                borderRadius: "50%", // More curve for aesthetics
+                border: "2px solid transparent", // Smooth blending
+                backgroundClip: "padding-box", // Ensures only thumb is visible
+              },
+              "&::-webkit-scrollbar-thumb:hover": {
+                backgroundColor: "#888", // Slightly darker on hover for interactivity
+              },
+              "&::-webkit-scrollbar-track": {
+                backgroundColor: "transparent", // Completely hidden track
+              },
+              scrollbarWidth: "thin", // Firefox-specific styling
+              scrollbarColor: "#b0b0b0 transparent", // Thumb visible, track hidden
+            }}>
               {renderMenu(menu.children, level + 1)}
             </List>
           ) : null}
@@ -638,7 +669,28 @@ const renderMenu = (menus: any[], level = 0) => {
             </IconButton>
             {!openlogo && <img src={logo} width={60} height={60} />}
           </Box>
-          <Box sx={{ fontSize: "3vw" }}>Vehicle Tracking System</Box>
+          <Box
+      sx={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        height: "10vh",
+        textAlign: "center",
+        padding: "1rem",
+      }}
+    >
+      <Typography
+        sx={{
+          fontSize: "clamp(1.8rem, 3vw, 3.5rem)", // Responsive font size
+          fontWeight: "bold",
+          textTransform: "uppercase",
+          letterSpacing: "1px",
+          
+        }}
+      >
+        Vehicle Tracking System
+      </Typography>
+    </Box>
           <IconButton
             onClick={handleClick}
             size="small"
