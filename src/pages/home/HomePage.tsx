@@ -1372,8 +1372,8 @@ export default function HomePage() {
 
   return (
     <div>
-      <div>
-        <div
+      <Box>
+        <Box
           style={{
             padding: "-5px 5px",
             backgroundColor: "#ebf2f5",
@@ -1411,15 +1411,15 @@ export default function HomePage() {
               </Tabs>
             </Grid>
           </CardContent>
-        </div>
-      </div>
+        </Box>
+      </Box>
 
       <div
         style={{
           padding: "-5px 5px",
           backgroundColor: "#ffffff",
           borderRadius: "5px",
-          border: "1 px solid blue",
+          border: "1 px solid red",
           marginTop: "5px",
         }}
       >
@@ -1432,6 +1432,8 @@ export default function HomePage() {
         </CardContent>
       </div>
 
+{/* /////////////////////////////////////    Zone   ////////////////////////////////////////////// */}
+
       {value === 0 && (
         <div>
           <Grid
@@ -1439,7 +1441,7 @@ export default function HomePage() {
             spacing={2}
             style={{
               // backgroundColor:'red',
-              marginTop: "2vh",
+              marginTop: "1vh",
             }}
           >
             <Grid xs={12} sm={4} md={4} item>
@@ -1457,59 +1459,73 @@ export default function HomePage() {
                   }}
                 >
  
-{/* /////////////////////////////////////    Zone   ////////////////////////////////////////////// */}
  
+<Grid
+  style={{
+    width: "100%",
+    height: "50vh",
+    backgroundColor: "#e9f4f7",
 
-                  <Grid
-                    style={{
-                      width: "100%",
-                      height: "50vh",
-                      backgroundColor: "#e9f4f7",
-                    }}
-                  >
-                    <Typography
-                      variant="h6"
-                      component="div"
-                      sx={{
-                        padding: "17px",
-                        background: "#7fd1eb",
-                        marginBottom: "4.5%",
-                      }}
-                    >
-                      Zone
-                    </Typography>
-                    {chartData && chartData.length > 0 ? (
-                      <PieChart
-                        series={[
-                          {
-                            data: chartData,
-                            highlightScope: {
-                              faded: "global",
-                              highlighted: "item",
-                            },
-                            faded: {
-                              innerRadius: 30,
-                              additionalRadius: -30,
-                              color: "gray",
-                            },
-                          },
-                        ]}
-                        height={220}
-                        onItemClick={(e: any, d: any) => {
+  }}
+>
+  <Box  sx={{
+          width: "100%",
+          height: "50vh",
+          backgroundColor: "#e9f4f7",
+          display: "flex",
+          flexDirection: "column",
+        }}>
+  <Typography
+    variant="h6"
+    component="div"
+    sx={{
+      padding: "17px",
+      background: "#7fd1eb",
+      marginBottom: "6.5%",
+      textAlign:'center'
+    }}
+  >
+    Zone
+  </Typography>
 
-                          const clickedData = chartData[d.dataIndex];
-
-                          zoneModal(clickedData);
-                          setVisible(true);
-                        }}
-                      />
-                    ) : (
-                      <div>No data found</div>
-                    )}
-                  </Grid>
-                </Card>
-              </motion.div>
-            </Grid>
+  {chartData && chartData.length > 0 ? (
+    <PieChart
+    
+      series={[
+        {
+          data: chartData.map((item) => ({
+            id: item.id, // Ensure each item has a unique identifier
+            value: item.value, // Assuming each data item has a value field
+            label: item.label, // Label for the chart item
+          })),
+          highlightScope: {
+            faded: "global",
+            highlighted: "item",
+          },
+          faded: {
+            innerRadius: 30,
+            additionalRadius: -30,
+            color: "gray",
+          },
+        },
+      ]}
+      height={220}
+      onItemClick={(e: any, d: any) => {
+        const clickedData = chartData[d.dataIndex]; // Get the clicked data item
+        zoneModal(clickedData);
+        setVisible(true);
+      }}
+    />
+  ) : (
+    <Typography variant="body2" color="textSecondary" >
+    No data found
+  </Typography>
+  )}
+  </Box>
+</Grid>
+</Card>
+</motion.div>
+</Grid>
 {/* /////////////////////////////////////    Vehicles Ignition Status   ////////////////////////////////////////////// */}
            
 <Grid item xs={12} sm={4} md={4}>
@@ -1552,6 +1568,7 @@ export default function HomePage() {
             justifyContent: "center",
             alignItems: "center",
             flexGrow: 1,
+            marginTop:'2%',
           }}
         >
           {labelsData && labelsData.length > 0 ? (
@@ -1569,7 +1586,7 @@ export default function HomePage() {
               }}
             />
           ) : (
-            <Typography variant="body2" color="textSecondary">
+            <Typography variant="body2" color="textSecondary" >
               No data found
             </Typography>
           )}
@@ -1609,6 +1626,7 @@ export default function HomePage() {
                       sx={{
                         padding: "17px",
                         background: "#7fd1eb",
+                        textAlign:"center"
                       }}
                     >
                       Vehicles Running Status
@@ -1725,7 +1743,7 @@ export default function HomePage() {
                   id="panel2-header"
                   sx={{ backgroundColor: "#3492eb", color: "#fff" }}
                 >
-                  <Typography style={{ fontWeight: 600, fontSize: "16px" }}>
+                  <Typography sx={{ fontWeight: 600, fontSize: "16px",textAlign:'center' }}>
                     Fuel Consumed
                   </Typography>
                 </AccordionSummary>
@@ -1838,7 +1856,7 @@ export default function HomePage() {
                   id="panel2-header"
                   sx={{ backgroundColor: "#3492eb", color: "#fff" }}
                 >
-                  <Typography style={{ fontWeight: 600, fontSize: "16px" }}>
+                  <Typography sx={{ fontWeight: 600, fontSize: "16px",textAlign:'center' }}>
                     Long Idle Vehicle
                   </Typography>
                 </AccordionSummary>

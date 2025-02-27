@@ -11,8 +11,8 @@ const PageNotFound = () => {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        height: "100vh",
-        background: "linear-gradient(135deg, #f5f7fa, #c3cfe2)", // Soft gradient background
+        height: "65vh",
+        // background: "linear-gradient(135deg, #f5f7fa, #c3cfe2)", // Soft gradient background
       }}
     >
       {/* Background animation effect */}

@@ -112,9 +112,9 @@ const AddCampagianTemplate = (props: Props) => {
 
 
     return (
-        <div>
-            <div
-                style={{
+        <Box>
+            <Box
+                sx={{
                     padding: "-5px 5px",
                     backgroundColor: "#ffffff",
                     borderRadius: "5px",
@@ -213,7 +213,7 @@ const AddCampagianTemplate = (props: Props) => {
                                         onBlur={formik.handleBlur}
                                     />
                                     {formik.touched.smsTemplateID && formik.errors.smsTemplateID && (
-                                        <div style={{ color: "red", margin: "5px" }}>{formik.errors.smsTemplateID}</div>
+                                        <Box sx={{ color: "red", margin: "5px" }}>{formik.errors.smsTemplateID}</Box>
                                     )}
                                 </Grid>
                             </Grid>
@@ -258,8 +258,8 @@ const AddCampagianTemplate = (props: Props) => {
                         </Grid>
                     </form>
                 </CardContent>
-            </div>
-        </div>
+            </Box>
+        </Box>
     );
 };
 

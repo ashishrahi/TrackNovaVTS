@@ -68,7 +68,10 @@ function App() {
         <ToastContainer />
         <Routes>
           {/* <Route path="/" element={<LoginPage />}></Route> */}
-          <Route path="/" element={<MainLayout />}>
+          <Route path="/" 
+          element={<MainLayout/>
+            
+          }>
             {routes}
           </Route>
         </Routes>

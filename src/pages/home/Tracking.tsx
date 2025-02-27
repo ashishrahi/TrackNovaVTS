@@ -269,99 +269,92 @@ export default function Tracking() {
           marginTop: "2vh",
         }}
       >
-        <Grid item md={5}>
-          <StyledRadioGroup>
-            <Autocomplete
-              multiple
-              disablePortal
-              id="combo-box-demo"
-              options={isType}
-              onChange={(event: any, newValue: any) => {
-                const selectedValues = newValue.map((item: any) => item.value);
-                //console.log(selectedValues);
-                setVType(selectedValues);
+     <Grid container spacing={2} alignItems="center" sx={{ display: "flex", flexWrap: "nowrap" }}>
+  {/* Vehicle Type Selection */}
+  <Grid item xs={5} sx={{ minWidth: "250px",marginLeft:'10px' }}>
+    {/* <StyledRadioGroup> */}
+      <Autocomplete
+        multiple
+        disablePortal
+        id="vehicle-type"
+        options={isType}
+        onChange={(event: any, newValue: any) => {
+          const selectedValues = newValue.map((item: any) => item.value);
+          setVType(selectedValues);
+        }}
+        fullWidth
+        size="small"
+        disableCloseOnSelect
+        style={{ backgroundColor: "#ffff" }}
+        renderOption={(props, option, { selected }) => (
+          <li {...props}>
+            <Checkbox style={{ marginRight: 8 }} checked={selected} />
+            <ListItemText primary={option.label} />
+          </li>
+        )}
+        renderInput={(params: any) => (
+          <TextField
+            {...params}
+            label={<CustomLabel text={t("text.SelectVehicleType")} />}
+          />
+        )}
+      />
+    {/* </StyledRadioGroup> */}
+  </Grid>
 
-                //getDashData(selectedValues);
-              }}
-              fullWidth
-              size="small"
-              disableCloseOnSelect
-              style={{ backgroundColor: "#ffff" }}
-              renderOption={(props, option, { selected }) => (
-                <li {...props}>
-                  <Checkbox style={{ marginRight: 8 }} checked={selected} />
-                  <ListItemText primary={option.label} />
-                </li>
-              )}
-              renderInput={(params: any) => (
-                <TextField
-                  {...params}
-                  label={<CustomLabel text={t("text.SelectVehicleType")} />}
-                />
-              )}
-            />
-          </StyledRadioGroup>
-        </Grid>
+  {/* Vehicle Number Selection */}
+  <Grid item xs={5} sx={{ minWidth: "250px", marginLeft: "10px" }}>
+    {/* <StyledRadioGroup> */}
+      <Autocomplete
+        multiple
+        disablePortal
+        id="vehicle-number"
+        options={VehicleNos}
+        onChange={(event: any, newValue: any) => {
+          const selectedValues = newValue.map((item: any) => item.value);
+          setVNo(selectedValues);
+        }}
+        fullWidth
+        size="small"
+        disableCloseOnSelect
+        style={{ backgroundColor: "#ffff" }}
+        renderOption={(props, option, { selected }) => (
+          <li {...props}>
+            <Checkbox style={{ marginRight: 8 }} checked={selected} />
+            <ListItemText primary={option.label} />
+          </li>
+        )}
+        renderInput={(params: any) => (
+          <TextField
+            {...params}
+            label={<CustomLabel text={t("text.SelectVehicleNo")} />}
+          />
+        )}
+      />
+    {/* </StyledRadioGroup> */}
+  </Grid>
 
-        <Grid item md={7}>
-          <StyledRadioGroup>
-            <Autocomplete
-              multiple
-              disablePortal
-              id="combo-box-demo"
-              options={VehicleNos}
-              //getOptionLabel={(option: any) => option.label}
-              // value={
-              //     ZoneOption.find(
-              //         (option) => option.value === formik.values.fileTypeId
-              //     ) || null
-              // }
-              onChange={(event: any, newValue: any) => {
-                // console.log(newValue?.value);
+  {/* Show Button */}
+  <Grid item sx={{ marginLeft: "3px" }}>
+    {/* <StyledRadioGroup> */}
+      <Button
+        type="submit"
+        style={{
+          backgroundColor: `var(--header-background)`,
+          color: "white",
+          height: "40px",
+          minWidth: "120px",
+        }}
+        onClick={() => getDashData()}
+        startIcon={<VisibilityIcon />}
+      >
+        Show
+      </Button>
+    {/* </StyledRadioGroup> */}
+  </Grid>
+</Grid>
 
-                const selectedValues = newValue.map((item: any) => item.value);
-                //console.log(selectedValues);
-                setVNo(selectedValues);
 
-              }}
-              fullWidth
-              size="small"
-              disableCloseOnSelect
-              style={{ backgroundColor: "#ffff" }}
-              renderOption={(props, option, { selected }) => (
-                <li {...props}>
-                  <Checkbox style={{ marginRight: 8 }} checked={selected} />
-                  <ListItemText primary={option.label} />
-                </li>
-              )}
-              renderInput={(params: any) => (
-                <TextField
-                  {...params}
-                  label={<CustomLabel text={t("text.SelectVehicleNo")} />}
-                />
-              )}
-            />
-          </StyledRadioGroup>
-        </Grid>
-
-        <Grid xs={12} sm={2} md={2} item>
-          <StyledRadioGroup>
-            <Button
-              type="submit"
-              fullWidth
-              style={{
-                backgroundColor: `var(--header-background)`,
-                color: "white",
-              }}
-              onClick={() => {
-                getDashData();
-              }}
-              startIcon={<VisibilityIcon />}
-            >
-              Show
-            </Button>
-          </StyledRadioGroup>
-        </Grid>
 
         <Grid item xs={12} sm={12} lg={12}>
           <div

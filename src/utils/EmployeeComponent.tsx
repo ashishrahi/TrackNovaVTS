@@ -100,7 +100,7 @@ function EmployeeComponent({ open, onClose, title }: Props) {
       show: true,
     };
     api.post(`Employee/GetEmployee`, collectData).then((res) => {
-      const data = res.data.data;
+      const data = res?.data?.data;
 
       const user = data.map((item: any) => ({
         empName: item?.empName,
