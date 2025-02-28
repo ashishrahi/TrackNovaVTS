@@ -45,22 +45,23 @@ function App() {
   },[showLoginSuccessMessage, localStorage.getItem("loginSuccessStatus")])
   
 
-  useEffect(()=>{
-    async function reloadVerifyUser(){
-      try {
-        const response:any = await api.get("Auth/Refresh")
-        // console.log("response when user reload the page", response)
-        if (response?.data?.data?.token) {
-          dispatch(addAuthData(response.data.data)); // Store full user data
-        }
-      } catch (error) {
-        console.error(error);
-      }
-    } 
-    reloadVerifyUser().then(() => {
-      console.log("✅ Token Refreshed Before Initial Requests");
-    });;
-  }, [dispatch])
+  // useEffect(()=>{
+  //   async function reloadVerifyUser(){
+  //     try {
+  //       const response:any = await api.get("Auth/Refresh")
+  //       // console.log("response when user reload the page", response)
+  //       if (response?.data?.data?.token) {
+  //         dispatch(addAuthData(response.data.data)); // Store full user data
+  //       }
+  //     } catch (error) {
+  //       console.error(error);
+  //     }
+  //   } 
+  //   reloadVerifyUser()
+  //   // .then(() => {
+  //   //   console.log("Token refreshed Before Initial Requests");
+  //   // });;
+  // }, [dispatch])
 
 
   return (

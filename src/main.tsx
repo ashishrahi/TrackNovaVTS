@@ -1,5 +1,5 @@
 import ReactDOM from 'react-dom/client';
-import { Provider } from 'react-redux';
+import { Provider, useDispatch } from 'react-redux';
 import App from './App';
 import { store } from './redux/store';
 import reportWebVitals from './reportWebVitals';
@@ -11,11 +11,46 @@ import i18n from './i18n';
 import theme from './components/Theme.ts/theme';
 
 import './index.css';
-import { useAxiosPrivate } from './utils/Url';
+import api, { useAxiosPrivate } from './utils/Url';
+import { useEffect, useState } from 'react';
+import { addAuthData } from './redux/features/authSlice';
 
 const AxiosInterceptor = () => {
   useAxiosPrivate(); // ✅ Runs once when app loads
   return null; // No UI rendering
+};
+
+const CallingRefreshRoute = () => {
+  const dispatch = useDispatch();
+  const [isRefreshing, setIsRefreshing] = useState(true); // Track refresh status
+
+  useEffect(() => {
+    async function reloadVerifyUser() {
+      try {
+        console.log("🔄 Refreshing Token...");
+        const response: any = await api.get("Auth/Refresh"); // Step 1: Run refresh API
+
+        if (response?.data?.data?.token) {
+          console.log("✅ Token Refreshed!", response.data.data.token);
+          dispatch(addAuthData(response.data.data)); // Step 2: Save token
+        }
+      } catch (error) {
+        console.error("❌ Refresh Token Failed:", error);
+      }
+      setIsRefreshing(false); // Step 3: Now API calls can start
+    }
+
+    reloadVerifyUser();
+  }, [dispatch]);
+
+  if (isRefreshing) return null; // 🚀 Step 4: Block rendering until refresh completes
+
+  return (
+    <>
+      <AxiosInterceptor /> {/* ✅ Now runs after refresh is complete */}
+      <App />
+    </>
+  );
 };
 
 const root = ReactDOM.createRoot(
@@ -23,15 +58,12 @@ const root = ReactDOM.createRoot(
 );
 
 root.render(
-  // <React.StrictMode>
-    <Provider store={store}>
-      <I18nextProvider i18n={i18n}>
+  <Provider store={store}>
+    <I18nextProvider i18n={i18n}>
       <CssBaseline />
-      <AxiosInterceptor />
-      <App />
-      </I18nextProvider>
-    </Provider>
-  // </React.StrictMode>
+      <CallingRefreshRoute /> {/* ✅ Ensures refresh happens before Axios interceptor */}
+    </I18nextProvider>
+  </Provider>
 );
 
 // If you want to start measuring performance in your app, pass a function

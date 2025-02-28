@@ -20,61 +20,61 @@ import { useTranslation } from "react-i18next";
 import { MdAccountCircle, MdTranslate, MdSettings, MdColorLens, MdHelp, MdExitToApp, MdPerson, MdWork, MdCake, MdWc, MdCall, MdEmail, MdCancel, MdCheckCircle } from "react-icons/md";
 import {
   Avatar,
-  Checkbox,
+  // Checkbox,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
-  Modal,
+  // Modal,
   Stack,
 } from "@mui/material";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import call from "../../assets/images/phone-call.png";
-import roles from "../../assets/images/role-model.png";
-import tick from "../../assets/images/check-mark.png";
-import crs from "../../assets/images/cross.png";
-import log from "../../assets/images/profile.png";
-import emails from "../../assets/images/gmail.png";
-import genders from "../../assets/images/symbol.png";
-import dobs from "../../assets/images/timetable.png";
-import id from "../../assets/images/profile1.png";
-import settings from "../../assets/images/settings.png";
-import trans from "../../assets/images/translation.png";
-import logout from "../../assets/images/logout.png";
-import logged from "../../assets/images/permission.png";
+// import call from "../../assets/images/phone-call.png";
+// import roles from "../../assets/images/role-model.png";
+// import tick from "../../assets/images/check-mark.png";
+// import crs from "../../assets/images/cross.png";
+// import log from "../../assets/images/profile.png";
+// import emails from "../../assets/images/gmail.png";
+// import genders from "../../assets/images/symbol.png";
+// import dobs from "../../assets/images/timetable.png";
+// import id from "../../assets/images/profile1.png";
+// import settings from "../../assets/images/settings.png";
+// import trans from "../../assets/images/translation.png";
+// import logout from "../../assets/images/logout.png";
+// import logged from "../../assets/images/permission.png";
 import logo from "../../assets/images/recyclebinLogo.png";
-import help from "../../assets/images/help.png";
+// import help from "../../assets/images/help.png";
 import loged from "../../assets/images/DrawerLogo.png";
 import CloseIcon from "@mui/icons-material/Close";
 import dayjs from "dayjs";
-import { Home } from "@mui/icons-material";
+// import { Home } from "@mui/icons-material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
-import Collapse from "@mui/material/Collapse";
+// import Collapse from "@mui/material/Collapse";
 import SwipeableDrawer from "@mui/material/SwipeableDrawer";
 import FolderIcon from "@mui/icons-material/Folder";
-import TouchAppIcon from "@mui/icons-material/TouchApp";
+// import TouchAppIcon from "@mui/icons-material/TouchApp";
 import Breadcrumbs from "@mui/material/Breadcrumbs";
 import Link from "@mui/material/Link";
 import HomeIcon from "@mui/icons-material/Home";
-import WhatshotIcon from "@mui/icons-material/Whatshot";
-import GrainIcon from "@mui/icons-material/Grain";
-import names from "../../assets/images/id-card (2).png";
-import backgrd from "../../assets/images/backgroundimage.jpg";
+// import WhatshotIcon from "@mui/icons-material/Whatshot";
+// import GrainIcon from "@mui/icons-material/Grain";
+// import names from "../../assets/images/id-card (2).png";
+// import backgrd from "../../assets/images/backgroundimage.jpg";
 import SearchIcon from "@mui/icons-material/Search";
 import Paper from "@mui/material/Paper";
-import InputBase from "@mui/material/InputBase";
+// import InputBase from "@mui/material/InputBase";
 import Autocomplete from "@mui/material/Autocomplete";
 import InputAdornment from "@mui/material/InputAdornment";
 import {
   Button,
-  Card,
-  CardContent,
-  Grid,
+  // Card,
+  // CardContent,
+  // Grid,
   TextField,
 } from "@mui/material";
-import ThemeIcon from "../../assets/images/themes.png";
+// import ThemeIcon from "../../assets/images/themes.png";
 import {
   Brightness5,
   Brightness4,
@@ -84,13 +84,13 @@ import {
   Flag,
 } from "@mui/icons-material";
 import api from "../../utils/Url";
-import { toast } from "react-toastify";
-import { TreeItem } from "@mui/x-tree-view/TreeItem";
-import TreeView from "@mui/x-tree-view/TreeView";
-import { SimpleTreeView } from "@mui/x-tree-view/SimpleTreeView";
+// import { toast } from "react-toastify";
+// import { TreeItem } from "@mui/x-tree-view/TreeItem";
+// import TreeView from "@mui/x-tree-view/TreeView";
+// import { SimpleTreeView } from "@mui/x-tree-view/SimpleTreeView";
 import { FaRegFolderOpen } from "react-icons/fa6";
 import DescriptionIcon from '@mui/icons-material/Description';
-import { FaFileLines } from "react-icons/fa6";
+// import { FaFileLines } from "react-icons/fa6";
 import { Tooltip } from '@mui/material';
 import { useDispatch, useSelector } from "react-redux";
 import { removeAuthData } from "../../redux/features/authSlice";
@@ -272,22 +272,22 @@ export default function MiniDrawer({ items }: any) {
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [profileDrawerOpen, setProfileDrawerOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-  const [collapseIndex, setCollapseIndex] = React.useState<any>(-1);
+  // const [collapseIndex, setCollapseIndex] = React.useState<any>(-1);
   const [openlogo, setOpenlogo] = React.useState(true);
   const [homeColor, setHomeColor] = React.useState("inherit");
   const { t } = useTranslation();
   const iconStyle = { color: "#42aeee", size: 24, fontSize: "24px" };
-  const [selectedSubMenu, setSelectedSubMenu] = React.useState(null);
-  const [expandedItems, setExpandedItems] = React.useState<any[]>([]);
-  const [isModalOpen, setIsModalOpen] = React.useState(false);
-  const [treedata, setTreedata] = React.useState<any>([]);
-  const [check, setCheck] = React.useState<any>([]);
+  // const [selectedSubMenu, setSelectedSubMenu] = React.useState(null);
+  // const [expandedItems, setExpandedItems] = React.useState<any[]>([]);
+  // const [isModalOpen, setIsModalOpen] = React.useState(false);
+  // const [treedata, setTreedata] = React.useState<any>([]);
+  // const [check, setCheck] = React.useState<any>([]);
   const [searchValue, setSearchValue] = React.useState("");
   const [filteredItems, setFilteredItems] = React.useState<any[]>(items);
   const [activeMenu, setActiveMenu] = React.useState<number | null>(null);
   const [openMenus, setOpenMenus] = React.useState<Set<number>>(new Set());
 
-  const userData = useSelector((state: any) => state?.authSlice?.authUserData?.data?.data?.userDetail);
+  const userData = useSelector((state: any) => state?.authSlice?.authUserData?.userDetail);
 
   const themes = [
     { name: "light-theme", icon: <Brightness5 /> },

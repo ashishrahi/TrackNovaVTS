@@ -8,7 +8,7 @@ import ChatBotIcon from "../../assets/images/chatBot1.png";
 import ChatBot from "../../pages/ChatBot/ChatBot";
 import Draggable from "react-draggable";
 import CookieConsent from "../../utils/CookieConsent";
-import { useDispatch, useSelector } from "react-redux";
+import {  useSelector } from "react-redux";
 // import { addAuthData } from "../../redux/features/authSlice";
 // import api from "../../utils/Url";
 
@@ -39,7 +39,6 @@ const MainLayout = () => {
     const buildMenuHierarchy = (permissions: any[]) => {
 
       const menuMap = new Map<number, any>();
-      console.log("Raw permissions", permissions)
       // ✅ Step 1: Store all menus in a map
         permissions.forEach((perm: any) => {
         menuMap.set(perm.menuId, { // key=2 => values={}
@@ -50,24 +49,18 @@ const MainLayout = () => {
           children: [],
         });
       });
-      console.log("MenuMap drived from Permission", menuMap);
       let rootMenus: any[] = [];
 
       // ✅ Step 2: Correctly assign children to parents
       menuMap.forEach((menu) => {
-        console.log("menu inside menuMap forEach", menu);
         // If parentId is null or undefined, it's a root menu
           
         if (menu.parentId === null || menu.parentId === undefined) {
-        console.log('If:menu.parentId:',menu.parentId)
 
           rootMenus.push(menu);
         } else {
           // Find parent and add this menu as a child
-          console.log('else:menu.parentId:',menu.parentId)
-          console.log("menu in else block", menu);
           const parentMenu = menuMap.get(menu.parentId);
-          console.log('parentMenu:',parentMenu)
           if (parentMenu) {
             parentMenu.children.push(menu);
             
@@ -75,7 +68,6 @@ const MainLayout = () => {
         }
       });
 
-      console.log("rootMenus", rootMenus);
 
 
       // ✅ Step 3: Define the fixed order for parent menus
@@ -93,20 +85,19 @@ const MainLayout = () => {
         permissions.some((perm) => perm.menuName === menu.menuName)
       );
 
-      // rootMenus.sort((a, b) => {
-      //   const indexA = parentMenuOrder.indexOf(a.menuName);
-      //   const indexB = parentMenuOrder.indexOf(b.menuName);
-      //   return indexA - indexB;
-      // });
+      rootMenus.sort((a, b) => {
+        const indexA = parentMenuOrder.indexOf(a.menuName);
+        const indexB = parentMenuOrder.indexOf(b.menuName);
+        return indexA - indexB;
+      });
 
-      console.log("Filtered rootMenus:",rootMenus)
       
 // ✅ Step 5: Sort children alphabetically and filter invalid menus
 
-      const filterAndSortChildren = (menus: any[]) => {
+      const filterAndSortChildren: any = (menus: any[]) => {
         return menus
           .filter((menu) => menuMap.has(menu.menuId)) // Ensure menu exists
-          .map((menu) => ({
+          .map((menu: any) => ({
             ...menu,
             children: filterAndSortChildren(menu.children).sort((a: any, b: any) =>
               a.menuName.localeCompare(b.menuName)
@@ -129,7 +120,6 @@ const MainLayout = () => {
 
       generatePaths(sortedMenus);
 
-      // console.log("Final menu hierarchy:", sortedMenus); // Debug output
       return sortedMenus;
     };
 
@@ -147,11 +137,11 @@ const MainLayout = () => {
     window.addEventListener("permissionsUpdated", updateMenu);
 
     return () => window.removeEventListener("permissionsUpdated", updateMenu);
-  }, [permissions]);
+  }, [permissions, loginSuccessStatus]);
 
   useEffect(() => {
     if (localStorage.getItem("isLoggedIn") === "true") {
-      navigate("/home");
+      // navigate("/home");
     } else {
       navigate("/");
     }
