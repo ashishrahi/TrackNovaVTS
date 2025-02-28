@@ -26,26 +26,21 @@ const api = axios.create({
 
 // (Runs Only Once in `App.js`)
 export function useAxiosPrivate() {
+
   const accessToken = useSelector((state: any) => state?.authSlice?.authUserData?.token);
   const refresh = useRefreshToken();
   const dispatch = useDispatch()
 
-  // const state = store.getState();
-  // const accessToken = state.authSlice?.authUserData?.token;
-  // console.log("AccessToken", accessToken)
-  
-
   useEffect(() => {
     console.log("🚀 useAxiosPrivate Hook Mounted");
-    // console.log("AccessToken from redux", accessToken);
-    // if (!accessToken) {
-    //   console.log("Access token is not present");
-    //   return
-    // };
+    if(!accessToken) return;
     const requestIntercept = api.interceptors.request.use(
       (config) => {
+        if(!config.headers["Authorization"] && accessToken){
+          config.headers["Authorization"] = `Bearer ${accessToken}`;
+        }
         // console.log("🔍 Before Setting Headers:", config.headers); // Debugging before setting
-        config.headers["Authorization"] = `Bearer ${accessToken || null}`;
+       
         // console.log("✅ After Setting Headers:", config.headers); // Debugging after setting
         // } else {
     //   console.warn("⚠️ No Access Token Found!");
@@ -62,6 +57,9 @@ export function useAxiosPrivate() {
         if (error?.response?.status === 401 && !prevRequest?.sent) {
           console.log("🔄 Access Token Expired, Fetching New rgdfgg Token...");
           prevRequest.sent = true;
+
+          
+
           const data = await refresh();
           console.log("data is",data)
           if(!data?.data?.token){

@@ -150,7 +150,7 @@ export default function HomePage() {
   const [columns4, setColumns4] = useState<any>([]);
   const [isLoading4, setIsLoading4] = useState(true);
 
-  const [isLoading6, setIsLoading6] = useState(true);
+  // const [isLoading6, setIsLoading6] = useState(true);
 
   const [zones5, setZones5] = useState([]);
   const [columns5, setColumns5] = useState<any>([]);
@@ -176,9 +176,9 @@ export default function HomePage() {
 
   const [isModal1, setModal1] = useState<any>(false);
 
-  const [vehicleDrawer, setVehicleDrawer] = useState(false);
+  // const [vehicleDrawer, setVehicleDrawer] = useState(false);
 
-  const [itemId, setItemId] = useState<any>();
+  // const [itemId, setItemId] = useState<any>();
 
   const [accordionExpanded, setAccordionExpanded] = useState<any>({});
   const handleAccordionToggle = (index: any, isExpanded: any) => {
@@ -210,7 +210,7 @@ export default function HomePage() {
     localStorage.setItem("dash", value.toString() || "0");
   }, [value]);
 
-  const [isTable, setTable] = useState([]);
+  // const [isTable, setTable] = useState([]);
   const [isPrint, setPrint] = useState([]);
   const [isPrint1, setPrint1] = useState([]);
 
@@ -346,6 +346,7 @@ export default function HomePage() {
     };
 
     api.post(`Dashboard/GetVehileCurrentDay`, collectData).then((res) => {
+      
       const arr = res?.data?.data?.map((item: any) => ({
         //vehicleNo: item.vehicleno || "No ID",
         lat: item.lattitude,
