@@ -769,8 +769,47 @@ export default function MiniDrawer({ items }: any) {
             padding: "0.5rem 0.625rem",
           }}
         >
-          <Breadcrumbs
-            aria-label="breadcrumb"
+
+         {/* Breadcrumbs */}
+        
+         <Breadcrumbs
+      aria-label="breadcrumb"
+      sx={{
+        color: "#fff",
+        pl: { xs: "0.5rem", sm: "1rem", md: "2rem" },
+        display: "flex",
+        alignItems: "center",
+        flexWrap: "nowrap",
+      }}
+    >
+      {/* Home Link */}
+      <Link
+        underline="hover"
+        sx={{
+          display: "inline-flex",
+          alignItems: "center",
+          cursor: "pointer",
+          color: "inherit",
+        }}
+        onClick={routeChangeHome}
+      >
+        <HomeIcon sx={{ ml: 1, mr: 1 }} fontSize="inherit" />
+        Home
+      </Link>
+
+      {/* Dynamic Breadcrumb Segments */}
+      {segments.slice(1).map((segment, index) => {
+        const formattedSegment =
+          segment.charAt(0).toUpperCase() + segment.slice(1); // Capitalizing first letter
+        const isLast = index === segments.length - 2; // Detect last segment
+        const hrefPath = `/${segments.slice(0, index + 2).join("/")}`; // Path for the current segment
+
+        return isLast ? (
+          <span key={index}>{formattedSegment}</span> // No link for the last item
+        ) : (
+          <Link
+            key={index}
+            underline="hover"
             sx={{
               color: "#fff",
               pl: { xs: "0.5rem", sm: "1rem", md: "2rem" },
@@ -778,56 +817,18 @@ export default function MiniDrawer({ items }: any) {
               alignItems: "center",
               flexWrap: "nowrap",
             }}
+            href={hrefPath} // Navigates to the current segment path
           >
-            <Link
-              underline="hover"
-              sx={{
-                display: "inline-flex",
-                alignItems: "center",
-                cursor: "pointer",
-                color: "inherit",
-              }}
-              onClick={routeChangeHome}
-            >
-              <HomeIcon sx={{ ml: 1, mr: 1 }} fontSize="inherit" />
-              Home
-            </Link>
-            {segments.slice(1).map((segment, index) => {
-              const formattedSegment = segment.charAt(0).toUpperCase() + segment.slice(1);
-              const isLast = index === segments.length - 2;
-              const hrefPath = `/${segments.slice(0, index + 2).join("/")}`;
-              return (
-                <Typography
-                  key={index + segment}
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    color: "#fff",
-                  }}
-                >
-                  <span style={{ margin: "0 5px" }}>/</span>
-                  {isLast ? (
-                    <span>{formattedSegment}</span>
-                  ) : (
-                    <Link
-                      underline="hover"
-                      sx={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        color: "#fff",
-                        cursor: "pointer",
-                      }}
-                      href={hrefPath}
-                    >
-                      {formattedSegment}
-                    </Link>
-                  )}
-                </Typography>
-              );
-            })}
-          </Breadcrumbs>
-          <Box>
-            <TimeDateDisplay />
+            {formattedSegment}
+          </Link>
+        );
+      })}
+    </Breadcrumbs>
+
+
+
+<Box>
+          <TimeDateDisplay />
           </Box>
         </Box>
       </AppBar>
