@@ -382,32 +382,24 @@ export default function MiniDrawer({ items }: any) {
     setOpenlogo(false);
   };
 
-  const handleMenuClick = React.useCallback((menu: any) => {
-    // event.preventDefault()
-    setActiveMenu(menu.menuId);
+  const handleMenuClick = (menu: any) => {
+    setActiveMenu(menu.menuId); // Highlight active menu
+  
     if (menu.children && menu.children.length > 0) {
-      toggleMenu(menu.menuId);
+      toggleMenu(menu.menuId); // Toggle only the parent menu
     } else if (menu.path) {
-      console.log(menu.path)
-      navigate(menu.path);
+      navigate(menu.path); // Navigate only if no children exist
     }
-  }, [navigate]);
-
-  const toggleMenu = React.useCallback((menuId: number) => {
+  };
+  
+  const toggleMenu = (menuId: number) => {
     setOpenMenus((prev) => {
       const newOpenMenus = new Set(prev);
-  
-      if (newOpenMenus.has(menuId)) {
-        // newOpenMenus.delete(menuId); // Close if already open
-      } else {
-        // newOpenMenus.clear(); // Close all others
-        newOpenMenus.add(menuId); // Open the new one
-      }
-  
-      return new Set(newOpenMenus); // Return a new Set to trigger re-render
+      newOpenMenus.has(menuId) ? newOpenMenus.delete(menuId) : newOpenMenus.add(menuId);
+      return newOpenMenus;
     });
-  }, []);
-
+  };
+  
 {/*//////////////////////////////////////////////////// Menu Item ///////////////////////////////////////////////// */}
 
 
@@ -473,12 +465,12 @@ const renderMenu = (menus: any[], level = 0) => {
                 >
                   {menu.children?.length ? (
                     openMenus.has(menu.menuId) ? (
-                      <FaRegFolderOpen style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: { xs: "1.125rem", sm: "1.25rem", md: "1.375rem" } }} />
+                      <FaRegFolderOpen style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
                     ) : (
-                      <FolderIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: { xs: "1.125rem", sm: "1.25rem", md: "1.375rem" } }} />
+                      <FolderIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
                     )
                   ) : (
-                    <DescriptionIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: { xs: "1.125rem", sm: "1.25rem", md: "1.375rem" }}} />
+                    <DescriptionIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem"}} />
                   )}
                 </ListItemIcon>
 

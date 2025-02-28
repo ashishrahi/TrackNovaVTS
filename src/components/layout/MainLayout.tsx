@@ -210,6 +210,7 @@ const MainLayout = () => {
               }}
             >
               <Toolbar />
+              <div  style={{marginTop: "7vh"}}/>
               <Outlet />
               <Draggable>
                 <Box
