@@ -1607,14 +1607,19 @@ export default function HomePage() {
               >
                 <Card
                   elevation={4}
-                  style={{
+                  sx={{
                     marginLeft: "1%",
-                    border: ".5px solid transparent",
-                    borderRadius: "10px",
+                    border: { xs: "0.03125rem solid transparent", sm: "0.0625rem solid transparent" },
+
+                    borderRadius: {  xs: "0.3125rem",  
+                      sm: "0.5rem",     
+                      md: "0.625rem",   
+                      lg: "0.75rem",     
+                    },
                   }}
                 >
                   <Grid
-                    style={{
+                    sx={{
                       width: "100%",
                       height: "50vh",
                       backgroundColor: "#e9f4f7",
@@ -1632,24 +1637,35 @@ export default function HomePage() {
                     >
                       Vehicles Running Status
                     </Typography>
-                    <div style={{ padding: "5px" }}>
+
                       {/* Running Status */}
-                      <Typography
-                        variant="h6"
 
-                        style={{ color: "green", cursor: "pointer" }}
-                        onClick={() => {
-                          runningData("running");
-                        }}
-                      >
-                        Running: {isRunn}
+                    <div style={{ padding: "5px" }}>
+                     
+                    <Typography
+    variant="h6"
+    sx={{
+      color: "green",
+      cursor: "pointer",
+      transition: "color 0.3s ease-in-out, transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out",
+      "&:hover": {
+        color: "darkgreen",
+      },
+      "&:active": {
+        transform: "scale(0.95)", // Click shrink effect
+        boxShadow: "0px 4px 10px rgba(0, 128, 0, 0.4)", // Green shadow effect
+      },
+    }}
+    onClick={() => runningData("running")}
+  >
+    Running: {isRunn}
+  </Typography>
 
-                      </Typography>
-                      <ProgressBar
-                        completed={Math.round((isRunn / totalVeh) * 100)}
-                        bgColor="green"
-                      />
-
+  <ProgressBar
+    completed={Math.round((isRunn / totalVeh) * 100)}
+    bgColor="green"
+    animateOnRender
+  />
                       {/* Idle Status */}
                       <Typography
                         variant="h6"
