@@ -8,7 +8,7 @@ import 'primereact/resources/primereact.css';
 import { I18nextProvider } from 'react-i18next';
 import { ThemeProvider, CssBaseline } from "@mui/material";
 import i18n from './i18n';
-import theme from './components/Theme.ts/theme';
+// import theme from './components/Theme.ts/theme';
 
 import './index.css';
 import api, { useAxiosPrivate } from './utils/Url';
@@ -33,6 +33,8 @@ const CallingRefreshRoute = () => {
         if (response?.data?.data?.token) {
           console.log("✅ Token Refreshed!", response.data.data.token);
           dispatch(addAuthData(response.data.data)); // Step 2: Save token
+          // 
+          // window.dispatchEvent(new Event("permissionsUpdated"))
         }
       } catch (error) {
         console.error("❌ Refresh Token Failed:", error);

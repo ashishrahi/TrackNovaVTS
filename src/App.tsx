@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import MainLayout from "./components/layout/MainLayout";
 import { routes } from "./routes";
-import api, { useAxiosPrivate } from "./utils/Url";
+// import api, { useAxiosPrivate } from "./utils/Url";
 // import LoginPage from "./loginPage/LoginPage";
 // import { Provider } from "react-redux";
 
@@ -9,7 +9,7 @@ import api, { useAxiosPrivate } from "./utils/Url";
 import { toast, ToastContainer } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
-import { addAuthData } from "./redux/features/authSlice";
+// import { addAuthData } from "./redux/features/authSlice";
 // import { useDispatch } from "react-redux";
 // import { addAuthData } from "./redux/features/authSlice";
 // import { useNavigate } from "react-router-dom";
@@ -21,7 +21,7 @@ function App() {
   // const dispatch = useDispatch();
   const [showLoginSuccessMessage, setShowLoginSuccessMessage] = useState(false);
 
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
   // const navigate = useNavigate();
 

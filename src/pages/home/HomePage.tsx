@@ -64,22 +64,22 @@ import EmojiTransportationIcon from "@mui/icons-material/EmojiTransportation";
 import { motion, useSpring } from "framer-motion";
 import CircularProgress from "@mui/material/CircularProgress";
 import CloseIcon from "@mui/icons-material/Close";
-import { table } from "console";
-import ReactModal from "react-modal";
+// import { table } from "console";
+// import ReactModal from "react-modal";
 import * as XLSX from "xlsx";
-import Modal from "react-animated-modal";
-import { animated } from "react-spring";
-import {
-  FaCar,
-  FaUser,
-  FaBuilding,
-  FaCog,
-  FaCircle,
-  FaTachometerAlt,
-  FaGasPump,
-  FaSortNumericDown,
-  FaCheckCircle,
-} from "react-icons/fa";
+// import Modal from "react-animated-modal";
+// import { animated } from "react-spring";
+// import {
+//   FaCar,
+//   FaUser,
+//   FaBuilding,
+//   FaCog,
+//   FaCircle,
+//   FaTachometerAlt,
+//   FaGasPump,
+//   FaSortNumericDown,
+//   FaCheckCircle,
+// } from "react-icons/fa";
 
 import {
   ListAlt,
@@ -89,8 +89,9 @@ import {
   CheckCircle,
 } from "@mui/icons-material";
 import PersonIcon from "@mui/icons-material/Person";
-import decryptData from "../../utils/crypto";
-import VehicleComponent from "../../utils/VehicleComponent";
+import { PieChartShimmer } from "../../components/shimmerUi/index.tsx";
+// import decryptData from "../../utils/crypto";
+// import VehicleComponent from "../../utils/VehicleComponent";
 
 const style = {
   position: "absolute" as "absolute",
@@ -346,7 +347,7 @@ export default function HomePage() {
     };
 
     api.post(`Dashboard/GetVehileCurrentDay`, collectData).then((res) => {
-      
+
       const arr = res?.data?.data?.map((item: any) => ({
         //vehicleNo: item.vehicleno || "No ID",
         lat: item.lattitude,
@@ -1433,7 +1434,7 @@ export default function HomePage() {
         </CardContent>
       </div>
 
-{/* /////////////////////////////////////    Zone   ////////////////////////////////////////////// */}
+      {/* /////////////////////////////////////    Zone   ////////////////////////////////////////////// */}
 
       {value === 0 && (
         <div>
@@ -1459,145 +1460,153 @@ export default function HomePage() {
                     borderRadius: "10px",
                   }}
                 >
- 
- 
-<Grid
-  style={{
-    width: "100%",
-    height: "50vh",
-    backgroundColor: "#e9f4f7",
 
-  }}
->
-  <Box  sx={{
-          width: "100%",
-          height: "50vh",
-          backgroundColor: "#e9f4f7",
-          display: "flex",
-          flexDirection: "column",
-        }}>
-  <Typography
-    variant="h6"
-    component="div"
-    sx={{
-      padding: "17px",
-      background: "#7fd1eb",
-      marginBottom: "6.5%",
-      textAlign:'center'
-    }}
-  >
-    Zone
-  </Typography>
 
-  {chartData && chartData.length > 0 ? (
-    <PieChart
-    
-      series={[
-        {
-          data: chartData.map((item) => ({
-            id: item.id, // Ensure each item has a unique identifier
-            value: item.value, // Assuming each data item has a value field
-            label: item.label, // Label for the chart item
-          })),
-          highlightScope: {
-            faded: "global",
-            highlighted: "item",
-          },
-          faded: {
-            innerRadius: 30,
-            additionalRadius: -30,
-            color: "gray",
-          },
-        },
-      ]}
-      height={220}
-      onItemClick={(e: any, d: any) => {
-        const clickedData = chartData[d.dataIndex]; // Get the clicked data item
-        zoneModal(clickedData);
-        setVisible(true);
-      }}
-    />
-  ) : (
-    <Typography variant="body2" color="textSecondary" >
-    No data found
-  </Typography>
-  )}
-  </Box>
-</Grid>
-</Card>
-</motion.div>
-</Grid>
-{/* /////////////////////////////////////    Vehicles Ignition Status   ////////////////////////////////////////////// */}
-           
-<Grid item xs={12} sm={4} md={4}>
-  <motion.div initial="hidden" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-    <Card
-      elevation={4}
-      sx={{
-        marginLeft: "1%",
-        border: "0.5px solid transparent",
-        borderRadius: "10px",
-      }}
-    >
-      <Box
-        sx={{
-          width: "100%",
-          height: "50vh",
-          backgroundColor: "#e9f4f7",
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
-        {/* Title */}
-        <Typography
-          variant="h6"
-          component="div"
-          sx={{
-            padding: "17px",
-            background: "#7fd1eb",
-            marginBottom: "4.5%",
-            textAlign: "center",
-          }}
-        >
-          Vehicles Ignition Status
-        </Typography>
+                  <Grid
+                    style={{
+                      width: "100%",
+                      height: "50vh",
+                      backgroundColor: "#e9f4f7",
 
-        {/* Chart */}
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            flexGrow: 1,
-            marginTop:'2%',
-          }}
-        >
-          {labelsData && labelsData.length > 0 ? (
-            <PieChart
-              series={[{ data: labelsData }]}
-              width={300}
-              height={200}
-              onItemClick={(e: any, d: any) => {
-                const clickedData = labelsData[d.dataIndex];
-                if (clickedData.label === "On") {
-                  IgnitionData(true);
-                } else if (clickedData.label === "Off") {
-                  IgnitionData(false);
-                }
-              }}
-            />
-          ) : (
-            <Typography variant="body2" color="textSecondary" >
-              No data found
-            </Typography>
-          )}
-        </Box>
-      </Box>
-    </Card>
-  </motion.div>
-</Grid>
+                    }}
+                  >
+                    <Box sx={{
+                      width: "100%",
+                      height: "50vh",
+                      // justifyContent: "center",
+                      alignItems: "center",
+                      // backgroundColor: "green",
+                      backgroundColor: "#e9f4f7",
+                      
+                      display: "flex",
+                      flexDirection: "column",
+                    }}>
+                      <Typography
+                        variant="h6"
+                        
+                        component="div"
+                        sx={{
+                          width: "100%",
+                          padding: "17px",
+                          background: "#7fd1eb",
+                          marginBottom: "6.5%",
+                          textAlign: 'center'
+                        }}
+                      >
+                        Zone
+                      </Typography>
 
-{/* /////////////////////////////////////    Vehicles Running Status   ////////////////////////////////////////////// */}
+                      {chartData && chartData.length > 0 ? (
+                        <PieChart
+
+                          series={[
+                            {
+                              data: chartData.map((item) => ({
+                                id: item.id, // Ensure each item has a unique identifier
+                                value: item.value, // Assuming each data item has a value field
+                                label: item.label, // Label for the chart item
+                              })),
+                              highlightScope: {
+                                faded: "global",
+                                highlighted: "item",
+                              },
+                              faded: {
+                                innerRadius: 30,
+                                additionalRadius: -30,
+                                color: "gray",
+                              },
+                            },
+                          ]}
+                          height={220}
+                          onItemClick={(e: any, d: any) => {
+                            const clickedData = chartData[d.dataIndex]; // Get the clicked data item
+                            zoneModal(clickedData);
+                            setVisible(true);
+                          }}
+                        />
+                      ) : (
+                        <PieChartShimmer />
+                        // <Typography variant="body2" color="textSecondary" >
+                        //   No data found
+                        // </Typography>
+                      )}
+                    </Box>
+                  </Grid>
+                </Card>
+              </motion.div>
+            </Grid>
+            {/* /////////////////////////////////////    Vehicles Ignition Status   ////////////////////////////////////////////// */}
+
+            <Grid item xs={12} sm={4} md={4}>
+              <motion.div initial="hidden" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Card
+                  elevation={4}
+                  sx={{
+                    marginLeft: "1%",
+                    border: "0.5px solid transparent",
+                    borderRadius: "10px",
+                  }}
+                >
+                  <Box
+                    sx={{
+                      width: "100%",
+                      height: "50vh",
+                      backgroundColor: "#e9f4f7",
+                      display: "flex",
+                      flexDirection: "column",
+                    }}
+                  >
+                    {/* Title */}
+                    <Typography
+                      variant="h6"
+                      component="div"
+                      sx={{
+                        padding: "17px",
+                        background: "#7fd1eb",
+                        marginBottom: "4.5%",
+                        textAlign: "center",
+                      }}
+                    >
+                      Vehicles Ignition Status
+                    </Typography>
+
+                    {/* Chart */}
+                    <Box
+                      sx={{
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        flexGrow: 1,
+                        marginTop: '2%',
+                      }}
+                    >
+                      {labelsData && labelsData.length > 0 ? (
+                        <PieChart
+                          series={[{ data: labelsData }]}
+                          width={300}
+                          height={200}
+                          onItemClick={(e: any, d: any) => {
+                            const clickedData = labelsData[d.dataIndex];
+                            if (clickedData.label === "On") {
+                              IgnitionData(true);
+                            } else if (clickedData.label === "Off") {
+                              IgnitionData(false);
+                            }
+                          }}
+                        />
+                      ) : (
+                        <PieChartShimmer />
+                        // <Typography variant="body2" color="textSecondary" >
+                        //   No data found
+                        // </Typography>
+                      )}
+                    </Box>
+                  </Box>
+                </Card>
+              </motion.div>
+            </Grid>
+
+            {/* /////////////////////////////////////    Vehicles Running Status   ////////////////////////////////////////////// */}
 
             <Grid xs={12} sm={4} md={4} item>
               <motion.div
@@ -1632,7 +1641,7 @@ export default function HomePage() {
                       sx={{
                         padding: "17px",
                         background: "#7fd1eb",
-                        textAlign:"center"
+                        textAlign: "center"
                       }}
                     >
                       Vehicles Running Status
@@ -1744,8 +1753,8 @@ export default function HomePage() {
               </motion.div>
             </Grid>
 
-{/* /////////////////////////////////////   Fuel Consumed   ////////////////////////////////////////////// */}
-      
+            {/* /////////////////////////////////////   Fuel Consumed   ////////////////////////////////////////////// */}
+
             <Grid xs={12} lg={6} sm={6} item style={{ marginBottom: "2px" }}>
               <Accordion
                 expanded={accordionExpanded[0]}
@@ -1760,7 +1769,7 @@ export default function HomePage() {
                   id="panel2-header"
                   sx={{ backgroundColor: "#3492eb", color: "#fff" }}
                 >
-                  <Typography sx={{ fontWeight: 600, fontSize: "16px",textAlign:'center' }}>
+                  <Typography sx={{ fontWeight: 600, fontSize: "16px", textAlign: 'center' }}>
                     Fuel Consumed
                   </Typography>
                 </AccordionSummary>
@@ -1856,7 +1865,7 @@ export default function HomePage() {
               <br />
             </Grid>
 
-{/* /////////////////////////////////////   Long Idle Vehicle   ////////////////////////////////////////////// */}
+            {/* /////////////////////////////////////   Long Idle Vehicle   ////////////////////////////////////////////// */}
 
 
             <Grid xs={12} lg={6} sm={6} item style={{ marginBottom: "2px" }} >
@@ -1873,7 +1882,7 @@ export default function HomePage() {
                   id="panel2-header"
                   sx={{ backgroundColor: "#3492eb", color: "#fff" }}
                 >
-                  <Typography sx={{ fontWeight: 600, fontSize: "16px",textAlign:'center' }}>
+                  <Typography sx={{ fontWeight: 600, fontSize: "16px", textAlign: 'center' }}>
                     Long Idle Vehicle
                   </Typography>
                 </AccordionSummary>
@@ -1981,7 +1990,7 @@ export default function HomePage() {
               <br />
             </Grid>
 
-{/* /////////////////////////////////////    Today Vehicle Status   ////////////////////////////////////////////// */}
+            {/* /////////////////////////////////////    Today Vehicle Status   ////////////////////////////////////////////// */}
 
 
             <Grid xs={12} lg={12} sm={12} item style={{ marginBottom: "0" }}>
@@ -2086,7 +2095,7 @@ export default function HomePage() {
                             zoom={70} // Default zoom, will be adjusted by `fitBounds`
                             onLoad={(map: any) => (mapRef.current = map)}
                           >
-                             {vehicles.map((vehicle: any, index: any) => (
+                            {vehicles.map((vehicle: any, index: any) => (
                               <Marker
                                 key={vehicle.id}
                                 position={{
@@ -2108,7 +2117,7 @@ export default function HomePage() {
                                   fontSize: "14px", // Customize font size
                                   fontWeight: "bold", // Customize font weight
                                   color: "#fff", // Customize text color
-          
+
                                 }}
                                 onMouseOver={() =>
                                   handleMarkerMouseOver(vehicle)
@@ -2170,7 +2179,7 @@ export default function HomePage() {
               <br />
             </Grid>
 
-{/* /////////////////////////////////////   Probable Wire Tempering   ////////////////////////////////////////////// */}
+            {/* /////////////////////////////////////   Probable Wire Tempering   ////////////////////////////////////////////// */}
 
 
             <Grid xs={12} lg={6} sm={6} item style={{ marginBottom: "0px" }}>
@@ -2260,7 +2269,7 @@ export default function HomePage() {
               <br />
             </Grid>
 
-{/* /////////////////////////////////////   Vehicle Status   ////////////////////////////////////////////// */}
+            {/* /////////////////////////////////////   Vehicle Status   ////////////////////////////////////////////// */}
 
             <Grid xs={12} lg={12} sm={12} item>
               <Dialog
@@ -2375,7 +2384,7 @@ export default function HomePage() {
               </Dialog>
             </Grid>
 
-{/* /////////////////////////////////////   Vehicle Ignition   ////////////////////////////////////////////// */}
+            {/* /////////////////////////////////////   Vehicle Ignition   ////////////////////////////////////////////// */}
 
 
             <Grid xs={12} lg={12} sm={12} item>
@@ -2492,9 +2501,9 @@ export default function HomePage() {
               </Dialog>
             </Grid>
 
-{/* /////////////////////////////////////      ////////////////////////////////////////////// */}
- 
- 
+            {/* /////////////////////////////////////      ////////////////////////////////////////////// */}
+
+
             <Grid xs={12} lg={12} sm={12} item>
               <Dialog
                 open={isVisible}
