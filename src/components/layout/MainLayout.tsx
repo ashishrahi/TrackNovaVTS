@@ -9,6 +9,7 @@ import ChatBot from "../../pages/ChatBot/ChatBot";
 import Draggable from "react-draggable";
 import CookieConsent from "../../utils/CookieConsent";
 import {  useSelector } from "react-redux";
+import SidebarShimmerUI from "../common/SidebarShimmerUI";
 // import { addAuthData } from "../../redux/features/authSlice";
 // import api from "../../utils/Url";
 
@@ -18,19 +19,22 @@ const MainLayout = () => {
   const [menuItems, setMenuItems] = useState<any>([]);
   const [isHovered, setIsHovered] = useState(false);
   const [isChatBotOpen, setIsChatBotOpen] = useState(false);
+  // const [ eventTrigger, setEventTrigger ] = useState(0);
+
   // const dispatch = useDispatch();
   
   const permissions = useSelector((state: any) => 
     state?.authSlice?.authUserData?.data?.permissions
   );
+
   const loginSuccessStatus = useSelector((state: any) => 
     state?.authSlice?.authUserData?.isSuccess
   );
 
   console.log("permissions", permissions);
 
+  const storedPermissions = permissions;
   const fetchMenu = () => {
-    const storedPermissions = permissions || [];
 
     
     
@@ -40,7 +44,7 @@ const MainLayout = () => {
 
       const menuMap = new Map<number, any>();
       // ✅ Step 1: Store all menus in a map
-        permissions.forEach((perm: any) => {
+        permissions?.forEach((perm: any) => {
         menuMap.set(perm.menuId, { // key=2 => values={}
           menuId: perm.menuId,
           parentId: perm.parentId,
@@ -85,11 +89,15 @@ const MainLayout = () => {
         permissions.some((perm) => perm.menuName === menu.menuName)
       );
 
+      
+
       rootMenus.sort((a, b) => {
         const indexA = parentMenuOrder.indexOf(a.menuName);
         const indexB = parentMenuOrder.indexOf(b.menuName);
         return indexA - indexB;
       });
+
+      console.log("RootMenus in Sorted way: ",rootMenus)
 
       
 // ✅ Step 5: Sort children alphabetically and filter invalid menus
@@ -122,22 +130,24 @@ const MainLayout = () => {
 
       return sortedMenus;
     };
-
+    console.log(" I am rendered", new Date().getTime().toString())
     setMenuItems(buildMenuHierarchy(storedPermissions));
   };
 
   useEffect(() => {
     // console.log("useEffect running with permissions:", permissions);
     fetchMenu();
+   
 
-    const updateMenu = () => {
-      // console.log("permissionsUpdated event triggered");
-      fetchMenu();
-    };
-    window.addEventListener("permissionsUpdated", updateMenu);
+    // const updateMenu = () => {
+    //   // console.log("permissionsUpdated event triggered");
+    //   // setEventTrigger(prev => ( prev +1 ))
+    //   fetchMenu();
+    // };
+    // window.addEventListener("permissionsUpdated", updateMenu);
 
-    return () => window.removeEventListener("permissionsUpdated", updateMenu);
-  }, [permissions, loginSuccessStatus]);
+    // return () => window.removeEventListener("permissionsUpdated", updateMenu);
+  }, [  storedPermissions]);
 
   useEffect(() => {
     if (localStorage.getItem("isLoggedIn") === "true") {
@@ -184,7 +194,7 @@ const MainLayout = () => {
       ) : (
         <Box>
           <Box sx={{ display: "flex" }}>  
-            <Sidebar items={menuItems} onClick={handleMenuClick} />
+           { menuItems.length > 0 ? <Sidebar items={menuItems} onClick={handleMenuClick} /> : <SidebarShimmerUI />}
             <Box
               sx={{
                 flexGrow: 1,
