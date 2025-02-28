@@ -9,7 +9,8 @@ export interface AuthDataState  {
         data: any;
         // userId:string | null;
         // userPermissions:string[];
-    }
+    },
+    loggedInUser:any
 }
 
 const initialState: AuthDataState = {
@@ -19,9 +20,9 @@ const initialState: AuthDataState = {
         isSuccess: false,
         message: "",
         data: null,
-    }
+    },
+   loggedInUser: {}
 }
-
 export const authSlice = createSlice({
     name: "authSlice",
     initialState,
@@ -36,10 +37,16 @@ export const authSlice = createSlice({
         updateAccessToken: (state, action) => {
             console.log("from redux",action?.payload)
             state.authUserData.token = action.payload || null;
+        },
+        loggedInUserData: (state, action) =>{
+            state.loggedInUser = action.payload;
+        },
+        removeLoggedInUser : (state) => {
+            state.loggedInUser = null;
         }
         
     }
 })
 
-export const { addAuthData, removeAuthData, updateAccessToken } = authSlice.actions;
+export const { addAuthData, removeAuthData, updateAccessToken, loggedInUserData, removeLoggedInUser } = authSlice.actions;
 export default authSlice.reducer
