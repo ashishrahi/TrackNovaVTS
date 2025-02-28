@@ -525,13 +525,15 @@ export default function ZoneMaster() {
                   <Chip
                     label={t("text.Active")}
                     color="success"
-                    style={{ fontSize: "14px" }}
+                    style={{ fontSize: "0.875rem" }}
+
                   />
                 ) : (
                   <Chip
                     label={t("text.InActive")}
                     color="error"
-                    style={{ fontSize: "14px" }}
+                    style={{ fontSize: "0.875rem" }}
+
                   />
                 )}
               </Stack>,
@@ -602,17 +604,17 @@ export default function ZoneMaster() {
         style={{
           width: "100%",
           backgroundColor: "lightgreen",
-          border: ".5px solid #2B4593",
-          marginTop: "3vh",
+          border: "0.03125rem solid #2B4593",
+          marginTop: "6vh",
         }}
       >
         <Paper
           sx={{
             width: "100%",
             overflow: "hidden",
-            // backgroundColor:"lightseagreen"
           }}
-          style={{ padding: "10px" }}
+          style={{ padding: "0.625rem" }} 
+
         >
           <ConfirmDialog />
 
@@ -622,8 +624,8 @@ export default function ZoneMaster() {
                 gutterBottom
                 variant="h5"
                 component="div"
-                sx={{ padding: "20px" }}
-                align="left"
+                sx={{ padding: "1.25rem" }} 
+                 align="left"
               >
                 {t("text.Emailsettingmaster")}
               </Typography>

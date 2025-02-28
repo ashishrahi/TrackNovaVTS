@@ -121,7 +121,7 @@ const BrandMasterAdd = (props: Props) => {
           backgroundColor: "#ffffff",
           borderRadius: "5px",
           border: ".5px solid #FF7722",
-          marginTop: "3vh",
+          marginTop: "7vh",
         }}
       >
         <CardContent>

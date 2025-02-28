@@ -610,23 +610,8 @@ const appRoutes: RouteType[] = [
         element: <VehicleTrack />,
         state: "reports.vehicletrack",
       },
-
-
-
-
-
-
-
-
     ],
   },
-
-
-
-
-
-
-
 
   {
     path: "/employeeinfo",

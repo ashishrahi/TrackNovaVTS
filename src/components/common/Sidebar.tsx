@@ -100,7 +100,6 @@ import { removeAuthData, removeLoggedInUser } from "../../redux/features/authSli
 
 const drawerWidth = 280;
 
-
 const style = {
   position: "absolute" as "absolute",
   top: "50%",
@@ -231,10 +230,9 @@ const TimeDateDisplay = React.memo(() => {
         padding: { xs: "0.5rem", sm: "0.9375rem" },
         textAlign: "right",
         width: "100%",
-        flexWrap: "wrap", // Wrap items properly
+        flexWrap: "wrap",
       }}
     >
-      {/* Greeting */}
       <Typography
         sx={{
           fontSize: { xs: "4vw", sm: "1.5vw", md: "1.2vw" },
@@ -243,13 +241,11 @@ const TimeDateDisplay = React.memo(() => {
           textAlign: "right",
           display: "flex",
           alignItems: "center",
-          gap: 0.5, // Spacing between icon and text
+          gap: 0.5,
         }}
       >
         {greeting.icon} {greeting.text}
       </Typography>
-
-      {/* Time */}
       <Typography
         sx={{
           fontSize: { xs: "3.5vw", sm: "1.2vw", md: "1vw" },
@@ -261,8 +257,6 @@ const TimeDateDisplay = React.memo(() => {
       >
         Time: {date.toLocaleTimeString()}
       </Typography>
-
-      {/* Date */}
       <Typography
         sx={{
           fontSize: { xs: "3.5vw", sm: "1.2vw", md: "1vw" },
@@ -275,7 +269,6 @@ const TimeDateDisplay = React.memo(() => {
         Date: {formattedDate}
       </Typography>
     </Box>
-
   );
 });
 
@@ -285,23 +278,17 @@ export default function MiniDrawer({ items }: any) {
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [profileDrawerOpen, setProfileDrawerOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-  // const [collapseIndex, setCollapseIndex] = React.useState<any>(-1);
   const [openlogo, setOpenlogo] = React.useState(true);
   const [homeColor, setHomeColor] = React.useState("inherit");
   const { t } = useTranslation();
   const iconStyle = { color: "#42aeee", size: 24, fontSize: "24px" };
-  // const [selectedSubMenu, setSelectedSubMenu] = React.useState(null);
-  // const [expandedItems, setExpandedItems] = React.useState<any[]>([]);
-  // const [isModalOpen, setIsModalOpen] = React.useState(false);
-  // const [treedata, setTreedata] = React.useState<any>([]);
-  // const [check, setCheck] = React.useState<any>([]);
   const [searchValue, setSearchValue] = React.useState("");
   const [filteredItems, setFilteredItems] = React.useState<any[]>(items);
   const [activeMenu, setActiveMenu] = React.useState<number | null>(null);
   const [openMenus, setOpenMenus] = React.useState<Set<number>>(new Set());
 
   const userData = useSelector((state: any) => state?.authSlice?.loggedInUser);
-  const userLoginDetails = useSelector((state: any)=> state?.authSlice?.authUserData?.data?.userDetail)
+  const userLoginDetails = useSelector((state: any) => state?.authSlice?.authUserData?.data?.userDetail);
 
   const themes = [
     { name: "light-theme", icon: <Brightness5 /> },
@@ -384,40 +371,27 @@ export default function MiniDrawer({ items }: any) {
     setOpenlogo(false);
   };
 
-  const handleMenuClick = React.useCallback((menu: any) => {
-    // event.preventDefault()
+  const handleMenuClick = (menu: any) => {
     setActiveMenu(menu.menuId);
     if (menu.children && menu.children.length > 0) {
       toggleMenu(menu.menuId);
     } else if (menu.path) {
       navigate(menu.path);
     }
-  }, [navigate]);
+  };
 
-  const toggleMenu = React.useCallback((menuId: number) => {
+  const toggleMenu = (menuId: number) => {
     setOpenMenus((prev) => {
       const newOpenMenus = new Set(prev);
-
-      if (newOpenMenus.has(menuId)) {
-        // newOpenMenus.delete(menuId); // Close if already open
-      } else {
-        // newOpenMenus.clear(); // Close all others
-        newOpenMenus.add(menuId); // Open the new one
-      }
-
-      return new Set(newOpenMenus); // Return a new Set to trigger re-render
+      newOpenMenus.has(menuId) ? newOpenMenus.delete(menuId) : newOpenMenus.add(menuId);
+      return newOpenMenus;
     });
-  }, []);
-
-  {/*//////////////////////////////////////////////////// Menu Item ///////////////////////////////////////////////// */ }
-
+  };
 
   const renderMenu = (menus: any[], level = 0) => {
-
     return openlogo ? (
       <Box
         sx={{
-
           position: "relative",
           overflowY: "overflow",
           maxHeight: "calc(100vh - 64vh)",
@@ -440,11 +414,9 @@ export default function MiniDrawer({ items }: any) {
       >
         {menus.map((menu: any, index: number) => (
           <React.Fragment key={menu.menuId}>
-            {/* Parent Menu List */}
             <List sx={{ paddingY: 0, margin: 0 }}>
               <ListItem
                 sx={{
-                  // position:'relative',
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
@@ -458,7 +430,6 @@ export default function MiniDrawer({ items }: any) {
                 }}
                 onClick={() => handleMenuClick(menu)}
               >
-                {/* Left Section: Icon + Menu Name */}
                 <Box sx={{ display: "flex", alignItems: "center", flexGrow: 1, marginLeft: "2vh" }}>
                   <ListItemIcon
                     sx={{
@@ -474,16 +445,14 @@ export default function MiniDrawer({ items }: any) {
                   >
                     {menu.children?.length ? (
                       openMenus.has(menu.menuId) ? (
-                        <FaRegFolderOpen style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: { xs: "1.125rem", sm: "1.25rem", md: "1.375rem" } }} />
+                        <FaRegFolderOpen style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
                       ) : (
-                        <FolderIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: { xs: "1.125rem", sm: "1.25rem", md: "1.375rem" } }} />
+                        <FolderIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
                       )
                     ) : (
-                      <DescriptionIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: { xs: "1.125rem", sm: "1.25rem", md: "1.375rem" } }} />
+                      <DescriptionIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
                     )}
                   </ListItemIcon>
-
-                  {/* Tooltip for full menu name */}
                   <Tooltip title={menu.menuName} arrow>
                     <ListItemText
                       primary={menu.menuName}
@@ -499,8 +468,6 @@ export default function MiniDrawer({ items }: any) {
                     />
                   </Tooltip>
                 </Box>
-
-                {/* Right Section: Caret for Expand/Collapse */}
                 {menu.children?.length ? (
                   <ListItemIcon
                     sx={{
@@ -521,54 +488,44 @@ export default function MiniDrawer({ items }: any) {
                 ) : null}
               </ListItem>
             </List>
-
-            {/* Submenu rendering */}
-
             {openMenus.has(menu.menuId) && menu.children?.length ? (
-              <List sx={{
-                backgroundColor: "inherit",
-                paddingY: 0,
-                margin: 0,
-                overflow: "auto",
-                maxHeight: { xs: "18.75rem", sm: "20rem", md: "22.5rem" },
-                "&::-webkit-scrollbar": {
-                  width: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" },
-                },
-                "&::-webkit-scrollbar-thumb": {
-                  backgroundColor: "#b0b0b0", // Soft gray for a premium look
-                  borderRadius: "50%", // More curve for aesthetics
-                  border: { xs: "0.125rem solid transparent", sm: "0.15rem solid transparent", md: "0.175rem solid transparent" }, // Smooth blending
-                  backgroundClip: "padding-box", // Ensures only thumb is visible
-                },
-                "&::-webkit-scrollbar-thumb:hover": {
-                  backgroundColor: "#888", // Slightly darker on hover for interactivity
-                },
-                "&::-webkit-scrollbar-track": {
-                  backgroundColor: "transparent", // Completely hidden track
-                },
-                scrollbarWidth: "thin", // Firefox-specific styling
-                scrollbarColor: "#b0b0b0 transparent", // Thumb visible, track hidden
-              }}>
+              <List
+                sx={{
+                  backgroundColor: "inherit",
+                  paddingY: 0,
+                  margin: 0,
+                  overflow: "auto",
+                  maxHeight: { xs: "18.75rem", sm: "20rem", md: "22.5rem" },
+                  "&::-webkit-scrollbar": {
+                    width: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" },
+                  },
+                  "&::-webkit-scrollbar-thumb": {
+                    backgroundColor: "#b0b0b0",
+                    borderRadius: "50%",
+                    border: { xs: "0.125rem solid transparent", sm: "0.15rem solid transparent", md: "0.175rem solid transparent" },
+                    backgroundClip: "padding-box",
+                  },
+                  "&::-webkit-scrollbar-thumb:hover": {
+                    backgroundColor: "#888",
+                  },
+                  "&::-webkit-scrollbar-track": {
+                    backgroundColor: "transparent",
+                  },
+                  scrollbarWidth: "thin",
+                  scrollbarColor: "#b0b0b0 transparent",
+                }}
+              >
                 {renderMenu(menu.children, level + 1)}
               </List>
             ) : null}
-
-            {/* Divider only for parent menu items */}
             {index < menus.length - 1 && level === 0 && (
-              <Divider sx={{
-                // marginY:"", 
-                backgroundColor: "#ccc"
-              }} />
+              <Divider sx={{ backgroundColor: "#ccc" }} />
             )}
           </React.Fragment>
         ))}
       </Box>
     ) : null;
   };
-
-
-
-  // {openlogo ? renderMenu(menus) :<Box sx={{padding:0}}></Box>}
 
   const backgroundStyle = {
     background: "linear-gradient(45deg, #fff, #f0f)",
@@ -591,13 +548,12 @@ export default function MiniDrawer({ items }: any) {
   };
 
   const Logout = async () => {
-    await api.get("Auth/Logout")
+    await api.get("Auth/Logout");
     localStorage.setItem("loginSuccessStatus", "false");
     localStorage.setItem("isLoggedIn", "false");
     dispatch(removeAuthData());
     dispatch(removeLoggedInUser());
-
-    navigate("/")
+    navigate("/");
   };
 
   const { i18n } = useTranslation();
@@ -672,7 +628,7 @@ export default function MiniDrawer({ items }: any) {
               justifyContent: "flex-start",
               alignItems: "center",
               pt: { xs: "0.625rem", sm: "0.75rem", md: "1rem" },
-              pb: { xs: "0.625rem", sm: "0.75rem", md: "1rem" }
+              pb: { xs: "0.625rem", sm: "0.75rem", md: "1rem" },
             }}
           >
             <IconButton
@@ -686,15 +642,12 @@ export default function MiniDrawer({ items }: any) {
             </IconButton>
             {!openlogo && <img src={logo} width={60} height={60} />}
           </Box>
-
           <Box
-
             sx={{
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
               height: { xs: "5vh", sm: "8vh", md: "8vh", lg: "10vh" },
-              // width: { xs: "90%", sm: "80%", md: "70%", lg: "60%" },
               textAlign: "center",
               padding: { xs: "1rem", sm: "2rem", md: "3rem" },
             }}
@@ -705,7 +658,6 @@ export default function MiniDrawer({ items }: any) {
                 fontWeight: "bold",
                 textTransform: "uppercase",
                 letterSpacing: ".01rem",
-
               }}
             >
               Vehicle Tracking System
@@ -806,9 +758,6 @@ export default function MiniDrawer({ items }: any) {
             </MenuItem>
           </Menu>
         </Toolbar>
-
-
-
         <Box
           sx={{
             display: "flex",
@@ -818,11 +767,8 @@ export default function MiniDrawer({ items }: any) {
             borderBottomRightRadius: "1rem",
             height: '3.5vh',
             padding: "0.5rem 0.625rem",
-
           }}
         >
-
-          {/* Breadcrumbs */}
           <Breadcrumbs
             aria-label="breadcrumb"
             sx={{
@@ -830,10 +776,9 @@ export default function MiniDrawer({ items }: any) {
               pl: { xs: "0.5rem", sm: "1rem", md: "2rem" },
               display: "flex",
               alignItems: "center",
-              flexWrap: "nowrap", // Prevents wrapping to a new line
+              flexWrap: "nowrap",
             }}
           >
-            {/* Home Link */}
             <Link
               underline="hover"
               sx={{
@@ -847,14 +792,10 @@ export default function MiniDrawer({ items }: any) {
               <HomeIcon sx={{ ml: 1, mr: 1 }} fontSize="inherit" />
               Home
             </Link>
-
-            {/* Dynamic Breadcrumb Segments */}
             {segments.slice(1).map((segment, index) => {
-              const formattedSegment =
-                segment.charAt(0).toUpperCase() + segment.slice(1); // Capitalizing first letter
-              const isLast = index === segments.length - 2; // Corrected last segment detection
+              const formattedSegment = segment.charAt(0).toUpperCase() + segment.slice(1);
+              const isLast = index === segments.length - 2;
               const hrefPath = `/${segments.slice(0, index + 2).join("/")}`;
-
               return (
                 <Typography
                   key={index + segment}
@@ -864,10 +805,7 @@ export default function MiniDrawer({ items }: any) {
                     color: "#fff",
                   }}
                 >
-                  {/* Separator */}
                   <span style={{ margin: "0 5px" }}>/</span>
-
-                  {/* Breadcrumb Item */}
                   {isLast ? (
                     <span>{formattedSegment}</span>
                   ) : (
@@ -879,7 +817,7 @@ export default function MiniDrawer({ items }: any) {
                         color: "#fff",
                         cursor: "pointer",
                       }}
-                      href={hrefPath} // Ensures correct navigation path
+                      href={hrefPath}
                     >
                       {formattedSegment}
                     </Link>
@@ -888,10 +826,6 @@ export default function MiniDrawer({ items }: any) {
               );
             })}
           </Breadcrumbs>
-
-
-
-
           <Box>
             <TimeDateDisplay />
           </Box>
@@ -991,9 +925,6 @@ export default function MiniDrawer({ items }: any) {
         </List>
         {renderMenu(filteredItems)}
       </Drawer>
-
-      {/* Settings */}
-
       <Dialog
         open={showThemeMenu}
         onClose={() => setShowThemeMenu(false)}
@@ -1006,7 +937,6 @@ export default function MiniDrawer({ items }: any) {
           },
         }}
       >
-        {/* Dialog Title */}
         <DialogTitle
           sx={{
             fontWeight: 600,
@@ -1014,11 +944,9 @@ export default function MiniDrawer({ items }: any) {
             fontSize: "1.125rem",
             color: "#0a66c2",
           }}
-
         >
           Select a Theme
         </DialogTitle>
-
         <DialogContent>
           <List>
             {themes.map((theme, index) => (
@@ -1053,22 +981,15 @@ export default function MiniDrawer({ items }: any) {
                   </ListItemIcon>
                   <ListItemText
                     primary={theme.name}
-                    sx={{
-                      fontSize: { xs: "0.875rem", sm: "1rem", md: "1.125rem" },
-                      fontWeight: 500
-                    }}
+                    sx={{ fontSize: { xs: "0.875rem", sm: "1rem", md: "1.125rem" }, fontWeight: 500 }}
                   />
                 </ListItem>
-
-                {/* Add Divider Except for Last Item */}
                 {index !== themes.length - 1 && <Divider />}
               </div>
             ))}
           </List>
         </DialogContent>
-
-        {/* Dialog Actions */}
-        <DialogActions sx={{ justifyContent: "center", pb: { xs: "0.75rem", sm: "1rem", md: "1.25rem" }, }}>
+        <DialogActions sx={{ justifyContent: "center", pb: { xs: "0.75rem", sm: "1rem", md: "1.25rem" } }}>
           <Button
             onClick={() => setShowThemeMenu(false)}
             variant="contained"
@@ -1086,8 +1007,6 @@ export default function MiniDrawer({ items }: any) {
           </Button>
         </DialogActions>
       </Dialog>
-      {/* User Details */}
-
       <SwipeableDrawer
         anchor="left"
         open={profileDrawerOpen}
@@ -1128,7 +1047,6 @@ export default function MiniDrawer({ items }: any) {
             email: "guest@example.com",
             iS_ACTIVE: false,
           }]).map((user, index) => (
-            
             <Box key={index * 20} sx={{ textAlign: "center", width: "100%" }}>
               <Avatar sx={{ width: 90, height: 90, bgcolor: "primary.main", mx: "auto", fontSize: 24 }}>
                 {user?.EmpName?.charAt(0).toUpperCase()}
@@ -1137,15 +1055,15 @@ export default function MiniDrawer({ items }: any) {
                 {`${user?.EmpName}`.trim() || "Guest User"}
               </Typography>
               <Typography variant="body2" color="black">
-                {userLoginDetails.roles[0] || "Viewer"}
+                {userLoginDetails?.roles[0] || "Viewer"}
               </Typography>
               <Divider sx={{ my: 2, bgcolor: "black", width: "100%" }} />
               <Box sx={{ width: "100%" }}>
                 {[
                   { icon: <MdPerson size={20} />, label: "Login Name", value: userLoginDetails?.userName || "Guest User" },
-                  { icon: <MdWork size={20} />, label: "Role", value: userLoginDetails?.roles[0]  || "Viewer" },
+                  { icon: <MdWork size={20} />, label: "Role", value: userLoginDetails?.roles[0] || "Viewer" },
                   { icon: <MdCake size={20} />, label: "Date of Birth", value: user?.EmpDob ? dayjs(user.EmpDob).format("YYYY-MM-DD") : "Unknown" },
-                  { icon: <MdWc size={20} />, label: "Gender", value: user?.Gender  || "Unknown" },
+                  { icon: <MdWc size={20} />, label: "Gender", value: user?.Gender || "Unknown" },
                   { icon: <MdCall size={20} />, label: "Mobile", value: user?.EmpMobileNo || "0000000000" },
                   { icon: <MdEmail size={20} />, label: "Email", value: user?.Email || "guest@example.com" },
                 ].map((info, i) => (
@@ -1175,7 +1093,9 @@ export default function MiniDrawer({ items }: any) {
               </Box>
               <Divider sx={{ my: 2, bgcolor: "black", width: "100%" }} />
               <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 2, mt: 2, color: "black" }}>
-                <Typography sx={{ fontSize: { xs: "1rem", sm: "1.125rem", md: "1.25rem" }, fontWeight: "500" }}>Account Status:</Typography>
+                <Typography sx={{ fontSize: { xs: "1rem", sm: "1.125rem", md: "1.25rem" }, fontWeight: "500" }}>
+                  Account Status:
+                </Typography>
                 {user?.EmpStatus ? <MdCheckCircle color="green" size={24} /> : <MdCancel color="red" size={24} />}
               </Box>
             </Box>

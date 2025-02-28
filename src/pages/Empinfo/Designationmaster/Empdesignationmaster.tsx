@@ -215,7 +215,7 @@ export default function Empdesignationmaster() {
           // height: "100%",
           backgroundColor: "#E9FDEE",
           border: ".5px solid #FF7722 ",
-          marginTop:"3vh"
+          marginTop:"7vh"
         }}
       >
         <Paper
