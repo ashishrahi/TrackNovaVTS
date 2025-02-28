@@ -813,55 +813,44 @@ const renderMenu = (menus: any[], level = 0) => {
         >
 
          {/* Breadcrumbs */}
+        
          <Breadcrumbs
-  aria-label="breadcrumb"
-  sx={{
-    color: "#fff",
-    pl: { xs: "0.5rem", sm: "1rem", md: "2rem" },
-    display: "flex",
-    alignItems: "center",
-    flexWrap: "nowrap", // Prevents wrapping to a new line
-  }}
->
-  {/* Home Link */}
-  <Link
-    underline="hover"
-    sx={{
-      display: "inline-flex",
-      alignItems: "center",
-      cursor: "pointer",
-      color: "inherit",
-    }}
-    onClick={routeChangeHome}
-  >
-    <HomeIcon sx={{ ml: 1, mr: 1 }} fontSize="inherit" />
-    Home
-  </Link>
-
-  {/* Dynamic Breadcrumb Segments */}
-  {segments.slice(1).map((segment, index) => {
-    const formattedSegment =
-      segment.charAt(0).toUpperCase() + segment.slice(1); // Capitalizing first letter
-    const isLast = index === segments.length - 2; // Corrected last segment detection
-    const hrefPath = `/${segments.slice(0, index + 2).join("/")}`;
-
-    return (
-      <Typography
-        key={index + segment}
+      aria-label="breadcrumb"
+      sx={{
+        color: "#fff",
+        pl: { xs: "0.5rem", sm: "1rem", md: "2rem" },
+        display: "flex",
+        alignItems: "center",
+        flexWrap: "nowrap",
+      }}
+    >
+      {/* Home Link */}
+      <Link
+        underline="hover"
         sx={{
-          display: "flex",
+          display: "inline-flex",
           alignItems: "center",
-          color: "#fff",
+          cursor: "pointer",
+          color: "inherit",
         }}
+        onClick={routeChangeHome}
       >
-        {/* Separator */}
-        <span style={{ margin: "0 5px" }}>/</span>
+        <HomeIcon sx={{ ml: 1, mr: 1 }} fontSize="inherit" />
+        Home
+      </Link>
 
-        {/* Breadcrumb Item */}
-        {isLast ? (
-          <span>{formattedSegment}</span>
+      {/* Dynamic Breadcrumb Segments */}
+      {segments.slice(1).map((segment, index) => {
+        const formattedSegment =
+          segment.charAt(0).toUpperCase() + segment.slice(1); // Capitalizing first letter
+        const isLast = index === segments.length - 2; // Detect last segment
+        const hrefPath = `/${segments.slice(0, index + 2).join("/")}`; // Path for the current segment
+
+        return isLast ? (
+          <span key={index}>{formattedSegment}</span> // No link for the last item
         ) : (
           <Link
+            key={index}
             underline="hover"
             sx={{
               display: "inline-flex",
@@ -869,16 +858,13 @@ const renderMenu = (menus: any[], level = 0) => {
               color: "#fff",
               cursor: "pointer",
             }}
-            href={hrefPath} // Ensures correct navigation path
+            href={hrefPath} // Navigates to the current segment path
           >
             {formattedSegment}
           </Link>
-        )}
-      </Typography>
-    );
-  })}
-</Breadcrumbs>
-
+        );
+      })}
+    </Breadcrumbs>
 
 
 

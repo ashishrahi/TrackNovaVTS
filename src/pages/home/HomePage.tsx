@@ -1393,7 +1393,8 @@ export default function HomePage() {
               xs={12}
               alignItems="center"
               justifyContent="center"
-              display="flex"
+              // display="flex"
+              
             >
               <Tabs
                 value={value}
