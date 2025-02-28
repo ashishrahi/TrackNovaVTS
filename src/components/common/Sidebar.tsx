@@ -219,31 +219,51 @@ const TimeDateDisplay = React.memo(() => {
     <Box
   sx={{
     display: "flex",
+    justifyContent: "flex-end",
     alignItems: "center",
-    gap: { xs: 1, sm: 2 }, // Smaller gap for mobile, larger for bigger screens
-    flexDirection: { xs: "column", sm: "row" }, // Stack items on small screens
-    paddingRight: { xs: "8px", sm: "15px" }, // Adjust padding for different screen sizes
-    textAlign: { xs: "center", sm: "left" }, // Center text on smaller screens
+    gap: { xs: 1, sm: 2 },
+    padding: { xs: "8px", sm: "15px" },
+    textAlign: "right", // Ensuring consistent text alignment
+    width: "100%",
+    flexWrap: "wrap", // Allow wrapping on smaller screens
   }}
 >
   <Typography
     sx={{
-      fontSize: { xs: "4vw", sm: "1.5vw", md: "1.2vw" }, // Scales based on screen width
+      fontSize: { xs: "4vw", sm: "1.5vw", md: "1.2vw" },
       color: greeting.color,
+      minWidth: "150px", // Ensures consistent width
+      textAlign: "right", // Keep alignment consistent
     }}
   >
     {greeting.icon} {greeting.text}
   </Typography>
-  <Typography sx={{ fontSize: { xs: "3.5vw", sm: "1vw" },color:'white' }}>
+  <Typography
+    sx={{
+      fontSize: { xs: "3.5vw", sm: "1vw" },
+      color: "white",
+      minWidth: "120px",
+      textAlign: "right", // Align with other elements
+      fontFamily: "monospace",
+    }}
+  >
     Time: {date.toLocaleTimeString()}
   </Typography>
-  <Typography sx={{ fontSize: { xs: "3.5vw", sm: "1vw" },color:'white' }}>
+  <Typography
+    sx={{
+      fontSize: { xs: "3.5vw", sm: "1vw" },
+      color: "white",
+      minWidth: "70px",
+      textAlign: "right",
+      fontFamily: "monospace",
+    }}
+  >
     Date: {formattedDate}
   </Typography>
 </Box>
 
-  
-  );
+
+);
 });
 
 export default function MiniDrawer({ items }: any) {
@@ -351,6 +371,7 @@ export default function MiniDrawer({ items }: any) {
   };
 
   const handleMenuClick = React.useCallback((menu: any) => {
+    // event.preventDefault()
     setActiveMenu(menu.menuId);
     if (menu.children && menu.children.length > 0) {
       toggleMenu(menu.menuId);
@@ -362,8 +383,15 @@ export default function MiniDrawer({ items }: any) {
   const toggleMenu = React.useCallback((menuId: number) => {
     setOpenMenus((prev) => {
       const newOpenMenus = new Set(prev);
-      newOpenMenus.has(menuId) ? newOpenMenus.delete(menuId) : newOpenMenus.add(menuId);
-      return newOpenMenus;
+  
+      if (newOpenMenus.has(menuId)) {
+        newOpenMenus.delete(menuId); // Close if already open
+      } else {
+        newOpenMenus.clear(); // Close all others
+        newOpenMenus.add(menuId); // Open the new one
+      }
+  
+      return new Set(newOpenMenus); // Return a new Set to trigger re-render
     });
   }, []);
 
@@ -371,35 +399,38 @@ export default function MiniDrawer({ items }: any) {
 
 
 const renderMenu = (menus: any[], level = 0) => {
+
   return openlogo ? (
-    <Box
+    <Box 
       sx={{
+
         position: "relative",
-        overflowY: "auto",
-        maxHeight: "calc(100vh - 64px)",
+        overflowY: "overflow",
+        maxHeight: "calc(100vh - 64vh)",
         "&::-webkit-scrollbar": {
           width: "2px",
         },
         "&::-webkit-scrollbar-thumb": {
-          backgroundColor: "#888",
+          backgroundColor: "white",
           borderRadius: "6px",
         },
         "&::-webkit-scrollbar-thumb:hover": {
-          backgroundColor: "#555",
+          backgroundColor: "white",
         },
         "&::-webkit-scrollbar-track": {
           backgroundColor: "#f1f1f1",
         },
         scrollbarWidth: "bold",
-        scrollbarColor: "#888 rgb(82, 15, 227)",
+        scrollbarColor: "#888",
       }}
     >
       {menus.map((menu: any, index: number) => (
         <React.Fragment key={menu.menuId}>
           {/* Parent Menu List */}
-          <List sx={{ paddingY: 0, margin: 0 }}>
+          <List sx={{ paddingY: 0, margin: 0}}>
             <ListItem
               sx={{
+                // position:'relative',
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
@@ -443,8 +474,8 @@ const renderMenu = (menus: any[], level = 0) => {
                   <ListItemText
                     primary={menu.menuName}
                     sx={{
-                      fontWeight: "bold",
-                      fontSize: "13px",
+                      fontWeight: level === 0 ? "bold" : "normal",
+                      fontSize: `${level === 0 ? 13 : 11}px`,
                       color: activeMenu === menu.menuId ? "#FF0000" : "#333",
                       transition: "color 0.2s ease-in-out",
                       overflow: "hidden",
@@ -478,8 +509,32 @@ const renderMenu = (menus: any[], level = 0) => {
           </List>
 
           {/* Submenu rendering */}
+          
           {openMenus.has(menu.menuId) && menu.children?.length ? (
-            <List sx={{ backgroundColor: "inherit", paddingY: 0, margin: 0 }}>
+            <List  sx={{
+              backgroundColor: "inherit",
+              paddingY: 0,
+              margin: 0,
+              overflow: "auto",
+              maxHeight: "300px", // Adjust as needed
+              "&::-webkit-scrollbar": {
+                width: "6px", // Slightly increased for better UX
+              },
+              "&::-webkit-scrollbar-thumb": {
+                backgroundColor: "#b0b0b0", // Soft gray for a premium look
+                borderRadius: "50%", // More curve for aesthetics
+                border: "2px solid transparent", // Smooth blending
+                backgroundClip: "padding-box", // Ensures only thumb is visible
+              },
+              "&::-webkit-scrollbar-thumb:hover": {
+                backgroundColor: "#888", // Slightly darker on hover for interactivity
+              },
+              "&::-webkit-scrollbar-track": {
+                backgroundColor: "transparent", // Completely hidden track
+              },
+              scrollbarWidth: "thin", // Firefox-specific styling
+              scrollbarColor: "#b0b0b0 transparent", // Thumb visible, track hidden
+            }}>
               {renderMenu(menu.children, level + 1)}
             </List>
           ) : null}
@@ -614,7 +669,28 @@ const renderMenu = (menus: any[], level = 0) => {
             </IconButton>
             {!openlogo && <img src={logo} width={60} height={60} />}
           </Box>
-          <Box sx={{ fontSize: "3vw" }}>Vehicle Tracking System</Box>
+          <Box
+      sx={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        height: "10vh",
+        textAlign: "center",
+        padding: "1rem",
+      }}
+    >
+      <Typography
+        sx={{
+          fontSize: "clamp(1.8rem, 3vw, 3.5rem)", // Responsive font size
+          fontWeight: "bold",
+          textTransform: "uppercase",
+          letterSpacing: "1px",
+          
+        }}
+      >
+        Vehicle Tracking System
+      </Typography>
+    </Box>
           <IconButton
             onClick={handleClick}
             size="small"
@@ -724,13 +800,25 @@ const renderMenu = (menus: any[], level = 0) => {
         >
 
          {/* Breadcrumbs */}
-
-         <Breadcrumbs aria-label="breadcrumb" sx={{ color: "#fff", pl: 2 }}>
+         <Breadcrumbs
+  aria-label="breadcrumb"
+  sx={{
+    color: "#fff",
+    pl: 2,
+    display: "flex",
+    alignItems: "center",
+    flexWrap: "nowrap", // Prevents wrapping to a new line
+  }}
+>
   {/* Home Link */}
   <Link
     underline="hover"
-    sx={{ display: "flex", alignItems: "center", cursor: "pointer" }}
-    color="inherit"
+    sx={{
+      display: "inline-flex",
+      alignItems: "center",
+      cursor: "pointer",
+      color: "inherit",
+    }}
     onClick={routeChangeHome}
   >
     <HomeIcon sx={{ ml: 1, mr: 1 }} fontSize="inherit" />
@@ -739,22 +827,36 @@ const renderMenu = (menus: any[], level = 0) => {
 
   {/* Dynamic Breadcrumb Segments */}
   {segments.slice(1).map((segment, index) => {
-    const formattedSegment = segment.charAt(0).toUpperCase() + segment.slice(1); // Capitalizing First Letter
+    const formattedSegment =
+      segment.charAt(0).toUpperCase() + segment.slice(1); // Capitalizing first letter
+    const isLast = index === segments.length - 2; // Corrected last segment detection
+    const hrefPath = `/${segments.slice(0, index + 2).join("/")}`;
 
     return (
       <Typography
-        key={index}
-        sx={{ display: "flex", color: "#fff", alignItems: "center" }}
+        key={index + segment}
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          color: "#fff",
+        }}
       >
-        {index > 0 && " / "}
-        {index === segments.length - 2 ? (
+        {/* Separator */}
+        <span style={{ margin: "0 5px" }}>/</span>
+
+        {/* Breadcrumb Item */}
+        {isLast ? (
           <span>{formattedSegment}</span>
         ) : (
           <Link
             underline="hover"
-            sx={{ display: "flex", color: "#fff", alignItems: "center" }}
-            color="inherit"
-            href={`/${segments.slice(0, index + 1).join("/")}`}
+            sx={{
+              display: "inline-flex",
+              alignItems: "center",
+              color: "#fff",
+              cursor: "pointer",
+            }}
+            href={hrefPath} // Ensures correct navigation path
           >
             {formattedSegment}
           </Link>
@@ -764,7 +866,12 @@ const renderMenu = (menus: any[], level = 0) => {
   })}
 </Breadcrumbs>
 
+
+
+
+<Box>
           <TimeDateDisplay />
+          </Box>
         </Box>
       </AppBar>
       <Drawer
