@@ -17,6 +17,9 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import WbSunnyIcon from "@mui/icons-material/WbSunny";
+import LightModeIcon from "@mui/icons-material/LightMode";
+import NightsStayIcon from "@mui/icons-material/NightsStay";
 import { MdAccountCircle, MdTranslate, MdSettings, MdColorLens, MdHelp, MdExitToApp, MdPerson, MdWork, MdCake, MdWc, MdCall, MdEmail, MdCancel, MdCheckCircle } from "react-icons/md";
 import {
   Avatar,
@@ -105,7 +108,7 @@ const style = {
   width: "100%",
   height: "85%",
   bgcolor: "#f5f5f5",
-  border: "1px solid #000",
+  border: "0.0625rem solid #000",
   p: 4,
   borderRadius: 10,
 };
@@ -178,14 +181,16 @@ const Drawer = styled(MuiDrawer, {
   }),
 }));
 
-function getGreeting() {
+const getGreeting = () => {
   const hour = new Date().getHours();
-  return hour < 12
-    ? { text: "Good Morning", color: "#FFFFE0", icon: "🌅" }
-    : hour < 17
-    ? { text: "Good Afternoon", color: "#FFE4B5", icon: "🌞" }
-    : { text: "Good Evening", color: "#FFDAB9", icon: "🌜" };
-}
+  if (hour < 12) {
+    return { text: "Good Morning", color: "#FFFFE0", icon: <WbSunnyIcon color="warning" /> };
+  } else if (hour < 17) {
+    return { text: "Good Afternoon", color: "#FFE4B5", icon: <LightModeIcon color="warning" /> };
+  } else {
+    return { text: "Good Evening", color: "#FFDAB9", icon: <NightsStayIcon color="primary" /> };
+  }
+};
 
 // Separate component for Time and Date to avoid re-rendering the entire MiniDrawer
 const TimeDateDisplay = React.memo(() => {
@@ -217,51 +222,58 @@ const TimeDateDisplay = React.memo(() => {
 
   return (
     <Box
-  sx={{
-    display: "flex",
-    justifyContent: "flex-end",
-    alignItems: "center",
-    gap: { xs: 1, sm: 2 },
-    padding: { xs: "8px", sm: "15px" },
-    textAlign: "right", // Ensuring consistent text alignment
-    width: "100%",
-    flexWrap: "wrap", // Allow wrapping on smaller screens
-  }}
->
-  <Typography
     sx={{
-      fontSize: { xs: "4vw", sm: "1.5vw", md: "1.2vw" },
-      color: greeting.color,
-      minWidth: "150px", // Ensures consistent width
-      textAlign: "right", // Keep alignment consistent
-    }}
-  >
-    {greeting.icon} {greeting.text}
-  </Typography>
-  <Typography
-    sx={{
-      fontSize: { xs: "3.5vw", sm: "1vw" },
-      color: "white",
-      minWidth: "120px",
-      textAlign: "right", // Align with other elements
-      fontFamily: "monospace",
-    }}
-  >
-    Time: {date.toLocaleTimeString()}
-  </Typography>
-  <Typography
-    sx={{
-      fontSize: { xs: "3.5vw", sm: "1vw" },
-      color: "white",
-      minWidth: "70px",
+      display: "flex",
+      justifyContent: { xs: "center", sm: "flex-end" },
+      alignItems: "center",
+      gap: { xs: 1, sm: 2 },
+      padding: { xs: "0.5rem", sm: "0.9375rem" },
       textAlign: "right",
-      fontFamily: "monospace",
+      width: "100%",
+      flexWrap: "wrap", // Wrap items properly
     }}
   >
-    Date: {formattedDate}
-  </Typography>
-</Box>
+    {/* Greeting */}
+    <Typography
+      sx={{
+        fontSize: { xs: "4vw", sm: "1.5vw", md: "1.2vw" },
+        color: greeting.color,
+        minWidth: { xs: "10rem", sm: "11.25rem", md: "12.5rem" }, 
+        textAlign: "right",
+        display: "flex",
+        alignItems: "center",
+        gap: 0.5, // Spacing between icon and text
+      }}
+    >
+      {greeting.icon} {greeting.text}
+    </Typography>
 
+    {/* Time */}
+    <Typography
+      sx={{
+        fontSize: { xs: "3.5vw", sm: "1.2vw", md: "1vw" },
+        color: "white",
+        minWidth: { xs: "8.125rem", sm: "9.375rem", md: "10.625rem" },
+        textAlign: "right",
+        fontFamily: "monospace",
+      }}
+    >
+      Time: {date.toLocaleTimeString()}
+    </Typography>
+
+    {/* Date */}
+    <Typography
+      sx={{
+        fontSize: { xs: "3.5vw", sm: "1.2vw", md: "1vw" },
+        color: "white",
+        minWidth: { xs: "6.25rem", sm: "7.5rem", md: "8.75rem" },
+        textAlign: "right",
+        fontFamily: "monospace",
+      }}
+    >
+      Date: {formattedDate}
+    </Typography>
+  </Box>
 
 );
 });
@@ -408,11 +420,11 @@ const renderMenu = (menus: any[], level = 0) => {
         overflowY: "overflow",
         maxHeight: "calc(100vh - 64vh)",
         "&::-webkit-scrollbar": {
-          width: "2px",
+          width: { xs: "0.125rem", sm: "0.1875rem", md: "0.25rem" },
         },
         "&::-webkit-scrollbar-thumb": {
           backgroundColor: "white",
-          borderRadius: "6px",
+          borderRadius: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" },
         },
         "&::-webkit-scrollbar-thumb:hover": {
           backgroundColor: "white",
@@ -434,11 +446,11 @@ const renderMenu = (menus: any[], level = 0) => {
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                paddingLeft: `${level * 8}px`,
+                paddingLeft: `${level * 0.5}rem`,
                 paddingY: 1,
                 cursor: "pointer",
                 "&:hover": { backgroundColor: "#f8f9fa" },
-                borderRadius: "6px",
+                borderRadius: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" },
                 minHeight: 36,
                 transition: "background 0.3s ease-in-out",
               }}
@@ -460,12 +472,12 @@ const renderMenu = (menus: any[], level = 0) => {
                 >
                   {menu.children?.length ? (
                     openMenus.has(menu.menuId) ? (
-                      <FaRegFolderOpen style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "18px" }} />
+                      <FaRegFolderOpen style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: { xs: "1.125rem", sm: "1.25rem", md: "1.375rem" } }} />
                     ) : (
-                      <FolderIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "18px" }} />
+                      <FolderIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: { xs: "1.125rem", sm: "1.25rem", md: "1.375rem" } }} />
                     )
                   ) : (
-                    <DescriptionIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "18px" }} />
+                    <DescriptionIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: { xs: "1.125rem", sm: "1.25rem", md: "1.375rem" }}} />
                   )}
                 </ListItemIcon>
 
@@ -475,7 +487,7 @@ const renderMenu = (menus: any[], level = 0) => {
                     primary={menu.menuName}
                     sx={{
                       fontWeight: level === 0 ? "bold" : "normal",
-                      fontSize: `${level === 0 ? 13 : 11}px`,
+                    fontSize: `${level === 0 ? "0.8125rem" : "0.6875rem"}`,
                       color: activeMenu === menu.menuId ? "#FF0000" : "#333",
                       transition: "color 0.2s ease-in-out",
                       overflow: "hidden",
@@ -490,8 +502,8 @@ const renderMenu = (menus: any[], level = 0) => {
               {menu.children?.length ? (
                 <ListItemIcon
                   sx={{
-                    paddingRight: "16px",
-                    minWidth: "32px",
+                    pr: { xs: "1rem", sm: "1.125rem", md: "1.25rem" },
+                    minWidth: { xs: "2rem", sm: "2.25rem", md: "2.5rem" },
                     justifyContent: "flex-end",
                     cursor: "pointer",
                     color: "#42AEEE",
@@ -516,14 +528,14 @@ const renderMenu = (menus: any[], level = 0) => {
               paddingY: 0,
               margin: 0,
               overflow: "auto",
-              maxHeight: "300px", // Adjust as needed
+              maxHeight: { xs: "18.75rem", sm: "20rem", md: "22.5rem" },
               "&::-webkit-scrollbar": {
-                width: "6px", // Slightly increased for better UX
+                width: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" },
               },
               "&::-webkit-scrollbar-thumb": {
                 backgroundColor: "#b0b0b0", // Soft gray for a premium look
                 borderRadius: "50%", // More curve for aesthetics
-                border: "2px solid transparent", // Smooth blending
+                border: { xs: "0.125rem solid transparent", sm: "0.15rem solid transparent", md: "0.175rem solid transparent" }, // Smooth blending
                 backgroundClip: "padding-box", // Ensures only thumb is visible
               },
               "&::-webkit-scrollbar-thumb:hover": {
@@ -541,7 +553,9 @@ const renderMenu = (menus: any[], level = 0) => {
 
           {/* Divider only for parent menu items */}
           {index < menus.length - 1 && level === 0 && (
-            <Divider sx={{ marginY: 1, backgroundColor: "#ccc" }} />
+            <Divider sx={{ 
+              // marginY:"", 
+              backgroundColor: "#ccc" }} />
           )}
         </React.Fragment>
       ))}
@@ -654,8 +668,8 @@ const renderMenu = (menus: any[], level = 0) => {
               display: "flex",
               justifyContent: "flex-start",
               alignItems: "center",
-              paddingTop: "10px",
-              paddingBottom: "10px",
+              pt: { xs: "0.625rem", sm: "0.75rem", md: "1rem" }, 
+              pb: { xs: "0.625rem", sm: "0.75rem", md: "1rem" }
             }}
           >
             <IconButton
@@ -669,22 +683,25 @@ const renderMenu = (menus: any[], level = 0) => {
             </IconButton>
             {!openlogo && <img src={logo} width={60} height={60} />}
           </Box>
+
           <Box
-      sx={{
+         
+         sx={{
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        height: "10vh",
+        height: { xs: "5vh", sm: "8vh", md: "8vh", lg: "10vh" },
+        // width: { xs: "90%", sm: "80%", md: "70%", lg: "60%" },
         textAlign: "center",
-        padding: "1rem",
+        padding: { xs: "1rem", sm: "2rem", md: "3rem" },
       }}
     >
       <Typography
         sx={{
-          fontSize: "clamp(1.8rem, 3vw, 3.5rem)", // Responsive font size
+          fontSize: { xs: ".5rem", sm: "1.5rem", md: "2rem", lg: "2.5rem" },
           fontWeight: "bold",
           textTransform: "uppercase",
-          letterSpacing: "1px",
+          letterSpacing: ".01rem",
           
         }}
       >
@@ -786,15 +803,18 @@ const renderMenu = (menus: any[], level = 0) => {
             </MenuItem>
           </Menu>
         </Toolbar>
+
+
+
         <Box
           sx={{
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
             backgroundColor: headerColor1,
-            borderBottomRightRadius: "15px",
-            height:'25px',
-            padding:'8px 10px',
+            borderBottomRightRadius: "1rem",
+            height:'3.5vh',
+            padding: "0.5rem 0.625rem",
 
           }}
         >
@@ -804,7 +824,7 @@ const renderMenu = (menus: any[], level = 0) => {
   aria-label="breadcrumb"
   sx={{
     color: "#fff",
-    pl: 2,
+    pl: { xs: "0.5rem", sm: "1rem", md: "2rem" },
     display: "flex",
     alignItems: "center",
     flexWrap: "nowrap", // Prevents wrapping to a new line
@@ -891,7 +911,7 @@ const renderMenu = (menus: any[], level = 0) => {
         <DrawerHeader>
           <Stack sx={{ width: "100%", height: "16vh" }} direction="row" justifyContent="center">
             {openlogo ? (
-              <Box sx={{marginTop:'10px'}}>
+              <Box sx={{ mt: { xs: "0.5rem", sm: "1rem", md: "1.5rem", lg: "2rem" }}}>
                 <img src={loged} width={100} height={100} />
               </Box>
             ) : (
@@ -906,7 +926,10 @@ const renderMenu = (menus: any[], level = 0) => {
         {openlogo && (
           <Paper
             component="form"
-            sx={{ m: "5px 5px", p: "0px 2px", display: "flex", alignItems: "center" }}
+            sx={{ m: { xs: "0.25rem", sm: "0.5rem", md: "0.75rem" }, 
+            p: { xs: "0rem 0.125rem", sm: "0rem 0.25rem", md: "0rem 0.5rem" }, 
+            display: "flex",
+            alignItems: "center", }}
           >
             <Autocomplete
               freeSolo
@@ -971,21 +994,22 @@ const renderMenu = (menus: any[], level = 0) => {
       onClose={() => setShowThemeMenu(false)}
       sx={{
         "& .MuiDialog-paper": {
-          borderRadius: "12px",
-          width: "360px",
-          padding: "10px",
-          background: "linear-gradient(to bottom, #e0f2ff, #ffffff)", // Gradient Background
+          borderRadius: "0.75rem",
+          width: "22.5rem", 
+          padding: "0.625rem", 
+          background: "linear-gradient(to bottom, #e0f2ff, #ffffff)",
         },
       }}
     >
       {/* Dialog Title */}
       <DialogTitle 
-        sx={{ 
-          fontWeight: 600, 
-          textAlign: "center", 
-          fontSize: "18px",
-          color: "#0a66c2",
-        }}
+       sx={{ 
+        fontWeight: 600, 
+        textAlign: "center", 
+        fontSize: "1.125rem",
+        color: "#0a66c2",
+      }}
+      
       >
         Select a Theme
       </DialogTitle>
@@ -1001,9 +1025,9 @@ const renderMenu = (menus: any[], level = 0) => {
                 sx={{
                   display: "flex",
                   alignItems: "center",
-                  borderRadius: "8px",
+                  borderRadius: { xs: "0.25rem", sm: "0.5rem", md: "0.75rem", lg: "1rem" },
                   transition: "all 0.3s ease-in-out",
-                  paddingY: "10px",
+                  py: { xs: "0.5rem", sm: "0.625rem", md: "0.75rem", lg: "1rem" },
                   backgroundColor: selectedTheme === theme.name ? "#e8f0fe" : "transparent",
                   "&:hover": {
                     backgroundColor: "#f3f2ef",
@@ -1024,7 +1048,8 @@ const renderMenu = (menus: any[], level = 0) => {
                 </ListItemIcon>
                 <ListItemText 
                   primary={theme.name} 
-                  sx={{ fontSize: "14px", fontWeight: 500 }} 
+                  sx={{fontSize: { xs: "0.875rem", sm: "1rem", md: "1.125rem" },
+                  fontWeight: 500 }} 
                 />
               </ListItem>
               
@@ -1036,7 +1061,7 @@ const renderMenu = (menus: any[], level = 0) => {
       </DialogContent>
 
       {/* Dialog Actions */}
-      <DialogActions sx={{ justifyContent: "center", paddingBottom: "12px" }}>
+      <DialogActions sx={{ justifyContent: "center", pb: { xs: "0.75rem", sm: "1rem", md: "1.25rem" }, }}>
         <Button
           onClick={() => setShowThemeMenu(false)}
           variant="contained"
@@ -1045,8 +1070,8 @@ const renderMenu = (menus: any[], level = 0) => {
             color: "#fff",
             textTransform: "none",
             fontWeight: 600,
-            paddingX: "20px",
-            borderRadius: "8px",
+            px: { xs: "1rem", sm: "1.25rem", md: "1.5rem" },
+            borderRadius: { xs: "0.5rem", sm: "0.625rem", md: "0.75rem" },
             "&:hover": { background: "#004182" },
           }}
         >
@@ -1124,17 +1149,17 @@ const renderMenu = (menus: any[], level = 0) => {
                       justifyContent: "space-between",
                       backgroundColor: "rgba(255, 255, 255, 0.6)",
                       p: 1.5,
-                      borderRadius: "8px",
+                      borderRadius: { xs: "0.5rem", sm: "0.625rem", md: "0.75rem" },
                       my: 0.5,
                     }}
                   >
                     <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
                       {React.cloneElement(info.icon, { color: "black" })}
-                      <Typography sx={{ fontSize: "16px", fontWeight: "500", color: "black" }}>
+                      <Typography sx={{ fontSize:{ xs: "1rem", sm: "1.125rem", md: "1.25rem" }, fontWeight: "500", color: "black" }}>
                         {info.label}
                       </Typography>
                     </Box>
-                    <Typography sx={{ fontSize: "16px", fontWeight: "500", color: "black" }}>
+                    <Typography sx={{ fontSize: { xs: "1rem", sm: "1.125rem", md: "1.25rem" }, fontWeight: "500", color: "black" }}>
                       {info.value}
                     </Typography>
                   </Box>
@@ -1142,7 +1167,7 @@ const renderMenu = (menus: any[], level = 0) => {
               </Box>
               <Divider sx={{ my: 2, bgcolor: "black", width: "100%" }} />
               <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 2, mt: 2, color: "black" }}>
-                <Typography sx={{ fontSize: "16px", fontWeight: "500" }}>Account Status:</Typography>
+                <Typography sx={{ fontSize: { xs: "1rem", sm: "1.125rem", md: "1.25rem" }, fontWeight: "500" }}>Account Status:</Typography>
                 {user?.iS_ACTIVE ? <MdCheckCircle color="green" size={24} /> : <MdCancel color="red" size={24} />}
               </Box>
             </Box>
