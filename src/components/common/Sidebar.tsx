@@ -388,7 +388,7 @@ export default function MiniDrawer({ items }: any) {
     if (menu.children && menu.children.length > 0) {
       toggleMenu(menu.menuId);
     } else if (menu.path) {
-      
+      console.log(menu.path)
       navigate(menu.path);
     }
   }, [navigate]);
@@ -398,9 +398,9 @@ export default function MiniDrawer({ items }: any) {
       const newOpenMenus = new Set(prev);
   
       if (newOpenMenus.has(menuId)) {
-        newOpenMenus.delete(menuId); // Close if already open
+        // newOpenMenus.delete(menuId); // Close if already open
       } else {
-        newOpenMenus.clear(); // Close all others
+        // newOpenMenus.clear(); // Close all others
         newOpenMenus.add(menuId); // Open the new one
       }
   
