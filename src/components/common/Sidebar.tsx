@@ -388,6 +388,7 @@ export default function MiniDrawer({ items }: any) {
     if (menu.children && menu.children.length > 0) {
       toggleMenu(menu.menuId);
     } else if (menu.path) {
+      
       navigate(menu.path);
     }
   }, [navigate]);
