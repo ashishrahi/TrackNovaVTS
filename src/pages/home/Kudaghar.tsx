@@ -1,39 +1,39 @@
 import React, { useEffect, useRef, useState } from "react";
 import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";
-import axios from "axios";
+// import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import {
   Card,
   Grid,
   CardContent,
   Typography,
-  Divider,
-  Switch,
-  Button,
-  Dialog,
-  DialogTitle,
-  DialogContent,
+  // Divider,
+  // Switch,
+  // Button,
+  // Dialog,
+  // DialogTitle,
+  // DialogContent,
   TextField,
-  DialogActions,
-  Stack,
-  Paper,
-  CircularProgress,
-  Select,
-  MenuItem,
+  // DialogActions,
+  // Stack,
+  // Paper,
+  // CircularProgress,
+  // Select,
+  // MenuItem,
   Radio,
-  FormLabel,
+  // FormLabel,
   Autocomplete,
-  Checkbox,
-  ListItemText,
+  // Checkbox,
+  // ListItemText,
   FormControlLabel,
   FormControl,
   RadioGroup,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import api from "../../utils/Url";
-import Box from "@mui/material/Box";
+// import Box from "@mui/material/Box";
 
-import { toast } from "react-toastify";
+// import { toast } from "react-toastify";
 import {
   GoogleMap,
   InfoWindow,
@@ -60,17 +60,17 @@ const StyledRadioGroup = styled(RadioGroup)(({ theme }) => ({
   backgroundColor: "#e3e3e3", // Optional: set a background color
 }));
 
-interface MenuPermission {
-  isAdd: boolean;
-  isEdit: boolean;
-  isPrint: boolean;
-  isDel: boolean;
-}
+// interface MenuPermission {
+//   isAdd: boolean;
+//   isEdit: boolean;
+//   isPrint: boolean;
+//   isDel: boolean;
+// }
 
 export default function Kudaghar() {
   const { t } = useTranslation();
 
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   const [zones, setZones] = useState([]);
   const [columns, setColumns] = useState<any>([]);
@@ -94,7 +94,7 @@ export default function Kudaghar() {
 
   useEffect(() => {
     getWard();
-   // setVisible1(true);
+   setVisible1(true);
     getAllData();
     handleAll();
     setVisible3(false)
@@ -268,12 +268,10 @@ export default function Kudaghar() {
   // Adjust the zoom level based on the spread of the vehicles
   const adjustZoomLevel: any = (vehicles: any[]) => {
     if (typeof window.google === "undefined" || !window.google.maps) {
-      console.error("Google Maps API is not loaded yet.");
       return;
     }
 
     if (vehicles.length === 0) {
-      console.warn("No vehicles to adjust zoom level.");
       return;
     }
 
@@ -349,8 +347,8 @@ export default function Kudaghar() {
 
     api.post(`AreaWardMaster/GetAreaWardMaster`, collectData).then((res) => {
       const arr = [];
-      console.log("result" + JSON.stringify(res?.data?.data));
-      for (let index = 0; index < res?.data?.data.length; index++) {
+      // console.log("result" + JSON.stringify(res?.data?.data));
+      for (let index = 0; index < res?.data?.data?.length; index++) {
         arr.push({
           label: res?.data?.data[index]["areaName"],
           value: res?.data?.data[index]["areaID"],
@@ -540,38 +538,43 @@ export default function Kudaghar() {
           boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
         }}
       >
-        <GoogleMap
-          mapContainerStyle={containerStyle}
-          center={center}
-          zoom={70}
-          onLoad={(map: any) => (mapRef.current = map)}
+        <LoadScript
+          googleMapsApiKey="AIzaSyDxp8MamOh_0gBNHBq4m3bgCIgksc4YYgQ"
+          libraries={["drawing"]}
         >
-          {vehicles?.map((vehicle: any) => (
-            <Marker
-              key={vehicle.id}
-              position={{ lat: vehicle.lat, lng: vehicle.lng }}
-              icon={{
-                url: vehicle.icon,
-                scaledSize: new window.google.maps.Size(50, 50),
-                origin: new window.google.maps.Point(0, 0),
-                anchor: new window.google.maps.Point(25, 25),
-              }}
-              onMouseOver={() => handleMarkerMouseOver(vehicle)}
-              onMouseOut={handleMarkerMouseOut}
-            >
-              {activeVehicle && activeVehicle.id === vehicle.id && (
-                <InfoWindow>
-                  <div>
+          <GoogleMap
+            mapContainerStyle={containerStyle}
+            center={center}
+            zoom={70}
+            onLoad={(map: any) => (mapRef.current = map)}
+          >
+            {vehicles && vehicles.length > 0 && vehicles.map((vehicle: any) => (
+              <Marker
+                key={vehicle.id}
+                position={{ lat: vehicle.lat, lng: vehicle.lng }}
+                icon={{
+                  url: vehicle.icon,
+                  scaledSize: window.google ? new window.google.maps.Size(50, 50) : undefined,
+                  origin: window.google ? new window.google.maps.Point(0, 0) : undefined,
+                  anchor: window.google ? new window.google.maps.Point(25, 25) : undefined,
+                }}
+                onMouseOver={() => handleMarkerMouseOver(vehicle)}
+                onMouseOut={handleMarkerMouseOut}
+              >
+                {activeVehicle && activeVehicle.id === vehicle.id && (
+                  <InfoWindow>
                     <div>
-                      <strong>Bin Location </strong>
-                      {vehicle.binLocName}
+                      <div>
+                        <strong>Bin Location </strong>
+                        {vehicle.binLocName}
+                      </div>
                     </div>
-                  </div>
-                </InfoWindow>
-              )}
-            </Marker>
-          ))}
-        </GoogleMap>
+                  </InfoWindow>
+                )}
+              </Marker>
+            ))}
+          </GoogleMap>
+        </LoadScript>
       </div>
     </Grid>
   )}
@@ -585,6 +588,10 @@ export default function Kudaghar() {
           boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
         }}
       >
+         <LoadScript
+          googleMapsApiKey="AIzaSyDxp8MamOh_0gBNHBq4m3bgCIgksc4YYgQ"
+          libraries={["drawing"]}
+        >
         <GoogleMap
           mapContainerStyle={containerStyle}
           center={center}
@@ -597,7 +604,7 @@ export default function Kudaghar() {
               position={{ lat: vehicle.lat, lng: vehicle.lng }}
               icon={{
                 url: vehicle.icon,
-                scaledSize: new window.google.maps.Size(50, 50),
+                scaledSize: window.google ? new window.google.maps.Size(50, 50) : undefined,
                 origin: new window.google.maps.Point(0, 0),
                 anchor: new window.google.maps.Point(25, 25),
               }}
@@ -617,6 +624,7 @@ export default function Kudaghar() {
             </Marker>
           ))}
         </GoogleMap>
+        </LoadScript>
       </div>
     </Grid>
   )}
