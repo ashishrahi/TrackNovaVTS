@@ -1482,6 +1482,7 @@ export default function HomePage() {
                       display: "flex",
                       flexDirection: "column",
                     }}>
+                      
                       <Typography
                         variant="h6"
 
@@ -1497,7 +1498,7 @@ export default function HomePage() {
                         Zone
                       </Typography>
 
-                      {chartData && chartData.length < 0 ? (
+                      {chartData && chartData.length > 0 ? (
                         <PieChart
 
                           series={[
@@ -1564,7 +1565,7 @@ export default function HomePage() {
                       sx={{
                         padding: "17px",
                         background: "#7fd1eb",
-                        marginBottom: "4.5%",
+                        // marginBottom: "4.5%",
                         textAlign: "center",
                       }}
                     >
@@ -1575,13 +1576,14 @@ export default function HomePage() {
                     <Box
                       sx={{
                         display: "flex",
+                        // backgroundColor:'red',
                         justifyContent: "center",
                         alignItems: "center",
                         flexGrow: 1,
-                        marginTop: '2%',
+                        marginBottom: '8%',
                       }}
                     >
-                      {labelsData && labelsData.length < 0 ? (
+                      {labelsData && labelsData.length > 0 ? (
                         <PieChart
                           series={[{ data: labelsData }]}
                           width={300}

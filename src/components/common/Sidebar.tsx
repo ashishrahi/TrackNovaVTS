@@ -748,62 +748,64 @@ export default function MiniDrawer({ items }: any) {
           }}
         >
           <Breadcrumbs
-            aria-label="breadcrumb"
+      aria-label="breadcrumb"
+      sx={{
+        color: "#fff",
+        pl: { xs: "0.5rem", sm: "1rem", md: "2rem" },
+        display: "flex",
+        alignItems: "center",
+        flexWrap: "nowrap",
+      }}
+    >
+      {/* Home Link */}
+      <Link
+        underline="none" // Removed underline
+        sx={{
+          display: "inline-flex",
+          alignItems: "center",
+          cursor: "pointer",
+          color: "inherit",
+        }}
+        onClick={routeChangeHome}
+      >
+        <HomeIcon sx={{ ml: 1, mr: 1 }} fontSize="inherit" />
+        Home
+      </Link>
+
+      {/* Dynamic Breadcrumbs */}
+      {segments.slice(1).map((segment, index) => {
+        const formattedSegment = segment.charAt(0).toUpperCase() + segment.slice(1);
+        const isLast = index === segments.length - 2;
+        const hrefPath = `/${segments.slice(1, index + 2).join("/")}`;
+
+        return isLast ? (
+          <Typography
+            key={index}
             sx={{
-              color: "#fff",
-              pl: { xs: "0.5rem", sm: "1rem", md: "2rem" },
               display: "flex",
               alignItems: "center",
-              flexWrap: "nowrap",
+              color: "#fff",
             }}
           >
-            <Link
-              underline="hover"
-              sx={{
-                display: "inline-flex",
-                alignItems: "center",
-                cursor: "pointer",
-                color: "inherit",
-              }}
-              onClick={routeChangeHome}
-            >
-              <HomeIcon sx={{ ml: 1, mr: 1 }} fontSize="inherit" />
-              Home
-            </Link>
-            {segments.slice(1).map((segment, index) => {
-              const formattedSegment = segment.charAt(0).toUpperCase() + segment.slice(1);
-              const isLast = index === segments.length - 2;
-              const hrefPath = `/${segments.slice(0, index + 2).join("/")}`;
-              return (
-                <Typography
-                  key={index + segment}
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    color: "#fff",
-                  }}
-                >
-                  <span style={{ margin: "0 5px" }}>/</span>
-                  {isLast ? (
-                    <span>{formattedSegment}</span>
-                  ) : (
-                    <Link
-                      underline="hover"
-                      sx={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        color: "#fff",
-                        cursor: "pointer",
-                      }}
-                      href={hrefPath}
-                    >
-                      {formattedSegment}
-                    </Link>
-                  )}
-                </Typography>
-              );
-            })}
-          </Breadcrumbs>
+            {formattedSegment}
+          </Typography>
+        ) : (
+          <Link
+            key={index}
+            underline="none" // Removed underline
+            sx={{
+              display: "inline-flex",
+              alignItems: "center",
+              color: "#fff",
+              cursor: "pointer",
+            }}
+            onClick={() => handleNavigate(hrefPath)}
+          >
+            {formattedSegment}
+          </Link>
+        );
+      })}
+    </Breadcrumbs>
           <Box>
             <TimeDateDisplay />
           </Box>
