@@ -1393,8 +1393,8 @@ export default function HomePage() {
               xs={12}
               alignItems="center"
               justifyContent="center"
-              // display="flex"
-              
+            // display="flex"
+
             >
               <Tabs
                 value={value}
@@ -1479,13 +1479,13 @@ export default function HomePage() {
                       alignItems: "center",
                       // backgroundColor: "green",
                       backgroundColor: "#e9f4f7",
-                      
+
                       display: "flex",
                       flexDirection: "column",
                     }}>
                       <Typography
                         variant="h6"
-                        
+
                         component="div"
                         sx={{
                           width: "100%",
@@ -1498,12 +1498,12 @@ export default function HomePage() {
                         Zone
                       </Typography>
 
-                      {chartData && chartData.length > 0 ? (
+                      {chartData && chartData.length < 0 ? (
                         <PieChart
 
                           series={[
                             {
-                              data: chartData.map((item) => ({
+                              data: chartData.map((item:any) => ({
                                 id: item.id, // Ensure each item has a unique identifier
                                 value: item.value, // Assuming each data item has a value field
                                 label: item.label, // Label for the chart item
@@ -1582,7 +1582,7 @@ export default function HomePage() {
                         marginTop: '2%',
                       }}
                     >
-                      {labelsData && labelsData.length > 0 ? (
+                      {labelsData && labelsData.length < 0 ? (
                         <PieChart
                           series={[{ data: labelsData }]}
                           width={300}
@@ -1611,104 +1611,104 @@ export default function HomePage() {
             {/* /////////////////////////////////////    Vehicles Running Status   ////////////////////////////////////////////// */}
 
             <Grid xs={12} sm={4} md={4} item>
-  <motion.div initial="hidden" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-    <Card
-      elevation={4}
-      sx={{
-        marginLeft: "1%",
-        border: { xs: "0.03125rem solid transparent", sm: "0.0625rem solid transparent" },
-        borderRadius: { xs: "0.3125rem", sm: "0.5rem", md: "0.625rem", lg: "0.75rem" },
-      }}
-    >
-      <Grid
-        sx={{
-          width: "100%",
-          height: "50vh",
-          backgroundColor: "#e9f4f7",
-          overflow: "auto",
-        }}
-      >
-        <Typography
-          variant="h6"
-          component="div"
-          sx={{
-            padding: "17px",
-            background: "#7fd1eb",
-            textAlign: "center"
-          }}
-        >
-          Vehicles Running Status
-        </Typography>
+              <motion.div initial="hidden" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Card
+                  elevation={4}
+                  sx={{
+                    marginLeft: "1%",
+                    border: { xs: "0.03125rem solid transparent", sm: "0.0625rem solid transparent" },
+                    borderRadius: { xs: "0.3125rem", sm: "0.5rem", md: "0.625rem", lg: "0.75rem" },
+                  }}
+                >
+                  <Grid
+                    sx={{
+                      width: "100%",
+                      height: "50vh",
+                      backgroundColor: "#e9f4f7",
+                      overflow: "auto",
+                    }}
+                  >
+                    <Typography
+                      variant="h6"
+                      component="div"
+                      sx={{
+                        padding: "17px",
+                        background: "#7fd1eb",
+                        textAlign: "center"
+                      }}
+                    >
+                      Vehicles Running Status
+                    </Typography>
 
-        <div style={{ padding: "5px" }}>
-          {/* Show Skeleton Loader while data is loading */}
-          {isLoading1 ? (
-            <>
-              <Skeleton variant="text" height={30} width="50%" />
-              <Skeleton variant="rectangular" height={20} width="100%" />
-              <Skeleton variant="text" height={30} width="50%" />
-              <Skeleton variant="rectangular" height={20} width="100%" />
-              <Skeleton variant="text" height={30} width="50%" />
-              <Skeleton variant="rectangular" height={20} width="100%" />
-              <Skeleton variant="text" height={30} width="80%" />
-              <Skeleton variant="text" height={30} width="80%" />
-              <Skeleton variant="text" height={30} width="80%" />
-            </>
-          ) : (
-            <>
-              {/* Running Status */}
-              <Typography
-                variant="h6"
-                sx={{
-                  color: "green",
-                  cursor: "pointer",
-                  transition: "color 0.3s ease-in-out, transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out",
-                  "&:hover": { color: "darkgreen" },
-                  "&:active": {
-                    transform: "scale(0.95)",
-                    boxShadow: "0px 4px 10px rgba(0, 128, 0, 0.4)",
-                  },
-                }}
-                onClick={() => runningData("running")}
-              >
-                Running: {isRunn}
-              </Typography>
-              <ProgressBar completed={Math.round((isRunn / totalVeh) * 100)} bgColor="green" animateOnRender />
+                    <div style={{ padding: "5px" }}>
+                      {/* Show Skeleton Loader while data is loading */}
+                      {isLoading1 ? (
+                        <>
+                          <Skeleton variant="text" height={30} width="50%" />
+                          <Skeleton variant="rectangular" height={20} width="100%" />
+                          <Skeleton variant="text" height={30} width="50%" />
+                          <Skeleton variant="rectangular" height={20} width="100%" />
+                          <Skeleton variant="text" height={30} width="50%" />
+                          <Skeleton variant="rectangular" height={20} width="100%" />
+                          <Skeleton variant="text" height={30} width="80%" />
+                          <Skeleton variant="text" height={30} width="80%" />
+                          <Skeleton variant="text" height={30} width="80%" />
+                        </>
+                      ) : (
+                        <>
+                          {/* Running Status */}
+                          <Typography
+                            variant="h6"
+                            sx={{
+                              color: "green",
+                              cursor: "pointer",
+                              transition: "color 0.3s ease-in-out, transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out",
+                              "&:hover": { color: "darkgreen" },
+                              "&:active": {
+                                transform: "scale(0.95)",
+                                boxShadow: "0px 4px 10px rgba(0, 128, 0, 0.4)",
+                              },
+                            }}
+                            onClick={() => runningData("running")}
+                          >
+                            Running: {isRunn}
+                          </Typography>
+                          <ProgressBar completed={Math.round((isRunn / totalVeh) * 100)} bgColor="green" animateOnRender />
 
-              {/* Idle Status */}
-              <Typography variant="h6" style={{ color: "#e3be29", cursor: "pointer" }} onClick={() => runningData("idle")}>
-                Idle: {isIdle}
-              </Typography>
-              <ProgressBar completed={Math.round((isIdle / totalVeh) * 100)} bgColor="#e3be29" />
+                          {/* Idle Status */}
+                          <Typography variant="h6" style={{ color: "#e3be29", cursor: "pointer" }} onClick={() => runningData("idle")}>
+                            Idle: {isIdle}
+                          </Typography>
+                          <ProgressBar completed={Math.round((isIdle / totalVeh) * 100)} bgColor="#e3be29" />
 
-              {/* Stop Status */}
-              <Typography variant="h6" style={{ color: "#f04848", cursor: "pointer" }} onClick={() => runningData("stop")}>
-                Stop: {isStop}
-              </Typography>
-              <ProgressBar completed={Math.round((isStop / totalVeh) * 100)} bgColor="#f04848" />
+                          {/* Stop Status */}
+                          <Typography variant="h6" style={{ color: "#f04848", cursor: "pointer" }} onClick={() => runningData("stop")}>
+                            Stop: {isStop}
+                          </Typography>
+                          <ProgressBar completed={Math.round((isStop / totalVeh) * 100)} bgColor="#f04848" />
 
-              <Typography variant="h6" fontWeight="bold" style={{ color: "blue" }}>
-                Total Vehicle: <span style={{ color: "#474d54" }}>{totalVeh}</span>
-              </Typography>
+                          <Typography variant="h6" fontWeight="bold" style={{ color: "blue" }}>
+                            Total Vehicle: <span style={{ color: "#474d54" }}>{totalVeh}</span>
+                          </Typography>
 
-              <Typography variant="h6" fontWeight="bold" style={{ color: "blue" }}>
-                Total Vehicles on Road: <span style={{ color: "#474d54" }}>{onRoadVeh}</span> out of <span style={{ color: "#474d54" }}>{totalVeh}</span>
-              </Typography>
+                          <Typography variant="h6" fontWeight="bold" style={{ color: "blue" }}>
+                            Total Vehicles on Road: <span style={{ color: "#474d54" }}>{onRoadVeh}</span> out of <span style={{ color: "#474d54" }}>{totalVeh}</span>
+                          </Typography>
 
-              <Typography variant="h6" fontWeight="bold" style={{ color: "blue" }}>
-                GPS Installation Status: <span style={{ color: "#474d54" }}>{gpsStatus}</span> out of <span style={{ color: "#474d54" }}>{totalVeh}</span>
-              </Typography>
+                          <Typography variant="h6" fontWeight="bold" style={{ color: "blue" }}>
+                            GPS Installation Status: <span style={{ color: "#474d54" }}>{gpsStatus}</span> out of <span style={{ color: "#474d54" }}>{totalVeh}</span>
+                          </Typography>
 
-              <Typography variant="h6" fontWeight="bold" style={{ color: "blue" }}>
-                Total Distance Today: <span style={{ color: "#474d54" }}>{totalDistance}</span> Km
-              </Typography>
-            </>
-          )}
-        </div>
-      </Grid>
-    </Card>
-  </motion.div>
-             </Grid>;
+                          <Typography variant="h6" fontWeight="bold" style={{ color: "blue" }}>
+                            Total Distance Today: <span style={{ color: "#474d54" }}>{totalDistance}</span> Km
+                          </Typography>
+                        </>
+                      )}
+                    </div>
+                  </Grid>
+                </Card>
+              </motion.div>
+            </Grid>
             {/* /////////////////////////////////////   Fuel Consumed   ////////////////////////////////////////////// */}
 
             <Grid xs={12} lg={6} sm={6} item style={{ marginBottom: "2px" }}>

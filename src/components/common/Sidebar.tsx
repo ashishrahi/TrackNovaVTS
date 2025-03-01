@@ -23,61 +23,33 @@ import NightsStayIcon from "@mui/icons-material/NightsStay";
 import { MdAccountCircle, MdTranslate, MdSettings, MdColorLens, MdHelp, MdExitToApp, MdPerson, MdWork, MdCake, MdWc, MdCall, MdEmail, MdCancel, MdCheckCircle } from "react-icons/md";
 import {
   Avatar,
-  // Checkbox,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
-  // Modal,
   Stack,
 } from "@mui/material";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-// import call from "../../assets/images/phone-call.png";
-// import roles from "../../assets/images/role-model.png";
-// import tick from "../../assets/images/check-mark.png";
-// import crs from "../../assets/images/cross.png";
-// import log from "../../assets/images/profile.png";
-// import emails from "../../assets/images/gmail.png";
-// import genders from "../../assets/images/symbol.png";
-// import dobs from "../../assets/images/timetable.png";
-// import id from "../../assets/images/profile1.png";
-// import settings from "../../assets/images/settings.png";
-// import trans from "../../assets/images/translation.png";
-// import logout from "../../assets/images/logout.png";
-// import logged from "../../assets/images/permission.png";
 import logo from "../../assets/images/recyclebinLogo.png";
-// import help from "../../assets/images/help.png";
 import loged from "../../assets/images/DrawerLogo.png";
 import CloseIcon from "@mui/icons-material/Close";
 import dayjs from "dayjs";
-// import { Home } from "@mui/icons-material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
-// import Collapse from "@mui/material/Collapse";
 import SwipeableDrawer from "@mui/material/SwipeableDrawer";
 import FolderIcon from "@mui/icons-material/Folder";
-// import TouchAppIcon from "@mui/icons-material/TouchApp";
 import Breadcrumbs from "@mui/material/Breadcrumbs";
 import Link from "@mui/material/Link";
 import HomeIcon from "@mui/icons-material/Home";
-// import WhatshotIcon from "@mui/icons-material/Whatshot";
-// import GrainIcon from "@mui/icons-material/Grain";
-// import names from "../../assets/images/id-card (2).png";
-// import backgrd from "../../assets/images/backgroundimage.jpg";
 import SearchIcon from "@mui/icons-material/Search";
 import Paper from "@mui/material/Paper";
-// import InputBase from "@mui/material/InputBase";
 import Autocomplete from "@mui/material/Autocomplete";
 import InputAdornment from "@mui/material/InputAdornment";
 import {
   Button,
-  // Card,
-  // CardContent,
-  // Grid,
   TextField,
 } from "@mui/material";
-// import ThemeIcon from "../../assets/images/themes.png";
 import {
   Brightness5,
   Brightness4,
@@ -87,16 +59,12 @@ import {
   Flag,
 } from "@mui/icons-material";
 import api from "../../utils/Url";
-// import { toast } from "react-toastify";
-// import { TreeItem } from "@mui/x-tree-view/TreeItem";
-// import TreeView from "@mui/x-tree-view/TreeView";
-// import { SimpleTreeView } from "@mui/x-tree-view/SimpleTreeView";
 import { FaRegFolderOpen } from "react-icons/fa6";
 import DescriptionIcon from '@mui/icons-material/Description';
-// import { FaFileLines } from "react-icons/fa6";
 import { Tooltip } from '@mui/material';
 import { useDispatch, useSelector } from "react-redux";
 import { removeAuthData, removeLoggedInUser } from "../../redux/features/authSlice";
+import { motion, AnimatePresence } from "framer-motion";
 
 const drawerWidth = 280;
 
@@ -192,7 +160,6 @@ const getGreeting = () => {
   }
 };
 
-// Separate component for Time and Date to avoid re-rendering the entire MiniDrawer
 const TimeDateDisplay = React.memo(() => {
   const [date, setDate] = React.useState(new Date());
   const greeting = getGreeting();
@@ -285,7 +252,8 @@ export default function MiniDrawer({ items }: any) {
   const [searchValue, setSearchValue] = React.useState("");
   const [filteredItems, setFilteredItems] = React.useState<any[]>(items);
   const [activeMenu, setActiveMenu] = React.useState<number | null>(null);
-  const [openMenus, setOpenMenus] = React.useState<Set<number>>(new Set());
+  // Track open menus by level using an object
+  const [openMenusByLevel, setOpenMenusByLevel] = React.useState<{ [key: number]: number | null }>({});
 
   const userData = useSelector((state: any) => state?.authSlice?.loggedInUser);
   const userLoginDetails = useSelector((state: any) => state?.authSlice?.authUserData?.data?.userDetail);
@@ -371,19 +339,21 @@ export default function MiniDrawer({ items }: any) {
     setOpenlogo(false);
   };
 
-  const handleMenuClick = (menu: any) => {
+  const handleMenuClick = (menu: any, level: number) => {
     setActiveMenu(menu.menuId);
     if (menu.children && menu.children.length > 0) {
-      toggleMenu(menu.menuId);
+      toggleMenu(menu.menuId, level);
     } else if (menu.path) {
       navigate(menu.path);
     }
   };
 
-  const toggleMenu = (menuId: number) => {
-    setOpenMenus((prev) => {
-      const newOpenMenus = new Set(prev);
-      newOpenMenus.has(menuId) ? newOpenMenus.delete(menuId) : newOpenMenus.add(menuId);
+  const toggleMenu = (menuId: number, level: number) => {
+    setOpenMenusByLevel((prev) => {
+      const newOpenMenus = { ...prev };
+      // Toggle the menu at the current level; if it's already open, close it (set to null)
+      newOpenMenus[level] = newOpenMenus[level] === menuId ? null : menuId;
+      // Preserve open states at deeper levels (don’t close nested children unintentionally)
       return newOpenMenus;
     });
   };
@@ -393,10 +363,11 @@ export default function MiniDrawer({ items }: any) {
       <Box
         sx={{
           position: "relative",
-          overflowY: "overflow",
-          maxHeight: "calc(100vh - 64vh)",
+          overflowY: "auto",
+          // maxHeight: "100vh",
           "&::-webkit-scrollbar": {
             width: { xs: "0.125rem", sm: "0.1875rem", md: "0.25rem" },
+            backgroundColor: "transparent"
           },
           "&::-webkit-scrollbar-thumb": {
             backgroundColor: "white",
@@ -408,8 +379,8 @@ export default function MiniDrawer({ items }: any) {
           "&::-webkit-scrollbar-track": {
             backgroundColor: "#f1f1f1",
           },
-          scrollbarWidth: "bold",
-          scrollbarColor: "#888",
+          scrollbarWidth: "thin",
+          scrollbarColor: "#888 #f1f1f1",
         }}
       >
         {menus.map((menu: any, index: number) => (
@@ -428,7 +399,7 @@ export default function MiniDrawer({ items }: any) {
                   minHeight: 36,
                   transition: "background 0.3s ease-in-out",
                 }}
-                onClick={() => handleMenuClick(menu)}
+                onClick={() => handleMenuClick(menu, level)}
               >
                 <Box sx={{ display: "flex", alignItems: "center", flexGrow: 1, marginLeft: "2vh" }}>
                   <ListItemIcon
@@ -440,11 +411,11 @@ export default function MiniDrawer({ items }: any) {
                     }}
                     onClick={(e) => {
                       e.stopPropagation();
-                      toggleMenu(menu.menuId);
+                      toggleMenu(menu.menuId, level);
                     }}
                   >
                     {menu.children?.length ? (
-                      openMenus.has(menu.menuId) ? (
+                      openMenusByLevel[level] === menu.menuId ? (
                         <FaRegFolderOpen style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
                       ) : (
                         <FolderIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
@@ -478,46 +449,53 @@ export default function MiniDrawer({ items }: any) {
                       color: "#42AEEE",
                       transition: "transform 0.3s ease-in-out",
                     }}
-                    onClick={(e: any) => {
+                    onClick={(e) => {
                       e.stopPropagation();
-                      toggleMenu(menu.menuId);
+                      toggleMenu(menu.menuId, level);
                     }}
                   >
-                    {openMenus.has(menu.menuId) ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
+                    {openMenusByLevel[level] === menu.menuId ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
                   </ListItemIcon>
                 ) : null}
               </ListItem>
             </List>
-            {openMenus.has(menu.menuId) && menu.children?.length ? (
-              <List
-                sx={{
-                  backgroundColor: "inherit",
-                  paddingY: 0,
-                  margin: 0,
-                  overflow: "auto",
-                  maxHeight: { xs: "18.75rem", sm: "20rem", md: "22.5rem" },
-                  "&::-webkit-scrollbar": {
-                    width: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" },
-                  },
-                  "&::-webkit-scrollbar-thumb": {
-                    backgroundColor: "#b0b0b0",
-                    borderRadius: "50%",
-                    border: { xs: "0.125rem solid transparent", sm: "0.15rem solid transparent", md: "0.175rem solid transparent" },
-                    backgroundClip: "padding-box",
-                  },
-                  "&::-webkit-scrollbar-thumb:hover": {
-                    backgroundColor: "#888",
-                  },
-                  "&::-webkit-scrollbar-track": {
-                    backgroundColor: "transparent",
-                  },
-                  scrollbarWidth: "thin",
-                  scrollbarColor: "#b0b0b0 transparent",
-                }}
-              >
-                {renderMenu(menu.children, level + 1)}
-              </List>
-            ) : null}
+            <AnimatePresence>
+              {openMenusByLevel[level] === menu.menuId && menu.children?.length ? (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                >
+                  <List
+                    sx={{
+                      backgroundColor: "inherit",
+                      paddingY: 0,
+                      margin: 0,
+                      overflowY: "auto",
+                      overflowX: "hidden",
+                      maxHeight: { xs: "18.75rem", sm: "20rem", md: "22.5rem" },
+                      "&::-webkit-scrollbar": {
+                        width: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" }, // Still define width to avoid layout shift
+                      },
+                      "&::-webkit-scrollbar-thumb": {
+                        backgroundColor: "transparent", // Remove thumb visibility
+                      },
+                      "&::-webkit-scrollbar-thumb:hover": {
+                        backgroundColor: "transparent", // Ensure no color on hover
+                      },
+                      "&::-webkit-scrollbar-track": {
+                        backgroundColor: "transparent", // Keep track invisible
+                      },
+                      scrollbarWidth: "none", // Hide scrollbar in Firefox
+                      scrollbarColor: "transparent transparent", // Hide scrollbar color in Firefox
+                    }}
+                  >
+                    {renderMenu(menu.children, level + 1)}
+                  </List>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
             {index < menus.length - 1 && level === 0 && (
               <Divider sx={{ backgroundColor: "#ccc" }} />
             )}
@@ -769,47 +747,8 @@ export default function MiniDrawer({ items }: any) {
             padding: "0.5rem 0.625rem",
           }}
         >
-
-         {/* Breadcrumbs */}
-        
-         <Breadcrumbs
-      aria-label="breadcrumb"
-      sx={{
-        color: "#fff",
-        pl: { xs: "0.5rem", sm: "1rem", md: "2rem" },
-        display: "flex",
-        alignItems: "center",
-        flexWrap: "nowrap",
-      }}
-    >
-      {/* Home Link */}
-      <Link
-        underline="hover"
-        sx={{
-          display: "inline-flex",
-          alignItems: "center",
-          cursor: "pointer",
-          color: "inherit",
-        }}
-        onClick={routeChangeHome}
-      >
-        <HomeIcon sx={{ ml: 1, mr: 1 }} fontSize="inherit" />
-        Home
-      </Link>
-
-      {/* Dynamic Breadcrumb Segments */}
-      {segments.slice(1).map((segment, index) => {
-        const formattedSegment =
-          segment.charAt(0).toUpperCase() + segment.slice(1); // Capitalizing first letter
-        const isLast = index === segments.length - 2; // Detect last segment
-        const hrefPath = `/${segments.slice(0, index + 2).join("/")}`; // Path for the current segment
-
-        return isLast ? (
-          <span key={index}>{formattedSegment}</span> // No link for the last item
-        ) : (
-          <Link
-            key={index}
-            underline="hover"
+          <Breadcrumbs
+            aria-label="breadcrumb"
             sx={{
               color: "#fff",
               pl: { xs: "0.5rem", sm: "1rem", md: "2rem" },
@@ -817,18 +756,56 @@ export default function MiniDrawer({ items }: any) {
               alignItems: "center",
               flexWrap: "nowrap",
             }}
-            href={hrefPath} // Navigates to the current segment path
           >
-            {formattedSegment}
-          </Link>
-        );
-      })}
-    </Breadcrumbs>
-
-
-
-<Box>
-          <TimeDateDisplay />
+            <Link
+              underline="hover"
+              sx={{
+                display: "inline-flex",
+                alignItems: "center",
+                cursor: "pointer",
+                color: "inherit",
+              }}
+              onClick={routeChangeHome}
+            >
+              <HomeIcon sx={{ ml: 1, mr: 1 }} fontSize="inherit" />
+              Home
+            </Link>
+            {segments.slice(1).map((segment, index) => {
+              const formattedSegment = segment.charAt(0).toUpperCase() + segment.slice(1);
+              const isLast = index === segments.length - 2;
+              const hrefPath = `/${segments.slice(0, index + 2).join("/")}`;
+              return (
+                <Typography
+                  key={index + segment}
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    color: "#fff",
+                  }}
+                >
+                  <span style={{ margin: "0 5px" }}>/</span>
+                  {isLast ? (
+                    <span>{formattedSegment}</span>
+                  ) : (
+                    <Link
+                      underline="hover"
+                      sx={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        color: "#fff",
+                        cursor: "pointer",
+                      }}
+                      href={hrefPath}
+                    >
+                      {formattedSegment}
+                    </Link>
+                  )}
+                </Typography>
+              );
+            })}
+          </Breadcrumbs>
+          <Box>
+            <TimeDateDisplay />
           </Box>
         </Box>
       </AppBar>
