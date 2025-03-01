@@ -7,7 +7,8 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TablePagination from "@mui/material/TablePagination";
 import TableRow from "@mui/material/TableRow";
-import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { useEffect, useState,useRef } from "react";
 import {
   Box,
   Button,
@@ -119,6 +120,9 @@ export default function RoleMaster() {
   const [enteredrolename, setEnteredrolename] = useState("");
   const [editID, setEditID] = useState("-1");
   const [isLoading, setIsLoading] = useState(true);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const [coords, setCoords] = useState({ x: 0, y: 0 });
+  
   const [permissionData, setPermissionData] = useState<MenuPermission>({
     isAdd: false,
     isEdit: false,
@@ -237,9 +241,19 @@ export default function RoleMaster() {
   };
 
   const handleOpen = () => {
+    if (buttonRef.current) {
+      const rect = buttonRef.current.getBoundingClientRect();
+      setCoords({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+    }
+    
     setOpen(true);
-    getModalList();
+    
+    // Ensuring getModalList() executes after modal opens
+    setTimeout(() => {
+      getModalList();
+    }, 1400); // Small delay to ensure smooth transition
   };
+  
 
   const getList = () => {
     api.get("Auth/GetRoleMaster").then((res) => {
@@ -646,6 +660,7 @@ export default function RoleMaster() {
             {/*permissionData?.isAdd == true && ( */}
             <Button
               onClick={handleOpen}
+              ref={buttonRef}
               variant="contained"
               endIcon={<AddCircleIcon />}
               size="large"
@@ -710,7 +725,32 @@ export default function RoleMaster() {
         </Paper>
       </Card>
 
-      <Modal open={open} style={{ height: "600px" }}>
+      <Modal open={open} style={{ height: "600px",marginTop:'7vh' }}  
+      BackdropProps={{
+      style: {
+      backdropFilter: "blur(10px)", // Adjust blur intensity
+      backgroundColor: "rgba(0, 0, 0, 0.5)", // Optional: Adds a semi-transparent dark overlay
+       },
+      }}>
+        
+        <motion.div
+         initial={{ opacity: 0, scale: 0.5, x: coords.x - window.innerWidth / 2, y: coords.y - window.innerHeight / 2 }}
+         animate={{ opacity: 1, scale: 1, x: "-50%", y: "-50%" }}
+         exit={{ opacity: 0, scale: 0.5, x: coords.x - window.innerWidth / 2, y: coords.y - window.innerHeight / 2 }}
+         transition={{ duration: 0.3, ease: "easeOut" }}
+         style={{
+           position: "absolute",
+           top: "50%",
+           left: "50%",
+           transform: "translate(-50%, -50%)",
+           background: "#fff",
+           padding: "20px",
+           borderRadius: "8px",
+           width: "400px",
+           boxShadow: "0px 4px 10px rgba(0,0,0,0.2)",
+        }}
+      >
+        
         <Box sx={style}>
           <IconButton
             aria-label="close"
@@ -1132,6 +1172,7 @@ export default function RoleMaster() {
             </Grid>
           </form>
         </Box>
+        </motion.div>
       </Modal>
 
       <ToastApp />
