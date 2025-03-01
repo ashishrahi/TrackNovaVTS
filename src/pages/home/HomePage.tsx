@@ -378,7 +378,6 @@ export default function HomePage() {
     if (vehicles.length === 0) {
       return { lat: 26.447965, lng: 80.3432 }; // Default center if no vehicles
     }
-
     const latitudes = vehicles.map((vehicle: any) => vehicle.lat);
     const longitudes = vehicles.map((vehicle: any) => vehicle.lng);
 
