@@ -364,6 +364,7 @@ export default function MiniDrawer({ items }: any) {
         sx={{
           position: "relative",
           overflowY: "auto",
+          paddingBottom: "2vh",
           // maxHeight: "100vh",
           "&::-webkit-scrollbar": {
             width: { xs: "0.125rem", sm: "0.1875rem", md: "0.25rem" },

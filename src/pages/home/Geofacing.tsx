@@ -44,6 +44,7 @@ import CustomLabel from "../../CustomLable";
 import { useFormik } from "formik";
 import SaveIcon from "@mui/icons-material/Save";
 
+
 const containerStyle = {
   width: "100%",
   height: "500px",
@@ -106,44 +107,44 @@ export default function Geofacing() {
     };
 
     api.post(`NTRead/GetDashData`, collectData).then((res) => {
-      const arr = res?.data?.data?.listNTSumm.map((item: any) => ({
+      const arr = res?.data?.data?.listNTSumm?.map((item: any) => ({
         vehicleNo: item?.vehicleno || "No ID",
         lat: item?.lattitude,
         lng: item?.longitude,
         id: item?.id,
-        speed: item.speed,
-        tracktime: formatTrackTime(item.tracktime),
+        speed: item?.speed,
+        tracktime: formatTrackTime(item?.tracktime),
         departmentname: item?.departmentname,
         empName: item?.empName,
         vehicleTypename: item?.vehicleTypename,
 
         icon:
-          item.speed === 0
+          item?.speed === 0
             ? "https://png.pngtree.com/png-vector/20240128/ourmid/pngtree-red-truck-transportation-png-image_11507611.png"
             : "https://png.pngtree.com/png-vector/20240128/ourmid/pngtree-green-truck-transport-png-image_11508688.png",
       }));
       setVehicles(arr);
       setCenter(calculateCenter(arr));
 
-      if (arr.length > 0) {
+      if (arr?.length > 0) {
         adjustZoomLevel(arr);
       }
     });
   };
 
   const calculateCenter = (vehicles: any) => {
-    if (vehicles.length === 0) {
+    if (vehicles?.length === 0) {
       return { lat: 26.447965, lng: 80.3432 }; // Default center if no vehicles
     }
 
-    const latitudes = vehicles.map((vehicle: any) => vehicle.lat);
-    const longitudes = vehicles.map((vehicle: any) => vehicle.lng);
+    const latitudes = vehicles?.map((vehicle: any) => vehicle.lat);
+    const longitudes = vehicles?.map((vehicle: any) => vehicle.lng);
 
     const avgLat =
-      latitudes.reduce((sum: any, lat: any) => sum + lat, 0) / latitudes.length;
+      latitudes?.reduce((sum: any, lat: any) => sum + lat, 0) / latitudes?.length;
     const avgLng =
-      longitudes.reduce((sum: any, lng: any) => sum + lng, 0) /
-      longitudes.length;
+      longitudes?.reduce((sum: any, lng: any) => sum + lng, 0) /
+      longitudes?.length;
 
     return { lat: avgLat, lng: avgLng }; // Return the center point
   };
@@ -464,10 +465,10 @@ export default function Geofacing() {
               boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
             }}
           >
-            {/* <LoadScript
+            <LoadScript
               googleMapsApiKey="AIzaSyDxp8MamOh_0gBNHBq4m3bgCIgksc4YYgQ"
               libraries={["drawing"]}
-            > */}
+            >
             <GoogleMap
               mapContainerStyle={containerStyle}
               center={center}
@@ -479,7 +480,7 @@ export default function Geofacing() {
               }}
               onUnmount={cleanupDrawingManager}
             >
-              {vehicles.map((vehicle: any) => (
+              {vehicles && vehicles.map((vehicle: any) => (
                 <Marker 
                   key={vehicle.id}
                   position={{ lat: vehicle.lat, lng: vehicle.lng }}
@@ -537,7 +538,7 @@ export default function Geofacing() {
                 />
               )}
             </GoogleMap>
-            {/* </LoadScript> */}
+            </LoadScript>
 
             <button
               onClick={() => {
