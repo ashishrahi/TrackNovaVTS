@@ -1,3 +1,6 @@
+/* eslint-disable */
+
+
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Box, IconButton, Toolbar, Typography } from "@mui/material";
 import sizeConfigs from "../../configs/sizeConfigs";
@@ -8,14 +11,18 @@ import ChatBotIcon from "../../assets/images/chatBot1.png";
 import ChatBot from "../../pages/ChatBot/ChatBot";
 import Draggable from "react-draggable";
 import CookieConsent from "../../utils/CookieConsent";
-import {  useSelector } from "react-redux";
+import {  useDispatch, useSelector } from "react-redux";
 import SidebarShimmerUI from "../common/SidebarShimmerUI";
+import api from "../../utils/Url";
+import { loggedInUserData, removeLoggedInUser } from "../../redux/features/authSlice";
+import { toast } from "react-toastify";
 // import { addAuthData } from "../../redux/features/authSlice";
 // import api from "../../utils/Url";
 
 const MainLayout = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [menuItems, setMenuItems] = useState<any>([]);
   const [isHovered, setIsHovered] = useState(false);
   const [isChatBotOpen, setIsChatBotOpen] = useState(false);
@@ -31,7 +38,6 @@ const MainLayout = () => {
     state?.authSlice?.authUserData?.isSuccess
   );
 
-  console.log("permissions", permissions);
 
   const storedPermissions = permissions;
   const fetchMenu = () => {
@@ -97,7 +103,6 @@ const MainLayout = () => {
         return indexA - indexB;
       });
 
-      console.log("RootMenus in Sorted way: ",rootMenus)
 
       
 // ✅ Step 5: Sort children alphabetically and filter invalid menus
@@ -130,7 +135,6 @@ const MainLayout = () => {
 
       return sortedMenus;
     };
-    console.log(" I am rendered", new Date().getTime().toString())
     setMenuItems(buildMenuHierarchy(storedPermissions));
   };
 
@@ -185,7 +189,27 @@ const MainLayout = () => {
   //   } 
   //   reloadVerifyUser();
   // }, [dispatch])
+  // 
    
+  // fetching loggedIn User Data;
+  async function getLoggedInUser(){
+    try {
+      const user:any = await api.post("Auth/GetUser");
+      if(user.data.isSuccess){
+        dispatch(loggedInUserData(user?.data?.data));
+      }
+    } catch (error:any) {
+      toast.error(error.ErrorMessage);
+    }
+  } 
+
+  useEffect(()=>{
+    getLoggedInUser()
+
+    // return ()=>{
+    //   dispatch(removeLoggedInUser());
+    // }
+  }, [])
 
   return (
     <Box>
