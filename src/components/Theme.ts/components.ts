@@ -1,17 +1,16 @@
 import { Components } from "@mui/material/styles";
 
 const components: Components = {
-
   // Button
   MuiButton: {
     styleOverrides: {
       root: {
-        borderRadius: 12,
-        padding: "10px 20px",
+        borderRadius: "0.75rem", // 12px
+        padding: "0.625rem 1.25rem", // 10px 20px
         fontWeight: 600,
         boxShadow: "none",
         "&:hover": {
-          boxShadow: "0px 2px 5px rgba(0, 0, 0, 0.2)",
+          boxShadow: "0rem 0.125rem 0.3125rem rgba(0, 0, 0, 0.2)", // 0px 2px 5px
         },
       },
       containedPrimary: {
@@ -29,24 +28,62 @@ const components: Components = {
     },
   },
 
+  // Grid - Global Styling
+  MuiGrid: {
+    styleOverrides: {
+      root: {
+        display: "flex",
+        flexWrap: "wrap",
+        gap: "1rem", // 16px
+        "@media (max-width: 37.5rem)": { // 600px
+          flexDirection: "column",
+          gap: "0.5rem", // 8px
+        },
+      },
+    },
+  },
+
+  // Global Styles for Box (Using CSS Baseline)
+  MuiCssBaseline: {
+    styleOverrides: {
+      "*": {
+        margin: 0,
+        padding: 0,
+        boxSizing: "border-box",
+      },
+      body: {
+        fontFamily: "'Poppins', sans-serif",
+        backgroundColor: "#f8f9fa",
+      },
+      ".MuiBox-root": {
+        padding: "1rem", // 16px
+        borderRadius: "0.5rem", // 8px
+        backgroundColor: "#fff",
+        boxShadow: "0rem 0.25rem 0.5rem rgba(0, 0, 0, 0.1)", // 0px 4px 8px
+        "@media (max-width: 37.5rem)": { // 600px
+          padding: "0.5rem", // 8px
+        },
+      },
+    },
+  },
+
   // Card
   MuiCard: {
     styleOverrides: {
       root: {
-        boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.1)",
-        borderRadius: 12,
-        padding: "16px",
+        boxShadow: "0rem 0.25rem 0.625rem rgba(0, 0, 0, 0.1)", // 0px 4px 10px
+        borderRadius: "0.75rem", // 12px
+        padding: "1rem", // 16px
       },
     },
   },
 
   // TextField
-
   MuiTextField: {
     styleOverrides: {
       root: {
         "& .MuiOutlinedInput-root": {
-          borderRadius: 8,
+          borderRadius: "0.5rem", // 8px
           "&.Mui-focused fieldset": {
             borderColor: "#1976D2",
           },
@@ -56,16 +93,13 @@ const components: Components = {
   },
 
   // Container
-
   MuiContainer: {
     defaultProps: {
       maxWidth: "lg",
     },
   },
 
-  //Typography
-
-
+  // Typography
   MuiTypography: {
     styleOverrides: {
       root: {
@@ -74,40 +108,29 @@ const components: Components = {
     },
   },
 
-// Autocomplete
- 
-MuiAutocomplete: {
+  // Autocomplete
+  MuiAutocomplete: {
     styleOverrides: {
       root: {
         "& .MuiOutlinedInput-root": {
-          borderRadius: 8,
+          borderRadius: "0.5rem", // 8px
           "&.Mui-focused fieldset": {
             borderColor: "#1976D2",
           },
         },
       },
       paper: {
-        borderRadius: 12,
-        boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.1)",
+        borderRadius: "0.75rem", // 12px
+        boxShadow: "0rem 0.25rem 0.625rem rgba(0, 0, 0, 0.1)", // 0px 4px 10px
       },
       option: {
-        padding: "10px 16px",
+        padding: "0.625rem 1rem", // 10px 16px
         "&:hover": {
           backgroundColor: "#f5f5f5",
         },
       },
     },
   },
-
-  // MuiPaper: {
-  //   styleOverrides: {
-  //     root: {
-  //       borderRadius: 12,
-  //       padding: "16px",
-  //       boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.1)",
-  //     },
-  //   },
-  // },
 };
 
 export default components;
