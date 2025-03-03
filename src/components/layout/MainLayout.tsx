@@ -30,7 +30,7 @@ const MainLayout = () => {
 
   // const dispatch = useDispatch();
   
-  const permissions = useSelector((state: any) => 
+  let permissions = useSelector((state: any) => 
     state?.authSlice?.authUserData?.data?.permissions
   );
 
@@ -38,9 +38,7 @@ const MainLayout = () => {
     state?.authSlice?.authUserData?.isSuccess
   );
 
-
-  const storedPermissions = permissions;
-
+  const storedPermissions = permissions && permissions?.filter((prem:any) => (prem.isView === true));
 
 
   const fetchMenu = () => {
@@ -144,14 +142,14 @@ const MainLayout = () => {
     fetchMenu();
    
 
-    // const updateMenu = () => {
-    //   // console.log("permissionsUpdated event triggered");
-    //   // setEventTrigger(prev => ( prev +1 ))
-    //   fetchMenu();
-    // };
-    // window.addEventListener("permissionsUpdated", updateMenu);
+    const updateMenu = () => {
+      // console.log("permissionsUpdated event triggered");
+      // setEventTrigger(prev => ( prev +1 ))
+      fetchMenu();
+    };
+    window.addEventListener("permissionsUpdated", updateMenu);
 
-    // return () => window.removeEventListener("permissionsUpdated", updateMenu);
+    return () => window.removeEventListener("permissionsUpdated", updateMenu);
   }, [  storedPermissions]);
 
   useEffect(() => {
@@ -193,6 +191,7 @@ const MainLayout = () => {
   // 
    
   // fetching loggedIn User Data;
+  
   async function getLoggedInUser(){
     try {
       const user:any = await api.post("Auth/GetUser");
@@ -219,7 +218,7 @@ const MainLayout = () => {
       ) : (
         <Box>
           <Box sx={{ display: "flex" }}>  
-           { menuItems.length > 0 ? <Sidebar items={menuItems} onClick={handleMenuClick} /> : <Sidebar items={menuItems} onClick={handleMenuClick} /> }
+           { menuItems.length > 0 ? <Sidebar items={menuItems} onClick={handleMenuClick} /> : <SidebarShimmerUI /> }
            
            {/* <SidebarShimmerUI /> */}
             <Box
