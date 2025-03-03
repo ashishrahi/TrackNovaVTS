@@ -40,10 +40,11 @@ const MainLayout = () => {
 
 
   const storedPermissions = permissions;
+
+
+
   const fetchMenu = () => {
 
-    
-    
     // buildMenuHierarchy
 
     const buildMenuHierarchy = (permissions: any[]) => {
@@ -159,7 +160,7 @@ const MainLayout = () => {
     } else {
       navigate("/");
     }
-  }, [loginSuccessStatus]);
+  }, [loginSuccessStatus, loginSuccessStatus, permissions]);
 
   const handleMenuClick = (e: any, item: any) => {
     const menuId = item.menuId;
@@ -218,9 +219,12 @@ const MainLayout = () => {
       ) : (
         <Box>
           <Box sx={{ display: "flex" }}>  
-           { menuItems.length > 0 ? <Sidebar items={menuItems} onClick={handleMenuClick} /> : <SidebarShimmerUI />}
+           { menuItems.length > 0 ? <Sidebar items={menuItems} onClick={handleMenuClick} /> : <Sidebar items={menuItems} onClick={handleMenuClick} /> }
+           
+           {/* <SidebarShimmerUI /> */}
             <Box
               sx={{
+
                 flexGrow: 1,
                 px: 5,
                 py: 3,
