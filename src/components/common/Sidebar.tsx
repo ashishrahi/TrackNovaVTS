@@ -710,7 +710,7 @@ export default function MiniDrawer({ items }: any) {
               <ListItemIcon>
                 <MdPerson {...iconStyle} />
               </ListItemIcon>
-              Guest
+              {(userData?.EmpName) || "Guest"}
             </MenuItem>
             <MenuItem onClick={handleMyProfileClick}>
               <ListItemIcon>
