@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+
 import {
   Card,
   Grid,
@@ -302,6 +303,10 @@ export default function HomePage() {
   const [activeVehicle, setActiveVehicle] = useState<any>(null);
   const [center, setCenter] = useState({ lat: 26.447965, lng: 80.3432 });
   const mapRef: any = useRef(null);
+  const variants = {
+    open: { opacity: 1, height: "auto", transition: { duration: 0.3 } },
+    closed: { opacity: 0, height: 0, transition: { duration: 0.3 } },
+  };
 
   // useEffect(() => {
   //   if (window.google && window.google.maps) {
@@ -1482,7 +1487,7 @@ export default function HomePage() {
                       display: "flex",
                       flexDirection: "column",
                     }}>
-                      
+
                       <Typography
                         variant="h6"
 
@@ -1503,7 +1508,7 @@ export default function HomePage() {
 
                           series={[
                             {
-                              data: chartData.map((item:any) => ({
+                              data: chartData.map((item: any) => ({
                                 id: item.id, // Ensure each item has a unique identifier
                                 value: item.value, // Assuming each data item has a value field
                                 label: item.label, // Label for the chart item
@@ -1719,6 +1724,10 @@ export default function HomePage() {
                   handleAccordionToggle(0, expended);
                   // FuelconsData();
                 }}
+                sx={{
+                  overflow: "hidden",
+                  transition: "all 0.3s ease-in-out",
+                }}
               >
                 <AccordionSummary
                   expandIcon={<ArrowDropDownIcon />}
@@ -1726,9 +1735,16 @@ export default function HomePage() {
                   id="panel2-header"
                   sx={{ backgroundColor: "#3492eb", color: "#fff" }}
                 >
-                  <Typography sx={{ fontWeight: 600, fontSize: "16px", textAlign: 'center' }}>
-                    Fuel Consumed
-                  </Typography>
+                  <div
+                    // animate={accordionExpanded[0] ? "open" : "closed"}
+                    // variants={variants}
+                    // style={{ overflow: "hidden" }}
+                  >
+
+                    <Typography sx={{ fontWeight: 600, fontSize: "16px", textAlign: 'center' }}>
+                      Fuel Consumed
+                    </Typography>
+                  </div>
                 </AccordionSummary>
                 <AccordionDetails style={{ background: "#f2f8fa" }}>
                   <Grid

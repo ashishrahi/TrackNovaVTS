@@ -358,6 +358,7 @@ export default function MiniDrawer({ items }: any) {
     });
   };
 
+
   const renderMenu = (menus: any[], level = 0) => {
     return openlogo ? (
       <Box
@@ -738,17 +739,19 @@ export default function MiniDrawer({ items }: any) {
           </Menu>
         </Toolbar>
         <Box
-          sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            backgroundColor: headerColor1,
-            borderBottomRightRadius: "1rem",
-            height: '3.5vh',
-            padding: "0.5rem 0.625rem",
-          }}
-        >
-          <Breadcrumbs
+  sx={{
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    backgroundColor: headerColor1,
+    borderBottomRightRadius: "1rem",
+    height: { xs: "5vh", sm: "4.5vh", md: "3.5vh" }, // Responsive height
+    padding: { xs: "0.3rem 0.5rem", sm: "0.5rem 0.625rem" }, // Responsive padding
+  }}
+>
+  {/* Breadcrumbs */}
+  <Box sx={{ flexShrink: 1, overflowX: "auto", whiteSpace: "nowrap" }}>
+    <Breadcrumbs
       aria-label="breadcrumb"
       sx={{
         color: "#fff",
@@ -756,25 +759,27 @@ export default function MiniDrawer({ items }: any) {
         display: "flex",
         alignItems: "center",
         flexWrap: "nowrap",
+        fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" }, // Responsive font size
       }}
     >
       {/* Home Link */}
       <Link
-        underline="none" // Removed underline
+        underline="none"
         sx={{
           display: "inline-flex",
           alignItems: "center",
           cursor: "pointer",
           color: "inherit",
+          fontSize: "inherit",
         }}
         onClick={routeChangeHome}
       >
-        <HomeIcon sx={{ ml: 1, mr: 1 }} fontSize="inherit" />
+        <HomeIcon sx={{ ml: 0.5, mr: 0.5 }} fontSize="inherit" />
         Home
       </Link>
 
       {/* Dynamic Breadcrumbs */}
-      {segments.slice(1).map((segment, index) => {
+      {segments && segments.slice(1).map((segment, index) => {
         const formattedSegment = segment.charAt(0).toUpperCase() + segment.slice(1);
         const isLast = index === segments.length - 2;
         const hrefPath = `/${segments.slice(1, index + 2).join("/")}`;
@@ -786,6 +791,7 @@ export default function MiniDrawer({ items }: any) {
               display: "flex",
               alignItems: "center",
               color: "#fff",
+              fontSize: "inherit",
             }}
           >
             {formattedSegment}
@@ -793,12 +799,13 @@ export default function MiniDrawer({ items }: any) {
         ) : (
           <Link
             key={index}
-            underline="none" // Removed underline
+            underline="none"
             sx={{
               display: "inline-flex",
               alignItems: "center",
               color: "#fff",
               cursor: "pointer",
+              fontSize: "inherit",
             }}
             onClick={() => handleNavigate(hrefPath)}
           >
@@ -807,10 +814,14 @@ export default function MiniDrawer({ items }: any) {
         );
       })}
     </Breadcrumbs>
-          <Box>
-            <TimeDateDisplay />
-          </Box>
-        </Box>
+  </Box>
+
+  {/* Time & Date Display */}
+  <Box sx={{ flexShrink: 0 }}>
+    <TimeDateDisplay />
+  </Box>
+</Box>
+
       </AppBar>
       <Drawer
         variant="permanent"
@@ -988,101 +999,113 @@ export default function MiniDrawer({ items }: any) {
           </Button>
         </DialogActions>
       </Dialog>
+      
       <SwipeableDrawer
-        anchor="left"
-        open={profileDrawerOpen}
-        onClose={() => setProfileDrawerOpen(false)}
-        sx={{ zIndex: 1300 }}
-      >
-        <Box
-          sx={{
-            width: 340,
-            minHeight: "100vh",
-            background: "linear-gradient(to bottom, #2196F3, #E3F2FD)",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            p: 3,
-          }}
-          role="presentation"
-        >
-          <Box
-            sx={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}
-          >
-            <Typography variant="h6" fontWeight="bold" color="black">
-              User Details
-            </Typography>
-            <IconButton onClick={() => setProfileDrawerOpen(false)} sx={{ color: "black" }}>
-              <CloseIcon />
-            </IconButton>
-          </Box>
-          {(userDetail.length > 0 ? userDetail : [{
-            firsT_NAME: "Guest",
-            middlE_NAME: "",
-            suR_NAME: "User",
-            logiN_NAME: "guest_user",
-            rolename: "Viewer",
-            dob: "2000-01-01",
-            gendeR_ID: 1,
-            cuR_MOBILE: "0000000000",
-            email: "guest@example.com",
-            iS_ACTIVE: false,
-          }]).map((user, index) => (
-            <Box key={index * 20} sx={{ textAlign: "center", width: "100%" }}>
-              <Avatar sx={{ width: 90, height: 90, bgcolor: "primary.main", mx: "auto", fontSize: 24 }}>
-                {user?.EmpName?.charAt(0).toUpperCase()}
-              </Avatar>
-              <Typography variant="h6" sx={{ mt: 1, fontWeight: "500", color: "black" }}>
-                {`${user?.EmpName}`.trim() || "Guest User"}
-              </Typography>
-              <Typography variant="body2" color="black">
-                {userLoginDetails?.roles[0] || "Viewer"}
-              </Typography>
-              <Divider sx={{ my: 2, bgcolor: "black", width: "100%" }} />
-              <Box sx={{ width: "100%" }}>
-                {[
-                  { icon: <MdPerson size={20} />, label: "Login Name", value: userLoginDetails?.userName || "Guest User" },
-                  { icon: <MdWork size={20} />, label: "Role", value: userLoginDetails?.roles[0] || "Viewer" },
-                  { icon: <MdCake size={20} />, label: "Date of Birth", value: user?.EmpDob ? dayjs(user.EmpDob).format("YYYY-MM-DD") : "Unknown" },
-                  { icon: <MdWc size={20} />, label: "Gender", value: user?.Gender || "Unknown" },
-                  { icon: <MdCall size={20} />, label: "Mobile", value: user?.EmpMobileNo || "0000000000" },
-                  { icon: <MdEmail size={20} />, label: "Email", value: user?.Email || "guest@example.com" },
-                ].map((info, i) => (
-                  <Box
-                    key={i}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      backgroundColor: "rgba(255, 255, 255, 0.6)",
-                      p: 1.5,
-                      borderRadius: { xs: "0.5rem", sm: "0.625rem", md: "0.75rem" },
-                      my: 0.5,
-                    }}
-                  >
-                    <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                      {React.cloneElement(info.icon, { color: "black" })}
-                      <Typography sx={{ fontSize: { xs: "1rem", sm: "1.125rem", md: "1.25rem" }, fontWeight: "500", color: "black" }}>
-                        {info.label}
-                      </Typography>
-                    </Box>
-                    <Typography sx={{ fontSize: { xs: "1rem", sm: "1.125rem", md: "1.25rem" }, fontWeight: "500", color: "black" }}>
-                      {info.value}
-                    </Typography>
-                  </Box>
-                ))}
-              </Box>
-              <Divider sx={{ my: 2, bgcolor: "black", width: "100%" }} />
-              <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 2, mt: 2, color: "black" }}>
-                <Typography sx={{ fontSize: { xs: "1rem", sm: "1.125rem", md: "1.25rem" }, fontWeight: "500" }}>
-                  Account Status:
+  anchor="left"
+  open={profileDrawerOpen}
+  onClose={() => setProfileDrawerOpen(false)}
+  sx={{ zIndex: 1300 }}
+>
+  <Box
+    sx={{
+      width: 340,
+      minHeight: "100vh",
+      background: "linear-gradient(to bottom, #1976D2, #BBDEFB)", // Darker blue for better contrast
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      p: 3,
+    }}
+    role="presentation"
+  >
+    {/* Header */}
+    <Box sx={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
+      <Typography variant="h6" fontWeight="bold" color="black">
+        User Profile
+      </Typography>
+      <IconButton onClick={() => setProfileDrawerOpen(false)} sx={{ color: "black" }}>
+        <CloseIcon />
+      </IconButton>
+    </Box>
+
+    {/* Default user data if none is available */}
+    {(userDetail.length > 0 ? userDetail : [{
+      firsT_NAME: "Guest",
+      suR_NAME: "User",
+      logiN_NAME: "guest_user",
+      rolename: "Viewer",
+      dob: "2000-01-01",
+      gendeR_ID: 1,
+      cuR_MOBILE: "0000000000",
+      email: "guest@example.com",
+      iS_ACTIVE: false,
+    }]).map((user, index) => (
+      <Box key={index} sx={{ textAlign: "center", width: "100%" }}>
+        {/* Avatar */}
+        <Avatar sx={{ width: 80, height: 80, bgcolor: "white", color: "primary.main", mx: "auto", fontSize: 24 }}>
+          {user?.EmpName?.charAt(0).toUpperCase() || "G"}
+        </Avatar>
+
+        {/* User Name & Role */}
+        <Typography variant="h6" sx={{ mt: 1, fontWeight: "600", color: "black" }}>
+          {user?.EmpName?.trim() || "Guest User"}
+        </Typography>
+        <Typography variant="body2" sx={{ color: "black", opacity: 0.8 }}>
+          {userLoginDetails?.roles?.[0] || "Viewer"}
+        </Typography>
+
+        <Divider sx={{ my: 2, bgcolor: "black", width: "100%" }} />
+
+        {/* User Details */}
+        <Box sx={{ width: "100%" }}>
+          {[
+            { icon: <MdPerson size={20} />, label: "Login Name", value: userLoginDetails?.userName || "Guest User" },
+            { icon: <MdWork size={20} />, label: "Role", value: userLoginDetails?.roles?.[0] || "Viewer" },
+            { icon: <MdCake size={20} />, label: "Date of Birth", value: user?.EmpDob ? dayjs(user.EmpDob).format("YYYY-MM-DD") : "Unknown" },
+            { icon: <MdWc size={20} />, label: "Gender", value: user?.Gender || "Unknown" },
+            { icon: <MdCall size={20} />, label: "Mobile", value: user?.EmpMobileNo || "0000000000" },
+            { icon: <MdEmail size={20} />, label: "Email", value: user?.Email || "guest@example.com" },
+          ].map((info, i) => (
+            <Box
+              key={i}
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                backgroundColor: "rgba(255, 255, 255, 0.7)", // Light background for readability
+                p: 1.5,
+                borderRadius: "0.75rem",
+                my: 0.5,
+                backdropFilter: "blur(5px)",
+              }}
+            >
+              <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+                {React.cloneElement(info.icon, { color: "black" })}
+                <Typography sx={{ fontSize: "1rem", fontWeight: "500", color: "black" }}>
+                  {info.label}
                 </Typography>
-                {user?.EmpStatus ? <MdCheckCircle color="green" size={24} /> : <MdCancel color="red" size={24} />}
               </Box>
+              <Typography sx={{ fontSize: "1rem", fontWeight: "500", color: "black" }}>
+                {info.value}
+              </Typography>
             </Box>
           ))}
         </Box>
-      </SwipeableDrawer>
-    </Box>
+
+        <Divider sx={{ my: 2, bgcolor: "black", width: "100%" }} />
+
+        {/* Account Status */}
+        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 1, mt: 2 }}>
+          <Typography sx={{ fontSize: "1rem", fontWeight: "500", color: "black" }}>
+            Account Status:
+          </Typography>
+          {user?.EmpStatus ? <MdCheckCircle color="green" size={24} /> : <MdCancel color="red" size={24} />}
+        </Box>
+      </Box>
+    ))}
+  </Box>
+</SwipeableDrawer>
+
+   </Box>
   );
 }
