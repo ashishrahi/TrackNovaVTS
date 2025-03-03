@@ -218,9 +218,7 @@ const MainLayout = () => {
       ) : (
         <Box>
           <Box sx={{ display: "flex" }}>  
-           { menuItems.length > 0 ? <Sidebar items={menuItems} onClick={handleMenuClick} /> : <SidebarShimmerUI /> }
-           
-           {/* <SidebarShimmerUI /> */}
+          <Sidebar items={menuItems} onClick={handleMenuClick} /> 
             <Box
               sx={{
 

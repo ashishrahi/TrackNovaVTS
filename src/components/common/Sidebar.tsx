@@ -27,6 +27,7 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  Skeleton,
   Stack,
 } from "@mui/material";
 import Menu from "@mui/material/Menu";
@@ -366,17 +367,13 @@ export default function MiniDrawer({ items }: any) {
           position: "relative",
           overflowY: "auto",
           paddingBottom: "2vh",
-          // maxHeight: "100vh",
           "&::-webkit-scrollbar": {
             width: { xs: "0.125rem", sm: "0.1875rem", md: "0.25rem" },
-            backgroundColor: "transparent"
+            backgroundColor: "transparent",
           },
           "&::-webkit-scrollbar-thumb": {
             backgroundColor: "white",
             borderRadius: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" },
-          },
-          "&::-webkit-scrollbar-thumb:hover": {
-            backgroundColor: "white",
           },
           "&::-webkit-scrollbar-track": {
             backgroundColor: "#f1f1f1",
@@ -385,128 +382,153 @@ export default function MiniDrawer({ items }: any) {
           scrollbarColor: "#888 #f1f1f1",
         }}
       >
-        {menus.map((menu: any, index: number) => (
-          <React.Fragment key={menu.menuId}>
-            <List sx={{ paddingY: 0, margin: 0 }}>
+        {menus.length > 0 ? (
+          menus.map((menu: any, index: number) => (
+            <React.Fragment key={menu.menuId}>
+              <List sx={{ paddingY: 0, margin: 0 }}>
+                <ListItem
+                  sx={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    paddingLeft: `${level * 0.5}rem`,
+                    paddingY: 1,
+                    cursor: "pointer",
+                    "&:hover": { backgroundColor: "#f8f9fa" },
+                    borderRadius: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" },
+                    minHeight: 36,
+                    transition: "background 0.3s ease-in-out",
+                  }}
+                  onClick={() => handleMenuClick(menu, level)}
+                >
+                  <Box sx={{ display: "flex", alignItems: "center", flexGrow: 1, marginLeft: "2vh" }}>
+                    <ListItemIcon
+                      sx={{
+                        minWidth: 32,
+                        justifyContent: "center",
+                        color: activeMenu === menu.menuId ? "#FF0000" : "#333",
+                        fontWeight: 600,
+                      }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleMenu(menu.menuId, level);
+                      }}
+                    >
+                      {menu.children?.length ? (
+                        openMenusByLevel[level] === menu.menuId ? (
+                          <FaRegFolderOpen style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
+                        ) : (
+                          <FolderIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
+                        )
+                      ) : (
+                        <DescriptionIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
+                      )}
+                    </ListItemIcon>
+                    <Tooltip title={menu.menuName} arrow>
+                      <ListItemText
+                        primary={menu.menuName}
+                        sx={{
+                          fontWeight: level === 0 ? "bold" : "normal",
+                          fontSize: `${level === 0 ? "0.8125rem" : "0.6875rem"}`,
+                          color: activeMenu === menu.menuId ? "#FF0000" : "#333",
+                          transition: "color 0.2s ease-in-out",
+                          overflow: "hidden",
+                          whiteSpace: "nowrap",
+                          textOverflow: "ellipsis",
+                        }}
+                      />
+                    </Tooltip>
+                  </Box>
+                  {menu.children?.length ? (
+                    <ListItemIcon
+                      sx={{
+                        pr: { xs: "1rem", sm: "1.125rem", md: "1.25rem" },
+                        minWidth: { xs: "2rem", sm: "2.25rem", md: "2.5rem" },
+                        justifyContent: "flex-end",
+                        cursor: "pointer",
+                        color: "#42AEEE",
+                        transition: "transform 0.3s ease-in-out",
+                      }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleMenu(menu.menuId, level);
+                      }}
+                    >
+                      {openMenusByLevel[level] === menu.menuId ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
+                    </ListItemIcon>
+                  ) : null}
+                </ListItem>
+              </List>
+              <AnimatePresence>
+                {openMenusByLevel[level] === menu.menuId && menu.children?.length ? (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                  >
+                    <List
+                      sx={{
+                        backgroundColor: "inherit",
+                        paddingY: 0,
+                        margin: 0,
+                        overflowY: "auto",
+                        overflowX: "hidden",
+                        maxHeight: { xs: "18.75rem", sm: "20rem", md: "22.5rem" },
+                        "&::-webkit-scrollbar": {
+                          width: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" },
+                        },
+                        "&::-webkit-scrollbar-thumb": {
+                          backgroundColor: "transparent",
+                        },
+                        "&::-webkit-scrollbar-thumb:hover": {
+                          backgroundColor: "transparent",
+                        },
+                        "&::-webkit-scrollbar-track": {
+                          backgroundColor: "transparent",
+                        },
+                        scrollbarWidth: "none",
+                        scrollbarColor: "transparent transparent",
+                      }}
+                    >
+                      {renderMenu(menu.children, level + 1)}
+                    </List>
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
+              {index < menus.length - 1 && level === 0 && (
+                <Divider sx={{ backgroundColor: "#ccc" }} />
+              )}
+            </React.Fragment>
+          ))
+        ) : (
+          Array.from({ length: 5 }).map((_, index) => (
+            <List key={index} sx={{ paddingY: 0, margin: 0 }}>
               <ListItem
                 sx={{
                   display: "flex",
-                  justifyContent: "space-between",
                   alignItems: "center",
-                  paddingLeft: `${level * 0.5}rem`,
                   paddingY: 1,
                   cursor: "pointer",
-                  "&:hover": { backgroundColor: "#f8f9fa" },
                   borderRadius: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" },
                   minHeight: 36,
-                  transition: "background 0.3s ease-in-out",
                 }}
-                onClick={() => handleMenuClick(menu, level)}
               >
-                <Box sx={{ display: "flex", alignItems: "center", flexGrow: 1, marginLeft: "2vh" }}>
-                  <ListItemIcon
-                    sx={{
-                      minWidth: 32,
-                      justifyContent: "center",
-                      color: activeMenu === menu.menuId ? "#FF0000" : "#333",
-                      fontWeight: 600,
-                    }}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggleMenu(menu.menuId, level);
-                    }}
-                  >
-                    {menu.children?.length ? (
-                      openMenusByLevel[level] === menu.menuId ? (
-                        <FaRegFolderOpen style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
-                      ) : (
-                        <FolderIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
-                      )
-                    ) : (
-                      <DescriptionIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
-                    )}
-                  </ListItemIcon>
-                  <Tooltip title={menu.menuName} arrow>
-                    <ListItemText
-                      primary={menu.menuName}
-                      sx={{
-                        fontWeight: level === 0 ? "bold" : "normal",
-                        fontSize: `${level === 0 ? "0.8125rem" : "0.6875rem"}`,
-                        color: activeMenu === menu.menuId ? "#FF0000" : "#333",
-                        transition: "color 0.2s ease-in-out",
-                        overflow: "hidden",
-                        whiteSpace: "nowrap",
-                        textOverflow: "ellipsis",
-                      }}
-                    />
-                  </Tooltip>
-                </Box>
-                {menu.children?.length ? (
-                  <ListItemIcon
-                    sx={{
-                      pr: { xs: "1rem", sm: "1.125rem", md: "1.25rem" },
-                      minWidth: { xs: "2rem", sm: "2.25rem", md: "2.5rem" },
-                      justifyContent: "flex-end",
-                      cursor: "pointer",
-                      color: "#42AEEE",
-                      transition: "transform 0.3s ease-in-out",
-                    }}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggleMenu(menu.menuId, level);
-                    }}
-                  >
-                    {openMenusByLevel[level] === menu.menuId ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
-                  </ListItemIcon>
-                ) : null}
+                <Skeleton variant="circular" width={32} height={32} />
+                <Skeleton
+                  variant="text"
+                  width="60%"
+                  height={20}
+                  sx={{ marginLeft: "2vh" }}
+                />
               </ListItem>
             </List>
-            <AnimatePresence>
-              {openMenusByLevel[level] === menu.menuId && menu.children?.length ? (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
-                >
-                  <List
-                    sx={{
-                      backgroundColor: "inherit",
-                      paddingY: 0,
-                      margin: 0,
-                      overflowY: "auto",
-                      overflowX: "hidden",
-                      maxHeight: { xs: "18.75rem", sm: "20rem", md: "22.5rem" },
-                      "&::-webkit-scrollbar": {
-                        width: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" }, // Still define width to avoid layout shift
-                      },
-                      "&::-webkit-scrollbar-thumb": {
-                        backgroundColor: "transparent", // Remove thumb visibility
-                      },
-                      "&::-webkit-scrollbar-thumb:hover": {
-                        backgroundColor: "transparent", // Ensure no color on hover
-                      },
-                      "&::-webkit-scrollbar-track": {
-                        backgroundColor: "transparent", // Keep track invisible
-                      },
-                      scrollbarWidth: "none", // Hide scrollbar in Firefox
-                      scrollbarColor: "transparent transparent", // Hide scrollbar color in Firefox
-                    }}
-                  >
-                    {renderMenu(menu.children, level + 1)}
-                  </List>
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
-            {index < menus.length - 1 && level === 0 && (
-              <Divider sx={{ backgroundColor: "#ccc" }} />
-            )}
-          </React.Fragment>
-        ))}
+          ))
+        )}
       </Box>
     ) : null;
   };
-
+  
   const backgroundStyle = {
     background: "linear-gradient(45deg, #fff, #f0f)",
     backgroundSize: "400% 400%",
@@ -739,88 +761,88 @@ export default function MiniDrawer({ items }: any) {
           </Menu>
         </Toolbar>
         <Box
-  sx={{
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    backgroundColor: headerColor1,
-    borderBottomRightRadius: "1rem",
-    height: { xs: "5vh", sm: "4.5vh", md: "3.5vh" }, // Responsive height
-    padding: { xs: "0.3rem 0.5rem", sm: "0.5rem 0.625rem" }, // Responsive padding
-  }}
->
-  {/* Breadcrumbs */}
-  <Box sx={{ flexShrink: 1, overflowX: "auto", whiteSpace: "nowrap" }}>
-    <Breadcrumbs
-      aria-label="breadcrumb"
-      sx={{
-        color: "#fff",
-        pl: { xs: "0.5rem", sm: "1rem", md: "2rem" },
-        display: "flex",
-        alignItems: "center",
-        flexWrap: "nowrap",
-        fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" }, // Responsive font size
-      }}
-    >
-      {/* Home Link */}
-      <Link
-        underline="none"
-        sx={{
-          display: "inline-flex",
-          alignItems: "center",
-          cursor: "pointer",
-          color: "inherit",
-          fontSize: "inherit",
-        }}
-        onClick={routeChangeHome}
-      >
-        <HomeIcon sx={{ ml: 0.5, mr: 0.5 }} fontSize="inherit" />
-        Home
-      </Link>
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            backgroundColor: headerColor1,
+            borderBottomRightRadius: "1rem",
+            height: { xs: "5vh", sm: "4.5vh", md: "3.5vh" }, // Responsive height
+            padding: { xs: "0.3rem 0.5rem", sm: "0.5rem 0.625rem" }, // Responsive padding
+          }}
+        >
+          {/* Breadcrumbs */}
+          <Box sx={{ flexShrink: 1, overflowX: "auto", whiteSpace: "nowrap" }}>
+            <Breadcrumbs
+              aria-label="breadcrumb"
+              sx={{
+                color: "#fff",
+                pl: { xs: "0.5rem", sm: "1rem", md: "2rem" },
+                display: "flex",
+                alignItems: "center",
+                flexWrap: "nowrap",
+                fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" }, // Responsive font size
+              }}
+            >
+              {/* Home Link */}
+              <Link
+                underline="none"
+                sx={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  cursor: "pointer",
+                  color: "inherit",
+                  fontSize: "inherit",
+                }}
+                onClick={routeChangeHome}
+              >
+                <HomeIcon sx={{ ml: 0.5, mr: 0.5 }} fontSize="inherit" />
+                Home
+              </Link>
 
-      {/* Dynamic Breadcrumbs */}
-      {segments && segments.slice(1).map((segment, index) => {
-        const formattedSegment = segment.charAt(0).toUpperCase() + segment.slice(1);
-        const isLast = index === segments.length - 2;
-        const hrefPath = `/${segments.slice(1, index + 2).join("/")}`;
+              {/* Dynamic Breadcrumbs */}
+              {segments && segments.slice(1).map((segment, index) => {
+                const formattedSegment = segment.charAt(0).toUpperCase() + segment.slice(1);
+                const isLast = index === segments.length - 2;
+                const hrefPath = `/${segments.slice(1, index + 2).join("/")}`;
 
-        return isLast ? (
-          <Typography
-            key={index}
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              color: "#fff",
-              fontSize: "inherit",
-            }}
-          >
-            {formattedSegment}
-          </Typography>
-        ) : (
-          <Link
-            key={index}
-            underline="none"
-            sx={{
-              display: "inline-flex",
-              alignItems: "center",
-              color: "#fff",
-              cursor: "pointer",
-              fontSize: "inherit",
-            }}
-            onClick={() => handleNavigate(hrefPath)}
-          >
-            {formattedSegment}
-          </Link>
-        );
-      })}
-    </Breadcrumbs>
-  </Box>
+                return isLast ? (
+                  <Typography
+                    key={index}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      color: "#fff",
+                      fontSize: "inherit",
+                    }}
+                  >
+                    {formattedSegment}
+                  </Typography>
+                ) : (
+                  <Link
+                    key={index}
+                    underline="none"
+                    sx={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      color: "#fff",
+                      cursor: "pointer",
+                      fontSize: "inherit",
+                    }}
+                    onClick={() => handleNavigate(hrefPath)}
+                  >
+                    {formattedSegment}
+                  </Link>
+                );
+              })}
+            </Breadcrumbs>
+          </Box>
 
-  {/* Time & Date Display */}
-  <Box sx={{ flexShrink: 0 }}>
-    <TimeDateDisplay />
-  </Box>
-</Box>
+          {/* Time & Date Display */}
+          <Box sx={{ flexShrink: 0 }}>
+            <TimeDateDisplay />
+          </Box>
+        </Box>
 
       </AppBar>
       <Drawer
@@ -838,9 +860,9 @@ export default function MiniDrawer({ items }: any) {
         }}
       >
         <DrawerHeader>
-          <Stack sx={{ width: "100%", height: "16vh" }} direction="row" justifyContent="center">
+          <Stack sx={{ width: "100%", height: "16vh",marginBottom:'2vh' }} direction="row" justifyContent="center">
             {openlogo ? (
-              <Box sx={{ mt: { xs: "0.5rem", sm: "1rem", md: "1.5rem", lg: "2rem" } }}>
+              <Box sx={{ mt: { xs: "0.5rem", sm: "1rem", md: "1.5rem", lg: "2rem" }}}>
                 <img src={loged} width={100} height={100} />
               </Box>
             ) : (
@@ -851,15 +873,16 @@ export default function MiniDrawer({ items }: any) {
             {theme.direction === "rtl" ? <ChevronRightIcon /> : <ChevronLeftIcon />}
           </IconButton>
         </DrawerHeader>
-        <Divider />
+        {/* <Divider /> */}
         {openlogo && (
           <Paper
             component="form"
             sx={{
               m: { xs: "0.25rem", sm: "0.5rem", md: "0.75rem" },
-              p: { xs: "0rem 0.125rem", sm: "0rem 0.25rem", md: "0rem 0.5rem" },
+              // p: { xs: "0rem 1.125rem", sm: "1.225rem", md: "0rem 0.5rem" },
               display: "flex",
               alignItems: "center",
+              marginTop:'2vh'
             }}
           >
             <Autocomplete
@@ -999,113 +1022,113 @@ export default function MiniDrawer({ items }: any) {
           </Button>
         </DialogActions>
       </Dialog>
-      
+
       <SwipeableDrawer
-  anchor="left"
-  open={profileDrawerOpen}
-  onClose={() => setProfileDrawerOpen(false)}
-  sx={{ zIndex: 1300 }}
->
-  <Box
-    sx={{
-      width: 340,
-      minHeight: "100vh",
-      background: "linear-gradient(to bottom, #1976D2, #BBDEFB)", // Darker blue for better contrast
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      p: 3,
-    }}
-    role="presentation"
-  >
-    {/* Header */}
-    <Box sx={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
-      <Typography variant="h6" fontWeight="bold" color="black">
-        User Profile
-      </Typography>
-      <IconButton onClick={() => setProfileDrawerOpen(false)} sx={{ color: "black" }}>
-        <CloseIcon />
-      </IconButton>
-    </Box>
+        anchor="left"
+        open={profileDrawerOpen}
+        onClose={() => setProfileDrawerOpen(false)}
+        sx={{ zIndex: 1300 }}
+      >
+        <Box
+          sx={{
+            width: 340,
+            minHeight: "100vh",
+            background: "linear-gradient(to bottom, #1976D2, #BBDEFB)", // Darker blue for better contrast
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            p: 3,
+          }}
+          role="presentation"
+        >
+          {/* Header */}
+          <Box sx={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
+            <Typography variant="h6" fontWeight="bold" color="black">
+              User Profile
+            </Typography>
+            <IconButton onClick={() => setProfileDrawerOpen(false)} sx={{ color: "black" }}>
+              <CloseIcon />
+            </IconButton>
+          </Box>
 
-    {/* Default user data if none is available */}
-    {(userDetail.length > 0 ? userDetail : [{
-      firsT_NAME: "Guest",
-      suR_NAME: "User",
-      logiN_NAME: "guest_user",
-      rolename: "Viewer",
-      dob: "2000-01-01",
-      gendeR_ID: 1,
-      cuR_MOBILE: "0000000000",
-      email: "guest@example.com",
-      iS_ACTIVE: false,
-    }]).map((user, index) => (
-      <Box key={index} sx={{ textAlign: "center", width: "100%" }}>
-        {/* Avatar */}
-        <Avatar sx={{ width: 80, height: 80, bgcolor: "white", color: "primary.main", mx: "auto", fontSize: 24 }}>
-          {user?.EmpName?.charAt(0).toUpperCase() || "G"}
-        </Avatar>
+          {/* Default user data if none is available */}
+          {(userDetail.length > 0 ? userDetail : [{
+            firsT_NAME: "Guest",
+            suR_NAME: "User",
+            logiN_NAME: "guest_user",
+            rolename: "Viewer",
+            dob: "2000-01-01",
+            gendeR_ID: 1,
+            cuR_MOBILE: "0000000000",
+            email: "guest@example.com",
+            iS_ACTIVE: false,
+          }]).map((user, index) => (
+            <Box key={index} sx={{ textAlign: "center", width: "100%" }}>
+              {/* Avatar */}
+              <Avatar sx={{ width: 80, height: 80, bgcolor: "white", color: "primary.main", mx: "auto", fontSize: 24 }}>
+                {user?.EmpName?.charAt(0).toUpperCase() || "G"}
+              </Avatar>
 
-        {/* User Name & Role */}
-        <Typography variant="h6" sx={{ mt: 1, fontWeight: "600", color: "black" }}>
-          {user?.EmpName?.trim() || "Guest User"}
-        </Typography>
-        <Typography variant="body2" sx={{ color: "black", opacity: 0.8 }}>
-          {userLoginDetails?.roles?.[0] || "Viewer"}
-        </Typography>
-
-        <Divider sx={{ my: 2, bgcolor: "black", width: "100%" }} />
-
-        {/* User Details */}
-        <Box sx={{ width: "100%" }}>
-          {[
-            { icon: <MdPerson size={20} />, label: "Login Name", value: userLoginDetails?.userName || "Guest User" },
-            { icon: <MdWork size={20} />, label: "Role", value: userLoginDetails?.roles?.[0] || "Viewer" },
-            { icon: <MdCake size={20} />, label: "Date of Birth", value: user?.EmpDob ? dayjs(user.EmpDob).format("YYYY-MM-DD") : "Unknown" },
-            { icon: <MdWc size={20} />, label: "Gender", value: user?.Gender || "Unknown" },
-            { icon: <MdCall size={20} />, label: "Mobile", value: user?.EmpMobileNo || "0000000000" },
-            { icon: <MdEmail size={20} />, label: "Email", value: user?.Email || "guest@example.com" },
-          ].map((info, i) => (
-            <Box
-              key={i}
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                backgroundColor: "rgba(255, 255, 255, 0.7)", // Light background for readability
-                p: 1.5,
-                borderRadius: "0.75rem",
-                my: 0.5,
-                backdropFilter: "blur(5px)",
-              }}
-            >
-              <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-                {React.cloneElement(info.icon, { color: "black" })}
-                <Typography sx={{ fontSize: "1rem", fontWeight: "500", color: "black" }}>
-                  {info.label}
-                </Typography>
-              </Box>
-              <Typography sx={{ fontSize: "1rem", fontWeight: "500", color: "black" }}>
-                {info.value}
+              {/* User Name & Role */}
+              <Typography variant="h6" sx={{ mt: 1, fontWeight: "600", color: "black" }}>
+                {user?.EmpName?.trim() || "Guest User"}
               </Typography>
+              <Typography variant="body2" sx={{ color: "black", opacity: 0.8 }}>
+                {userLoginDetails?.roles?.[0] || "Viewer"}
+              </Typography>
+
+              <Divider sx={{ my: 2, bgcolor: "black", width: "100%" }} />
+
+              {/* User Details */}
+              <Box sx={{ width: "100%" }}>
+                {[
+                  { icon: <MdPerson size={20} />, label: "Login Name", value: userLoginDetails?.userName || "Guest User" },
+                  { icon: <MdWork size={20} />, label: "Role", value: userLoginDetails?.roles?.[0] || "Viewer" },
+                  { icon: <MdCake size={20} />, label: "Date of Birth", value: user?.EmpDob ? dayjs(user.EmpDob).format("YYYY-MM-DD") : "Unknown" },
+                  { icon: <MdWc size={20} />, label: "Gender", value: user?.Gender || "Unknown" },
+                  { icon: <MdCall size={20} />, label: "Mobile", value: user?.EmpMobileNo || "0000000000" },
+                  { icon: <MdEmail size={20} />, label: "Email", value: user?.Email || "guest@example.com" },
+                ].map((info, i) => (
+                  <Box
+                    key={i}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      backgroundColor: "rgba(255, 255, 255, 0.7)", // Light background for readability
+                      p: 1.5,
+                      borderRadius: "0.75rem",
+                      my: 0.5,
+                      backdropFilter: "blur(5px)",
+                    }}
+                  >
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+                      {React.cloneElement(info.icon, { color: "black" })}
+                      <Typography sx={{ fontSize: "1rem", fontWeight: "500", color: "black" }}>
+                        {info.label}
+                      </Typography>
+                    </Box>
+                    <Typography sx={{ fontSize: "1rem", fontWeight: "500", color: "black" }}>
+                      {info.value}
+                    </Typography>
+                  </Box>
+                ))}
+              </Box>
+
+              <Divider sx={{ my: 2, bgcolor: "black", width: "100%" }} />
+
+              {/* Account Status */}
+              <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 1, mt: 2 }}>
+                <Typography sx={{ fontSize: "1rem", fontWeight: "500", color: "black" }}>
+                  Account Status:
+                </Typography>
+                {user?.EmpStatus ? <MdCheckCircle color="green" size={24} /> : <MdCancel color="red" size={24} />}
+              </Box>
             </Box>
           ))}
         </Box>
+      </SwipeableDrawer>
 
-        <Divider sx={{ my: 2, bgcolor: "black", width: "100%" }} />
-
-        {/* Account Status */}
-        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 1, mt: 2 }}>
-          <Typography sx={{ fontSize: "1rem", fontWeight: "500", color: "black" }}>
-            Account Status:
-          </Typography>
-          {user?.EmpStatus ? <MdCheckCircle color="green" size={24} /> : <MdCancel color="red" size={24} />}
-        </Box>
-      </Box>
-    ))}
-  </Box>
-</SwipeableDrawer>
-
-   </Box>
+    </Box>
   );
 }
