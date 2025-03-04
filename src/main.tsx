@@ -37,6 +37,8 @@ const CallingRefreshRoute = () => {
           // window.dispatchEvent(new Event("permissionsUpdated"))
         }
       } catch (error) {
+        localStorage.setItem("loginSuccessStatus", "false");
+        localStorage.setItem("isLoggedIn", "false");
         console.error("❌ Refresh Token Failed:", error);
       }
       setIsRefreshing(false); // Step 3: Now API calls can start

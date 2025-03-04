@@ -11,7 +11,7 @@ import ChatBotIcon from "../../assets/images/chatBot1.png";
 import ChatBot from "../../pages/ChatBot/ChatBot";
 import Draggable from "react-draggable";
 import CookieConsent from "../../utils/CookieConsent";
-import { useDispatch, useSelector } from "react-redux";
+import {  useDispatch, useSelector } from "react-redux";
 import SidebarShimmerUI from "../common/SidebarShimmerUI";
 import api from "../../utils/Url";
 import { loggedInUserData, removeLoggedInUser } from "../../redux/features/authSlice";
@@ -29,25 +29,27 @@ const MainLayout = () => {
   // const [ eventTrigger, setEventTrigger ] = useState(0);
 
   // const dispatch = useDispatch();
-
-  let permissions = useSelector((state: any) =>
+  
+  let permissions = useSelector((state: any) => 
     state?.authSlice?.authUserData?.data?.permissions
   );
 
-  const loginSuccessStatus = useSelector((state: any) =>
+  const loginSuccessStatus = useSelector((state: any) => 
     state?.authSlice?.authUserData?.isSuccess
   );
 
-  const storedPermissions = permissions && permissions?.filter((prem: any) => (prem.isView === true));
+  const storedPermissions = permissions && permissions?.filter((prem:any) => (prem.isView === true));
 
 
   const fetchMenu = () => {
+
+    // buildMenuHierarchy
 
     const buildMenuHierarchy = (permissions: any[]) => {
 
       const menuMap = new Map<number, any>();
       // ✅ Step 1: Store all menus in a map
-      permissions?.forEach((perm: any) => {
+        permissions?.forEach((perm: any) => {
         menuMap.set(perm.menuId, { // key=2 => values={}
           menuId: perm.menuId,
           parentId: perm.parentId,
@@ -61,7 +63,7 @@ const MainLayout = () => {
       // ✅ Step 2: Correctly assign children to parents
       menuMap.forEach((menu) => {
         // If parentId is null or undefined, it's a root menu
-
+          
         if (menu.parentId === null || menu.parentId === undefined) {
 
           rootMenus.push(menu);
@@ -70,7 +72,7 @@ const MainLayout = () => {
           const parentMenu = menuMap.get(menu.parentId);
           if (parentMenu) {
             parentMenu.children.push(menu);
-
+            
           }
         }
       });
@@ -85,14 +87,14 @@ const MainLayout = () => {
         "Reports",
         "Help",
         "Admin",
-      ];
+        ];
 
       // ✅ Step 4: Filter and sort root menus
       rootMenus = rootMenus.filter((menu) =>
         permissions.some((perm) => perm.menuName === menu.menuName)
       );
 
-
+      
 
       rootMenus.sort((a, b) => {
         const indexA = parentMenuOrder.indexOf(a.menuName);
@@ -101,8 +103,8 @@ const MainLayout = () => {
       });
 
 
-
-      // ✅ Step 5: Sort children alphabetically and filter invalid menus
+      
+// ✅ Step 5: Sort children alphabetically and filter invalid menus
 
       const filterAndSortChildren: any = (menus: any[]) => {
         return menus
@@ -118,7 +120,7 @@ const MainLayout = () => {
       const sortedMenus = filterAndSortChildren(rootMenus);
 
       // ✅ Step 6: Generate Paths Recursively
-
+      
       const generatePaths = (menus: any[], parentPath = "") => {
         menus.forEach((menu) => {
           menu.path = `${parentPath}/${menu.menuName.replace(/\s+/g, "").toLowerCase()}`;
@@ -138,7 +140,7 @@ const MainLayout = () => {
   useEffect(() => {
     // console.log("useEffect running with permissions:", permissions);
     fetchMenu();
-
+   
 
     const updateMenu = () => {
       // console.log("permissionsUpdated event triggered");
@@ -148,7 +150,7 @@ const MainLayout = () => {
     window.addEventListener("permissionsUpdated", updateMenu);
 
     return () => window.removeEventListener("permissionsUpdated", updateMenu);
-  }, [storedPermissions]);
+  }, [  storedPermissions]);
 
   useEffect(() => {
     if (localStorage.getItem("isLoggedIn") === "true") {
@@ -187,21 +189,21 @@ const MainLayout = () => {
   //   reloadVerifyUser();
   // }, [dispatch])
   // 
-
+   
   // fetching loggedIn User Data;
-
-  async function getLoggedInUser() {
+  
+  async function getLoggedInUser(){
     try {
-      const user: any = await api.post("Auth/GetUser");
-      if (user.data.isSuccess) {
+      const user:any = await api.post("Auth/GetUser");
+      if(user.data.isSuccess){
         dispatch(loggedInUserData(user?.data?.data));
       }
-    } catch (error: any) {
+    } catch (error:any) {
       toast.error(error.ErrorMessage);
     }
-  }
+  } 
 
-  useEffect(() => {
+  useEffect(()=>{
     getLoggedInUser()
 
     // return ()=>{
@@ -215,8 +217,8 @@ const MainLayout = () => {
         <Outlet />
       ) : (
         <Box>
-          <Box sx={{ display: "flex" }}>
-            <Sidebar items={menuItems} onClick={handleMenuClick} />
+          <Box sx={{ display: "flex" }}>  
+          <Sidebar items={menuItems} onClick={handleMenuClick} /> 
             <Box
               sx={{
 
@@ -233,7 +235,7 @@ const MainLayout = () => {
               }}
             >
               <Toolbar />
-              <div style={{ marginTop: "7vh" }} />
+              <div  style={{marginTop: "7vh"}}/>
               <Outlet />
               <Draggable>
                 <Box
