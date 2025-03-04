@@ -366,7 +366,7 @@ export default function MiniDrawer({ items }: any) {
         sx={{
           position: "relative",
           overflowY: "hidden",
-          overflowX:'hidden',
+          overflowX: 'hidden',
           paddingBottom: "2vh",
           "&::-webkit-scrollbar": {
             width: { xs: "0.125rem", sm: "0.1875rem", md: "0.25rem" },
@@ -525,7 +525,7 @@ export default function MiniDrawer({ items }: any) {
       </Box>
     ) : null;
   };
-  
+
 
   const backgroundStyle = {
     background: "linear-gradient(45deg, #fff, #f0f)",
@@ -653,16 +653,16 @@ export default function MiniDrawer({ items }: any) {
             }}
           >
             <Typography
-  sx={{
-    fontSize: { xs: "1rem", sm: "1.5rem", md: "2rem", lg: "2.5rem" },
-    fontWeight: "bold",
-    textTransform: "uppercase",
-    letterSpacing: "0.05rem",
-    transition: "all 0.3s ease-in-out",
-  }}
->
-  Vehicle Tracking System
-</Typography>
+              sx={{
+                fontSize: { xs: "1rem", sm: "1.5rem", md: "2rem", lg: "2.5rem" },
+                fontWeight: "bold",
+                textTransform: "uppercase",
+                letterSpacing: "0.05rem",
+                transition: "all 0.3s ease-in-out",
+              }}
+            >
+              Vehicle Tracking System
+            </Typography>
 
           </Box>
           <IconButton
@@ -860,9 +860,9 @@ export default function MiniDrawer({ items }: any) {
         }}
       >
         <DrawerHeader>
-          <Stack sx={{ width: "100%", height: "16vh",marginBottom:'2vh' }} direction="row" justifyContent="center">
+          <Stack sx={{ width: "100%", height: "16vh", marginBottom: '2vh' }} direction="row" justifyContent="center">
             {openlogo ? (
-              <Box sx={{ mt: { xs: "0.5rem", sm: "1rem", md: "1.5rem", lg: "2rem" }}}>
+              <Box sx={{ mt: { xs: "0.5rem", sm: "1rem", md: "1.5rem", lg: "2rem" } }}>
                 <img src={loged} width={100} height={100} />
               </Box>
             ) : (
@@ -882,7 +882,7 @@ export default function MiniDrawer({ items }: any) {
               // p: { xs: "0rem 1.125rem", sm: "1.225rem", md: "0rem 0.5rem" },
               display: "flex",
               alignItems: "center",
-              marginTop:'2vh'
+              marginTop: '2vh'
             }}
           >
             <Autocomplete
