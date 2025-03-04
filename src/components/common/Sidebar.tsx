@@ -365,8 +365,8 @@ export default function MiniDrawer({ items }: any) {
       <Box
         sx={{
           position: "relative",
-          overflowY: "hidden",
-          overflowX: 'hidden',
+          // overflowY: "hidden",
+          // overflowX: 'hidden',
           paddingBottom: "2vh",
           "&::-webkit-scrollbar": {
             width: { xs: "0.125rem", sm: "0.1875rem", md: "0.25rem" },

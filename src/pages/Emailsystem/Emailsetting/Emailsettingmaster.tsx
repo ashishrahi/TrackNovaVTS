@@ -344,7 +344,7 @@ export default function ZoneMaster() {
   useEffect(() => {
    
     fetchZonesData();
-  }, []);
+  }, );
   // }, [isLoading]);
 
   const handleConversionChange = (params: any, text: string) => {
@@ -367,7 +367,7 @@ export default function ZoneMaster() {
       "isSSl": true,
       
       "srno": 0,
-      isActive: event.target.checked,
+      "isActive": event.target.checked,
       // user_ID: Userid,
       // sortOrder: value.sortOrder,
     };
@@ -376,6 +376,7 @@ export default function ZoneMaster() {
       if (response.data.status===1) {
         toast.success(response.data.message);
         fetchZonesData();
+        
       } else {
         toast.error(response.data.message);
       }
@@ -428,7 +429,7 @@ export default function ZoneMaster() {
       };
       const response = await api.post(`Comm/GetAllEmailSetting`, collectData);
       const data = response.data.data;
-      console.log("🚀 ~ fetchZonesData ~ response.data.data:", response.data.data)
+      // console.log("🚀 ~ fetchZonesData ~ response.data.data:", response.data.data)
       const zonesWithIds = data.map((zone: any, index: any) => ({
         ...zone,
         serialNo: index + 1,

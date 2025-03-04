@@ -184,8 +184,11 @@ const MainLayout = () => {
           <Outlet />
         ) : menuItems && menuItems.length > 0 ? (
           <Box>
+            
             <Box sx={{ display: "flex" }}>
+             
               <Sidebar items={menuItems} onClick={handleMenuClick} />
+            
               <Box
                 sx={{
                   flexGrow: 1,
@@ -198,11 +201,15 @@ const MainLayout = () => {
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                   backgroundRepeat: "no-repeat",
+                  overflow:'hidden'
                 }}
               >
                 <Toolbar />
                 <div style={{ marginTop: "7vh" }} />
+                
                 <Outlet />
+                
+                
                 <Draggable>
                   <Box
                     sx={{
