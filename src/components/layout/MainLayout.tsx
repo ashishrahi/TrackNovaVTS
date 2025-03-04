@@ -198,6 +198,7 @@ const MainLayout = () => {
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                   backgroundRepeat: "no-repeat",
+                  overflow: "hidden"
                 }}
               >
                 <Toolbar />

@@ -1284,7 +1284,7 @@ const appRoutes: RouteType[] = [
         ],
       },
       {
-        path: "/Admin/security/userpremission",
+        path: "/Admin/security/userpermission",
         element: <UserPermissionMaster />,
         state: "UserManagement.UserPermissionMaster",
         sidebarProps: {
