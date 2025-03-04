@@ -1,28 +1,32 @@
-/* eslint-disable */
-
-
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import { Box, IconButton, Toolbar, Typography } from "@mui/material";
-import sizeConfigs from "../../configs/sizeConfigs";
-import Sidebar from "../common/Sidebar";
+import { Box, Typography, Toolbar } from "@mui/material";
 import { useEffect, useState } from "react";
-import "../common/ThemeStyle.css";
-import ChatBotIcon from "../../assets/images/chatBot1.png";
-import ChatBot from "../../pages/ChatBot/ChatBot";
-import Draggable from "react-draggable";
-import CookieConsent from "../../utils/CookieConsent";
 import { useDispatch, useSelector } from "react-redux";
-import SidebarShimmerUI from "../common/SidebarShimmerUI";
-import api from "../../utils/Url";
-import { loggedInUserData, removeLoggedInUser } from "../../redux/features/authSlice";
+import Draggable from "react-draggable";
+
 import { toast } from "react-toastify";
-// import { addAuthData } from "../../redux/features/authSlice";
-// import api from "../../utils/Url";
+
+// Components
+import Sidebar from "../common/Sidebar";
+import SidebarShimmerUI from "../common/SidebarShimmerUI";
+import ChatBot from "../../pages/ChatBot/ChatBot";
+import CookieConsent from "../../utils/CookieConsent";
+
+// Utilities and configs
+import api from "../../utils/Url";
+import sizeConfigs from "../../configs/sizeConfigs";
+import { loggedInUserData, removeLoggedInUser } from "../../redux/features/authSlice";
+
+// Assets
+import ChatBotIcon from "../../assets/images/chatBot1.png";
+import "../common/ThemeStyle.css";
 
 const MainLayout = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  
+  // State management
   const [menuItems, setMenuItems] = useState<any>([]);
   const [isHovered, setIsHovered] = useState(false);
   const [isChatBotOpen, setIsChatBotOpen] = useState(false);
@@ -43,8 +47,6 @@ const MainLayout = () => {
 
   const fetchMenu = () => {
 
-    // buildMenuHierarchy
-
     const buildMenuHierarchy = (permissions: any[]) => {
 
       const menuMap = new Map<number, any>();
@@ -57,8 +59,12 @@ const MainLayout = () => {
           path: "",
           children: [],
         });
+
       });
-      let rootMenus: any[] = [];
+    ;
+    
+    let rootMenus: any[] = [];
+
 
       // ✅ Step 2: Correctly assign children to parents
       menuMap.forEach((menu) => {
@@ -134,8 +140,10 @@ const MainLayout = () => {
 
       return sortedMenus;
     };
+
     setMenuItems(buildMenuHierarchy(storedPermissions));
   };
+
 
   useEffect(() => {
     fetchMenu();
@@ -163,15 +171,16 @@ const MainLayout = () => {
     console.log("MenuItem chnaged")
     console.log(menuItems)
   }, [menuItems])
+
   const handleMenuClick = (e: any, item: any) => {
     const menuId = item.menuId;
     const menuName = item.menuName;
     const path = `${item.path}?appId=${menuId}&Appname=${menuName}.aspx`;
 
     if (!path) {
-      window.alert("Path Not Found");
+      toast.error("Path not found");
     } else {
-      sessionStorage.setItem("menuId", menuId);
+      sessionStorage.setItem("menuId", menuId.toString());
       sessionStorage.setItem("menuName", menuName);
       navigate(path);
     }
@@ -191,11 +200,19 @@ const MainLayout = () => {
 
   useEffect(() => {
     getLoggedInUser()
+  });
 
-    // return ()=>{
-    //   dispatch(removeLoggedInUser());
-    // }
-  }, [])
+  useEffect(() => {
+    if (localStorage.getItem("isLoggedIn") === "true") {
+      // User is logged in, stay on current page
+    } else {
+      navigate("/");
+    }
+  }, [loginSuccessStatus, navigate]);
+
+  useEffect(() => {
+    getLoggedInUser();
+  }, []);
 
   return (
     <>
@@ -276,6 +293,6 @@ const MainLayout = () => {
 </>
 
   );
-};
+}
 
 export default MainLayout;

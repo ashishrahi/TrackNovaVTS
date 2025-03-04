@@ -63,7 +63,7 @@ import PlaceIcon from "@mui/icons-material/Place";
 import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
 import CarCrashIcon from "@mui/icons-material/CarCrash";
 import EmojiTransportationIcon from "@mui/icons-material/EmojiTransportation";
-import { motion, useSpring } from "framer-motion";
+import { motion, progress, useSpring } from "framer-motion";
 import CircularProgress from "@mui/material/CircularProgress";
 import CloseIcon from "@mui/icons-material/Close";
 // import { table } from "console";
@@ -178,6 +178,25 @@ export default function HomePage() {
   const [isModal, setModal] = useState<any>(false);
 
   const [isModal1, setModal1] = useState<any>(false);
+  const [runningProgress, setRunningProgress] = useState(0);
+  const [idleProgress, setIdleProgress] = useState(0);
+  const [stopProgress, setStopProgress] = useState(0);
+
+  useEffect(() => {
+    // Animate all progress bars first to 100%, then to actual value
+    setRunningProgress(100);
+    setIdleProgress(100);
+    setStopProgress(100);
+
+    const timeout = setTimeout(() => {
+      setRunningProgress(Math.round((isRunn / totalVeh) * 100));
+      setIdleProgress(Math.round((isIdle / totalVeh) * 100));
+      setStopProgress(Math.round((isStop / totalVeh) * 100));
+    }, 1000); // Animation delay
+
+    return () => clearTimeout(timeout);
+  }, [isRunn, isIdle, isStop, totalVeh]);
+
 
   // const [vehicleDrawer, setVehicleDrawer] = useState(false);
 
@@ -1378,52 +1397,116 @@ export default function HomePage() {
   // };
 
   return (
-    <div>
-      <Box>
-        <Box
-          style={{
-            padding: "-5px 5px",
-            backgroundColor: "#ebf2f5",
-            borderRadius: "5px",
-            marginTop: "5px",
-            boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
-          }}
-        >
-          <CardContent>
-            <Grid
-              item
-              sm={4}
-              md={6}
-              xs={12}
-              alignItems="center"
-              justifyContent="center"
-            // display="flex"
+    <div style={{maxWidth:'100%'}}>
 
-            >
+<Box maxWidth='100%'>
+ 
+  <motion.div
+    initial={{ opacity: 0, y: -10 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.5, ease: "easeOut" }}
+  >
+    <Card
+      sx={{
+        backgroundColor: "rgba(235, 242, 245, 0.8)", // Slight transparency
+        overflowX:'auto',
+        backdropFilter: "blur(10px)", // Blur effect
+        WebkitBackdropFilter: "blur(10px)", // Safari support
+        borderRadius: "5px",
+        boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
+        position: "relative",
+        top: 0,
+        // zIndex: 1200, // Ensures it stays above other elements
+        // maxWidth: "200%", // Ensures full width,
+      
+        
+      }}
+      // style={{backgroundColor: "red"}}
+    >
+      <CardContent>
+        <Grid
+          container // Ensure correct layout
+          alignItems="center"
+          justifyContent="center"
+          sx={{
+            overflow: "hidden",
+            width: "100%",
+            justifyContent:'space-between'
+           
+          }}
+          // style={{
+          //   // backgroundColor: "red",
+          //   display: "flex",
+          //   flexDirection: "row",
+          //   // gap: "px"
+          //   justifyContent: "space-between",
+          // }}
+        >
+          <motion.div
+            initial={{ opacity: 0.8, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.3 }}
+          >
+            <motion.div layout>
               <Tabs
                 value={value}
                 onChange={handleTab}
                 indicatorColor="primary"
                 textColor="primary"
-                variant="scrollable"
-                scrollButtons="auto"
+                variant="fullWidth"
+                sx={{
+                  transition: "transform 0.3s ease-in-out",
+                  "& .MuiTab-root": {
+                    transition: "color 0.3s ease-in-out, transform 0.2s",
+                    "&:hover": {
+                      color: "#0073e6",
+                      transform: "scale(1.1)",
+                    },
+                  },
+                }}
+                style={{
+                  // backgroundColor: "yellow"
+                }}
               >
-                {items.map((item, index) => (
+                {items.map((item) => (
                   <Tab
+                    // noWrap
                     key={item.id}
                     icon={item.icon}
                     label={item.text}
                     iconPosition="start"
-                    
+                    component={motion.div}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ type: "spring", stiffness: 700 }}
+                    disableTouchRipple
+                    sx={{
+                      whiteSpace: "nowrap",
+                      display: "flex",
+                      alignItems: "center",
+                      flexDirection: "row", // Ensures icon and text are in a row
+                      // gap: 0.3, // Removes any spacing
+                      "& .MuiTab-iconWrapper": {
+                        marginRight: "2vh", // Remove default icon margin
+                      },
+
+                    }}
+                    style={{
+                      // backgroundColor: "pink",
+                      display: "flex",
+                      margin: "0 10px"
+                    }}
                   />
                 ))}
               </Tabs>
-            </Grid>
-          </CardContent>
-        </Box>
-      </Box>
-
-      <div
+            </motion.div>
+          </motion.div>
+        </Grid>
+      </CardContent>
+    </Card>
+  </motion.div>
+</Box>
+   <div
         style={{
           padding: "-5px 5px",
           backgroundColor: "#ffffff",
@@ -1618,7 +1701,13 @@ export default function HomePage() {
             {/* /////////////////////////////////////    Vehicles Running Status   ////////////////////////////////////////////// */}
 
             <Grid xs={12} sm={4} md={4} item>
-              <motion.div initial="hidden" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
                 <Card
                   elevation={4}
                   sx={{
@@ -1641,14 +1730,13 @@ export default function HomePage() {
                       sx={{
                         padding: "17px",
                         background: "#7fd1eb",
-                        textAlign: "center"
+                        textAlign: "center",
                       }}
                     >
                       Vehicles Running Status
                     </Typography>
 
                     <div style={{ padding: "5px" }}>
-                      {/* Show Skeleton Loader while data is loading */}
                       {isLoading1 ? (
                         <>
                           <Skeleton variant="text" height={30} width="50%" />
@@ -1657,9 +1745,6 @@ export default function HomePage() {
                           <Skeleton variant="rectangular" height={20} width="100%" />
                           <Skeleton variant="text" height={30} width="50%" />
                           <Skeleton variant="rectangular" height={20} width="100%" />
-                          <Skeleton variant="text" height={30} width="80%" />
-                          <Skeleton variant="text" height={30} width="80%" />
-                          <Skeleton variant="text" height={30} width="80%" />
                         </>
                       ) : (
                         <>
@@ -1678,35 +1763,70 @@ export default function HomePage() {
                             }}
                             onClick={() => runningData("running")}
                           >
-                            Running: {isRunn}
+                            Running: {isRunn} ({Math.round((isRunn / totalVeh) * 100)}%)
                           </Typography>
-                          <ProgressBar completed={Math.round((isRunn / totalVeh) * 100)} bgColor="green" animateOnRender />
+                          <ProgressBar
+                            completed={runningProgress}
+                            bgColor="green"
+                            animateOnRender
+                            labelAlignment="center"
+                            labelColor="white"
+                          />
 
                           {/* Idle Status */}
-                          <Typography variant="h6" style={{ color: "#e3be29", cursor: "pointer" }} onClick={() => runningData("idle")}>
-                            Idle: {isIdle}
+                          <Typography
+                            variant="h6"
+                            sx={{
+                              color: "#e3be29",
+                              cursor: "pointer",
+                              "&:hover": { color: "#d4a721" },
+                            }}
+                            onClick={() => runningData("idle")}
+                          >
+                            Idle: {isIdle} ({Math.round((isIdle / totalVeh) * 100)}%)
                           </Typography>
-                          <ProgressBar completed={Math.round((isIdle / totalVeh) * 100)} bgColor="#e3be29" />
+                          <ProgressBar
+                            completed={idleProgress}
+                            bgColor="#e3be29"
+                            animateOnRender
+                            labelAlignment="center"
+                            labelColor="black"
+                          />
 
                           {/* Stop Status */}
-                          <Typography variant="h6" style={{ color: "#f04848", cursor: "pointer" }} onClick={() => runningData("stop")}>
-                            Stop: {isStop}
+                          <Typography
+                            variant="h6"
+                            sx={{
+                              color: "#f04848",
+                              cursor: "pointer",
+                              "&:hover": { color: "#d13030" },
+                            }}
+                            onClick={() => runningData("stop")}
+                          >
+                            Stop: {isStop} ({Math.round((isStop / totalVeh) * 100)}%)
                           </Typography>
-                          <ProgressBar completed={Math.round((isStop / totalVeh) * 100)} bgColor="#f04848" />
+                          <ProgressBar
+                            completed={stopProgress}
+                            bgColor="#f04848"
+                            animateOnRender
+                            labelAlignment="center"
+                            labelColor="white"
+                          />
 
-                          <Typography variant="h6" fontWeight="bold" style={{ color: "blue" }}>
+                          {/* Additional Info */}
+                          <Typography variant="h6" fontWeight="bold" sx={{ color: "blue" }}>
                             Total Vehicle: <span style={{ color: "#474d54" }}>{totalVeh}</span>
                           </Typography>
 
-                          <Typography variant="h6" fontWeight="bold" style={{ color: "blue" }}>
+                          <Typography variant="h6" fontWeight="bold" sx={{ color: "blue" }}>
                             Total Vehicles on Road: <span style={{ color: "#474d54" }}>{onRoadVeh}</span> out of <span style={{ color: "#474d54" }}>{totalVeh}</span>
                           </Typography>
 
-                          <Typography variant="h6" fontWeight="bold" style={{ color: "blue" }}>
+                          <Typography variant="h6" fontWeight="bold" sx={{ color: "blue" }}>
                             GPS Installation Status: <span style={{ color: "#474d54" }}>{gpsStatus}</span> out of <span style={{ color: "#474d54" }}>{totalVeh}</span>
                           </Typography>
 
-                          <Typography variant="h6" fontWeight="bold" style={{ color: "blue" }}>
+                          <Typography variant="h6" fontWeight="bold" sx={{ color: "blue" }}>
                             Total Distance Today: <span style={{ color: "#474d54" }}>{totalDistance}</span> Km
                           </Typography>
                         </>
@@ -1737,9 +1857,9 @@ export default function HomePage() {
                   sx={{ backgroundColor: "#3492eb", color: "#fff" }}
                 >
                   <div
-                    // animate={accordionExpanded[0] ? "open" : "closed"}
-                    // variants={variants}
-                    // style={{ overflow: "hidden" }}
+                  // animate={accordionExpanded[0] ? "open" : "closed"}
+                  // variants={variants}
+                  // style={{ overflow: "hidden" }}
                   >
 
                     <Typography sx={{ fontWeight: 600, fontSize: "16px", textAlign: 'center' }}>

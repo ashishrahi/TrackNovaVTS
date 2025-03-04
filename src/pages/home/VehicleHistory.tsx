@@ -213,25 +213,25 @@ export default function VehicleHistory() {
         setVehicles(arr);
         setCenter(calculateCenter(arr));
 
-        if (arr.length > 0) {
+        if (arr?.length > 0) {
           adjustZoomLevel(arr);
         }
       });
   };
 
   const calculateCenter = (vehicles: any) => {
-    if (vehicles.length === 0) {
+    if (vehicles?.length === 0 ) {
       return { lat: 26.447965, lng: 80.3432 }; // Default center if no vehicles
     }
 
-    const latitudes = vehicles.map((vehicle: any) => vehicle.lat);
-    const longitudes = vehicles.map((vehicle: any) => vehicle.lng);
+    const latitudes = vehicles?.map((vehicle: any) => vehicle?.lat);
+    const longitudes = vehicles?.map((vehicle: any) => vehicle?.lng);
 
     const avgLat =
-      latitudes.reduce((sum: any, lat: any) => sum + lat, 0) / latitudes.length;
+      latitudes?.reduce((sum: any, lat: any) => sum + lat, 0) / latitudes?.length;
     const avgLng =
-      longitudes.reduce((sum: any, lng: any) => sum + lng, 0) /
-      longitudes.length;
+      longitudes?.reduce((sum: any, lng: any) => sum + lng, 0) /
+      longitudes?.length;
 
     return { lat: avgLat, lng: avgLng }; // Return the center point
   };
@@ -379,7 +379,7 @@ export default function VehicleHistory() {
                 boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
               }}
             >
-              {/* <LoadScript googleMapsApiKey="AIzaSyDxp8MamOh_0gBNHBq4m3bgCIgksc4YYgQ"> */}
+              <LoadScript googleMapsApiKey="AIzaSyDxp8MamOh_0gBNHBq4m3bgCIgksc4YYgQ">
               {isLoading ? (
                 <div
                   style={{
@@ -397,7 +397,7 @@ export default function VehicleHistory() {
                   zoom={70} // Default zoom, will be adjusted by `fitBounds`
                   onLoad={(map: any) => (mapRef.current = map)}
                 >
-                  {vehicles.map((vehicle: any, index: any) => (
+                  {vehicles?.map((vehicle: any, index: any) => (
                     <Marker
                       key={vehicle.id}
                       position={{ lat: vehicle.lat, lng: vehicle.lng }}
@@ -462,7 +462,7 @@ export default function VehicleHistory() {
 
 
                   <Polyline
-                    path={vehicles.map((vehicle: any) => ({ lat: vehicle.lat, lng: vehicle.lng }))}
+                    path={vehicles?.map((vehicle: any) => ({ lat: vehicle?.lat, lng: vehicle?.lng }))}
                     options={{
                       strokeColor: "#6190c9",
                       strokeOpacity: 1,
@@ -472,7 +472,7 @@ export default function VehicleHistory() {
                   />
                 </GoogleMap>
               )}
-              {/* </LoadScript> */}
+              </LoadScript>
             </div>
           </Grid>
         )}

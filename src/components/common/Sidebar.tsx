@@ -365,7 +365,8 @@ export default function MiniDrawer({ items }: any) {
       <Box
         sx={{
           position: "relative",
-          overflowY: "auto",
+          overflowY: "hidden",
+          overflowX:'hidden',
           paddingBottom: "2vh",
           "&::-webkit-scrollbar": {
             width: { xs: "0.125rem", sm: "0.1875rem", md: "0.25rem" },
@@ -394,10 +395,13 @@ export default function MiniDrawer({ items }: any) {
                     paddingLeft: `${level * 0.5}rem`,
                     paddingY: 1,
                     cursor: "pointer",
-                    "&:hover": { backgroundColor: "#f8f9fa" },
                     borderRadius: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" },
                     minHeight: 36,
-                    transition: "background 0.3s ease-in-out",
+                    transition: "all 0.3s ease-in-out",
+                    "&:hover": {
+                      backgroundColor: "#f8f9fa",
+                      transform: "scale(1.02)", // Slight scale effect on hover
+                    },
                   }}
                   onClick={() => handleMenuClick(menu, level)}
                 >
@@ -496,9 +500,7 @@ export default function MiniDrawer({ items }: any) {
                   </motion.div>
                 ) : null}
               </AnimatePresence>
-              {index < menus.length - 1 && level === 0 && (
-                <Divider sx={{ backgroundColor: "#ccc" }} />
-              )}
+              {index < menus.length - 1 && level === 0 && <Divider sx={{ backgroundColor: "#ccc" }} />}
             </React.Fragment>
           ))
         ) : (
@@ -514,13 +516,8 @@ export default function MiniDrawer({ items }: any) {
                   minHeight: 36,
                 }}
               >
-                <Skeleton variant="circular" width={20} height={20} />
-                <Skeleton
-                  variant="text"
-                  width="60%"
-                  height={20}
-                  sx={{ marginLeft: "2vh" }}
-                />
+                <Skeleton variant="circular" width={32} height={32} />
+                <Skeleton variant="text" width="60%" height={20} sx={{ marginLeft: "2vh" }} />
               </ListItem>
             </List>
           ))
@@ -529,6 +526,7 @@ export default function MiniDrawer({ items }: any) {
     ) : null;
   };
   
+
   const backgroundStyle = {
     background: "linear-gradient(45deg, #fff, #f0f)",
     backgroundSize: "400% 400%",
@@ -659,15 +657,17 @@ export default function MiniDrawer({ items }: any) {
             }}
           >
             <Typography
-              sx={{
-                fontSize: { xs: ".5rem", sm: "1.5rem", md: "2rem", lg: "2.5rem" },
-                fontWeight: "bold",
-                textTransform: "uppercase",
-                letterSpacing: ".01rem",
-              }}
-            >
-              Vehicle Tracking System
-            </Typography>
+  sx={{
+    fontSize: { xs: "1rem", sm: "1.5rem", md: "2rem", lg: "2.5rem" },
+    fontWeight: "bold",
+    textTransform: "uppercase",
+    letterSpacing: "0.05rem",
+    transition: "all 0.3s ease-in-out",
+  }}
+>
+  Vehicle Tracking System
+</Typography>
+
           </Box>
           <IconButton
             onClick={handleClick}
