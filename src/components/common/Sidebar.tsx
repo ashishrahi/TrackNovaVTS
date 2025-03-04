@@ -359,7 +359,7 @@ export default function MiniDrawer({ items }: any) {
     });
   };
 
-
+  // const menus = useSelector((state: any)=> state?.authUserData?.data?.permissions)
   const renderMenu = (menus: any[], level = 0) => {
     return openlogo ? (
       <Box
@@ -382,7 +382,7 @@ export default function MiniDrawer({ items }: any) {
           scrollbarColor: "#888 #f1f1f1",
         }}
       >
-        {menus.length > 0 ? (
+        {menus && menus.length > 0 ? (
           menus.map((menu: any, index: number) => (
             <React.Fragment key={menu.menuId}>
               <List sx={{ paddingY: 0, margin: 0 }}>
@@ -502,7 +502,7 @@ export default function MiniDrawer({ items }: any) {
             </React.Fragment>
           ))
         ) : (
-          Array.from({ length: 5 }).map((_, index) => (
+          Array.from({ length: 7 }).map((_, index) => (
             <List key={index} sx={{ paddingY: 0, margin: 0 }}>
               <ListItem
                 sx={{
@@ -514,7 +514,7 @@ export default function MiniDrawer({ items }: any) {
                   minHeight: 36,
                 }}
               >
-                <Skeleton variant="circular" width={32} height={32} />
+                <Skeleton variant="circular" width={20} height={20} />
                 <Skeleton
                   variant="text"
                   width="60%"
@@ -603,6 +603,10 @@ export default function MiniDrawer({ items }: any) {
     document.body.className = selectedTheme;
     localStorage.setItem("theme", selectedTheme);
   }, [selectedTheme]);
+
+  React.useEffect(()=>{
+    console.log("i am rerendered beacuse items permission chnaged")
+  },[filteredItems, openlogo])
 
   const handleThemeChange = (theme: any) => {
     setSelectedTheme(theme);

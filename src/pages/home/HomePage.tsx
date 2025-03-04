@@ -1414,6 +1414,7 @@ export default function HomePage() {
                     icon={item.icon}
                     label={item.text}
                     iconPosition="start"
+                    
                   />
                 ))}
               </Tabs>

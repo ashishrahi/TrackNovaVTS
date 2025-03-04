@@ -183,8 +183,8 @@ export default function VehicleTravelled() {
         setIsLoading(false);
         console.log("data", data);
 
-        const combinedData = data?.listDistanceTravelled.map((item: any) => {
-          const matchingIdleData = data?.listVehicleIdle.find(
+        const combinedData = data && data.length > 0 &&  data.map((item: any) => {
+          const matchingIdleData = data?.find(
             (idleItem: any) => idleItem.trackDate === item.trackDate
           );
 

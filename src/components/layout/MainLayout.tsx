@@ -11,7 +11,7 @@ import ChatBotIcon from "../../assets/images/chatBot1.png";
 import ChatBot from "../../pages/ChatBot/ChatBot";
 import Draggable from "react-draggable";
 import CookieConsent from "../../utils/CookieConsent";
-import {  useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import SidebarShimmerUI from "../common/SidebarShimmerUI";
 import api from "../../utils/Url";
 import { loggedInUserData, removeLoggedInUser } from "../../redux/features/authSlice";
@@ -29,16 +29,16 @@ const MainLayout = () => {
   // const [ eventTrigger, setEventTrigger ] = useState(0);
 
   // const dispatch = useDispatch();
-  
-  let permissions = useSelector((state: any) => 
+
+  let permissions = useSelector((state: any) =>
     state?.authSlice?.authUserData?.data?.permissions
   );
 
-  const loginSuccessStatus = useSelector((state: any) => 
+  const loginSuccessStatus = useSelector((state: any) =>
     state?.authSlice?.authUserData?.isSuccess
   );
 
-  const storedPermissions = permissions && permissions?.filter((prem:any) => (prem.isView === true));
+  const storedPermissions = permissions && permissions?.filter((prem: any) => (prem.isView === true));
 
 
   const fetchMenu = () => {
@@ -49,7 +49,7 @@ const MainLayout = () => {
 
       const menuMap = new Map<number, any>();
       // ✅ Step 1: Store all menus in a map
-        permissions?.forEach((perm: any) => {
+      permissions?.forEach((perm: any) => {
         menuMap.set(perm.menuId, { // key=2 => values={}
           menuId: perm.menuId,
           parentId: perm.parentId,
@@ -63,7 +63,7 @@ const MainLayout = () => {
       // ✅ Step 2: Correctly assign children to parents
       menuMap.forEach((menu) => {
         // If parentId is null or undefined, it's a root menu
-          
+
         if (menu.parentId === null || menu.parentId === undefined) {
 
           rootMenus.push(menu);
@@ -72,7 +72,7 @@ const MainLayout = () => {
           const parentMenu = menuMap.get(menu.parentId);
           if (parentMenu) {
             parentMenu.children.push(menu);
-            
+
           }
         }
       });
@@ -87,14 +87,14 @@ const MainLayout = () => {
         "Reports",
         "Help",
         "Admin",
-        ];
+      ];
 
       // ✅ Step 4: Filter and sort root menus
       rootMenus = rootMenus.filter((menu) =>
         permissions.some((perm) => perm.menuName === menu.menuName)
       );
 
-      
+
 
       rootMenus.sort((a, b) => {
         const indexA = parentMenuOrder.indexOf(a.menuName);
@@ -103,8 +103,8 @@ const MainLayout = () => {
       });
 
 
-      
-// ✅ Step 5: Sort children alphabetically and filter invalid menus
+
+      // ✅ Step 5: Sort children alphabetically and filter invalid menus
 
       const filterAndSortChildren: any = (menus: any[]) => {
         return menus
@@ -120,7 +120,7 @@ const MainLayout = () => {
       const sortedMenus = filterAndSortChildren(rootMenus);
 
       // ✅ Step 6: Generate Paths Recursively
-      
+
       const generatePaths = (menus: any[], parentPath = "") => {
         menus.forEach((menu) => {
           menu.path = `${parentPath}/${menu.menuName.replace(/\s+/g, "").toLowerCase()}`;
@@ -138,9 +138,8 @@ const MainLayout = () => {
   };
 
   useEffect(() => {
-    // console.log("useEffect running with permissions:", permissions);
     fetchMenu();
-   
+
 
     const updateMenu = () => {
       // console.log("permissionsUpdated event triggered");
@@ -150,7 +149,7 @@ const MainLayout = () => {
     window.addEventListener("permissionsUpdated", updateMenu);
 
     return () => window.removeEventListener("permissionsUpdated", updateMenu);
-  }, [  storedPermissions]);
+  }, [permissions]);
 
   useEffect(() => {
     if (localStorage.getItem("isLoggedIn") === "true") {
@@ -158,8 +157,12 @@ const MainLayout = () => {
     } else {
       navigate("/");
     }
-  }, [loginSuccessStatus, loginSuccessStatus, permissions]);
+  }, [loginSuccessStatus, loginSuccessStatus]);
 
+  useEffect(() => {
+    console.log("MenuItem chnaged")
+    console.log(menuItems)
+  }, [menuItems])
   const handleMenuClick = (e: any, item: any) => {
     const menuId = item.menuId;
     const menuName = item.menuName;
@@ -174,36 +177,19 @@ const MainLayout = () => {
     }
   };
 
-  // useEffect(()=>{
-  //   async function reloadVerifyUser(){
-  //     try {
-  //       const response:any = await api.get("Auth/Refresh")
-  //       console.log("response when user reload the page", response)
-  //       if (response?.data?.data?.token) {
-  //         dispatch(addAuthData(response.data.data)); // Store full user data
-  //       }
-  //     } catch (error) {
-  //       console.error(error);
-  //     }
-  //   } 
-  //   reloadVerifyUser();
-  // }, [dispatch])
-  // 
-   
-  // fetching loggedIn User Data;
-  
-  async function getLoggedInUser(){
+
+  async function getLoggedInUser() {
     try {
-      const user:any = await api.post("Auth/GetUser");
-      if(user.data.isSuccess){
+      const user: any = await api.post("Auth/GetUser");
+      if (user?.data?.isSuccess) {
         dispatch(loggedInUserData(user?.data?.data));
       }
-    } catch (error:any) {
+    } catch (error: any) {
       toast.error(error.ErrorMessage);
     }
-  } 
+  }
 
-  useEffect(()=>{
+  useEffect(() => {
     getLoggedInUser()
 
     // return ()=>{
@@ -212,81 +198,83 @@ const MainLayout = () => {
   }, [])
 
   return (
-    <Box>
-      {location.pathname === "/" ? (
-        <Outlet />
-      ) : (
-        <Box>
-          <Box sx={{ display: "flex" }}>  
-          <Sidebar items={menuItems} onClick={handleMenuClick} /> 
-            <Box
-              sx={{
-
-                flexGrow: 1,
-                px: 5,
-                py: 3,
-                width: `calc(100% - ${sizeConfigs.sidebar.width})`,
-                minHeight: "100vh",
-                backgroundColor: `var(--main-background)`,
-                backgroundImage: `var(--background-image)`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                backgroundRepeat: "no-repeat",
-              }}
-            >
-              <Toolbar />
-              <div  style={{marginTop: "7vh"}}/>
-              <Outlet />
-              <Draggable>
-                <Box
-                  sx={{
-                    position: "fixed",
-                    bottom: 20,
-                    right: 20,
-                    display: "flex",
-                    alignItems: "center",
-                  }}
-                >
-                  {isHovered && (
-                    <Typography
-                      variant="body2"
-                      sx={{
-                        marginRight: 1,
-                        background: "rgba(0, 0, 0, 0.7)",
-                        color: "white",
-                        padding: "5px 10px",
-                        borderRadius: "5px",
-                        position: "absolute",
-                        bottom: "70px",
-                        right: "50px",
-                      }}
-                    >
-                      Ask Me...
-                    </Typography>
-                  )}
-                  <Box
-                    component="img"
-                    src={ChatBotIcon}
-                    alt="Chatbot"
+    <>
+  <Box>
+    {location.pathname === "/" ? (
+      <Outlet />
+    ) : menuItems && menuItems.length > 0 ? ( 
+      <Box>
+        <Box sx={{ display: "flex" }}>
+          <Sidebar items={menuItems} onClick={handleMenuClick} />
+          <Box
+            sx={{
+              flexGrow: 1,
+              px: 5,
+              py: 3,
+              width: `calc(100% - ${sizeConfigs.sidebar.width})`,
+              minHeight: "100vh",
+              backgroundColor: `var(--main-background)`,
+              backgroundImage: `var(--background-image)`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              backgroundRepeat: "no-repeat",
+            }}
+          >
+            <Toolbar />
+            <div style={{ marginTop: "7vh" }} />
+            <Outlet />
+            <Draggable>
+              <Box
+                sx={{
+                  position: "fixed",
+                  bottom: 20,
+                  right: 20,
+                  display: "flex",
+                  alignItems: "center",
+                }}
+              >
+                {isHovered && (
+                  <Typography
+                    variant="body2"
                     sx={{
-                      width: 60,
-                      height: 60,
-                      cursor: "pointer",
-                      "&:hover": { opacity: 0.8 },
+                      marginRight: 1,
+                      background: "rgba(0, 0, 0, 0.7)",
+                      color: "white",
+                      padding: "5px 10px",
+                      borderRadius: "5px",
+                      position: "absolute",
+                      bottom: "70px",
+                      right: "50px",
                     }}
-                    onMouseEnter={() => setIsHovered(true)}
-                    onMouseLeave={() => setIsHovered(false)}
-                    onClick={() => setIsChatBotOpen(true)}
-                  />
-                </Box>
-              </Draggable>
-            </Box>
+                  >
+                    Ask Me...
+                  </Typography>
+                )}
+                <Box
+                  component="img"
+                  src={ChatBotIcon}
+                  alt="Chatbot"
+                  sx={{
+                    width: 60,
+                    height: 60,
+                    cursor: "pointer",
+                    "&:hover": { opacity: 0.8 },
+                  }}
+                  onMouseEnter={() => setIsHovered(true)}
+                  onMouseLeave={() => setIsHovered(false)}
+                  onClick={() => setIsChatBotOpen(true)}
+                />
+              </Box>
+            </Draggable>
           </Box>
-          <CookieConsent />
-          <ChatBot open={isChatBotOpen} onClose={() => setIsChatBotOpen(false)} />
         </Box>
-      )}
-    </Box>
+        <CookieConsent />
+        <ChatBot open={isChatBotOpen} onClose={() => setIsChatBotOpen(false)} />
+      </Box>
+    ) : null} 
+  </Box>
+</>
+
   );
 };
 
