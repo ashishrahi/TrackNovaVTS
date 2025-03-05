@@ -9,6 +9,7 @@ import { routes } from "./routes";
 import { toast, ToastContainer } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
+import Login_Page1 from "./loginPage/Login_Page1";
 // import { addAuthData } from "./redux/features/authSlice";
 // import { useDispatch } from "react-redux";
 // import { addAuthData } from "./redux/features/authSlice";
@@ -68,11 +69,8 @@ function App() {
     <BrowserRouter>
         <ToastContainer />
         <Routes>
-          {/* <Route path="/" element={<LoginPage />}></Route> */}
-          <Route path="/" 
-          element={<MainLayout/>
-            
-          }>
+          {/* <Route path="/" element={<Login_Page1 />}></Route> */}
+          <Route path="/" element={<MainLayout/>} >
             {routes}
           </Route>
         </Routes>

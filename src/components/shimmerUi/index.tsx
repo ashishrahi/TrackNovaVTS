@@ -1,3 +1,3 @@
 import PieChartShimmer from "./PieChartShimmer";
-
-export { PieChartShimmer }
+import MainShimmerUi from "./MainShimmerUI";
+export { PieChartShimmer, MainShimmerUi }
