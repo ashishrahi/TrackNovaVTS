@@ -41,7 +41,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 import { useTranslation } from "react-i18next";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { toast } from "react-toastify";
+import { Flip, toast, ToastContainer } from "react-toastify";
 import ToastApp from "../../../ToastApp";
 // import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import api from "../../../utils/Url";
@@ -285,8 +285,8 @@ export default function UserPermissionMaster() {
       "show": true
     };
     const response = await api.post(`Employee/GetEmployee`, collectData);
-    const data = response.data.data;
-    console.log("emp data is", data)
+    const data = response?.data?.data;
+    // console.log("emp data is", data)
     const arr = [];
     for (let index = 0; index < data.length; index++) {
       arr.push({
@@ -378,16 +378,45 @@ export default function UserPermissionMaster() {
       if (editID !== "-1") {
         values.roleId = editID; // Include the roleId for updating
       }
-      const response = await api.post(`Employee/UpsertEmpPermission`, values);
-      if (response.data.status === 1) {
-        toast.success(response.data.message);
-        navigate("/admin/security/userpermission");
-        formik.resetForm();
-        setOpen(false);
-        getList();
-      } else {
-        toast.error(response.data.message);
+      // const RegistedUser = await api.
+      try {
+        const response = await api.post("Employee/UpsertEmpPermission", values);
+        if (response.data.status === 1) {
+          toast.success(response.data.message);
+          navigate("/admin/security/userpermission");
+          formik.resetForm();
+          setOpen(false);
+          getList();
+        } 
+        else {
+          toast.error(response.data.ErrorMessage || response.data.message, {
+            position: "top-center",
+            autoClose: 5000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: false,
+            draggable: true,
+            progress: undefined,
+            theme: "colored",
+            transition: Flip,
+          });
+        }
+      } catch (error:any) {
+        toast.error(error.response.data.ErrorMessage || error.response.data.message, 
+          {
+            position: "top-center",
+            autoClose: 5000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: false,
+            draggable: true,
+            // progress: undefined,
+            theme: "colored",
+            transition: Flip,
+          });
+        // toast.error(error.response.data.ErrorMessage || error.response.data.message);
       }
+
     },
 
   });
@@ -1417,7 +1446,7 @@ export default function UserPermissionMaster() {
       </motion.div>
 
       </Modal>
-
+       {/* <ToastContainer autoClose={5000}/> */}
       <ToastApp />
     </>
   );

@@ -176,92 +176,96 @@ const MainLayout = () => {
   };
 
   useEffect(() => {
-    if(location.pathname !== "/" && loginSuccessStatus){
+    if (location.pathname !== "/" && loginSuccessStatus) {
       getLoggedInUser();
     }
   }, [loginSuccessStatus]);
-  
+
+  useEffect(()=>{
+    console.log(" i am executed because permissions chnaged")
+    console.log("menuItems", menuItems)
+  }, [menuItems])
 
   return (
     <>
-    
+
       <Box>
-      {location.pathname === "/" && !loginSuccessStatus ? (
-        <Outlet />
-      ) : menuItems && menuItems.length > 0 ? (
-        <Box>
-          <Box sx={{ display: "flex" }}>
-            <Sidebar items={menuItems} onClick={handleMenuClick} />
-            <Box
-              sx={{
-                flexGrow: 1,
-                px: 5,
-                py: 3,
-                width: `calc(100% - ${sizeConfigs.sidebar.width})`,
-                minHeight: "100vh",
-                backgroundColor: `var(--main-background)`,
-                backgroundImage: `var(--background-image)`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                backgroundRepeat: "no-repeat",
-                overflow: "hidden"
-              }}
-            >
-              <Toolbar />
-              <div style={{ marginTop: "7vh" }} />
-              <Outlet />
-              <Draggable>
-                <Box
-                  sx={{
-                    position: "fixed",
-                    bottom: 20,
-                    right: 20,
-                    display: "flex",
-                    alignItems: "center",
-                  }}
-                >
-                  {isHovered && (
-                    <Typography
-                      variant="body2"
-                      sx={{
-                        marginRight: 1,
-                        background: "rgba(0, 0, 0, 0.7)",
-                        color: "white",
-                        padding: "5px 10px",
-                        borderRadius: "5px",
-                        position: "absolute",
-                        bottom: "70px",
-                        right: "50px",
-                      }}
-                    >
-                      Ask Me...
-                    </Typography>
-                  )}
+        {location.pathname === "/" && !loginSuccessStatus ? (
+          <Outlet />
+        ) :
+          <Box>
+            <Box sx={{ display: "flex" }}>
+           <Sidebar items={menuItems} onClick={handleMenuClick} /> 
+              <Box
+                sx={{
+                  flexGrow: 1,
+                  px: 5,
+                  py: 3,
+                  width: `calc(100% - ${sizeConfigs.sidebar.width})`,
+                  minHeight: "100vh",
+                  backgroundColor: `var(--main-background)`,
+                  backgroundImage: `var(--background-image)`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  backgroundRepeat: "no-repeat",
+                  overflow: "hidden"
+                }}
+              >
+                <Toolbar />
+                <div style={{ marginTop: "7vh" }} />
+                <Outlet />
+                <Draggable>
                   <Box
-                    component="img"
-                    src={ChatBotIcon}
-                    alt="Chatbot"
                     sx={{
-                      width: 60,
-                      height: 60,
-                      cursor: "pointer",
-                      "&:hover": { opacity: 0.8 },
+                      position: "fixed",
+                      bottom: 20,
+                      right: 20,
+                      display: "flex",
+                      alignItems: "center",
                     }}
-                    onMouseEnter={() => setIsHovered(true)}
-                    onMouseLeave={() => setIsHovered(false)}
-                    onClick={() => setIsChatBotOpen(true)}
-                  />
-                </Box>
-              </Draggable>
-            </Box>
+                  >
+                    {isHovered && (
+                      <Typography
+                        variant="body2"
+                        sx={{
+                          marginRight: 1,
+                          background: "rgba(0, 0, 0, 0.7)",
+                          color: "white",
+                          padding: "5px 10px",
+                          borderRadius: "5px",
+                          position: "absolute",
+                          bottom: "70px",
+                          right: "50px",
+                        }}
+                      >
+                        Ask Me...
+                      </Typography>
+                    )}
+                    <Box
+                      component="img"
+                      src={ChatBotIcon}
+                      alt="Chatbot"
+                      sx={{
+                        width: 60,
+                        height: 60,
+                        cursor: "pointer",
+                        "&:hover": { opacity: 0.8 },
+                      }}
+                      onMouseEnter={() => setIsHovered(true)}
+                      onMouseLeave={() => setIsHovered(false)}
+                      onClick={() => setIsChatBotOpen(true)}
+                    />
+                  </Box>
+                </Draggable>
+              </Box>
+            </Box >
+            <CookieConsent />
+            <ChatBot open={isChatBotOpen} onClose={() => setIsChatBotOpen(false)} />
+          </Box >
+        }
       </Box >
-      <CookieConsent />
-      <ChatBot open={isChatBotOpen} onClose={() => setIsChatBotOpen(false)} />
-    </Box >
-  ) : null} 
-      </Box >
-    
-      
+
+
     </>
 
   );
