@@ -203,7 +203,7 @@ const TimeDateDisplay = React.memo(() => {
     >
       <Typography
         sx={{
-          fontSize: { xs: "4vw", sm: "1.5vw", md: "1.2vw" },
+          fontSize: { xs: "12px", sm: "16px", md: "18px" },
           color: greeting.color,
           minWidth: { xs: "10rem", sm: "11.25rem", md: "12.5rem" },
           textAlign: "right",
@@ -216,7 +216,7 @@ const TimeDateDisplay = React.memo(() => {
       </Typography>
       <Typography
         sx={{
-          fontSize: { xs: "0.5", sm: "1vw", md: "1.2vw" },
+          fontSize: { xs: "12px", sm: "16px", md: "18px" },
           color: "white",
           minWidth: { xs: "8.125rem", sm: "9.375rem", md: "10.625rem" },
           textAlign: "right",
@@ -227,9 +227,9 @@ const TimeDateDisplay = React.memo(() => {
       </Typography>
       <Typography
         sx={{
-          fontSize: { xs: "0", sm: "1.2vw", md: "1vw" },
+          fontSize: { xs: "0", sm: "16px", md: "18px" },
           color: "white",
-          minWidth: { xs: "6.25rem", sm: "7.5rem", md: "8.75rem" },
+          // minWidth: { xs: "6.25rem", sm: "7.5rem", md: "8.75rem" },
           textAlign: "right",
           fontFamily: "monospace",
         }}
