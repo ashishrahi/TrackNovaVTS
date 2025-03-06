@@ -782,7 +782,7 @@ export default function MiniDrawer({ items }: any) {
               aria-label="breadcrumb"
               sx={{
                 color: "#fff",
-                pl: { xs: "0rem", sm: "1rem", md: "2rem" },
+                pl: { xs: "0rem", sm: "0rem", md: "2rem" },
                 display: "flex",
                 alignItems: "center",
                 flexWrap: "nowrap",
@@ -801,7 +801,7 @@ export default function MiniDrawer({ items }: any) {
                 }}
                 onClick={routeChangeHome}
               >
-                <HomeIcon sx={{ ml: 0.5, mr: 0.5 }} fontSize="inherit" />
+                <HomeIcon  fontSize="inherit" />
                 Home
               </Link>
 
