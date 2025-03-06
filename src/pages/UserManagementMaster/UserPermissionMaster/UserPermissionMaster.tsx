@@ -293,7 +293,9 @@ export default function UserPermissionMaster() {
         label: data[index]["empName"],
         value: data[index]["empid"],
         userId: data[index]["userId"],
-        email: data[index]["email"] || "user@example.com"
+        email: data[index]["email"] || "user@example.com",
+        empid: data[index]["empid"],
+        // empid: data[index][""]
       });
     }
     setempOption(arr);
@@ -951,10 +953,9 @@ export default function UserPermissionMaster() {
                   fullWidth
                   size="small"
                   onChange={(event, newValue: any) => {
-                    console.log("newValue",newValue)
-                    console.log(newValue?.value);
                     formik.setFieldValue("empName", newValue?.label);
-                    // formik.setFieldValue("empid", newValue?.userId);
+                    console.log("new values",newValue)
+                    formik.setFieldValue("empid", newValue?.empid);
                     formik.setFieldValue("userId", newValue?.userId);
                     formik.setFieldValue("registerModel.email", newValue?.email);
                     // getModalListByUser(newValue?.userId)

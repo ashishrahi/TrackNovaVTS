@@ -187,7 +187,7 @@ const MainLayout = () => {
   }, [menuItems])
 
   return (
-    <>
+    <div className="bg-black text-red-800 font-worksans font-bold">
 
       <Box>
         {location.pathname === "/" && !loginSuccessStatus ? (
@@ -266,7 +266,7 @@ const MainLayout = () => {
       </Box >
 
 
-    </>
+    </div>
 
   );
 };
