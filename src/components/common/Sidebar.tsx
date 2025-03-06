@@ -256,6 +256,8 @@ export default function MiniDrawer({ items }: any) {
   // Track open menus by level using an object
   const [openMenusByLevel, setOpenMenusByLevel] = React.useState<{ [key: number]: number | null }>({});
 
+  const [isLoading, setIsLoading] = React.useState(true); // for rendering on sidebar left side
+
   const userData = useSelector((state: any) => state?.authSlice?.loggedInUser);
   const userLoginDetails = useSelector((state: any) => state?.authSlice?.authUserData?.data?.userDetail);
 
@@ -271,6 +273,8 @@ export default function MiniDrawer({ items }: any) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
+  
+  
   const searchMenuItems = React.useCallback((items: any, query: string) => {
     const results = [];
     for (const menuItem of items) {
@@ -361,7 +365,8 @@ export default function MiniDrawer({ items }: any) {
 
   // const menus = useSelector((state: any)=> state?.authUserData?.data?.permissions)
   const renderMenu = (menus: any[], level = 0) => {
-    return openlogo ? (
+    return openlogo ?  (
+      
       <Box
         sx={{
           position: "relative",
@@ -382,148 +387,149 @@ export default function MiniDrawer({ items }: any) {
           scrollbarWidth: "thin",
           scrollbarColor: "#888 #f1f1f1",
         }}
-      >
-        {menus && menus.length > 0 ? (
-          menus.map((menu: any, index: number) => (
-            <React.Fragment key={menu.menuId}>
-              <List sx={{ paddingY: 0, margin: 0 }}>
-                <ListItem
-                  sx={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    paddingLeft: `${level * 0.5}rem`,
-                    paddingY: 1,
-                    cursor: "pointer",
-                    borderRadius: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" },
-                    minHeight: 36,
-                    transition: "all 0.3s ease-in-out",
-                    "&:hover": {
-                      backgroundColor: "#f8f9fa",
-                      transform: "scale(1.02)", // Slight scale effect on hover
-                    },
-                  }}
-                  onClick={() => handleMenuClick(menu, level)}
-                >
-                  <Box sx={{ display: "flex", alignItems: "center", flexGrow: 1, marginLeft: "2vh" }}>
-                    <ListItemIcon
-                      sx={{
-                        minWidth: 32,
-                        justifyContent: "center",
-                        color: activeMenu === menu.menuId ? "#FF0000" : "#333",
-                        fontWeight: 600,
-                      }}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        toggleMenu(menu.menuId, level);
-                      }}
-                    >
-                      {menu.children?.length ? (
-                        openMenusByLevel[level] === menu.menuId ? (
-                          <FaRegFolderOpen style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
-                        ) : (
-                          <FolderIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
-                        )
-                      ) : (
-                        <DescriptionIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
-                      )}
-                    </ListItemIcon>
-                    <Tooltip title={menu.menuName} arrow>
-                      <ListItemText
-                        primary={menu.menuName}
-                        sx={{
-                          fontWeight: level === 0 ? "bold" : "normal",
-                          fontSize: `${level === 0 ? "0.8125rem" : "0.6875rem"}`,
-                          color: activeMenu === menu.menuId ? "#FF0000" : "#333",
-                          transition: "color 0.2s ease-in-out",
-                          overflow: "hidden",
-                          whiteSpace: "nowrap",
-                          textOverflow: "ellipsis",
-                        }}
-                      />
-                    </Tooltip>
-                  </Box>
-                  {menu.children?.length ? (
-                    <ListItemIcon
-                      sx={{
-                        pr: { xs: "1rem", sm: "1.125rem", md: "1.25rem" },
-                        minWidth: { xs: "2rem", sm: "2.25rem", md: "2.5rem" },
-                        justifyContent: "flex-end",
-                        cursor: "pointer",
-                        color: "#42AEEE",
-                        transition: "transform 0.3s ease-in-out",
-                      }}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        toggleMenu(menu.menuId, level);
-                      }}
-                    >
-                      {openMenusByLevel[level] === menu.menuId ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
-                    </ListItemIcon>
-                  ) : null}
-                </ListItem>
-              </List>
-              <AnimatePresence>
-                {openMenusByLevel[level] === menu.menuId && menu.children?.length ? (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
-                  >
-                    <List
-                      sx={{
-                        backgroundColor: "inherit",
-                        paddingY: 0,
-                        margin: 0,
-                        overflowY: "auto",
-                        overflowX: "hidden",
-                        maxHeight: { xs: "18.75rem", sm: "20rem", md: "22.5rem" },
-                        "&::-webkit-scrollbar": {
-                          width: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" },
-                        },
-                        "&::-webkit-scrollbar-thumb": {
-                          backgroundColor: "transparent",
-                        },
-                        "&::-webkit-scrollbar-thumb:hover": {
-                          backgroundColor: "transparent",
-                        },
-                        "&::-webkit-scrollbar-track": {
-                          backgroundColor: "transparent",
-                        },
-                        scrollbarWidth: "none",
-                        scrollbarColor: "transparent transparent",
-                      }}
-                    >
-                      {renderMenu(menu.children, level + 1)}
-                    </List>
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
-              {index < menus.length - 1 && level === 0 && <Divider sx={{ backgroundColor: "#ccc" }} />}
-            </React.Fragment>
-          ))
-        ) : (
-          Array.from({ length: 7 }).map((_, index) => (
-            <List key={index} sx={{ paddingY: 0, margin: 0 }}>
+      >{!isLoading ? (
+        menus.map((menu: any, index: number) => (
+          <React.Fragment key={menu.menuId}>
+            <List sx={{ paddingY: 0, margin: 0 }}>
               <ListItem
                 sx={{
                   display: "flex",
+                  justifyContent: "space-between",
                   alignItems: "center",
+                  paddingLeft: `${level * 0.5}rem`,
                   paddingY: 1,
                   cursor: "pointer",
                   borderRadius: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" },
                   minHeight: 36,
+                  transition: "all 0.3s ease-in-out",
+                  "&:hover": {
+                    backgroundColor: "#f8f9fa",
+                    transform: "scale(1.02)", // Slight scale effect on hover
+                  },
                 }}
+                onClick={() => handleMenuClick(menu, level)}
               >
-                <Skeleton variant="circular" width={32} height={32} />
-                <Skeleton variant="text" width="60%" height={20} sx={{ marginLeft: "2vh" }} />
+                <Box sx={{ display: "flex", alignItems: "center", flexGrow: 1, marginLeft: "2vh" }}>
+                  <ListItemIcon
+                    sx={{
+                      minWidth: 32,
+                      justifyContent: "center",
+                      color: activeMenu === menu.menuId ? "#FF0000" : "#333",
+                      fontWeight: 600,
+                    }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleMenu(menu.menuId, level);
+                    }}
+                  >
+                    {menu.children?.length ? (
+                      openMenusByLevel[level] === menu.menuId ? (
+                        <FaRegFolderOpen style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
+                      ) : (
+                        <FolderIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
+                      )
+                    ) : (
+                      <DescriptionIcon style={{ color: activeMenu === menu.menuId ? "#FF0000" : "#42AEEE", fontSize: "1.375rem" }} />
+                    )}
+                  </ListItemIcon>
+                  <Tooltip title={menu.menuName} arrow>
+                    <ListItemText
+                      primary={menu.menuName}
+                      sx={{
+                        fontWeight: level === 0 ? "bold" : "normal",
+                        fontSize: `${level === 0 ? "0.8125rem" : "0.6875rem"}`,
+                        color: activeMenu === menu.menuId ? "#FF0000" : "#333",
+                        transition: "color 0.2s ease-in-out",
+                        overflow: "hidden",
+                        whiteSpace: "nowrap",
+                        textOverflow: "ellipsis",
+                      }}
+                    />
+                  </Tooltip>
+                </Box>
+                {menu.children?.length ? (
+                  <ListItemIcon
+                    sx={{
+                      pr: { xs: "1rem", sm: "1.125rem", md: "1.25rem" },
+                      minWidth: { xs: "2rem", sm: "2.25rem", md: "2.5rem" },
+                      justifyContent: "flex-end",
+                      cursor: "pointer",
+                      color: "#42AEEE",
+                      transition: "transform 0.3s ease-in-out",
+                    }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleMenu(menu.menuId, level);
+                    }}
+                  >
+                    {openMenusByLevel[level] === menu.menuId ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
+                  </ListItemIcon>
+                ) : null}
               </ListItem>
             </List>
-          ))
-        )}
+            <AnimatePresence>
+              {openMenusByLevel[level] === menu.menuId && menu.children?.length ? (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                >
+                  <List
+                    sx={{
+                      backgroundColor: "inherit",
+                      paddingY: 0,
+                      margin: 0,
+                      overflowY: "auto",
+                      overflowX: "hidden",
+                      maxHeight: { xs: "18.75rem", sm: "20rem", md: "22.5rem" },
+                      "&::-webkit-scrollbar": {
+                        width: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" },
+                      },
+                      "&::-webkit-scrollbar-thumb": {
+                        backgroundColor: "transparent",
+                      },
+                      "&::-webkit-scrollbar-thumb:hover": {
+                        backgroundColor: "transparent",
+                      },
+                      "&::-webkit-scrollbar-track": {
+                        backgroundColor: "transparent",
+                      },
+                      scrollbarWidth: "none",
+                      scrollbarColor: "transparent transparent",
+                    }}
+                  >
+                    {renderMenu(menu.children, level + 1)}
+                  </List>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
+            {index < menus.length - 1 && level === 0 && <Divider sx={{ backgroundColor: "#ccc" }} />}
+          </React.Fragment>
+        ))
+      ) : (
+        Array.from({ length: 7 }).map((_, index) => (
+          <List key={index} sx={{ paddingY: 0, margin: 0 }}>
+            <ListItem
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                paddingY: 1,
+                cursor: "pointer",
+                borderRadius: { xs: "0.375rem", sm: "0.5rem", md: "0.625rem" },
+                minHeight: 36,
+              }}
+            >
+              <Skeleton variant="circular" width={32} height={32} />
+              <Skeleton variant="text" width="60%" height={20} sx={{ marginLeft: "2vh" }} />
+            </ListItem>
+          </List>
+        ))
+      )}
+        
       </Box>
-    ) : null;
+      
+    ) : null
   };
 
 
@@ -603,8 +609,15 @@ export default function MiniDrawer({ items }: any) {
   }, [selectedTheme]);
 
   React.useEffect(()=>{
-    console.log("i am rerendered beacuse items permission chnaged")
-  },[filteredItems, openlogo])
+    setFilteredItems(items || []);
+    console.log("filteredItems chnages component re-rendered")
+    console.log("filteredItems",filteredItems)
+    setIsLoading(false);
+  }, [ isLoading ])
+
+  // React.useEffect(()=>{
+  //   console.log("i am rerendered beacuse items permission chnaged")
+  // },[filteredItems, openlogo])
 
   const handleThemeChange = (theme: any) => {
     setSelectedTheme(theme);
@@ -657,10 +670,13 @@ export default function MiniDrawer({ items }: any) {
             }}
           >
             <Typography
+              // variant="h1"
               sx={{
-                fontSize: { xs: "1rem", sm: "1.5rem", md: "2rem", lg: "2.5rem" },
-                fontWeight: "bold",
-                textTransform: "uppercase",
+                fontFamily: "WorkSans",
+                fontSize: { xs: "1rem", sm: "1.5rem", md: "2rem", lg: "3rem" },
+                fontWeight: "700",
+                // textTransform: "uppercase",
+                color: "white",
                 letterSpacing: "0.05rem",
                 transition: "all 0.3s ease-in-out",
               }}
@@ -942,7 +958,7 @@ export default function MiniDrawer({ items }: any) {
             </ListItemButton>
           </ListItem>
         </List>
-        {renderMenu(filteredItems)}
+      { renderMenu(filteredItems) }
       </Drawer>
       <Dialog
         open={showThemeMenu}
@@ -1133,6 +1149,7 @@ export default function MiniDrawer({ items }: any) {
         </Box>
       </SwipeableDrawer>
 
-    </Box>
-  );
+    </Box> 
+   
+  )
 }

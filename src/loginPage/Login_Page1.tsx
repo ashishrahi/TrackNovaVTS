@@ -90,9 +90,7 @@ const Login_Page1 = () => {
           setErrors({ username: response.data?.mesg || "Invalid credentials" });
         }
       } catch (error: any) {
-        console.error("Login error:", error);
-        toast.error(error.response?.data?.mesg || "Login Failed");
-        setErrors({ username: error.response?.data?.mesg || "Login failed. Please try again." });
+        setErrors({ username: error.response.data.ErrorMessage || "Login failed. Please try again." });
       } finally {
         setLoading(false);
       }

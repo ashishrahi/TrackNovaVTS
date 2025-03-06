@@ -204,8 +204,8 @@ export default function RoleMaster() {
         values.rolePermissions = updatedItems
       }
       const response = await api.post(`Auth/AddUpdateRoleMaster`, values);
-      if (response.data.status === 1) {
-        toast.success(response.data.message);
+      if (response.data.isSuccess) {
+        toast.success(response.data.mesg);
         navigate("/admin/security/roles");
         setOpen(false);
         getList();

@@ -1,9 +1,11 @@
-import { TypographyOptions } from "@mui/material/styles";
+import { TypographyOptions } from "@mui/material/styles/createTypography";
+
+
 
 const typography: TypographyOptions = {
-  fontFamily: "Poppins, sans-serif",
+  fontFamily: "WorkSans, sans-serif",
 
-  h1: { fontSize: "32px", fontWeight: 700, lineHeight: 1.2, letterSpacing: "0.2px" },
+  h1: { fontSize: "80px", fontWeight: 900, lineHeight: 1.2, letterSpacing: "0.2px", color: "black" },
   h2: { fontSize: "28px", fontWeight: 700, lineHeight: 1.3 },
   h3: { fontSize: "24px", fontWeight: 600, lineHeight: 1.3 },
   h4: { fontSize: "20px", fontWeight: 600, lineHeight: 1.4 },
