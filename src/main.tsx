@@ -8,7 +8,7 @@ import 'primereact/resources/primereact.css';
 import { I18nextProvider } from 'react-i18next';
 import { ThemeProvider, CssBaseline } from "@mui/material";
 import i18n from './i18n';
-// import theme from './components/Theme.ts/theme';
+import theme from './components/Theme/theme';
 
 import './index.css';
 import api, { useAxiosPrivate } from './utils/Url';
@@ -64,8 +64,11 @@ const root = ReactDOM.createRoot(
 root.render(
   <Provider store={store}>
     <I18nextProvider i18n={i18n}>
+      <ThemeProvider theme={theme}>
       <CssBaseline />
       <CallingRefreshRoute /> {/* ✅ Ensures refresh happens before Axios interceptor */}
+      </ThemeProvider>
+
     </I18nextProvider>
   </Provider>
 );

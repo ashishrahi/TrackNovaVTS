@@ -1353,162 +1353,119 @@ export default function HomePage() {
     ...column,
   }));
 
-  // const MapData = (row: any) => {
-  //   const collectData = {
-  //     orderby: "",
-  //     pageNo: 0,
-  //     pageSize: 0,
-  //     intnotnullvalue1: 0,
-  //     userId: "",
-  //     parameterValues: [row?.vehicleNo],
-  //     str1: "",
-  //     str2: "",
-  //     str3: "",
-  //     str4: "",
-  //     str5: "",
-  //     intvalue1: 0,
-  //     intvalue2: 0,
-  //     intvalue3: 0,
-  //     intvalue4: 0,
-  //     intnotnullvalue2: 0,
-  //     intnotnullvalue3: 0,
-  //     date1: new Date().toISOString(),
-  //     date2: new Date().toISOString(),
-  //     date3: new Date().toISOString(),
-  //     date4: new Date().toISOString(),
-  //     dec1: 0,
-  //     dec2: 0,
-  //     dec3: 0,
-  //     dec4: 0,
-  //     flag: true,
-  //     data: "",
-  //     success: true,
-  //     error: "",
-  //     selectPerindex: 0,
-  //     show: true,
-  //   };
-  //   api.post(`Dashboard/GetVehileCurrentDay`, collectData).then((res) => {
-  //     const arr = res?.data?.data.map((item: any) => ({
-  //       label: item.vehicleTypename,
-  //       value: item.vehicleTypeId,
-  //     }));
-  //     setMap(arr);
-  //   });
-  // };
-
   return (
     <div style={{maxWidth:'100%'}}>
 
-<Box maxWidth='100%'>
- 
+<Box
+  maxWidth="100%"
+  
+  // sx={{
+  //   display: "flex",
+  //   flexDirection: "row",
+  //   justifyContent: "center",
+  //   alignItems: "center",
+  //   width: "100%",
+  //   // backgroundColor: "aqua",
+  //   overflowX: "auto", // ✅ Enables horizontal scrolling on small screens
+  // }}
+>
   <motion.div
     initial={{ opacity: 0, y: -10 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.5, ease: "easeOut" }}
+    style={{ width: "100%" }} // ✅ Ensures full width for responsiveness
   >
+    {/* Dashboard Header for navigation */}
     <Card
       sx={{
+        // backgroundColor: "red",
+        // margin: "0 auto",
+        // // backdropFilter: "blur(10px)", // Blur effect
+        // // WebkitBackdropFilter: "blur(10px)", // Safari support
+        // borderRadius: "5px",
+        // backgroundColor: "rgba(235, 242, 245, 0.8)",
+        // boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
+        // position: "relative",
+        // top: 0,
+        // overflowX: "auto", // ✅ Enables scrolling
+        // display: "flex", // ✅ Aligns content in a row
+        // flexDirection: "row", // ✅ Ensures horizontal layout
+        // alignItems: "center",
+        // justifyContent: "center",
+        // whiteSpace: "nowrap", // ✅ Prevents line breaks
         backgroundColor: "rgba(235, 242, 245, 0.8)", // Slight transparency
         backdropFilter: "blur(10px)", // Blur effect
         WebkitBackdropFilter: "blur(10px)", // Safari support
         borderRadius: "5px",
         boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
-        // position: "relative",
-        // top: 0,
-        zIndex: 1200, // Ensures it stays above other elements
-        maxWidth: "200%", // Ensures full width,
-      
-        
+        position: "relative",
+        top: 0,
       }}
-      // style={{backgroundColor: "red"}}
     >
-      <CardContent>
-        <Grid
-          container // Ensure correct layout
-          alignItems="center"
-          justifyContent="center"
-          sx={{
-            // overflow: "hidden",
-          maxWidth: "100%",
-            justifyContent:'space-around'
-           
-          }}
-          // style={{
-          //   // backgroundColor: "red",
-          //   display: "flex",
-          //   flexDirection: "row",
-          //   // gap: "px"
-          //   justifyContent: "space-between",
-          // }}
+      <CardContent
+        sx={{
+          width: "100%",
+          overflowX: "auto",
+          display: "flex",
+          flexWrap: "nowrap", // ✅ Prevents wrapping
+          // backgroundColor: "blue"
+        }}
+      >
+        <motion.div
+          initial={{ opacity: 0.8, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.3 }}
+          style={{ width: "100%" }}
         >
-          <motion.div
-            initial={{ opacity: 0.8, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.3 }}
+          <Box
+            sx={{
+              overflowX: "auto",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              width: "100%",
+              flexWrap: "nowrap",
+              // backgroundColor: "greenyellow" // ✅ Prevents wrapping on smaller screens
+            }}
           >
-            <motion.div layout>
-              <Tabs
-                value={value}
-                onChange={handleTab}
-                indicatorColor="primary"
-                textColor="primary"
-                variant="fullWidth"
-                allowScrollButtonsMobile
-                sx={{
-                  "& .MuiTabs-scroller": {
-                    overflowX: "auto !important", // Ensures scrolling is enabled on mobile
-                  },
-                  transition: "transform 0.3s ease-in-out",
-                  "& .MuiTab-root": {
-                    transition: "color 0.3s ease-in-out, transform 0.2s",
-                    "&:hover": {
-                      color: "#0073e6",
-                      // transform: "scale(1.1)",
-                    },
-                  },
-                }}
-                style={{
-                  // backgroundColor: "yellow"
-                }}
-              >
-                {items.map((item) => (
-                  <Tab
-                    // noWrap
-                    key={item.id}
-                    icon={item.icon}
-                    label={item.text}
-                    iconPosition="start"
-                    component={motion.div}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    transition={{ type: "spring", stiffness: 700 }}
-                    disableTouchRipple
-                    sx={{
-                      whiteSpace: "nowrap",
-                      display: "flex",
-                      alignItems: "center",
-                      flexDirection: "row", // Ensures icon and text are in a row
-                      // gap: 0.3, // Removes any spacing
-                      // "& .MuiTab-iconWrapper": {
-                      //   marginRight: "2vh", // Remove default icon margin
-                      // },
-
-                    }}
-                    style={{
-                      // backgroundColor: "pink",
-                      display: "flex",
-                      margin: "0 10px"
-                    }}
-                  />
-                ))}
-              </Tabs>
-            </motion.div>
-          </motion.div>
-        </Grid>
+            <Tabs
+              value={value}
+              onChange={handleTab}
+              indicatorColor="primary"
+              textColor="primary"
+              variant="scrollable" // ✅ Ensures scrollability
+              scrollButtons="auto"
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "center", // Aligns items to the left
+                alignItems: "center",
+                
+                gap: "20px",
+                // backgroundColor: "pink",
+                minWidth: "max-content", // ✅ Prevents wrapping
+              }}
+            >
+              {items.map((item) => (
+                <Tab
+                  key={item.id}
+                  icon={item.icon}
+                  label={item.text}
+                  iconPosition="start"
+                  sx={{
+                    whiteSpace: "nowrap", // ✅ Prevents wrapping
+                    flexShrink: 0, // ✅ Ensures tabs don't shrink
+                  }}
+                />
+              ))}
+            </Tabs>
+          </Box>
+        </motion.div>
       </CardContent>
     </Card>
   </motion.div>
 </Box>
+
    <div
         style={{
           padding: "-5px 5px",

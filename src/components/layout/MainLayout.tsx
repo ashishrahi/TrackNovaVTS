@@ -19,6 +19,7 @@ import { loggedInUserData, removeLoggedInUser } from "../../redux/features/authS
 // Assets
 import ChatBotIcon from "../../assets/images/chatBot1.png";
 import "../common/ThemeStyle.css";
+import { MainShimmerUi } from "../shimmerUi";
 
 const MainLayout = () => {
   const location = useLocation();
@@ -154,18 +155,19 @@ const MainLayout = () => {
   }, [permissions]);
 
   useEffect(() => {
-    if (localStorage.getItem("isLoggedIn") === "true") {
+    if (loginSuccessStatus) {
       // User is logged in, stay on current page
+      navigate("/home")
     } else {
       navigate("/");
     }
-  }, [loginSuccessStatus, navigate]);
+  }, [loginSuccessStatus]);
 
   // Fetch logged-in user data
   const getLoggedInUser = async () => {
     try {
       const response = await api.post("Auth/GetUser");
-      if (response.data.isSuccess) {
+      if (response.data.isSuccess && loginSuccessStatus) {
         dispatch(loggedInUserData(response.data.data));
       }
     } catch (error: any) {
@@ -174,20 +176,27 @@ const MainLayout = () => {
   };
 
   useEffect(() => {
-    getLoggedInUser();
-  }, []);
+    if (location.pathname !== "/" && loginSuccessStatus) {
+      getLoggedInUser();
+    }
+  }, [loginSuccessStatus]);
+
+  useEffect(()=>{
+    console.log(" i am executed because permissions chnaged")
+    console.log("menuItems", menuItems)
+  }, [menuItems])
 
   return (
-    <Box sx={{overflow:'hidden'}}>
+    <div className="bg-black text-red-800 font-worksans font-bold">
+
       <Box>
-        {location.pathname === "/" ? (
+        {location.pathname === "/" && !loginSuccessStatus ? (
           <Outlet />
-        ) : menuItems && menuItems.length > 0 ? (
-          <Box >
+        ) :
+          <Box>
             
             <Box sx={{ display: "flex" }}>
-             
-              <Sidebar items={menuItems} onClick={handleMenuClick} />
+           <Sidebar items={menuItems} onClick={handleMenuClick} /> 
               <Box
                 sx={{
                   
@@ -201,9 +210,7 @@ const MainLayout = () => {
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                   backgroundRepeat: "no-repeat",
-                  // overflowY:'hidden',
-                  
-                  
+                  overflow: "hidden"
                 }}
               >
                 <Toolbar />
@@ -255,13 +262,15 @@ const MainLayout = () => {
                   </Box>
                 </Draggable>
               </Box>
-        </Box >
-        <CookieConsent />
-        <ChatBot open={isChatBotOpen} onClose={() => setIsChatBotOpen(false)} />
+            </Box >
+            <CookieConsent />
+            <ChatBot open={isChatBotOpen} onClose={() => setIsChatBotOpen(false)} />
+          </Box >
+        }
       </Box >
-    ) : null} 
-  </Box >
-</Box>
+
+
+    </div>
 
   );
 };
