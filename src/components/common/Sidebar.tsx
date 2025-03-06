@@ -669,10 +669,13 @@ export default function MiniDrawer({ items }: any) {
             }}
           >
             <Typography
+              // variant="h1"
               sx={{
-                fontSize: { xs: "1rem", sm: "1.5rem", md: "2rem", lg: "2.5rem" },
-                fontWeight: "bold",
-                textTransform: "uppercase",
+                fontFamily: "WorkSans",
+                fontSize: { xs: "1rem", sm: "1.5rem", md: "2rem", lg: "3rem" },
+                fontWeight: "700",
+                // textTransform: "uppercase",
+                color: "white",
                 letterSpacing: "0.05rem",
                 transition: "all 0.3s ease-in-out",
               }}

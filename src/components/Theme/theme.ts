@@ -8,13 +8,13 @@ import components from "./components";
 import breakpoints from "./breakpoints";
 
 const theme = createTheme({
-  palette,
-  breakpoints,
+  // palette,
+  // breakpoints,
   typography,
-  shape,
-  spacing,
-  shadows,
-  components,
+  // shape,
+  // spacing,
+  // shadows,
+  // components,
 });
 
 export default theme;
