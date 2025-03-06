@@ -1409,15 +1409,14 @@ export default function HomePage() {
     <Card
       sx={{
         backgroundColor: "rgba(235, 242, 245, 0.8)", // Slight transparency
-        overflowX:'auto',
         backdropFilter: "blur(10px)", // Blur effect
         WebkitBackdropFilter: "blur(10px)", // Safari support
         borderRadius: "5px",
         boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
-        position: "relative",
-        top: 0,
-        // zIndex: 1200, // Ensures it stays above other elements
-        // maxWidth: "200%", // Ensures full width,
+        // position: "relative",
+        // top: 0,
+        zIndex: 1200, // Ensures it stays above other elements
+        maxWidth: "200%", // Ensures full width,
       
         
       }}
@@ -1429,9 +1428,9 @@ export default function HomePage() {
           alignItems="center"
           justifyContent="center"
           sx={{
-            overflow: "hidden",
-            width: "100%",
-            justifyContent:'space-between'
+            // overflow: "hidden",
+          maxWidth: "100%",
+            justifyContent:'space-around'
            
           }}
           // style={{
@@ -1454,13 +1453,17 @@ export default function HomePage() {
                 indicatorColor="primary"
                 textColor="primary"
                 variant="fullWidth"
+                allowScrollButtonsMobile
                 sx={{
+                  "& .MuiTabs-scroller": {
+                    overflowX: "auto !important", // Ensures scrolling is enabled on mobile
+                  },
                   transition: "transform 0.3s ease-in-out",
                   "& .MuiTab-root": {
                     transition: "color 0.3s ease-in-out, transform 0.2s",
                     "&:hover": {
                       color: "#0073e6",
-                      transform: "scale(1.1)",
+                      // transform: "scale(1.1)",
                     },
                   },
                 }}
@@ -1486,9 +1489,9 @@ export default function HomePage() {
                       alignItems: "center",
                       flexDirection: "row", // Ensures icon and text are in a row
                       // gap: 0.3, // Removes any spacing
-                      "& .MuiTab-iconWrapper": {
-                        marginRight: "2vh", // Remove default icon margin
-                      },
+                      // "& .MuiTab-iconWrapper": {
+                      //   marginRight: "2vh", // Remove default icon margin
+                      // },
 
                     }}
                     style={{

@@ -373,7 +373,7 @@ export default function ZoneMaster() {
     };
     // console.log("collect Data addUpdate", collectData)
     api.post(`Comm/UpsertEmailSetting`, collectData).then((response) => {
-      if (response.data.status===1) {
+      if (response.data.status==1) {
         toast.success(response.data.message);
         fetchZonesData();
         

@@ -281,7 +281,7 @@ export default function VehicleHistory() {
   });
 
   return (
-    <div>
+    <div >
       <Grid
         container
         spacing={2}

@@ -178,22 +178,22 @@ const MainLayout = () => {
   }, []);
 
   return (
-    <>
+    <Box sx={{overflow:'hidden'}}>
       <Box>
         {location.pathname === "/" ? (
           <Outlet />
         ) : menuItems && menuItems.length > 0 ? (
-          <Box>
+          <Box >
             
             <Box sx={{ display: "flex" }}>
              
               <Sidebar items={menuItems} onClick={handleMenuClick} />
-            
               <Box
                 sx={{
+                  
                   flexGrow: 1,
-                  px: 5,
-                  py: 3,
+                  px: 2,
+                  py: 2,
                   width: `calc(100% - ${sizeConfigs.sidebar.width})`,
                   minHeight: "100vh",
                   backgroundColor: `var(--main-background)`,
@@ -201,14 +201,15 @@ const MainLayout = () => {
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                   backgroundRepeat: "no-repeat",
-                  overflow:'hidden'
+                  // overflowY:'hidden',
+                  
+                  
                 }}
               >
                 <Toolbar />
                 <div style={{ marginTop: "7vh" }} />
                 
-                <Outlet />
-                
+                 <Outlet />
                 
                 <Draggable>
                   <Box
@@ -260,7 +261,7 @@ const MainLayout = () => {
       </Box >
     ) : null} 
   </Box >
-</>
+</Box>
 
   );
 };

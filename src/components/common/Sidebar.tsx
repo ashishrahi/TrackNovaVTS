@@ -216,7 +216,7 @@ const TimeDateDisplay = React.memo(() => {
       </Typography>
       <Typography
         sx={{
-          fontSize: { xs: "3.5vw", sm: "1.2vw", md: "1vw" },
+          fontSize: { xs: "0.5", sm: "1vw", md: "1.2vw" },
           color: "white",
           minWidth: { xs: "8.125rem", sm: "9.375rem", md: "10.625rem" },
           textAlign: "right",
@@ -227,7 +227,7 @@ const TimeDateDisplay = React.memo(() => {
       </Typography>
       <Typography
         sx={{
-          fontSize: { xs: "3.5vw", sm: "1.2vw", md: "1vw" },
+          fontSize: { xs: "0", sm: "1.2vw", md: "1vw" },
           color: "white",
           minWidth: { xs: "6.25rem", sm: "7.5rem", md: "8.75rem" },
           textAlign: "right",
@@ -360,13 +360,14 @@ export default function MiniDrawer({ items }: any) {
   };
 
   // const menus = useSelector((state: any)=> state?.authUserData?.data?.permissions)
+  
   const renderMenu = (menus: any[], level = 0) => {
     return openlogo ? (
       <Box
         sx={{
           position: "relative",
           // overflowY: "hidden",
-          // overflowX: 'hidden',
+          overflowX: 'hidden',
           paddingBottom: "2vh",
           "&::-webkit-scrollbar": {
             width: { xs: "0.125rem", sm: "0.1875rem", md: "0.25rem" },
@@ -658,7 +659,7 @@ export default function MiniDrawer({ items }: any) {
           >
             <Typography
               sx={{
-                fontSize: { xs: "1rem", sm: "1.5rem", md: "2rem", lg: "2.5rem" },
+                fontSize: { xs: "0", sm: "1.5rem", md: "2rem", lg: "2.5rem" },
                 fontWeight: "bold",
                 textTransform: "uppercase",
                 letterSpacing: "0.05rem",
@@ -781,11 +782,11 @@ export default function MiniDrawer({ items }: any) {
               aria-label="breadcrumb"
               sx={{
                 color: "#fff",
-                pl: { xs: "0.5rem", sm: "1rem", md: "2rem" },
+                pl: { xs: "0rem", sm: "1rem", md: "2rem" },
                 display: "flex",
                 alignItems: "center",
                 flexWrap: "nowrap",
-                fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" }, // Responsive font size
+                fontSize: { xs: "0", sm: "0.875rem", md: "1rem" }, 
               }}
             >
               {/* Home Link */}
@@ -833,7 +834,7 @@ export default function MiniDrawer({ items }: any) {
                       cursor: "pointer",
                       fontSize: "inherit",
                     }}
-                    onClick={() => handleNavigate(hrefPath)}
+                    // onClick={() => handleNavigate(hrefPath)}
                   >
                     {formattedSegment}
                   </Link>
@@ -843,7 +844,7 @@ export default function MiniDrawer({ items }: any) {
           </Box>
 
           {/* Time & Date Display */}
-          <Box sx={{ flexShrink: 0 }}>
+          <Box sx={{ flexShrink: 0 }} >
             <TimeDateDisplay />
           </Box>
         </Box>
