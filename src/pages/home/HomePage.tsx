@@ -1354,119 +1354,102 @@ export default function HomePage() {
   }));
 
   return (
-    <div style={{maxWidth:'100%'}}>
+    <div style={{ maxWidth: '100%' }}>
 
-<Box
-  maxWidth="100%"
-  
-  // sx={{
-  //   display: "flex",
-  //   flexDirection: "row",
-  //   justifyContent: "center",
-  //   alignItems: "center",
-  //   width: "100%",
-  //   // backgroundColor: "aqua",
-  //   overflowX: "auto", // ✅ Enables horizontal scrolling on small screens
-  // }}
->
-  <motion.div
-    initial={{ opacity: 0, y: -10 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.5, ease: "easeOut" }}
-    style={{ width: "100%" }} // ✅ Ensures full width for responsiveness
-  >
-    {/* Dashboard Header for navigation */}
-    <Card
-      sx={{
-        // backgroundColor: "red",
-        // margin: "0 auto",
-        // // backdropFilter: "blur(10px)", // Blur effect
-        // // WebkitBackdropFilter: "blur(10px)", // Safari support
-        // borderRadius: "5px",
-        // backgroundColor: "rgba(235, 242, 245, 0.8)",
-        // boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
-        // position: "relative",
-        // top: 0,
-        // overflowX: "auto", // ✅ Enables scrolling
-        // display: "flex", // ✅ Aligns content in a row
-        // flexDirection: "row", // ✅ Ensures horizontal layout
-        // alignItems: "center",
-        // justifyContent: "center",
-        // whiteSpace: "nowrap", // ✅ Prevents line breaks
-        backgroundColor: "rgba(235, 242, 245, 0.8)", // Slight transparency
-        backdropFilter: "blur(10px)", // Blur effect
-        WebkitBackdropFilter: "blur(10px)", // Safari support
-        borderRadius: "5px",
-        boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
-        position: "relative",
-        top: 0,
-      }}
-    >
-      <CardContent
-        sx={{
-          width: "100%",
-          overflowX: "auto",
-          display: "flex",
-          flexWrap: "nowrap", // ✅ Prevents wrapping
-          // backgroundColor: "blue"
-        }}
+      <Box
+        maxWidth="100%"
       >
         <motion.div
-          initial={{ opacity: 0.8, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.3 }}
-          style={{ width: "100%" }}
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          style={{ width: "100%" }} // ✅ Ensures full width for responsiveness
         >
-          <Box
+          {/* Dashboard Header for navigation */}
+          <Card
             sx={{
-              overflowX: "auto",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              width: "100%",
-              flexWrap: "nowrap",
-              // backgroundColor: "greenyellow" // ✅ Prevents wrapping on smaller screens
+              backgroundColor: "rgba(235, 242, 245, 0.8)", // Slight transparency
+              overflowX: 'auto',
+              backdropFilter: "blur(10px)", // Blur effect
+              WebkitBackdropFilter: "blur(10px)", // Safari support
+              borderRadius: "5px",
+              boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
+              position: "relative",
+              top: 0,
             }}
           >
-            <Tabs
-              value={value}
-              onChange={handleTab}
-              indicatorColor="primary"
-              textColor="primary"
-              variant="scrollable" // ✅ Ensures scrollability
-              scrollButtons="auto"
+            <CardContent
               sx={{
+
+                width: "100%",
+                overflowX: "auto",
                 display: "flex",
-                flexDirection: "row",
-                justifyContent: "center", // Aligns items to the left
-                alignItems: "center",
-                
-                gap: "20px",
-                // backgroundColor: "pink",
-                minWidth: "max-content", // ✅ Prevents wrapping
+                flexWrap: "nowrap", // ✅ Prevents wrapping
+                // backgroundColor: "blue"
               }}
             >
-              {items.map((item) => (
-                <Tab
-                  key={item.id}
-                  icon={item.icon}
-                  label={item.text}
-                  iconPosition="start"
+              <motion.div
+                initial={{ opacity: 0.8, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.3 }}
+                style={{ width: "100%" }}
+              >
+                <Box
                   sx={{
-                    whiteSpace: "nowrap", // ✅ Prevents wrapping
-                    flexShrink: 0, // ✅ Ensures tabs don't shrink
+                    overflowX: "auto",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    width: "100%",
+                    flexWrap: "nowrap",
+                    // backgroundColor: "greenyellow" // ✅ Prevents wrapping on smaller screens
                   }}
-                />
-              ))}
-            </Tabs>
-          </Box>
-        </motion.div>
-      </CardContent>
-    </Card>
-  </motion.div>
-</Box>
+                >
+                  <Tabs
+                    value={value}
+                    onChange={handleTab}
+                    indicatorColor="primary"
+                    textColor="primary"
+                    variant="scrollable" // ✅ Ensures scrollability
+                    scrollButtons="auto"
+                    sx={{
+                      display: "flex",
+                      flexDirection: "row",
+                      justifyContent: "center", // Aligns items to the left
+                      alignItems: "center",
+                      gap: "20px",
+                      // backgroundColor: "pink",
+                      minWidth: "max-content", // ✅ Prevents wrapping
+                    }}
 
-   <div
+                  >
+                    {items.map((item) => (
+                      <Tab
+                        key={item.id}
+                        icon={item.icon}
+                        label={<span style={{ fontWeight: 200 }}>{item.text}</span>}
+                        iconPosition="start"
+                        sx={{
+                          fontWeight: 500, // ✅ Use available font-weight
+                          fontSize: "15px",
+                          whiteSpace: "nowrap",
+                          flexShrink: 0,
+                        }}
+                      // style={{
+                      //   fontWeight: 100, 
+                      //   fontSize: "15px"
+                      // }}
+                      />
+                    ))}
+                  </Tabs>
+                </Box>
+              </motion.div>
+            </CardContent>
+          </Card>
+        </motion.div>
+      </Box>
+
+      <div
         style={{
           padding: "-5px 5px",
           backgroundColor: "#ffffff",
