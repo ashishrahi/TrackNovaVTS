@@ -1092,6 +1092,7 @@ export default function HomePage() {
         `NTRead/GetTopFuelCons/nos=${recordsCount}`
       );
       const data = response.data.data;
+      
 
       setPrint(data);
 
@@ -1100,12 +1101,13 @@ export default function HomePage() {
         serialNo: index + 1,
         id: index + 1,
       }));
+      console.log("zonesWithIds", zonesWithIds)
       setZones1(zonesWithIds);
 
       // setSelectedRows(zonesWithIds.map((zone: any) => zone.id));
      
-      const timer = setTimeout(() =>  setIsLoading1(false), 1000);
-    return () => clearTimeout(timer);
+      // const timer = setTimeout(() =>  setIsLoading1(false), 1000);
+    // return () => clearTimeout(timer);
 
       if (data.length > 0) {
         const columns1: GridColDef[] = [
@@ -1892,6 +1894,7 @@ export default function HomePage() {
                       ) : (
                         <>
                           {zones1 && zones1.length > 0 ? (
+                            
                             <DataGrid
                               rows={zones1}
                               columns={adjustedColumns1}
@@ -2469,10 +2472,16 @@ export default function HomePage() {
                 maxWidth="lg"
                 sx={{
                   "& .MuiDialogContent-root": {
-                    padding: "20px",
-                    height: "400px",
+                    // padding: "20px",
+                   
+                    
+                    overflow: "hidden",
+                    // marginBottom: "2vh"
                   },
+                  height: "120%",
+                  // maxHeight: "500px",
                 }}
+                
               >
                 <DialogTitle
                   sx={{
@@ -2481,12 +2490,15 @@ export default function HomePage() {
                     padding: "10px",
                     backgroundColor: `var(--grid-headerBackground)`,
                     color: `var(--grid-headerColor)`,
+                    overflow: "hidden"
+
                   }}
                 >
-                  <Typography variant="h6" style={{ color: "#ffff" }}>
+                  <Typography variant="h6" style={{ color: "#ffff", display: "flex", alignItems: "center", fontWeight: 500 }}>
                     Vehicle Ignition :{" "}
-                    <span style={{ color: "#474d54", fontWeight: "bold" }}>
-                      {isStatus}
+                    &nbsp;
+                    <span style={isStatus === "On" ? {color: "green", fontWeight: 600} : {color: "red", fontWeight: 600}}>
+                      { isStatus  }
                     </span>
                   </Typography>
                   <IconButton
@@ -2562,7 +2574,7 @@ export default function HomePage() {
                                   overflowWrap: "break-word",
                                 },
                                 height: 400,
-                                overflowY: "auto",
+                                overflowY: "hidden",
                               }} />
                           ) : (
                             <div>No data found</div> // Message when no data is present
