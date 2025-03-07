@@ -344,7 +344,7 @@ export default function ZoneMaster() {
   useEffect(() => {
    
     fetchZonesData();
-  }, );
+  }, []);
   // }, [isLoading]);
 
   const handleConversionChange = (params: any, text: string) => {
@@ -355,22 +355,23 @@ export default function ZoneMaster() {
     event: React.ChangeEvent<HTMLInputElement>,
     value: any
   ) => {
+    // console.log("value:",value)
     const collectData = {
       
-      "id": value.id,
-      "name": value.name,
-      "email": value.email,
-      "password": value.password,
-      "host": value.host,
+      "id": value?.id,
+      "name": value?.name,
+      "email": value?.email,
+      "password": value?.password,
+      "host": value?.host,
       "port": 0,
       "isTls": true,
       "isSSl": true,
-       "srno": 0,
+      
+      "srno": 0,
       "isActive": event.target.checked,
       // user_ID: Userid,
       // sortOrder: value.sortOrder,
     };
-    console.log('event:',event.target.checked)
     // console.log("collect Data addUpdate", collectData)
     api.post(`Comm/UpsertEmailSetting`, collectData).then((response) => {
       if (response.data.status==1) {
