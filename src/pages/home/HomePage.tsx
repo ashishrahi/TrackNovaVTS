@@ -1104,8 +1104,7 @@ export default function HomePage() {
 
       // setSelectedRows(zonesWithIds.map((zone: any) => zone.id));
      
-      const timer = setTimeout(() =>  setIsLoading1(false), 1000);
-    return () => clearTimeout(timer);
+        setIsLoading1(false)
 
       if (data.length > 0) {
         const columns1: GridColDef[] = [
@@ -1458,7 +1457,7 @@ export default function HomePage() {
                           key={item.id}
                           icon={item.icon}
                           label={
-                            isLoading1 ? (
+                            isLoading2 ? (
                               <Skeleton variant="text" width={60} />
                             ) : (
                               <span style={{ fontWeight: 200 }}>{item.text}</span>
