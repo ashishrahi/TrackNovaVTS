@@ -58,13 +58,9 @@ export default function ZoneMaster() {
     isDel: false,
   });
 
+  const [updateEmailToggle, setUpdateEmailToggle] = useState(false);
 
   const { t } = useTranslation();
-
-  useEffect(() => {
-   
-    fetchZonesData();
-  }, );
   // }, [isLoading]);
 
   const handleConversionChange = (params: any, text: string) => {
@@ -92,15 +88,19 @@ export default function ZoneMaster() {
     };
     console.log('event:',event.target.checked)
     // console.log("collect Data addUpdate", collectData)
-    api.post(`Comm/UpsertEmailSetting`, collectData).then((response) => {
-      if (response.data.status==1) {
+    api.post(`Comm/UpsertEmailSetting`, collectData)
+    .then((response) => {
+      if (response.data.isSuccess === true || response.data.status == 1) {
         toast.success(response.data.message);
         fetchZonesData();
-        
       } else {
         toast.error(response.data.message);
+        setUpdateEmailToggle(false);
       }
-    });
+    })
+    .catch((err)=>{
+      toast.error(err.response.data.message);
+    })
   };
 
   const routeChangeEdit = (row: any) => {
@@ -267,6 +267,11 @@ export default function ZoneMaster() {
       // console.error("Error fetching data:", error);
     }
   };
+
+  useEffect(()=>{
+    fetchZonesData()
+    setUpdateEmailToggle(true);
+  },[updateEmailToggle])
 
   const adjustedColumns = columns.map((column: any) => ({
     ...column,
