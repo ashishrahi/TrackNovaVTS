@@ -63,7 +63,7 @@ import PlaceIcon from "@mui/icons-material/Place";
 import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
 import CarCrashIcon from "@mui/icons-material/CarCrash";
 import EmojiTransportationIcon from "@mui/icons-material/EmojiTransportation";
-import { motion, progress, useSpring } from "framer-motion";
+import { motion, progress, useSpring, useAnimation } from "framer-motion";
 import CircularProgress from "@mui/material/CircularProgress";
 import CloseIcon from "@mui/icons-material/Close";
 // import { table } from "console";
@@ -120,6 +120,26 @@ interface Department {
   session_year: string;
   // Add other properties here
 }
+
+const AnimatedNumber = ({ value }) => {
+  const [displayValue, setDisplayValue] = useState(0);
+  const controls = useAnimation();
+
+  useEffect(() => {
+    controls.start({ value, transition: { duration: 2, ease: "easeOut" } });
+  }, [value, controls]);
+
+  return (
+    <motion.span
+      animate={controls}
+      initial={{ value: 0 }}
+      onUpdate={(latest) => setDisplayValue(Math.round(latest.value))}
+      style={{ color: "#474d54", fontWeight: "bold" }}
+    >
+      {displayValue}
+    </motion.span>
+  );
+};
 
 export default function HomePage() {
   const [chartData, setChartData] = useState<any>([]);
@@ -1083,7 +1103,9 @@ export default function HomePage() {
       setZones1(zonesWithIds);
 
       // setSelectedRows(zonesWithIds.map((zone: any) => zone.id));
-      setIsLoading1(false);
+     
+      const timer = setTimeout(() =>  setIsLoading1(false), 1000);
+    return () => clearTimeout(timer);
 
       if (data.length > 0) {
         const columns1: GridColDef[] = [
@@ -1356,22 +1378,33 @@ export default function HomePage() {
   return (
     <div style={{ maxWidth: '100%' }}>
 
-      <Box
-        maxWidth="100%"
+<Box maxWidth="100%" marginTop={10}>
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        style={{ width: "100%" }}
       >
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          style={{ width: "100%" }} // ✅ Ensures full width for responsiveness
-        >
-          {/* Dashboard Header for navigation */}
+        {isLoading1 ? (
+          <Skeleton
+            variant="rectangular"
+            height={70}
+            sx={{
+              bgcolor: "rgba(235, 242, 245, 0.5)",
+              borderRadius: "5px",
+              backdropFilter: "blur(10px)",
+              WebkitBackdropFilter: "blur(10px)",
+              boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
+              width: "100%",
+            }}
+          />
+        ) : (
           <Card
             sx={{
-              backgroundColor: "rgba(235, 242, 245, 0.8)", // Slight transparency
-              overflowX: 'auto',
-              backdropFilter: "blur(10px)", // Blur effect
-              WebkitBackdropFilter: "blur(10px)", // Safari support
+              backgroundColor: "rgba(235, 242, 245, 0.8)",
+              overflowX: "auto",
+              backdropFilter: "blur(10px)",
+              WebkitBackdropFilter: "blur(10px)",
               borderRadius: "5px",
               boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
               position: "relative",
@@ -1380,12 +1413,10 @@ export default function HomePage() {
           >
             <CardContent
               sx={{
-
                 width: "100%",
                 overflowX: "auto",
                 display: "flex",
-                flexWrap: "nowrap", // ✅ Prevents wrapping
-                // backgroundColor: "blue"
+                flexWrap: "nowrap",
               }}
             >
               <motion.div
@@ -1402,52 +1433,55 @@ export default function HomePage() {
                     alignItems: "center",
                     width: "100%",
                     flexWrap: "nowrap",
-                    // backgroundColor: "greenyellow" // ✅ Prevents wrapping on smaller screens
                   }}
                 >
-                  <Tabs
-                    value={value}
-                    onChange={handleTab}
-                    indicatorColor="primary"
-                    textColor="primary"
-                    variant="scrollable" // ✅ Ensures scrollability
-                    scrollButtons="auto"
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      justifyContent: "center", // Aligns items to the left
-                      alignItems: "center",
-                      gap: "20px",
-                      // backgroundColor: "pink",
-                      minWidth: "max-content", // ✅ Prevents wrapping
-                    }}
-
-                  >
-                    {items.map((item) => (
-                      <Tab
-                        key={item.id}
-                        icon={item.icon}
-                        label={<span style={{ fontWeight: 200 }}>{item.text}</span>}
-                        iconPosition="start"
-                        sx={{
-                          fontWeight: 500, // ✅ Use available font-weight
-                          fontSize: "15px",
-                          whiteSpace: "nowrap",
-                          flexShrink: 0,
-                        }}
-                      // style={{
-                      //   fontWeight: 100, 
-                      //   fontSize: "15px"
-                      // }}
-                      />
-                    ))}
-                  </Tabs>
+                  {isLoading1 ? (
+                    <Skeleton variant="rectangular" width="100%" height={40} />
+                  ) : (
+                    <Tabs
+                      value={value}
+                      onChange={handleTab}
+                      indicatorColor="primary"
+                      textColor="primary"
+                      variant="scrollable"
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        gap: "20px",
+                        maxWidth: "max-content",
+                      }}
+                    >
+                      {items.map((item) => (
+                        <Tab
+                          key={item.id}
+                          icon={item.icon}
+                          label={
+                            isLoading1 ? (
+                              <Skeleton variant="text" width={60} />
+                            ) : (
+                              <span style={{ fontWeight: 200 }}>{item.text}</span>
+                            )
+                          }
+                          iconPosition="start"
+                          sx={{
+                            fontWeight: 500,
+                            fontSize: "15px",
+                            whiteSpace: "nowrap",
+                            flexShrink: 0,
+                          }}
+                        />
+                      ))}
+                    </Tabs>
+                  )}
                 </Box>
               </motion.div>
             </CardContent>
           </Card>
-        </motion.div>
-      </Box>
+        )}
+      </motion.div>
+    </Box>
 
       <div
         style={{
@@ -1712,8 +1746,9 @@ export default function HomePage() {
                             completed={runningProgress}
                             bgColor="green"
                             animateOnRender
-                            labelAlignment="center"
-                            labelColor="white"
+                            labelAlignment="left"
+                            labelColor="black"
+                          //  style={{minWidth:'30px'}}
                           />
 
                           {/* Idle Status */}
@@ -1732,7 +1767,7 @@ export default function HomePage() {
                             completed={idleProgress}
                             bgColor="#e3be29"
                             animateOnRender
-                            labelAlignment="center"
+                            labelAlignment="left"
                             labelColor="black"
                           />
 
@@ -1752,25 +1787,27 @@ export default function HomePage() {
                             completed={stopProgress}
                             bgColor="#f04848"
                             animateOnRender
-                            labelAlignment="center"
-                            labelColor="white"
+                            labelAlignment="left"
+                            labelColor="black"
                           />
 
                           {/* Additional Info */}
                           <Typography variant="h6" fontWeight="bold" sx={{ color: "blue" }}>
-                            Total Vehicle: <span style={{ color: "#474d54" }}>{totalVeh}</span>
+                            Total Vehicle: <AnimatedNumber value={totalVeh} />
                           </Typography>
 
                           <Typography variant="h6" fontWeight="bold" sx={{ color: "blue" }}>
-                            Total Vehicles on Road: <span style={{ color: "#474d54" }}>{onRoadVeh}</span> out of <span style={{ color: "#474d54" }}>{totalVeh}</span>
+                            Total Vehicles on Road: <AnimatedNumber value={onRoadVeh} /> out of{" "}
+                            <AnimatedNumber value={totalVeh} />
                           </Typography>
 
                           <Typography variant="h6" fontWeight="bold" sx={{ color: "blue" }}>
-                            GPS Installation Status: <span style={{ color: "#474d54" }}>{gpsStatus}</span> out of <span style={{ color: "#474d54" }}>{totalVeh}</span>
+                            GPS Installation Status: <AnimatedNumber value={gpsStatus} /> out of{" "}
+                            <AnimatedNumber value={totalVeh} />
                           </Typography>
 
                           <Typography variant="h6" fontWeight="bold" sx={{ color: "blue" }}>
-                            Total Distance Today: <span style={{ color: "#474d54" }}>{totalDistance}</span> Km
+                            Total Distance Today: <AnimatedNumber value={totalDistance} /> Km
                           </Typography>
                         </>
                       )}

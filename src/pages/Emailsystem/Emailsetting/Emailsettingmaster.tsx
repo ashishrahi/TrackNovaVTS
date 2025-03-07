@@ -365,12 +365,12 @@ export default function ZoneMaster() {
       "port": 0,
       "isTls": true,
       "isSSl": true,
-      
-      "srno": 0,
+       "srno": 0,
       "isActive": event.target.checked,
       // user_ID: Userid,
       // sortOrder: value.sortOrder,
     };
+    console.log('event:',event.target.checked)
     // console.log("collect Data addUpdate", collectData)
     api.post(`Comm/UpsertEmailSetting`, collectData).then((response) => {
       if (response.data.status==1) {

@@ -127,6 +127,7 @@ const Login_Page1 = () => {
     >
       <Box
         sx={{
+          justifyContent:'center',
           borderRadius: "1.5rem",
           padding: "2rem",
           width: "100%",
@@ -139,7 +140,7 @@ const Login_Page1 = () => {
         <img
           src={logo}
           alt="Logo"
-          style={{ width: "80px", height: "80px", marginBottom: "1rem" }}
+          style={{ width: "80px", height: "80px", marginBottom: "1rem",marginLeft:'35%' }}
         />
         <Typography
           variant="h5"

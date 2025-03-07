@@ -279,7 +279,7 @@ export default function Tracking() {
       sx={{ textAlign: "center", padding: 2 }}
     >
       {/* Vehicle Type Selection */}
-      <Grid item xs={12} sm={6} md={4} sx={{ minWidth: "250px" }}>
+      <Grid item xs={12} sm={6} md={4} sx={{ maxWidth: "250px" }}>
         <Autocomplete
           multiple
           disablePortal
