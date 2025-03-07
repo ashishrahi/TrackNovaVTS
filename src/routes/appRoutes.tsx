@@ -785,7 +785,7 @@ const appRoutes: RouteType[] = [
 
 
       {
-        path: "/vehiclemanagement/trackerdata",
+        path: "/vehiclemanagement/trackingdata",
         element: <TrackingReportData />,
         state: "vehiclemaster.trackerdata",
 

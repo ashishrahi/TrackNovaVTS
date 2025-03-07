@@ -770,7 +770,7 @@ export default function HomePage() {
     setModal(true);
     try {
       const response = await api.get(`NTRead/GetRunningStatus/stat=${value}`);
-      const data = response.data.data;
+      const data = response && response?.data?.data;
 
       const zonesWithIds = data.map((zone: any, index: any) => ({
         ...zone,
@@ -1105,7 +1105,7 @@ export default function HomePage() {
       setZones1(zonesWithIds);
 
       // setSelectedRows(zonesWithIds.map((zone: any) => zone.id));
-     
+      setIsLoading1(false)
       // const timer = setTimeout(() =>  setIsLoading1(false), 1000);
     // return () => clearTimeout(timer);
 
@@ -1506,7 +1506,7 @@ export default function HomePage() {
       {/* /////////////////////////////////////    Zone   ////////////////////////////////////////////// */}
 
       {value === 0 && (
-        <div>
+        <div >
           <Grid
             container
             spacing={2}
@@ -1546,7 +1546,6 @@ export default function HomePage() {
                       alignItems: "center",
                       // backgroundColor: "green",
                       backgroundColor: "#e9f4f7",
-
                       display: "flex",
                       flexDirection: "column",
                     }}>
@@ -1693,6 +1692,7 @@ export default function HomePage() {
                     marginLeft: "1%",
                     border: { xs: "0.03125rem solid transparent", sm: "0.0625rem solid transparent" },
                     borderRadius: { xs: "0.3125rem", sm: "0.5rem", md: "0.625rem", lg: "0.75rem" },
+                    
                   }}
                 >
                   <Grid
@@ -1700,6 +1700,7 @@ export default function HomePage() {
                       width: "100%",
                       height: "50vh",
                       backgroundColor: "#e9f4f7",
+                      // backgroundColor: "red",
                       overflow: "auto",
                     }}
                   >
@@ -1723,6 +1724,8 @@ export default function HomePage() {
                           <Skeleton variant="text" height={30} width="50%" />
                           <Skeleton variant="rectangular" height={20} width="100%" />
                           <Skeleton variant="text" height={30} width="50%" />
+                          <Skeleton variant="rectangular" height={20} width="100%" />
+                          <Skeleton variant="rectangular" height={20} width="100%" />
                           <Skeleton variant="rectangular" height={20} width="100%" />
                         </>
                       ) : (
@@ -2349,6 +2352,7 @@ export default function HomePage() {
             {/* /////////////////////////////////////   Vehicle Status   ////////////////////////////////////////////// */}
 
             <Grid xs={12} lg={12} sm={12} item>
+              
               <Dialog
                 open={isModal}
                 onClose={handleClose}
@@ -2358,6 +2362,7 @@ export default function HomePage() {
                   "& .MuiDialogContent-root": {
                     padding: "20px",
                     height: "400px",
+                    overflow:"hidden",
                   },
                 }}
               >
@@ -2395,7 +2400,7 @@ export default function HomePage() {
                     sx={{
                       padding: "20px",
                       height: "400px",
-                      overflow: "hidden",
+                      // overflow: "hidden",
                     }}
                   >
                     <Grid item sm={12} lg={12} xs={12}>
@@ -2428,7 +2433,7 @@ export default function HomePage() {
                                 },
                               }}
 
-                              autoHeight={false}
+                              // autoHeight={true}
                               sx={{
                                 border: 0,
                                 "& .MuiDataGrid-columnHeaders": {
@@ -2446,8 +2451,9 @@ export default function HomePage() {
                                   wordWrap: "break-word",
                                   overflowWrap: "break-word",
                                 },
+
                                 height: 400,
-                                overflowY: "auto",
+                                
                               }}
                             />
                           ) : (
@@ -2478,7 +2484,8 @@ export default function HomePage() {
                     overflow: "hidden",
                     // marginBottom: "2vh"
                   },
-                  height: "120%",
+                  height: "90%",
+                  // backgroundColor: "red"
                   // maxHeight: "500px",
                 }}
                 
@@ -2489,12 +2496,15 @@ export default function HomePage() {
                     justifyContent: "space-between",
                     padding: "10px",
                     backgroundColor: `var(--grid-headerBackground)`,
+                    // backgroundColor: "yellow",
                     color: `var(--grid-headerColor)`,
-                    overflow: "hidden"
+                    overflow: "hidden",
+                    
+
 
                   }}
                 >
-                  <Typography variant="h6" style={{ color: "#ffff", display: "flex", alignItems: "center", fontWeight: 500 }}>
+                  <Typography variant="h6" style={{ color: "#ffff", display: "flex", alignItems: "center", fontWeight: 400 }}>
                     Vehicle Ignition :{" "}
                     &nbsp;
                     <span style={isStatus === "On" ? {color: "green", fontWeight: 600} : {color: "red", fontWeight: 600}}>
@@ -2598,9 +2608,15 @@ export default function HomePage() {
                 maxWidth="lg"
                 sx={{
                   "& .MuiDialogContent-root": {
-                    padding: "20px",
-                    height: "400px",
+                    // padding: "20px",
+                   
+                    
+                    overflow: "hidden",
+                    // marginBottom: "2vh"
                   },
+                  height: "90%",
+                  // backgroundColor: "red"
+                  // maxHeight: "500px",
                 }}
               >
                 <DialogTitle
@@ -2609,6 +2625,7 @@ export default function HomePage() {
                     justifyContent: "space-between",
                     padding: "10px",
                     backgroundColor: `var(--grid-headerBackground)`,
+                
                     color: `var(--grid-headerColor)`,
                   }}
                 >
