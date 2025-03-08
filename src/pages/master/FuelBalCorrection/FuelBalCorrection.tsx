@@ -65,7 +65,7 @@ export default function FuelBalCorrection() {
   const [isPrint, setPrint] = useState([]);
   const [selectedFormat, setSelectedFormat] = useState<any>("pdf");
   const [vNO, setVno] = useState([]);
-  
+
 
   const handleFormatChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedFormat((event.target as HTMLInputElement).value);
@@ -81,8 +81,8 @@ export default function FuelBalCorrection() {
   const handleChange = (event: any, newValue: any) => {
 
     const selectedValues = newValue.map((item: any) => item.value);
-                //console.log(selectedValues);
-                setVno(selectedValues);
+    //console.log(selectedValues);
+    setVno(selectedValues);
 
   };
   const getVnoData = () => {
@@ -167,6 +167,7 @@ export default function FuelBalCorrection() {
     formik.setFieldValue("devid", row.devid);
     setEditId(row.id);
   };
+
   const fetchFuelData = async () => {
     try {
       const collectData = {
@@ -183,19 +184,15 @@ export default function FuelBalCorrection() {
         "intnotnullvalue1": 0,
         "intnotnullvalue2": 0,
         "intnotnullvalue3": 0,
-        "list1":vNO ? vNO : [],
+        "list1": vNO ? vNO : [],
         "listInt1": [
           0
         ],
         "list2": [
           ""
         ],
-        "listInt2": [
-          0
-        ],
-        "listInt12": [
-          ""
-        ],
+        "listInt2": [],
+        "listInt12": [],
         "date1": defaultValues,
         "date2": defaultValues,
         "date3": defaultValues,
@@ -267,9 +264,8 @@ export default function FuelBalCorrection() {
       }
       const response = await api.post(
         `FuelCorrection/GetVehList`, collectData);
-      const data = response.data.data;
-      console.log("🚀 ~ fetchFuelData ~ response.data.data:", response.data.data)
-      const zonesWithIds = data.map((Item: any, index: any) => ({
+      const data = response?.data?.data;
+      const zonesWithIds = data && Array.isArray(data) && data.map((Item: any, index: any) => ({
         ...Item,
         serialNo: index + 1,
         id: index + 1
@@ -299,9 +295,9 @@ export default function FuelBalCorrection() {
                     formik.setFieldValue("vehicleNo", params.row.vehicleNo);
                     formik.setFieldValue("correctionDate", params.row.trackDate);
                     formik.setFieldValue("devid", params.row.devid);
-                   // formik.setFieldValue("correctedOB", params.row.correctedOB || 0);
-                   // formik.setFieldValue("correctedOB", updatedValue);
-                   
+                    // formik.setFieldValue("correctedOB", params.row.correctedOB || 0);
+                    // formik.setFieldValue("correctedOB", updatedValue);
+
                   }}
                 />
                 <Button
@@ -346,7 +342,7 @@ export default function FuelBalCorrection() {
                 size="small"
                 variant="outlined"
                 defaultValue={params.value ? new Date(params.value).toISOString().split("T")[0] : ""}
-                onBlur={(e) => formik.setFieldValue("correctionDate", e.target.value)} 
+                onBlur={(e) => formik.setFieldValue("correctionDate", e.target.value)}
               />
             ),
           },
@@ -356,7 +352,7 @@ export default function FuelBalCorrection() {
             flex: 1,
             headerClassName: "MuiDataGrid-colCell",
           },
-        
+
 
 
           {
@@ -369,18 +365,19 @@ export default function FuelBalCorrection() {
                 name="correctedOB"
                 size="small"
                 variant="outlined"
-              //  value={formik.values.correctedOB} // Use Formik state
+                //  value={formik.values.correctedOB} // Use Formik state
                 onChange={(e) => formik.setFieldValue("correctedOB", e.target.value)}
                 onBlur={formik.handleBlur}
               />
             ),
           }
-          
+
         ];
         setColumns(columns as any);
       }
-    } catch (error) {
+    } catch (error:any) {
       console.error("Error fetching data:", error);
+      toast.error(error.response.data.ErrorMessage || error.response.data.message);
       // setLoading(false);
     }
   };
@@ -401,21 +398,21 @@ export default function FuelBalCorrection() {
       "vehicleNo": "",
       "devid": ""
     }],
-  // 
-  onSubmit: async (values) => {
-    console.log("Submitting values:", values);
-    const response = await api.post(
-      `FuelCorrection/AddUpdateFuelCorrection`,
-      values
-    );
-    if (response.data.isSuccess) {
-      toast.success(response.data.msg);
-      fetchFuelData();
-    } else {
-      toast.error(response.data.msg);
-    }
-  },
-});
+    // 
+    onSubmit: async (values) => {
+      console.log("Submitting values:", values);
+      const response = await api.post(
+        `FuelCorrection/AddUpdateFuelCorrection`,
+        values
+      );
+      if (response.data.isSuccess) {
+        toast.success(response.data.msg);
+        fetchFuelData();
+      } else {
+        toast.error(response.data.msg);
+      }
+    },
+  });
   return (
     <>
       <Card

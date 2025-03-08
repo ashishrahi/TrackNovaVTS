@@ -86,12 +86,12 @@ import PageNotFound from "../pages/PageNotFound/PageNotFound";
 
 
 
-
 const appRoutes: RouteType[] = [
   {
+    path: "/",
     index: true,
     element: <Login_Page1 />,
-    state: "home",
+    state: "login",
   },
   {
     element: <HomePage />,
