@@ -1460,7 +1460,7 @@ export default function HomePage() {
                           key={item.id}
                           icon={item.icon}
                           label={
-                            isLoading1 ? (
+                            isLoading2 ? (
                               <Skeleton variant="text" width={60} />
                             ) : (
                               <span style={{ fontWeight: 200 }}>{item.text}</span>

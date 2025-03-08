@@ -56,7 +56,7 @@ export default function EmaileventMaster() {
   const { t } = useTranslation();
 
   useEffect(() => {
-                fetchZonesData();
+  fetchZonesData();
   }, [isLoading]);
 
   
