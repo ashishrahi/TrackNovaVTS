@@ -158,7 +158,7 @@ const getGreeting = () => {
   } else if (hour < 17) {
     return { text: "Good Afternoon", color: "#FFE4B5", icon: <LightModeIcon color="warning" /> };
   } else {
-    return { text: "Good Evening", color: "#FFDAB9", icon: <NightsStayIcon sx={{color:'white'}} /> };
+    return { text: "Good Evening", color: "#FFDAB9", icon: <NightsStayIcon sx={{ color: 'white' }} /> };
   }
 };
 
@@ -193,52 +193,68 @@ const TimeDateDisplay = React.memo(() => {
     <Box
       sx={{
         display: "flex",
-        justifyContent: { xs: "center", sm: "flex-end" },
+        flexDirection: 'row',
+        justifyContent: "flex-end",
         alignItems: "center",
-        gap: { xs: 1, sm: 2 },
-        padding: { xs: "0.5rem", sm: "0.9375rem" },
+        gap: 3,
+        // padding: { xs: "0.5rem", sm: "0.9375rem" },
         textAlign: "right",
-        width: "100%",
-        flexWrap: "wrap",
+        // width: "100%",
+        // flexWrap: "wrap",
+        // backgroundColor:'yellow'
       }}
     >
-      <Typography
-        sx={{
-          fontStyle:"italic",
-          fontSize: { xs: "12px", sm: "16px", md: "18px" },
-          color: greeting.color,
-          minWidth: { xs: "10rem", sm: "11.25rem", md: "12.5rem" },
-          textAlign: "right",
-          display: "flex",
-          alignItems: "center",
-          gap: 0.5,
-        }}
-      >
-        {greeting.icon} {greeting.text}
-      </Typography>
-      <Typography
-        sx={{
-          fontStyle:'italic',
-          fontSize: { xs: "12px", sm: "16px", md: "18px" },
-          color: "whte",
-          minWidth: { xs: "8px", sm: "9px", md: "10px" },
-          textAlign: "right",
-          fontFamily: "monospace",
-        }}
-      >
-      Time:  {date.toLocaleTimeString()}
-      </Typography>
-      <Typography
-        sx={{
-          fontSize: { xs: "0", sm: "16px", md: "18px" },
-          color: "white",
-          // minWidth: { xs: "6.25rem", sm: "7.5rem", md: "8.75rem" },
-          textAlign: "right",
-          fontFamily: "monospace",
-        }}
-      >
-        Date: {formattedDate}
-      </Typography>
+      <Box sx={{ display: 'flex', flexDirection: 'row', gap: '10px' }}>
+        <Typography
+          sx={{
+            // fontStyle:"italic",
+            display: 'flex',
+            flexDirection: 'row',
+            fontSize: { xs: "12px", sm: "14px", md: "16px" },
+            color: greeting.color,
+            // minWidth: { xs: "10rem", sm: "11.25rem", md: "12.5rem" },
+            textAlign: "right",
+            // display: "flex",
+            alignItems: "center",
+            // gap: 0.5,
+            fontWeight: 500
+
+          }}
+        >
+          {greeting.icon} {greeting.text}
+        </Typography>
+      </Box>
+      <Box>
+        <Typography
+            sx={{
+            // fontStyle:'italic',
+            fontSize: { xs: "12px", sm: "14px", md: "16px" },
+            color: "white",
+            // minWidth: { xs: "8px", sm: "9px", md: "10px" },
+            textAlign: "right",
+            // fontFamily: "monospace",
+            fontWeight: 500,
+            // width:"130px"
+          }}
+          >
+          Time:  {date.toLocaleTimeString()}
+        </Typography>
+      </Box>
+      <Box>
+        <Typography
+          sx={{
+            fontSize: { xs: "0", sm: "14px", md: "16px" },
+            color: "white",
+            // minWidth: { xs: "6.25rem", sm: "7.5rem", md: "8.75rem" },
+            textAlign: "right",
+            // fontFamily: "monospace",
+            fontWeight: 500
+
+          }}
+        >
+          Date: {formattedDate}
+        </Typography>
+      </Box>
     </Box>
   );
 });
@@ -276,8 +292,8 @@ export default function MiniDrawer({ items }: any) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  
-  
+
+
   const searchMenuItems = React.useCallback((items: any, query: string) => {
     const results = [];
     for (const menuItem of items) {
@@ -367,10 +383,10 @@ export default function MiniDrawer({ items }: any) {
   };
 
   // const menus = useSelector((state: any)=> state?.authUserData?.data?.permissions)
-  
+
   const renderMenu = (menus: any[], level = 0) => {
-    return openlogo ?  (
-      
+    return openlogo ? (
+
       <Box
         sx={{
           position: "relative",
@@ -530,9 +546,9 @@ export default function MiniDrawer({ items }: any) {
           </List>
         ))
       )}
-        
+
       </Box>
-      
+
     ) : null
   };
 
@@ -612,16 +628,16 @@ export default function MiniDrawer({ items }: any) {
     localStorage.setItem("theme", selectedTheme);
   }, [selectedTheme]);
 
-  React.useEffect(()=>{
+  React.useEffect(() => {
     setFilteredItems(items || []);
     console.log("filteredItems chnages component re-rendered")
-    console.log("filteredItems",filteredItems)
-    
+    console.log("filteredItems", filteredItems)
+
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, 1000);
     return () => clearTimeout(timer);
-  }, [ isLoading ])
+  }, [isLoading])
 
   // React.useEffect(()=>{
   //   console.log("i am rerendered beacuse items permission chnaged")
@@ -666,58 +682,58 @@ export default function MiniDrawer({ items }: any) {
               <MenuIcon fontSize="large" />
             </IconButton>
             {!openlogo && <img src={logo} width={60} height={60}
-             style={{
-              transition: "transform 0.3s ease-in-out",
-              cursor: "pointer",
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.1)")}
-            onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+              style={{
+                transition: "transform 0.3s ease-in-out",
+                cursor: "pointer",
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.1)")}
+              onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
             />}
           </Box>
           <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-        height: { xs: "10vh", sm: "12vh", md: "14vh", lg: "16vh" },
-        textAlign: "center",
-        padding: { xs: "1rem", sm: "2rem", md: "3rem" },
-      }}
-    >
-      {isLoading ? (
-        <Stack spacing={1} alignItems="center">
-          {/* Text Skeleton (Like LinkedIn Name & Headline) */}
-          <Skeleton
-            variant="rectangular"
-            width={480}
-            height={30}
-            sx={{ bgcolor: "rgba(255, 255, 255, 0.2)", borderRadius: "4px" }}
-          />
-          <Skeleton
-            variant="rectangular"
-            width={120}
-            height={16}
-            sx={{ bgcolor: "rgba(255, 255, 255, 0.2)", borderRadius: "4px" }}
-          />
-        </Stack>
-      ) : (
-        <Fade in={!isLoading} timeout={600}>
-          <Typography
             sx={{
-              fontFamily: "WorkSans",
-              fontSize: { xs: "1rem", sm: "1.5rem", md: "2rem", lg: "3rem" },
-              fontWeight: "700",
-              color: "white",
-              letterSpacing: "0.05rem",
-              transition: "all 0.3s ease-in-out",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+              height: { xs: "10vh", sm: "12vh", md: "14vh", lg: "16vh" },
+              textAlign: "center",
+              padding: { xs: "1rem", sm: "2rem", md: "3rem" },
             }}
           >
-            Vehicle Tracking System
-          </Typography>
-        </Fade>
-      )}
-    </Box>
+            {isLoading ? (
+              <Stack spacing={1} alignItems="center">
+                {/* Text Skeleton (Like LinkedIn Name & Headline) */}
+                <Skeleton
+                  variant="rectangular"
+                  width={480}
+                  height={30}
+                  sx={{ bgcolor: "rgba(255, 255, 255, 0.2)", borderRadius: "4px" }}
+                />
+                <Skeleton
+                  variant="rectangular"
+                  width={120}
+                  height={16}
+                  sx={{ bgcolor: "rgba(255, 255, 255, 0.2)", borderRadius: "4px" }}
+                />
+              </Stack>
+            ) : (
+              <Fade in={!isLoading} timeout={600}>
+                <Typography
+                  sx={{
+                    fontFamily: "WorkSans",
+                    fontSize: { xs: "1rem", sm: "1.5rem", md: "2rem", lg: "3rem" },
+                    fontWeight: "700",
+                    color: "white",
+                    letterSpacing: "0.05rem",
+                    transition: "all 0.3s ease-in-out",
+                  }}
+                >
+                  Vehicle Tracking System
+                </Typography>
+              </Fade>
+            )}
+          </Box>
           <IconButton
             onClick={handleClick}
             size="small"
@@ -830,11 +846,11 @@ export default function MiniDrawer({ items }: any) {
               aria-label="breadcrumb"
               sx={{
                 color: "#fff",
-                pl: { xs: "0rem", sm: "0rem", md: "2rem" },
+                pl: { xs: "0rem", sm: "1rem", md: "2rem" },
                 display: "flex",
                 alignItems: "center",
                 flexWrap: "nowrap",
-                fontSize: { xs: "0", sm: "0.875rem", md: "1rem" }, 
+                fontSize: { xs: "0", sm: "0.875rem", md: "1rem" },
               }}
             >
               {/* Home Link */}
@@ -849,8 +865,10 @@ export default function MiniDrawer({ items }: any) {
                 }}
                 onClick={routeChangeHome}
               >
-                <HomeIcon  fontSize="inherit" />
-                Home
+                <Box sx={{ display: 'flex', flexDirection: 'row', gap: '10px' }}>
+                  <Box><HomeIcon sx={{ fontSize: { xs: "0", sm: "10px", md: "15px" } }} /></Box>
+                  <Box> <Typography sx={{ fontSize: { xs: "0", sm: "5px", md: "15px" } }} >Home</Typography></Box>
+                </Box>
               </Link>
 
               {/* Dynamic Breadcrumbs */}
@@ -882,7 +900,7 @@ export default function MiniDrawer({ items }: any) {
                       cursor: "pointer",
                       fontSize: "inherit",
                     }}
-                    // onClick={() => handleNavigate(hrefPath)}
+                  // onClick={() => handleNavigate(hrefPath)}
                   >
                     {formattedSegment}
                   </Link>
@@ -892,7 +910,7 @@ export default function MiniDrawer({ items }: any) {
           </Box>
 
           {/* Time & Date Display */}
-          <Box sx={{ flexShrink: 0 }} >
+          <Box sx={{ flexShrink: 1 }} >
             <TimeDateDisplay />
           </Box>
         </Box>
@@ -916,12 +934,12 @@ export default function MiniDrawer({ items }: any) {
           <Stack sx={{ width: "100%", height: "16vh", marginBottom: '2vh' }} direction="row" justifyContent="center">
             {openlogo ? (
               <Box sx={{ mt: { xs: "0.5rem", sm: "1rem", md: "1.5rem", lg: "2rem" } }}>
-                {!isLoading ? (<img src={loged} width={100} height={100} />): <Skeleton
-          variant="circular"
-          width={100}
-          height={100}
-         
-        />}
+                {!isLoading ? (<img src={loged} width={100} height={100} />) : <Skeleton
+                  variant="circular"
+                  width={100}
+                  height={100}
+
+                />}
               </Box>
             ) : (
               <Box sx={{ padding: 0 }}></Box>
@@ -996,7 +1014,7 @@ export default function MiniDrawer({ items }: any) {
             </ListItemButton>
           </ListItem>
         </List>
-      { renderMenu(filteredItems) }
+        {renderMenu(filteredItems)}
       </Drawer>
       <Dialog
         open={showThemeMenu}
@@ -1187,7 +1205,7 @@ export default function MiniDrawer({ items }: any) {
         </Box>
       </SwipeableDrawer>
 
-    </Box> 
-   
+    </Box>
+
   )
 }
