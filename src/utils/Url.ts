@@ -16,6 +16,7 @@ export const Chat = axios.create({
 
 export const Node = axios.create({
   baseURL: NodeApi_URL,
+  // baseURL: HOST_URL,
 });
 
 const api = axios.create({
@@ -67,8 +68,8 @@ export function useAxiosPrivate() {
           }
           console.log("token when intercerter", data?.data?.token)
           dispatch(addAuthData(data?.data || null));
-          // console.log("user data in interceptor",newAccessToken)
-          // console.log("🔄 New Access Token:", newAccessToken);
+          console.log("user data in interceptor",newAccessToken)
+          console.log("🔄 New Access Token:", newAccessToken);
           prevRequest.headers["Authorization"] = `Bearer ${data?.data?.token}`;
           return api(prevRequest);
         }
