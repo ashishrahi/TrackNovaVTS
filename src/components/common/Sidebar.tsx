@@ -581,13 +581,12 @@ export default function MiniDrawer({ items }: any) {
 
   const Logout = async () => {
     try {
-      const response = await api.get("Auth/Logout");
+      await api.get("Auth/Logout");
       localStorage.setItem("loginSuccessStatus", "false");
       localStorage.setItem("isLoggedIn", "false");
       sessionStorage.removeItem("currentPath")
       dispatch(removeAuthData());
       dispatch(removeLoggedInUser());
-      // navigate("/");
     } catch (error:any) {
       toast.error(error.response.data.ErrorMessage || "try Again")
     }
