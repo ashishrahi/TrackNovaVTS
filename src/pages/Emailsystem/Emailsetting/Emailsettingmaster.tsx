@@ -9,31 +9,31 @@ import {
   Stack,
   Grid,
   Typography,
-  Input,
-  TextField,
+  // Input,
+  // TextField,
 } from "@mui/material";
-import EditIcon from "@mui/icons-material/Edit";
+// import EditIcon from "@mui/icons-material/Edit";
 import Switch from "@mui/material/Switch";
-import { useNavigate, useLocation } from "react-router-dom";
+import {  useLocation } from "react-router-dom";
 import Chip from "@mui/material/Chip";
 import { useTranslation } from "react-i18next";
 import Paper from "@mui/material/Paper";
 import { toast } from "react-toastify";
 import ToastApp from "../../../ToastApp";
-import DeleteIcon from "@mui/icons-material/Delete";
+// import DeleteIcon from "@mui/icons-material/Delete";
 import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
 import CircularProgress from "@mui/material/CircularProgress";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { getId } from "../../../utils/Constant";
-import ButtonWithLoader from "../../../utils/ButtonWithLoader";
-import CustomLabel from "../../../CustomLable";
+// import ButtonWithLoader from "../../../utils/ButtonWithLoader";
+// import CustomLabel from "../../../CustomLable";
 import Languages from "../../../Languages";
 import { Language } from "react-transliterate";
 import "react-transliterate/dist/index.css";
-import TranslateTextField from "../../../TranslateTextField";
+// import TranslateTextField from "../../../TranslateTextField";
 // import CustomDataGrids from "../../../utils/CustomDataGrids";
-import CustomDataGrid from "../../../utils/CustomDatagrid";
+// import CustomDataGrid from "../../../utils/CustomDatagrid";
 import DataGrids from "../../../utils/Datagrids";
 
 interface MenuPermission {
@@ -58,14 +58,16 @@ export default function ZoneMaster() {
     isDel: false,
   });
 
+  const [updateEmailToggle, setUpdateEmailToggle] = useState(false);
 
   const { t } = useTranslation();
+
 
   useEffect(() => {
    
     fetchZonesData();
   }, []);
-  // }, [isLoading]);
+
 
   const handleConversionChange = (params: any, text: string) => {
     formik.setFieldValue(params, text);
@@ -93,15 +95,19 @@ export default function ZoneMaster() {
       // sortOrder: value.sortOrder,
     };
     // console.log("collect Data addUpdate", collectData)
-    api.post(`Comm/UpsertEmailSetting`, collectData).then((response) => {
-      if (response.data.status==1) {
+    api.post(`Comm/UpsertEmailSetting`, collectData)
+    .then((response) => {
+      if (response.data.isSuccess === true || response.data.status == 1) {
         toast.success(response.data.message);
         fetchZonesData();
-        
       } else {
         toast.error(response.data.message);
+        setUpdateEmailToggle(false);
       }
-    });
+    })
+    .catch((err)=>{
+      toast.error(err.response.data.message);
+    })
   };
 
   const routeChangeEdit = (row: any) => {
@@ -268,6 +274,11 @@ export default function ZoneMaster() {
       // console.error("Error fetching data:", error);
     }
   };
+
+  useEffect(()=>{
+    fetchZonesData()
+    setUpdateEmailToggle(true);
+  },[updateEmailToggle])
 
   const adjustedColumns = columns.map((column: any) => ({
     ...column,

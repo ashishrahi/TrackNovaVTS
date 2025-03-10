@@ -7,7 +7,7 @@ import { toast } from "react-toastify";
 
 // Components
 import Sidebar from "../common/Sidebar";
-import SidebarShimmerUI from "../common/SidebarShimmerUI";
+// import SidebarShimmerUI from "../common/SidebarShimmerUI";
 import ChatBot from "../../pages/ChatBot/ChatBot";
 import CookieConsent from "../../utils/CookieConsent";
 
@@ -19,7 +19,8 @@ import { loggedInUserData, removeLoggedInUser } from "../../redux/features/authS
 // Assets
 import ChatBotIcon from "../../assets/images/chatBot1.png";
 import "../common/ThemeStyle.css";
-import { MainShimmerUi } from "../shimmerUi";
+// import { MainShimmerUi } from "../shimmerUi";
+import Login_Page1 from "../../loginPage/Login_Page1";
 
 const MainLayout = () => {
   const location = useLocation();
@@ -36,7 +37,7 @@ const MainLayout = () => {
     state?.authSlice?.authUserData?.data?.permissions
   );
 
-  const loginSuccessStatus = useSelector((state: any) => 
+  const loginSuccessStatus = useSelector((state: any) =>
     state?.authSlice?.authUserData?.isSuccess
   );
 
@@ -157,7 +158,7 @@ const MainLayout = () => {
   useEffect(() => {
     if (loginSuccessStatus) {
       // User is logged in, stay on current page
-      navigate("/home")
+      // navigate("/home")
     } else {
       navigate("/");
     }
@@ -175,31 +176,40 @@ const MainLayout = () => {
     }
   };
 
+  // useEffect(()=>{
+  //   if (location.pathname === "/"){
+  //     navigate("/home");
+  //   } 
+  // },[navigate])
+
   useEffect(() => {
     if (location.pathname !== "/" && loginSuccessStatus) {
       getLoggedInUser();
     }
   }, [loginSuccessStatus]);
 
-  useEffect(()=>{
-    console.log(" i am executed because permissions chnaged")
-    console.log("menuItems", menuItems)
+  useEffect(() => {
+    
   }, [menuItems])
 
   return (
     <div className="bg-black text-red-800 font-worksans font-bold">
-
       <Box>
-        {location.pathname === "/" && !loginSuccessStatus ? (
-          <Outlet />
+     
+        {location.pathname ==="/" && !loginSuccessStatus ? (
+          <>
+            {/* <h1 className="text-5xl">i am when not login</h1> */}
+            <Outlet />
+          </>
+
         ) :
-          <Box >
-            
-            <Box sx={{ display: "flex"}}>
-           <Sidebar items={menuItems} onClick={handleMenuClick} /> 
+          <Box>
+
+            <Box sx={{ display: "flex" }}>
+              <Sidebar items={menuItems} onClick={handleMenuClick} />
               <Box
                 sx={{
-                  
+
                   flexGrow: 1,
                   px: 2,
                   py: 2,
@@ -214,10 +224,10 @@ const MainLayout = () => {
                 }}
               >
                 <Toolbar />
-                <div style={{ marginTop: "7vh"}} />
-                
-                 <Outlet />
-                
+                <div style={{ marginTop: "10vh" }} />
+
+                <Outlet />
+
                 <Draggable>
                   <Box
                     sx={{
@@ -266,10 +276,10 @@ const MainLayout = () => {
             <CookieConsent />
             <ChatBot open={isChatBotOpen} onClose={() => setIsChatBotOpen(false)} />
           </Box >
-        }
-      </Box >
-
-
+        
+      
+                    }
+      </Box>
     </div>
 
   );

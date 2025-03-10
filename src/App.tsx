@@ -35,6 +35,7 @@ function App() {
     if (showLoginSuccessMessage && localStorage.getItem("loginSuccessStatus") === "true") {
       toast.success(loginMessage);
       localStorage.setItem("loginSuccessStatus", "false");
+      setShowLoginSuccessMessage(false);
       // setShowLoginSuccessMessage(true);
     }
   }, [showLoginSuccessMessage]);

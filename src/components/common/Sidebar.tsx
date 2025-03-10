@@ -204,6 +204,7 @@ const TimeDateDisplay = React.memo(() => {
         // backgroundColor:'yellow'
       }}
     >
+      
       <Box sx={{ display: 'flex', flexDirection: 'row', gap: '10px' }}>
         <Typography
           sx={{
@@ -224,6 +225,8 @@ const TimeDateDisplay = React.memo(() => {
           {greeting.icon} {greeting.text}
         </Typography>
       </Box>
+
+
       <Box>
         <Typography
             sx={{
@@ -240,6 +243,8 @@ const TimeDateDisplay = React.memo(() => {
           Time:  {date.toLocaleTimeString()}
         </Typography>
       </Box>
+
+
       <Box>
         <Typography
           sx={{
