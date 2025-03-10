@@ -67,6 +67,7 @@ import { Tooltip } from '@mui/material';
 import { useDispatch, useSelector } from "react-redux";
 import { removeAuthData, removeLoggedInUser } from "../../redux/features/authSlice";
 import { motion, AnimatePresence } from "framer-motion";
+import { toast } from "react-toastify";
 
 const drawerWidth = 280;
 
@@ -579,12 +580,17 @@ export default function MiniDrawer({ items }: any) {
   };
 
   const Logout = async () => {
-    await api.get("Auth/Logout");
-    localStorage.setItem("loginSuccessStatus", "false");
-    localStorage.setItem("isLoggedIn", "false");
-    dispatch(removeAuthData());
-    dispatch(removeLoggedInUser());
-    navigate("/");
+    try {
+      const response = await api.get("Auth/Logout");
+      localStorage.setItem("loginSuccessStatus", "false");
+      localStorage.setItem("isLoggedIn", "false");
+      sessionStorage.removeItem("currentPath")
+      dispatch(removeAuthData());
+      dispatch(removeLoggedInUser());
+      // navigate("/");
+    } catch (error:any) {
+      toast.error(error.response.data.ErrorMessage || "try Again")
+    }
   };
 
   const { i18n } = useTranslation();

@@ -1,60 +1,60 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import MainLayout from "./components/layout/MainLayout";
 import { routes } from "./routes";
-// import api, { useAxiosPrivate } from "./utils/Url";
-// import LoginPage from "./loginPage/LoginPage";
-// import { Provider } from "react-redux";
-
-
 import { toast, ToastContainer } from "react-toastify";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
-import Login_Page1 from "./loginPage/Login_Page1";
-// import { addAuthData } from "./redux/features/authSlice";
-// import { useDispatch } from "react-redux";
-// import { addAuthData } from "./redux/features/authSlice";
-// import { useNavigate } from "react-router-dom";
 
 function App() {
-
-  // useAxiosPrivate();
-   // so that axios intercept can do their work
-  // const dispatch = useDispatch();
-  const [showLoginSuccessMessage, setShowLoginSuccessMessage] = useState(false);
-
-  // const dispatch = useDispatch();
-
-  // const navigate = useNavigate();
-
   const { isSuccess: loginSuccessStatus, message: loginMessage } = useSelector(
     (state: any) => state?.authSlice?.authUserData || {}
   );
 
-  // ✅ Step 2: Set sessionStorage only if login success
-  useEffect(() => {
-    if (showLoginSuccessMessage && localStorage.getItem("loginSuccessStatus") === "true") {
-      toast.success(loginMessage);
-      localStorage.setItem("loginSuccessStatus", "false");
-      setShowLoginSuccessMessage(false);
-      // setShowLoginSuccessMessage(true);
-    }
-  }, [showLoginSuccessMessage]);
 
   useEffect(()=>{
-    if (localStorage.getItem("loginSuccessStatus") === "true") {
-      setShowLoginSuccessMessage(true)
+    const loginStatus = localStorage.getItem("loginSuccessStatus")
+
+    if(loginStatus == "true"){
+      toast.success(loginMessage);
+      localStorage.setItem("loginSuccessStatus", "false")
     }
-  },[showLoginSuccessMessage, localStorage.getItem("loginSuccessStatus")])
-  
+  }, [loginMessage]);
+
+//   useEffect(()=>{
+//     if(showLoginSuccessMessage){
+//       toast.success(loginMessage);
+//       setShowLoginSuccessMessage(false);
+//       sessionStorage.setItem("showLoginMessage", "false");
+//     }
+//   }, [showLoginSuccessMessage]);
+
+
+
+  // ✅ Step 1: Show success message only when loginSuccessStatus changes (not on re-renders)
+ 
+
+  // ✅ Step 2: Reset session flag when user navigates away from `/home`
+  // useEffect(() => {
+  //   if (location.pathname !== "/home") {
+  //     sessionStorage.removeItem("loginSuccessShown"); // Allow success message again on next login
+  //   }
+  // }, [location.pathname]);
+
+  // // ✅ Step 2: Show toast message and reset status
+  // useEffect(() => {
+  //   if (showLoginSuccessMessage) {
+  //     toast.success(loginMessage);
+  //     sessionStorage.setItem("loginSuccessStatus", "false"); // Reset flag
+  //     setShowLoginSuccessMessage(false);
+  //   }
+  // }, [showLoginSuccessMessage]);
+
   return (
     <BrowserRouter>
-        <ToastContainer />
-        <Routes>
-          {/* <Route path="/" element={<Login_Page1 />}></Route> */}
-          <Route path="/" element={<MainLayout/>} >
-            {routes}
-          </Route>
-        </Routes>
+      {/* <ToastContainer /> */}
+      <Routes>
+        <Route path="/" element={<MainLayout />}>{routes}</Route>
+      </Routes>
     </BrowserRouter>
   );
 }

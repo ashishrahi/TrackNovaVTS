@@ -80,7 +80,6 @@ const Login_Page1 = () => {
           } else {
             localStorage.removeItem("rememberedUsername");
           }
-
           // Navigate and reset
           navigate("/home");
           resetForm();
