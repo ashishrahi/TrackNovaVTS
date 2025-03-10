@@ -158,7 +158,9 @@ const MainLayout = () => {
   useEffect(() => {
     if (loginSuccessStatus) {
       // User is logged in, stay on current page
-      // navigate("/home")
+      const currentPath:string = sessionStorage.getItem("currentPath")
+      console.log("curentPath", currentPath)
+      navigate(currentPath ? currentPath : "/home");
     } else {
       navigate("/");
     }
@@ -186,17 +188,32 @@ const MainLayout = () => {
     if (location.pathname !== "/" && loginSuccessStatus) {
       getLoggedInUser();
     }
+   
   }, [loginSuccessStatus]);
 
+  useEffect(()=>{
+    if(loginSuccessStatus){
+      sessionStorage.setItem("currentPath", location.pathname)
+    }
+  }, [navigate])
+  
+  // Do not remove this
   useEffect(() => {
-    
+    // it is for refresing the side bar menu name
   }, [menuItems])
+  
+
+  if(loginSuccessStatus === false){
+    return <Login_Page1 />
+  }
+
+
 
   return (
     <div className="bg-black text-red-800 font-worksans font-bold">
       <Box>
      
-        {location.pathname ==="/" && !loginSuccessStatus ? (
+        {location.pathname === "/" && loginSuccessStatus === false  ? (
           <>
             {/* <h1 className="text-5xl">i am when not login</h1> */}
             <Outlet />
@@ -204,7 +221,7 @@ const MainLayout = () => {
 
         ) :
           <Box>
-
+            <h1 className="text-5xl">i am box</h1>
             <Box sx={{ display: "flex" }}>
               <Sidebar items={menuItems} onClick={handleMenuClick} />
               <Box

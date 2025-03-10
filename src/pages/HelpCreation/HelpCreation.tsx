@@ -59,6 +59,7 @@ export default function HelpCreation() {
 
   const [editorContent, setEditorContent] = useState<string>("");
 
+
   const handleEditorChange = (content: any) => {
     setEditorContent(content);
   };
@@ -87,14 +88,12 @@ export default function HelpCreation() {
       const collectData = {
         pageTitleId: -1,
       };
-      console.log("collectData", collectData);
       const response = await api.post(
         `HelpCreation/GetHelpCreation`,
         collectData
       );
 
-      console.log("result", response.data.data);
-      const data = response.data.data;
+      const data = response?.data?.data;
       const DocsWithIds = data.map((doc: any, index: any) => ({
         ...doc,
         serialNo: index + 1,
@@ -153,16 +152,18 @@ export default function HelpCreation() {
 
     onSubmit: async (values) => {
       values.frontDesign = editorContent;
-      console.log("checktext", values);
+      setIsLoading(true);
       const response = await api.post(`HelpCreation/AddHelpCreation`, values);
       if (response.data.isSuccess) {
         setToaster(false);
         toast.success(response.data.mesg);
         formik.resetForm();
         setEditorContent("");
+        setIsLoading(false)
       } else {
         setToaster(true);
         toast.error(response.data.mesg);
+        setIsLoading(false)
       }
     },
   });
