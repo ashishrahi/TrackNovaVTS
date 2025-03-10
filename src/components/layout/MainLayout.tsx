@@ -193,9 +193,9 @@ const MainLayout = () => {
         {location.pathname === "/" && !loginSuccessStatus ? (
           <Outlet />
         ) :
-          <Box>
+          <Box >
             
-            <Box sx={{ display: "flex" }}>
+            <Box sx={{ display: "flex"}}>
            <Sidebar items={menuItems} onClick={handleMenuClick} /> 
               <Box
                 sx={{
@@ -214,7 +214,7 @@ const MainLayout = () => {
                 }}
               >
                 <Toolbar />
-                <div style={{ marginTop: "10vh" }} />
+                <div style={{ marginTop: "7vh"}} />
                 
                  <Outlet />
                 
