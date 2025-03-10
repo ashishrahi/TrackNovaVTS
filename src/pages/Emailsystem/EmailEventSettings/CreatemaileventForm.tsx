@@ -211,6 +211,7 @@ const CreatemaileventForm = (props: Props) => {
     required={true}
     fullWidth
     size="small"
+    
   />
   {formik.touched.eventName && formik.errors.eventName ? (
     <div style={{ color: "red", margin: "5px" }}>

@@ -871,8 +871,8 @@ export default function MiniDrawer({ items }: any) {
                 onClick={routeChangeHome}
               >
                 <Box sx={{ display: 'flex', flexDirection: 'row', gap: '10px' }}>
-                  <Box><HomeIcon sx={{ fontSize: { xs: "0", sm: "10px", md: "15px" } }} /></Box>
-                  <Box> <Typography sx={{ fontSize: { xs: "0", sm: "5px", md: "15px" } }} >Home</Typography></Box>
+                  <Box><HomeIcon sx={{ fontSize: { xs: "0", sm: "0", md: "15px" } }} /></Box>
+                  <Box> <Typography sx={{ fontSize: { xs: "0", sm: "0", md: "15px" } }} >Home</Typography></Box>
                 </Box>
               </Link>
 
