@@ -139,7 +139,7 @@ export default function BinKudaghar() {
         "show": true
       };
       const response = await api.post(`BinLocation/GetBinLocation`, collectData);
-      const data = response?.data?.data;
+      const data = response.data.data;
       // console.log("🚀 ~ fetchBinKudagharData ~ response.data.data:", response.data.data)
       const BinWithIds = data.map((bin: any, index: any) => ({
         ...bin,

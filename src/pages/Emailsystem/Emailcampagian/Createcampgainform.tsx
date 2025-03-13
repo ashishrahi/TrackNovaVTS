@@ -91,7 +91,7 @@ const CreatemailcampgiontForm = (props: Props) => {
     useEffect(() => {
         const currentTime = new Date();
         setToTime(formatTime(currentTime))
-      //  getempData();
+        //  getempData();
         getgroupData();
         getTemplateDta();
         getEmpData();
@@ -174,7 +174,7 @@ const CreatemailcampgiontForm = (props: Props) => {
         const response = await api.post(`Employee/GetEmployee`, collectData);
         const data = response.data.data;
 
-        const arr = data.map((item:any) => ({
+        const arr = data.map((item: any) => ({
             label: item.empName,
             value: item.empid,
             email: item.email,
@@ -183,10 +183,10 @@ const CreatemailcampgiontForm = (props: Props) => {
         setempOption([{ label: "Select All", value: "selectAll" }, ...arr]);
     };
 
-    const handleChange = (event:any, newValue:any) => {
+    const handleChange = (event: any, newValue: any) => {
         let updatedList;
 
-        if (newValue.some((option:any) => option.value === "selectAll")) {
+        if (newValue.some((option: any) => option.value === "selectAll")) {
             if (newValue.length === empOption.length) {
                 // Deselect all
                 updatedList = [];
@@ -198,12 +198,12 @@ const CreatemailcampgiontForm = (props: Props) => {
             updatedList = newValue;
         }
 
-        const memberId = updatedList.map((item:any) => ({
+        const memberId = updatedList.map((item: any) => ({
             id: 0,
             campaignId: 0,
             groupId: 0,
             memberId: item.value,
-            message:"" ,
+            message: "",
             emailId: item.email,
             mobileNo: "",
             receiverType: "",
@@ -293,7 +293,7 @@ const CreatemailcampgiontForm = (props: Props) => {
                 label: data[index]["template"],
                 value: data[index]["templateId"],
             });
-            
+
         }
         setTemplateOpation(arr);
     };
@@ -447,21 +447,21 @@ const CreatemailcampgiontForm = (props: Props) => {
                                 ) : null}
                             </Grid> */}
 
-<Grid item xs={12} lg={4}>
-  <TextField
-    label={t("text.Emailcampaigname")}
-    value={formik.values.campaignName}
-    onChange={(e) => formik.setFieldValue("campaignName", e.target.value)}
-    required={true}
-    fullWidth
-    size="small"
-  />
-  {formik.touched.campaignName && formik.errors.campaignName ? (
-    <div style={{ color: "red", margin: "5px" }}>
-      {formik.errors.campaignName}
-    </div>
-  ) : null}
-</Grid>
+                            <Grid item xs={12} lg={4}>
+                                <TextField
+                                    label={t("text.Emailcampaigname")}
+                                    value={formik.values.campaignName}
+                                    onChange={(e) => formik.setFieldValue("campaignName", e.target.value)}
+                                    required={true}
+                                    fullWidth
+                                    size="small"
+                                />
+                                {formik.touched.campaignName && formik.errors.campaignName ? (
+                                    <div style={{ color: "red", margin: "5px" }}>
+                                        {formik.errors.campaignName}
+                                    </div>
+                                ) : null}
+                            </Grid>
 
                             <Grid item xs={12} sm={4} lg={4}>
                                 <TextField
@@ -755,32 +755,32 @@ const CreatemailcampgiontForm = (props: Props) => {
 
 
                             <Grid item xs={12} sm={4} lg={4}>
-    <Autocomplete
-        disableCloseOnSelect
-        multiple
-        options={empOption}
-        getOptionLabel={(option) => option.label} // Display the label
-        fullWidth
-        size="small"
-      //  value={formik.values.listMembers || []}
-        onChange={handleChange}
-        renderOption={(props, option, { selected }) => (
-            <li {...props} style={{ display: "flex", alignItems: "center" }}>
-                <Checkbox
-                    checked={selected}
-                    style={{ marginRight: 8 }}
-                />
-                <span>{option.label}</span> {/* Ensure the label is displayed */}
-            </li>
-        )}
-        renderInput={(params) => (
-            <TextField
-                {...params}
-                label={<CustomLabel text={t("text.listMembers")} />}
-            />
-        )}
-    />
-</Grid>
+                                <Autocomplete
+                                    disableCloseOnSelect
+                                    multiple
+                                    options={empOption}
+                                    getOptionLabel={(option) => option.label} // Display the label
+                                    fullWidth
+                                    size="small"
+                                    //  value={formik.values.listMembers || []}
+                                    onChange={handleChange}
+                                    renderOption={(props, option, { selected }) => (
+                                        <li {...props} style={{ display: "flex", alignItems: "center" }}>
+                                            <Checkbox
+                                                checked={selected}
+                                                style={{ marginRight: 8 }}
+                                            />
+                                            <span>{option.label}</span> {/* Ensure the label is displayed */}
+                                        </li>
+                                    )}
+                                    renderInput={(params) => (
+                                        <TextField
+                                            {...params}
+                                            label={<CustomLabel text={t("text.listMembers")} />}
+                                        />
+                                    )}
+                                />
+                            </Grid>
 
                             {/* <Grid item xs={12} sm={4} lg={4}>
             <Autocomplete
@@ -964,21 +964,21 @@ const CreatemailcampgiontForm = (props: Props) => {
 
 
 
-<Grid item lg={12} xs={12}>
-  <TextField
-    label={t("text.message")}
-    value={formik.values.message}
-    onChange={formik.handleChange}
-    required={false}
-    fullWidth
-    size="small"
-  />
-  {formik.touched.message && formik.errors.message ? (
-    <div style={{ color: "red", margin: "5px" }}>
-      {formik.errors.message}
-    </div>
-  ) : null}
-</Grid>
+                            <Grid item lg={12} xs={12}>
+                                <TextField
+                                    label={t("text.message")}
+                                    value={formik.values.message}
+                                    onChange={formik.handleChange}
+                                    required={false}
+                                    fullWidth
+                                    size="small"
+                                />
+                                {formik.touched.message && formik.errors.message ? (
+                                    <div style={{ color: "red", margin: "5px" }}>
+                                        {formik.errors.message}
+                                    </div>
+                                ) : null}
+                            </Grid>
 
                             <Grid item lg={6} sm={6} xs={12}>
                                 <Button

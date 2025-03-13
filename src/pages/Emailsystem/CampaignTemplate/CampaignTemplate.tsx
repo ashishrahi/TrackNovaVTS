@@ -1,6 +1,6 @@
 import * as React from "react";
 import Paper from "@mui/material/Paper";
-import {useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Box,
   Button,
@@ -50,17 +50,17 @@ export default function CampagianTemplate() {
   const [columns, setColumns] = useState<any>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [lang, setLang] = useState<Language>("en");
- 
+
 
   let navigate = useNavigate();
   const { t } = useTranslation();
 
   useEffect(() => {
-                fetchZonesData();
+    fetchZonesData();
   }, [isLoading]);
 
-  
-  
+
+
   const routeChangeEdit = (row: any) => {
     console.log("row " + row);
 
@@ -79,22 +79,22 @@ export default function CampagianTemplate() {
   let delete_id = "";
   const accept = () => {
     const collectData = {
-        templateId: delete_id,
-  "template": "",
-  "templateType": "",
-  "smsTemplateID": 0,
-  "createdBy": "",
-  "updatedBy": "",
-  "createdOn": "2024-11-08T13:24:12.316Z",
-  "updatedOn": "2024-11-08T13:24:12.316Z",
-  "srno": 0
-      
+      templateId: delete_id,
+      "template": "",
+      "templateType": "",
+      "smsTemplateID": 0,
+      "createdBy": "",
+      "updatedBy": "",
+      "createdOn": "2024-11-08T13:24:12.316Z",
+      "updatedOn": "2024-11-08T13:24:12.316Z",
+      "srno": 0
+
     };
     console.log("collectData " + JSON.stringify(collectData));
     api
       .post(`Comm/DeleteCampaignTemplate`, collectData)
       .then((response) => {
-        if (response.data.status===1) {
+        if (response.data.status === 1) {
           toast.success(response.data.message);
         } else {
           toast.success(response.data.message);
@@ -102,6 +102,7 @@ export default function CampagianTemplate() {
         fetchZonesData();
       });
   };
+
   const reject = () => {
     toast.warn("Rejected: You have rejected", { autoClose: 3000 });
   };
@@ -127,7 +128,7 @@ export default function CampagianTemplate() {
         "pageSize": 0,
         "intnotnullvalue1": 0,
         "userId": "",
-       
+
         "str1": "",
         "str2": "",
         "str3": "",
@@ -139,7 +140,7 @@ export default function CampagianTemplate() {
         "intvalue4": 0,
         "intnotnullvalue2": 0,
         "intnotnullvalue3": 0,
-        
+
         "dec1": 0,
         "dec2": 0,
         "dec3": 0,
@@ -152,13 +153,13 @@ export default function CampagianTemplate() {
         "show": true
       };
       const response = await api.post(
-         `Comm/GetCampaignTemplate`,
+        `Comm/GetCampaignTemplate`,
         collectData
       );
       const data = response.data.data;
-      const IndentWithIds = data.map((Item: any, index:any) => ({
+      const IndentWithIds = data.map((Item: any, index: any) => ({
         ...Item,
-        serialNo: index+1,
+        serialNo: index + 1,
         id: Item.templateId,
       }));
       setItem(IndentWithIds);
@@ -180,29 +181,29 @@ export default function CampagianTemplate() {
                   sx={{ alignItems: "center", marginTop: "5px" }}
                 >
                   {/* {permissionData?.isEdit ? ( */}
-                    <EditIcon
-                      style={{
-                        fontSize: "20px",
-                        color: "blue",
-                        cursor: "pointer",
-                      }}
-                      className="cursor-pointer"
-                      onClick={() => routeChangeEdit(params.row)}
-                    />
+                  <EditIcon
+                    style={{
+                      fontSize: "20px",
+                      color: "blue",
+                      cursor: "pointer",
+                    }}
+                    className="cursor-pointer"
+                    onClick={() => routeChangeEdit(params.row)}
+                  />
                   {/* ) : ( */}
-                    {/* "" */}
+                  {/* "" */}
                   {/* )} */}
                   {/* {permissionData?.isDel ? ( */}
-                    <DeleteIcon
-                      style={{
-                        fontSize: "20px",
-                        color: "red",
-                        cursor: "pointer",
-                      }}
-                      onClick={() => {
-                        handledeleteClick(params.row.id);
-                      }}
-                    />
+                  <DeleteIcon
+                    style={{
+                      fontSize: "20px",
+                      color: "red",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => {
+                      handledeleteClick(params.row.id);
+                    }}
+                  />
                 </Stack>,
               ];
             },
@@ -232,7 +233,7 @@ export default function CampagianTemplate() {
             flex: 1,
             headerClassName: "MuiDataGrid-colCell",
           },
-         
+
         ];
         setColumns(columns as any);
       }
@@ -247,7 +248,7 @@ export default function CampagianTemplate() {
     ...column,
   }));
 
-  
+
   return (
     <>
       <Card
@@ -256,7 +257,7 @@ export default function CampagianTemplate() {
           // height: "100%",
           backgroundColor: "#E9FDEE",
           border: ".5px solid #FF7722 ",
-          marginTop:"7vh"
+          marginTop: "7vh"
         }}
       >
         <Paper
@@ -264,7 +265,7 @@ export default function CampagianTemplate() {
             width: "100%",
             overflow: "hidden",
             "& .MuiDataGrid-colCell": {
-              backgroundColor:`var(--grid-headerBackground)`,
+              backgroundColor: `var(--grid-headerBackground)`,
               color: `var(--grid-headerColor)`,
               fontSize: 17,
               fontWeight: 900
@@ -274,18 +275,20 @@ export default function CampagianTemplate() {
         >
           <ConfirmDialog />
           <Grid item xs={12} container spacing={1}>
-          <Grid item lg={10} md={10} xs={12}>
-          <Typography
-            gutterBottom
-            variant="h5"
-            component="div"
-            sx={{ padding: "20px" }}
-            align="left"
-          >
-          {t("text.CampaignTemplate")}
-          </Typography>
-          </Grid>
-          <Grid item lg={2} md={2} xs={12} marginTop={2}>
+
+            <Grid item lg={10} md={10} xs={12}>
+              <Typography
+                gutterBottom
+                variant="h5"
+                component="div"
+                sx={{ padding: "20px" }}
+                align="left"
+              >
+                {t("text.CampaignTemplate")}
+              </Typography>
+            </Grid>
+
+            <Grid item lg={2} md={2} xs={12} marginTop={2}>
               <select
                 className="language-dropdown"
                 value={lang}
@@ -298,23 +301,24 @@ export default function CampagianTemplate() {
                 ))}
               </select>
             </Grid>
+            
           </Grid>
-         
+
           <Divider />
 
           <Box height={10} />
 
           <Stack direction="row" spacing={2} classes="my-2 mb-2">
             {/* {permissionData?.isAdd == true && ( */}
-              <Button
-                onClick={routeChangeAdd}
-                variant="contained"
-                endIcon={<AddCircleIcon />}
-                size="large"
-                style={{backgroundColor:`var(--header-background)`}}
-              >
-                {t("text.add")}
-              </Button>
+            <Button
+              onClick={routeChangeAdd}
+              variant="contained"
+              endIcon={<AddCircleIcon />}
+              size="large"
+              style={{ backgroundColor: `var(--header-background)` }}
+            >
+              {t("text.add")}
+            </Button>
             {/* ) } */}
 
           </Stack>
@@ -329,7 +333,7 @@ export default function CampagianTemplate() {
         </Paper>
       </Card>
       <ToastApp />
-      
+
     </>
   );
 }
