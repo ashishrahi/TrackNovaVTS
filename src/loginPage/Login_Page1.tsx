@@ -80,9 +80,8 @@ const Login_Page1 = () => {
           } else {
             localStorage.removeItem("rememberedUsername");
           }
-
           // Navigate and reset
-          navigate("/home");
+          // navigate("/home");
           resetForm();
           // toast.success(response.data?.message || "Login Successful");
         } else {

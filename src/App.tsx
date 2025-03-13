@@ -3,29 +3,27 @@ import MainLayout from "./components/layout/MainLayout";
 import { routes } from "./routes";
 import { toast, ToastContainer } from "react-toastify";
 import { useSelector } from "react-redux";
-import { useEffect } from "react";
-import Login_Page1 from "./loginPage/Login_Page1";
+import { useEffect, useState } from "react";
 
 function App() {
   const { isSuccess: loginSuccessStatus, message: loginMessage } = useSelector(
     (state: any) => state?.authSlice?.authUserData || {}
   );
 
-  // ✅ Show toast only once after login success
-  useEffect(() => {
-    const loginStatus = localStorage.getItem("loginSuccessStatus");
 
-    if (loginStatus === "true") {
+  useEffect(()=>{
+    const loginStatus = localStorage.getItem("loginSuccessStatus")
+
+    if(loginStatus == "true"){
       toast.success(loginMessage);
-      localStorage.setItem("loginSuccessStatus", "false"); // Reset after showing toast
+      localStorage.setItem("loginSuccessStatus", "false")
     }
-  }, [loginMessage]);
+  }, [loginMessage, loginSuccessStatus]);
 
   return (
     <BrowserRouter>
       <ToastContainer />
       <Routes>
-        {/* <Route path="/" element={<Login_Page1 />}></Route> */}
         <Route path="/" element={<MainLayout />}>{routes}</Route>
       </Routes>
     </BrowserRouter>

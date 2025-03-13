@@ -2175,7 +2175,7 @@ export default function HomePage() {
                             zoom={70} // Default zoom, will be adjusted by `fitBounds`
                             onLoad={(map: any) => (mapRef.current = map)}
                           >
-                            {vehicles.map((vehicle: any, index: any) => (
+                            {vehicles && Array.isArray(vehicles) && vehicles.map((vehicle: any, index: any) => (
                               <Marker
                                 key={vehicle.id}
                                 position={{
