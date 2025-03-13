@@ -52,7 +52,7 @@ export default function BinKudagharPriority() {
     fetchBinPriorityData();
   }, [isLoading]);
   const routeChangeEdit = (row: any) => {
-    console.log("row " + row);
+    // console.log("row " + row);
     let path = `/master/BinKudagharPriorityEdit`;
     navigate(path, {
       state: row,
@@ -110,8 +110,8 @@ export default function BinKudagharPriority() {
         "show": true
       };
       const response = await api.post(`BinManage/GetBinManage`, collectData);
-      const data = response.data.data;
-      console.log("🚀 ~ fetchBinPriorityData ~ response.data.data:", response.data.data)
+      const data = response?.data?.data;
+      // console.log("🚀 ~ fetchBinPriorityData ~ response.data.data:", response.data.data)
       const binWithIds = data.map((bin: any, index: any) => ({
         ...bin,
         serialNo: index + 1,

@@ -846,7 +846,7 @@ export default function MiniDrawer({ items }: any) {
           }}
         >
           {/* Breadcrumbs */}
-          <Box sx={{ flexShrink: 1, overflowX: "auto", whiteSpace: "nowrap" }}>
+          <Box sx={{ flexShrink: 1,whiteSpace: "nowrap" }}>
             <Breadcrumbs
               aria-label="breadcrumb"
               sx={{

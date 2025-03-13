@@ -60,7 +60,7 @@ export default function FileMaster() {
   });
 
 
-  console.log('location',location);
+  // console.log('location',location);
   // const [lang, setLang] = useState<Language>("en");
 
   useEffect(() => {
@@ -95,7 +95,7 @@ export default function FileMaster() {
     };
     api.post(`State/GetStateMaster`, collectData).then((res) => {
       const arr = [];
-      for (let index = 0; index < res.data.data.length; index++) {
+      for (let index = 0; index < res?.data?.data?.length; index++) {
         arr.push({
           label: res.data.data[index]["stateName"],
           value: res.data.data[index]["stateId"],
@@ -111,15 +111,15 @@ export default function FileMaster() {
     const collectData = {
       cityId: delete_id,
     };
-    console.log("collectData " + JSON.stringify(collectData));
+    // console.log("collectData " + JSON.stringify(collectData));
     api
       .delete(`M10_District/DeleteDistrict`, { data: collectData })
       .then((response) => {
-        if (response.data.isSuccess) {
-          toast.success(response.data.mesg);
+        if (response?.data?.isSuccess) {
+          toast.success(response?.data?.mesg);
           getList();
         } else {
-          toast.error(response.data.mesg);
+          toast.error(response?.data?.mesg);
         }
       });
   };
@@ -147,8 +147,8 @@ export default function FileMaster() {
     };
     try {
       api.post(`M10_District/GetDistrictMaster`, collectData).then((res) => {
-        console.log("result" + JSON.stringify(res.data.data));
-        const data = res.data.data;
+        // console.log("result" + JSON.stringify(res.data.data));
+        const data = res?.data?.data;
         const arr = data.map((item: any, index: any) => ({
           ...item,
           serialNo: index + 1,
@@ -263,15 +263,15 @@ export default function FileMaster() {
         `M10_District/AddUpdateDistrictMaster`,
         values
       );
-      if (response.data.isSuccess) {
+      if (response?.data?.isSuccess) {
         setToaster(false);
-        toast.success(response.data.mesg);
+        toast.success(response?.data?.mesg);
         formik.resetForm();
         getList();
         setEditId(-1);
       } else {
         setToaster(true);
-        toast.error(response.data.mesg);
+        toast.error(response?.data?.mesg);
       }
     },
   });
@@ -355,7 +355,7 @@ export default function FileMaster() {
                     fullWidth
                     size="small"
                     onChange={(event, newValue) => {
-                      console.log(newValue?.value);
+                      // console.log(newValue?.value);
                       formik.setFieldValue("stateId", newValue?.value);
                       formik.setFieldTouched("stateId", true);
                       formik.setFieldTouched("stateId", false);

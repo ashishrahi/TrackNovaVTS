@@ -56,7 +56,7 @@ export default function BinKudaghar() {
   }, [isLoading]);
 
   const routeChangeEdit = (row: any) => {
-    console.log("row " + row);
+    // console.log("row " + row);
     let path = `/Admin/masters/BinKudagharEdit`;
     navigate(path, {
       state: row,
@@ -74,14 +74,14 @@ export default function BinKudaghar() {
       binLocID: delete_id,
       areaID: delete_id
     }
-    console.log("collectData " + JSON.stringify(collectData));
+    // console.log("collectData " + JSON.stringify(collectData));
     api
       .post(`BinLocation/DeleteBinLocation`, collectData)
       .then((response) => {
-        if (response.data.isSuccess) {
-          toast.success(response.data.message);
+        if (response?.data?.isSuccess) {
+          toast.success(response?.data?.message);
         } else {
-          toast.success(response.data.message);
+          toast.success(response?.data?.message);
         }
         fetchBinKudagharData();
       });
@@ -91,7 +91,7 @@ export default function BinKudaghar() {
   };
 
   const handledeleteClick = (del_id: any) => {
-    console.log(del_id + " del_id ");
+    // console.log(del_id + " del_id ");
     delete_id = del_id;
     confirmDialog({
       message: "Do you want to delete this record ?",
@@ -139,8 +139,8 @@ export default function BinKudaghar() {
         "show": true
       };
       const response = await api.post(`BinLocation/GetBinLocation`, collectData);
-      const data = response.data.data;
-      console.log("🚀 ~ fetchBinKudagharData ~ response.data.data:", response.data.data)
+      const data = response?.data?.data;
+      // console.log("🚀 ~ fetchBinKudagharData ~ response.data.data:", response.data.data)
       const BinWithIds = data.map((bin: any, index: any) => ({
         ...bin,
         serialNo: index + 1,

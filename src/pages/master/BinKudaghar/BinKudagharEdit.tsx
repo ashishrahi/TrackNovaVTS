@@ -170,7 +170,7 @@ const BinKudagharEdit = (props: Props) => {
 
     };
     const response = await api.post(`AreaWardMaster/GetAreaWardMaster`, collectData);
-    const data = response.data.data;
+    const data = response?.data?.data;
     const arr = [];
     for (let index = 0; index < data.length; index++) {
       arr.push({
@@ -362,7 +362,7 @@ const BinKudagharEdit = (props: Props) => {
                   size="small"
                   disabled={true}
                   onChange={(event: any, newValue: any) => {
-                    console.log(newValue);
+                    // console.log(newValue);
                     formik.setFieldValue("areaWardMaster.areaName", newValue?.label);
                     formik.setFieldValue("areaWardMaster.areaID", newValue?.id);
                     formik.setFieldValue("areaWardMaster.wardNumber", newValue?.wardNumber);
@@ -415,7 +415,7 @@ const BinKudagharEdit = (props: Props) => {
                   size="small"
                   disabled={true}
                   onChange={(event: any, newValue: any) => {
-                    console.log(newValue?.value);
+                    // console.log(newValue?.value);
                     formik.setFieldValue("zoneMaster.zoneName", newValue?.label.toString());
                     formik.setFieldValue("zoneMaster.zoneID", newValue?.value.toString());
                   }}
@@ -520,7 +520,10 @@ const BinKudagharEdit = (props: Props) => {
                     color: "white",
                     marginTop: "10px",
                   }}
-                  onClick={(e: any) => { formik.resetForm(); console.log(areaWardData) }}
+                  onClick={(e: any) => { formik.resetForm();
+                    //  console.log(areaWardData) 
+
+                  }}
                 >
                   {t("text.reset")}
                 </Button>

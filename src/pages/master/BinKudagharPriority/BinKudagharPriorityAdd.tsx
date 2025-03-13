@@ -572,13 +572,13 @@ const BinKudagharPriorityAdd = (props: Props) => {
       try {
         const response = await api.post(`BinManage/AddUpdateBinManage`, values);
 
-        if (response.data.status === 1) {
+        if (response?.data?.status === 1) {
           setToaster(false);
-          toast.success(response.data.message);
+          toast.success(response?.data?.message);
           navigate("/master/BinKudagharPriority");
         } else {
           setToaster(true);
-          toast.error(response.data.message);
+          toast.error(response?.data?.message);
           navigate("/master/BinKudagharPriority");
         }
 

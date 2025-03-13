@@ -164,7 +164,7 @@ const BinKudagharAdd = (props: Props) => {
 
     };
     const response = await api.post(`AreaWardMaster/GetAreaWardMaster`, collectData);
-    const data = response.data.data;
+    const data = response?.data?.data;
     const arr = [];
     for (let index = 0; index < data.length; index++) {
       arr.push({
@@ -281,7 +281,7 @@ const BinKudagharAdd = (props: Props) => {
         if (response.data.status === 1) {
           setToaster(false);
           toast.success(response.data.message);
-          navigate("/master/BinKudaghar");
+          navigate(-1);
         } else {
           setToaster(true);
           toast.error(response.data.message);

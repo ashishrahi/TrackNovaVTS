@@ -88,14 +88,14 @@ export default function CountryMaster() {
     const collectData = {
       countryId: delete_id,
     };
-    console.log("collectData " + JSON.stringify(collectData));
+    // console.log("collectData " + JSON.stringify(collectData));
     api
       .delete(`Country/DeleteCountry`, { data: collectData })
       .then((response) => {
-        if (response.data.isSuccess) {
-          toast.success(response.data.mesg);
+        if (response?.data?.isSuccess) {
+          toast.success(response?.data?.mesg);
         } else {
-          toast.error(response.data.mesg);
+          toast.error(response?.data?.mesg);
         }
         getList();
       });
