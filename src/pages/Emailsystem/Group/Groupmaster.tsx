@@ -67,13 +67,13 @@ export default function Groupmaster() {
     const collectData = {
       groupId: delete_id,
       "name": "",
-  "description": "",
-  "type": "",
-  "isActive": true,
-  "createdBy": "",
-  "updatedBy": "",
-  "createdOn":defaultValuestime,
-  "updatedOn": defaultValuestime
+      "description": "",
+      "type": "",
+      "isActive": true,
+      "createdBy": "",
+      "updatedBy": "",
+      "createdOn": defaultValuestime,
+      "updatedOn": defaultValuestime
     };
     console.log("collectData " + JSON.stringify(collectData));
     api
@@ -132,7 +132,7 @@ export default function Groupmaster() {
         "error": "",
         "selectPerindex": 0,
         "show": true
-      
+
       };
       const response = await api.post(`Comm/GetCommGroup`, collectData);
       const data = response.data.data;
@@ -193,7 +193,7 @@ export default function Groupmaster() {
             flex: 1,
             headerClassName: "MuiDataGrid-colCell",
           },
-         
+
           {
             field: "description",
             headerName: t("text.description"),

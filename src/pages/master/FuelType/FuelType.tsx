@@ -52,7 +52,7 @@ export default function FuelType() {
     fetchfuelData();
   }, [isLoading]);
   const routeChangeEdit = (row: any) => {
-    console.log("row " + row);
+    // console.log("row " + row);
     let path = `/Admin/masters/FuelTypeEdit`;
     navigate(path, {
       state: row,
@@ -69,7 +69,7 @@ export default function FuelType() {
     const collectData = {
       fuelTypeId: delete_id
     };
-    console.log("collectData " + JSON.stringify(collectData));
+    // console.log("collectData " + JSON.stringify(collectData));
     api
       .delete(`FuelType/DeleteFuelType`, {
         headers: {
@@ -81,10 +81,10 @@ export default function FuelType() {
         }
       })
       .then((response) => {
-        if (response.data.isSuccess) {
-          toast.success(response.data.msg);
+        if (response?.data?.isSuccess) {
+          toast.success(response?.data?.msg);
         } else {
-          toast.error(response.data.msg);
+          toast.error(response?.data?.msg);
         }
         fetchfuelData();
       });
@@ -94,7 +94,7 @@ export default function FuelType() {
   };
 
   const handledeleteClick = (del_id: any) => {
-    console.log(del_id + " del_id ");
+    // console.log(del_id + " del_id ");
     delete_id = del_id;
     confirmDialog({
       message: "Do you want to delete this record ?",
@@ -116,8 +116,8 @@ export default function FuelType() {
         "fuelTypename": ""
       };
       const response = await api.post(`FuelType/GetFuelType`, collectData);
-      const data = response.data.data;
-      console.log("🚀 ~ fetchfuelData ~ response.data.data:", response.data.data)
+      const data = response?.data?.data;
+      // console.log("🚀 ~ fetchfuelData ~ response.data.data:", response.data.data)
       const fuelWithIds = data.map((fuel: any, index: any) => ({
         ...fuel,
         serialNo: index + 1,

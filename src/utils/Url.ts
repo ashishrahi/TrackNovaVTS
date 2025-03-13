@@ -56,7 +56,7 @@ export function useAxiosPrivate() {
       async (error) => {
         const prevRequest = error?.config;
         if (error?.response?.status === 401 && !prevRequest?.sent) {
-          console.log("🔄 Access Token Expired, Fetching New  Token...");
+          console.log("🔄 Access Token Expired, Fetching New rgdfgg Token...");
           prevRequest.sent = true;
 
           
@@ -66,8 +66,10 @@ export function useAxiosPrivate() {
           if(!data?.data?.token){
             return Promise.reject(error);
           }
-          
+          console.log("token when intercerter", data?.data?.token)
           dispatch(addAuthData(data?.data || null));
+          console.log("user data in interceptor",newAccessToken)
+          console.log("🔄 New Access Token:", newAccessToken);
           prevRequest.headers["Authorization"] = `Bearer ${data?.data?.token}`;
           return api(prevRequest);
         }

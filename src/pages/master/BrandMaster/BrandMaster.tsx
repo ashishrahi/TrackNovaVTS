@@ -48,7 +48,7 @@ export default function BrandMaster() {
 
   }, [isLoading]);
   const routeChangeEdit = (row: any) => {
-    console.log("row " + row);
+    // console.log("row " + row);
 
     let path = `/Admin/masters/BrandMasterEdit`;
     navigate(path, {
@@ -64,7 +64,7 @@ export default function BrandMaster() {
     const collectData = {
       brandId: delete_id
     };
-    console.log("collectData " + JSON.stringify(collectData));
+    // console.log("collectData " + JSON.stringify(collectData));
     api
       .delete(`Brand/DeleteBrand`, {
         headers: {
@@ -89,7 +89,7 @@ export default function BrandMaster() {
   };
 
   const handledeleteClick = (del_id: any) => {
-    console.log(del_id + " del_id ");
+    // console.log(del_id + " del_id ");
     delete_id = del_id;
     confirmDialog({
       message: "Do you want to delete this record ?",
@@ -110,8 +110,8 @@ export default function BrandMaster() {
         "createdBy": ""
       };
       const response = await api.post(`Brand/GetBrand`, collectData);
-      const data = response.data.data;
-      console.log("🚀 ~ fetchbrandData ~ response.data.data:", response.data.data)
+      const data = response?.data?.data;
+      // console.log("🚀 ~ fetchbrandData ~ response.data.data:", response.data.data)
       const brandWithIds = data.map((brand: any, index: any) => ({
         ...brand,
         serialNo: index + 1,

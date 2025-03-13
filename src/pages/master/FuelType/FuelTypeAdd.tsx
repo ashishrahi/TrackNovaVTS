@@ -72,6 +72,7 @@ const FuelTypeAdd = (props: Props) => {
   useEffect(() => {
 
   }, []);
+
   const formik = useFormik({
     initialValues: {
       "activeClass": "",
@@ -111,13 +112,13 @@ const FuelTypeAdd = (props: Props) => {
 
     onSubmit: async (values) => {
       const response = await api.post(`FuelType/AddUpdateFuelType`, values);
-      if (response.data.isSuccess) {
+      if (response?.data?.isSuccess) {
         setToaster(false);
-        toast.success(response.data.msg);
+        toast.success(response?.data?.msg);
         navigate("/vehiclemanagement/fueltype");
       } else {
         setToaster(true);
-        toast.error(response.data.msg);
+        toast.error(response?.data?.msg);
       }
     },
   });

@@ -32,7 +32,7 @@ import HOST_URL1 from "../../../utils/Url";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useTranslation } from "react-i18next";
-import { toast } from "react-toastify";
+import { Flip, toast, ToastContainer } from "react-toastify";
 import ToastApp from "../../../ToastApp";
 import CustomLabel from "../../../CustomLable";
 import api_other from "../../../utils/Url2";
@@ -43,6 +43,8 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { getISTDate, getId } from '../../../utils/Constant'
 import api from "../../../utils/Url";
 import TranslateTextField from "../../../TranslateTextField";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
 type Props = {};
 
 
@@ -64,10 +66,11 @@ const CreatemaileventForm = (props: Props) => {
     const [TypeOption, setTypeOption] = useState([{ value: "-1", label: t("text.Type") }]);
     const [editorContent, setEditorContent] = useState<string>("");
 
-    const handleEditorChange = (content:any) => {
-
-       setEditorContent(content);
+    const handleEditorChange = (content: any) => {
+        setEditorContent(content);
     };
+
+    const { EmpName } = useSelector((state: RootState) => state?.authSlice.loggedInUser)
 
 
     const formik = useFormik({
@@ -85,37 +88,47 @@ const CreatemaileventForm = (props: Props) => {
             "srn": 0
         },
         validationSchema: Yup.object({
-            eventName: Yup.string()
-                .required("Event Name is required")
-                .min(2, "Event Name must be at least 2 characters")
-                .max(50, "Event Name cannot exceed 50 characters"),
+            eventName: Yup.string().required("Event Name is required*").min(2, "Event Name must be at least 2 characters").max(50, "Event Name cannot exceed 50 characters"),
+
+            eventType: Yup.string().nullable().required("Event type is required*")
 
         }),
 
         onSubmit: async (values) => {
             try {
-                values.message = editorContent;
-                const response = await api.post("/Comm/UpsertEventSetting", values);
-                if (response?.data?.status === 1) {
-                    setToaster(false);
-                    toast.success(response.data.message);
-                    navigate("/emailsystem/emaileventsettings");
-                } 
-                // else {
-                //     setToaster(true);
-                //     toast.error(response.data.message);
-                // }
-            } catch (error: any) {
-                console.log(error)
-                setToaster(true);
-                toast.success(error.response.data.ErrorMessage);
+                values.createdBy = EmpName;
+                values.updatedBy = EmpName;
 
+               
+                values.message = editorContent;
+                const response = await api.post(`/Comm/UpsertEventSetting`, values);
+                if (response.data.status === 1) {
+                    setToaster(false);
+                    toast.success(response?.data?.message);
+                    navigate(-1);
+                } else {
+                    setToaster(true);
+                    toast.error(response.data.message);
+                }
+            } catch (error: any) {
+                toast.error(error.response.data.ErrorMessage || error.response.data.message,
+                    {
+                        position: "top-center",
+                        autoClose: 4000,
+                        hideProgressBar: false,
+                        closeOnClick: true,
+                        pauseOnHover: false,
+                        draggable: true,
+                        // progress: undefined,
+                        theme: "colored",
+                        transition: Flip,
+                    });
             }
         },
     });
 
     const handleSubmitWrapper = async () => {
-        // alert('btn call');
+
         await formik.handleSubmit();
     };
 
@@ -136,20 +149,21 @@ const CreatemaileventForm = (props: Props) => {
                 <CardContent>
 
                     <Grid item xs={12} container spacing={2} >
+                        {/* Back Button */}
                         <Grid item lg={2} md={2} xs={2} marginTop={2}>
                             <Button
-                                type="submit"
                                 onClick={() => back(-1)}
                                 variant="contained"
-                                style={{
+                                sx={{
                                     backgroundColor: "blue",
-
                                     width: 20,
                                 }}
                             >
                                 <ArrowBackSharpIcon />
                             </Button>
                         </Grid>
+
+                        {/* Page Heading */}
                         <Grid item lg={7} md={7} xs={7} alignItems="center" justifyContent="center">
                             <Typography
                                 gutterBottom
@@ -162,6 +176,7 @@ const CreatemaileventForm = (props: Props) => {
                             </Typography>
                         </Grid>
 
+                        {/* Language DropDown */}
                         <Grid item lg={3} md={3} xs={3} marginTop={3}>
                             <select
                                 className="language-dropdown"
@@ -175,33 +190,31 @@ const CreatemaileventForm = (props: Props) => {
                                 ))}
                             </select>
                         </Grid>
+
                     </Grid>
                     <Divider />
                     <br />
-                    <form onSubmit={handleSubmitWrapper}>
+                    <form onSubmit={formik.handleSubmit}>
                         {toaster === false ? "" : <ToastApp />}
                         <Grid item xs={12} container spacing={2}>
 
                             {/* Event Name */}
                             <Grid item xs={12} sm={4} lg={4}>
                                 <TextField
+                                    name="eventName"
                                     label={t("text.Emaileventname")}
                                     value={formik.values.eventName}
-                                    onChange={(e: any, newValue: any) => {
-                                        formik.setFieldValue("eventName", e.target.value)
-                                    }}
+                                    onChange={formik.handleChange}
                                     required={true}
                                     fullWidth
                                     size="small"
+                                    error={formik.touched.eventName && Boolean(formik.errors.eventName)}
+                                    helperText={formik.touched.eventName && formik.errors.eventName}
+
                                 />
-                                {formik.touched.eventName && formik.errors.eventName ? (
-                                    <div style={{ color: "red", margin: "5px" }}>
-                                        {formik.errors.eventName}
-                                    </div>
-                                ) : null}
                             </Grid>
 
-
+                            {/* Event Type */}
                             <Grid item lg={4} xs={12}>
                                 <Autocomplete
                                     disablePortal
@@ -209,14 +222,19 @@ const CreatemaileventForm = (props: Props) => {
                                     options={unitOptions}
                                     fullWidth
                                     size="small"
-                                    onChange={(event: any, newValue: any) => {
+                                    onChange={(_, newValue: any) => {
                                         formik.setFieldValue("eventType", newValue?.value.toString());
                                     }}
                                     renderInput={(params) => (
                                         <TextField
                                             {...params}
-                                            label={<CustomLabel text={t("text.Emaileventtype")} required={false} />}
+                                            label={t("text.Emaileventtype")}
+                                            required={true}
+                                            error={formik.touched.eventType && Boolean(formik.errors.eventType)}
+                                            helperText={formik.touched.eventType && (formik.errors.eventType) }
+
                                         />
+
                                     )}
                                 />
                             </Grid>
@@ -243,14 +261,14 @@ const CreatemaileventForm = (props: Props) => {
                                 />
                             </Grid>
 
-                            {/* Save Button */}
                             <Grid item lg={6} sm={6} xs={12}>
-                                <ButtonWithLoader
-                                    // type="submit"
-                                    buttonText={t("text.save")}
-                                    onClickHandler={handleSubmitWrapper}
-                                    fullWidth={true}
-                                />
+                                <Grid>
+                                    <ButtonWithLoader
+                                        buttonText={t("text.save")}
+                                        onClickHandler={handleSubmitWrapper}
+                                        fullWidth={true}
+                                    />
+                                </Grid>
                             </Grid>
 
                             <Grid item lg={6} sm={6} xs={12}>
@@ -271,6 +289,7 @@ const CreatemaileventForm = (props: Props) => {
                     </form>
                 </CardContent>
             </div>
+      
         </div>
     );
 };

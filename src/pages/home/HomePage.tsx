@@ -66,22 +66,7 @@ import EmojiTransportationIcon from "@mui/icons-material/EmojiTransportation";
 import { motion, progress, useSpring, useAnimation } from "framer-motion";
 import CircularProgress from "@mui/material/CircularProgress";
 import CloseIcon from "@mui/icons-material/Close";
-// import { table } from "console";
-// import ReactModal from "react-modal";
 import * as XLSX from "xlsx";
-// import Modal from "react-animated-modal";
-// import { animated } from "react-spring";
-// import {
-//   FaCar,
-//   FaUser,
-//   FaBuilding,
-//   FaCog,
-//   FaCircle,
-//   FaTachometerAlt,
-//   FaGasPump,
-//   FaSortNumericDown,
-//   FaCheckCircle,
-// } from "react-icons/fa";
 
 import {
   ListAlt,
@@ -92,8 +77,6 @@ import {
 } from "@mui/icons-material";
 import PersonIcon from "@mui/icons-material/Person";
 import { PieChartShimmer } from "../../components/shimmerUi/index.tsx";
-// import decryptData from "../../utils/crypto";
-// import VehicleComponent from "../../utils/VehicleComponent";
 
 const style = {
   position: "absolute" as "absolute",
@@ -145,7 +128,6 @@ export default function HomePage() {
   const [chartData, setChartData] = useState<any>([]);
 
   const [labelsData, setlabelsData] = useState<any>([]);
-  console.log("labelsData", labelsData);
 
   const { t } = useTranslation();
 
@@ -438,7 +420,7 @@ export default function HomePage() {
   const adjustZoomLevel = (vehicles: any) => {
     const bounds = new window.google.maps.LatLngBounds();
 
-    vehicles.forEach((vehicle: any) => {
+    vehicles?.length > 0 && vehicles.forEach((vehicle: any) => {
       bounds.extend(new window.google.maps.LatLng(vehicle.lat, vehicle.lng));
     });
 
@@ -2168,22 +2150,22 @@ export default function HomePage() {
                             boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
                           }}
                         >
-                          {/* <LoadScript googleMapsApiKey="AIzaSyDxp8MamOh_0gBNHBq4m3bgCIgksc4YYgQ"> */}
+                          <LoadScript googleMapsApiKey="AIzaSyDxp8MamOh_0gBNHBq4m3bgCIgksc4YYgQ">
                           <GoogleMap
                             mapContainerStyle={containerStyle}
                             center={center}
                             zoom={70} // Default zoom, will be adjusted by `fitBounds`
                             onLoad={(map: any) => (mapRef.current = map)}
                           >
-                            {vehicles && Array.isArray(vehicles) && vehicles.map((vehicle: any, index: any) => (
+                            {vehicles && Array.length > 0 && vehicles.map((vehicle: any, index: any) => (
                               <Marker
-                                key={vehicle.id}
+                                key={vehicle?.id}
                                 position={{
-                                  lat: vehicle.lat,
-                                  lng: vehicle.lng,
+                                  lat: vehicle?.lat,
+                                  lng: vehicle?.lng,
                                 }}
                                 icon={{
-                                  url: vehicle.icon,
+                                  url: vehicle?.icon,
                                   scaledSize: new window.google.maps.Size(
                                     50,
                                     50
@@ -2248,7 +2230,7 @@ export default function HomePage() {
                               }}
                             />
                           </GoogleMap>
-                          {/* </LoadScript> */}
+                          </LoadScript>
                         </div>
                       </Grid>
                     )}

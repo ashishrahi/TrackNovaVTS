@@ -99,13 +99,13 @@ const BrandMasterEdit = (props: Props) => {
       }
   
       const response = await api.post(`Brand/AddUpdateBrandmaster`, values);
-      if (response.data.isSuccess) {
+      if (response?.data?.isSuccess) {
         setToaster(false);
-        toast.success(response.data.msg);
+        toast.success(response?.data?.msg);
         navigate("/vehiclemanagement/brandmaster");
       } else {
         setToaster(true);
-        toast.error(response.data.msg);
+        toast.error(response?.data?.msg);
       }
     },
   });

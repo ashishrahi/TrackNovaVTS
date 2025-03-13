@@ -67,7 +67,6 @@ import { Tooltip } from '@mui/material';
 import { useDispatch, useSelector } from "react-redux";
 import { removeAuthData, removeLoggedInUser } from "../../redux/features/authSlice";
 import { motion, AnimatePresence } from "framer-motion";
-import { toast } from "react-toastify";
 
 const drawerWidth = 280;
 
@@ -580,17 +579,12 @@ export default function MiniDrawer({ items }: any) {
   };
 
   const Logout = async () => {
-    try {
-      const response = await api.get("Auth/Logout");
-      localStorage.setItem("loginSuccessStatus", "false");
-      localStorage.setItem("isLoggedIn", "false");
-      sessionStorage.removeItem("currentPath")
-      dispatch(removeAuthData());
-      dispatch(removeLoggedInUser());
-      // navigate("/");
-    } catch (error:any) {
-      toast.error(error.response.data.ErrorMessage || "try Again")
-    }
+    await api.get("Auth/Logout");
+    localStorage.setItem("loginSuccessStatus", "false");
+    localStorage.setItem("isLoggedIn", "false");
+    dispatch(removeAuthData());
+    dispatch(removeLoggedInUser());
+    navigate("/");
   };
 
   const { i18n } = useTranslation();
@@ -877,8 +871,8 @@ export default function MiniDrawer({ items }: any) {
                 onClick={routeChangeHome}
               >
                 <Box sx={{ display: 'flex', flexDirection: 'row', gap: '10px' }}>
-                  <Box><HomeIcon sx={{ fontSize: { xs: "0", sm: "10px", md: "15px" } }} /></Box>
-                  <Box> <Typography sx={{ fontSize: { xs: "0", sm: "5px", md: "15px" } }} >Home</Typography></Box>
+                  <Box><HomeIcon sx={{ fontSize: { xs: "0", sm: "0", md: "15px" } }} /></Box>
+                  <Box> <Typography sx={{ fontSize: { xs: "0", sm: "0", md: "15px" } }} >Home</Typography></Box>
                 </Box>
               </Link>
 

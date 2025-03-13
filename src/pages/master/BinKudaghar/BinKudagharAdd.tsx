@@ -281,7 +281,7 @@ const BinKudagharAdd = (props: Props) => {
         if (response.data.status === 1) {
           setToaster(false);
           toast.success(response.data.message);
-          navigate("/master/BinKudaghar");
+          navigate(-1);
         } else {
           setToaster(true);
           toast.error(response.data.message);

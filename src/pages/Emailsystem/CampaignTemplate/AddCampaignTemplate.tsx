@@ -1,22 +1,22 @@
 import {
-    Autocomplete,
-    Button,
-    Card,
-    CardContent,
-    Grid,
-    Divider, Table,
-    MenuItem,
-    TextField,
-    Typography,
-    TextareaAutosize,
-    FormGroup,
-    FormControlLabel,
-    Box,
-    Radio,
-    Select,
-    RadioGroup,
-    Checkbox,
-    FormControl
+  Autocomplete,
+  Button,
+  Card,
+  CardContent,
+  Grid,
+  Divider, Table,
+  MenuItem,
+  TextField,
+  Typography,
+  TextareaAutosize,
+  FormGroup,
+  FormControlLabel,
+  Box,
+  Radio,
+  Select,
+  RadioGroup,
+  Checkbox,
+  FormControl
 } from "@mui/material";
 import React, { useState } from "react";
 import ReactQuill from 'react-quill';
@@ -33,7 +33,7 @@ import HOST_URL1 from "../../../utils/Url";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useTranslation } from "react-i18next";
-import { toast } from "react-toastify";
+import { Flip, toast, ToastContainer } from "react-toastify";
 import ToastApp from "../../../ToastApp";
 import CustomLabel from "../../../CustomLable";
 import api_other from "../../../utils/Url2";
@@ -43,6 +43,7 @@ import ButtonWithLoader from "../../../utils/ButtonWithLoader";
 import DeleteIcon from '@mui/icons-material/Delete';
 import { getISTDate, getId } from '../../../utils/Constant'
 import api from "../../../utils/Url";
+import { useSelector } from "react-redux";
 type Props = {};
 
 
@@ -54,252 +55,298 @@ type Props = {};
 // ];
 
 const AddCampagianTemplate = (props: Props) => {
-    const UserId = getId();
-    const navigate = useNavigate();
-    const { t } = useTranslation();
-    const [lang, setLang] = useState<Language>("en");
-    const [selectedValue, setSelectedValue] = useState('');
-    const { defaultValues } = getISTDate();
-    const [toaster, setToaster] = useState(false);
-    const [TypeOption, setTypeOption] = useState([{ value: "-1", label: t("text.Type") }]);
-    const [editorContent, setEditorContent] = useState<string>("");
+  const UserId = getId();
+  const navigate = useNavigate();
+  const { t } = useTranslation();
+  const [lang, setLang] = useState<Language>("en");
+  const [selectedValue, setSelectedValue] = useState('');
+  const { defaultValues } = getISTDate();
+  const [toaster, setToaster] = useState(false);
+  const [TypeOption, setTypeOption] = useState([{ value: "-1", label: t("text.Type") }]);
+  const [editorContent, setEditorContent] = useState<string>("");
 
-    const handleEditorChange = (content: any) => {
-        setEditorContent(content);
-    };
+  const { EmpName } = useSelector((state:any)=> state?.authSlice?.loggedInUser)
 
-
-    const formik = useFormik({
-        initialValues: {
-            "templateId": 0,
-            "template": "",
-            "templateType": "",
-            "smsTemplateID": null,
-            "createdBy": "",
-            "updatedBy": "",
-            "createdOn": defaultValues,
-            "updatedOn": defaultValues,
-            "srno": 0
-        },
-
-        validationSchema: Yup.object({
-            smsTemplateID: Yup.string()
-                .required("Template Id is required"),
-
-        }),
+  const handleEditorChange = (content: any) => {
+    setEditorContent(content);
+  };
 
 
+  const formik = useFormik({
+    initialValues: {
+      "templateId": 0,
+      "template": "", // template message
+      "templateType": "", // sms or email
+      // "smsTemplateID": null,
+      "createdBy": "",
+      "updatedBy": "",
+      "createdOn": defaultValues,
+      "updatedOn": defaultValues,
+      "srno": 0
+    },
 
-        onSubmit: async (values) => {
-            values.template = editorContent;
-            const response = await api.post(`Comm/UpsertCampaignTemplate`, values);
-            if (response.data.status === 1) {
-                setToaster(false);
-                toast.success(response.data.message);
-                navigate("/emailsystem/emailtamplate");
-            } else {
-                setToaster(true);
-                toast.error(response.data.message);
-            }
-        },
-    });
-
-    const handleSubmitWrapper = async () => {
-        await formik.handleSubmit();
-    };
-
-    const back = useNavigate();
+    validationSchema: Yup.object({
+      // smsTemplateID: Yup.string().required("Template Id is required"),
+      // template: Yup.string().required("Template Message is required"),
+    }),
 
 
-    return (
-        <Box>
-            <Box
-                sx={{
-                    padding: "-5px 5px",
-                    backgroundColor: "#ffffff",
-                    borderRadius: "5px",
-                    border: ".5px solid #FF7722",
-                    marginTop: "7vh",
+
+    onSubmit: async (values) => {
+      try {
+        values.createdBy = EmpName;
+        values.updatedBy = EmpName;
+        values.templateType = "Email"
+        values.template = editorContent;
+        console.log("Submitting values:", values); 
+        
+        const response = await api.post("Comm/UpsertCampaignTemplate", values);
+        if (response.data.status === 1) {
+          setToaster(false);
+          toast.success(response?.data?.message);
+          navigate(-1);
+
+          // setTimeout(()=>{
+          // }, 500)
+          
+        } else {
+          setToaster(true);
+          toast.error(response.data.message);
+        }
+      } catch (error:any) {
+        console.log(error)
+        setToaster(true);
+        toast.error(error.response.data.ErrorMessage || error.response.data.message, 
+          {
+            position: "top-center",
+            autoClose: 4000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: false,
+            draggable: true,
+            // progress: undefined,
+            theme: "colored",
+            transition: Flip,
+        });
+      }
+    },
+  });
+
+  async function handleSubmitWrapper () {
+    console.log("I am clicked");
+    await formik.submitForm(); 
+    console.log("click 2");
+  };
+
+  const back = useNavigate();
+
+
+  return (
+    <Box>
+    {/* <ToastContainer /> */}
+    
+      <Box
+        sx={{
+          padding: "-5px 5px",
+          backgroundColor: "#ffffff",
+          borderRadius: "5px",
+          border: ".5px solid #FF7722",
+          marginTop: "7vh",
+        }}
+      >
+        <CardContent>
+
+          {/* Back Button */}
+          <Grid item xs={12} container spacing={2} >
+            <Grid item lg={2} md={2} xs={2} marginTop={2}>
+              <Button
+                type="submit"
+                onClick={() => back(-1)}
+                variant="contained"
+                style={{
+                  backgroundColor: "blue",
+
+                  width: 20,
                 }}
-            >
-                <CardContent>
-
-                    <Grid item xs={12} container spacing={2} >
-                        <Grid item lg={2} md={2} xs={2} marginTop={2}>
-                            <Button
-                                type="submit"
-                                onClick={() => back(-1)}
-                                variant="contained"
-                                style={{
-                                    backgroundColor: "blue",
-
-                                    width: 20,
-                                }}
-                            >
-                                <ArrowBackSharpIcon />
-                            </Button>
-                        </Grid>
-                        <Grid item lg={7} md={7} xs={7} alignItems="center" justifyContent="center">
-                            <Typography
-                                gutterBottom
-                                variant="h5"
-                                component="div"
-                                sx={{ padding: "20px" }}
-                                align="center"
-                            >
-                                {t("text.AddCampaignTemplate")}
-                            </Typography>
-                        </Grid>
+              >
+                <ArrowBackSharpIcon />
+              </Button>
+            </Grid>
+            <Grid item lg={7} md={7} xs={7} alignItems="center" justifyContent="center">
+              <Typography
+                gutterBottom
+                variant="h5"
+                component="div"
+                sx={{ padding: "20px" }}
+                align="center"
+              >
+                {t("text.AddCampaignTemplate")}
+              </Typography>
+            </Grid>
 
 
 
-                        <Grid item lg={3} md={3} xs={3} marginTop={3}>
-                            <select
-                                className="language-dropdown"
-                                value={lang}
-                                onChange={(e) => setLang(e.target.value as Language)}
-                            >
-                                {Languages.map((l) => (
-                                    <option key={l.value} value={l.value}>
-                                        {l.label}
-                                    </option>
-                                ))}
-                            </select>
-                        </Grid>
-                    </Grid>
-                    <Divider />
-                    <br />
-                    <form onSubmit={formik.handleSubmit}>
-                        {toaster === false ? "" : <ToastApp />}
+            <Grid item lg={3} md={3} xs={3} marginTop={3}>
+              <select
+                className="language-dropdown"
+                value={lang}
+                onChange={(e) => setLang(e.target.value as Language)}
+              >
+                {Languages.map((l) => (
+                  <option key={l.value} value={l.value}>
+                    {l.label}
+                  </option>
+                ))}
+              </select>
+            </Grid>
+          </Grid>
 
-                        <Grid container spacing={2}>
-                            <Grid item xs={12} container spacing={2}>
-                                <Grid item lg={8} xs={12}>
-                                    <FormControl component="fieldset">
-                                        <RadioGroup
-                                            row
-                                            aria-label="templateType"
-                                            name="templateType"
-                                            value={formik.values.templateType}
-                                            onChange={(event) => formik.setFieldValue("templateType", event.target.value)}
-                                        >
-                                            <FormControlLabel
-                                                value="SMS"
-                                                control={<Radio color="primary" />}
-                                                label={t("text.SMS")}
-                                                sx={{ marginLeft: 2 }}
-                                            />
-                                            <FormControlLabel
-                                                value="EMAIL"
-                                                control={<Radio color="primary" />}
-                                                label={t("text.EMAIL")}
-                                            />
-                                        </RadioGroup>
-                                    </FormControl>
-                                </Grid>
+          <Divider />
+          <br />
+          <form onSubmit={formik.handleSubmit}>
+            {toaster === false ? "" : <ToastApp />}
 
-                                <Grid item lg={4} xs={12}>
-                                    <TextField
-                                        id="smsTemplateID"
-                                        name="smsTemplateID"
-                                        label={
-                                            <CustomLabel text={t("text.smsTemplateID")} required={true} />
-                                        }
-                                        value={formik.values.smsTemplateID}
-                                        placeholder={t("text.smsTemplateID")}
-                                        size="small"
-                                        fullWidth
-                                        onChange={formik.handleChange}
-                                        onBlur={formik.handleBlur}
-                                    />
-                                    {formik.touched.smsTemplateID && formik.errors.smsTemplateID && (
-                                        <Box sx={{ color: "red", margin: "5px" }}>{formik.errors.smsTemplateID}</Box>
-                                    )}
-                                </Grid>
-                            </Grid>
+            <Grid container spacing={2}>
+              <Grid item xs={12} container spacing={2}>
+
+                {/* Redio for SMS and Email */}
+                {/* <Grid item lg={8} xs={12}>
+                  <FormControl component="fieldset">
+                    <RadioGroup
+                      row
+                      aria-label="templateType"
+                      name="templateType"
+                      value={formik.values.templateType}
+                      onChange={(event) => formik.setFieldValue("templateType", event.target.value)}
+                    >
+                      <FormControlLabel
+                        value="SMS"
+                        control={<Radio color="primary" />}
+                        label={t("text.SMS")}
+                        sx={{ marginLeft: 2 }}
+                      />
+                      <FormControlLabel
+                        value="EMAIL"
+                        control={<Radio color="primary" />}
+                        label={t("text.EMAIL")}
+                      />
+                    </RadioGroup>
+                  </FormControl>
+                </Grid> */}
+
+                {/* SMS Template Type */}
+
+                {/* <Grid item lg={4} xs={12}>
+                  <TextField
+                    id="smsTemplateID"
+                    name="smsTemplateID"
+                    label={
+                      <CustomLabel text={t("text.smsTemplateID")} required={true} />
+                    }
+                    value={formik.values.smsTemplateID}
+                    placeholder={t("text.smsTemplateID")}
+                    size="small"
+                    fullWidth
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                  />
+                  {formik.touched.smsTemplateID && formik.errors.smsTemplateID && (
+                    <Box sx={{ color: "red", margin: "5px" }}>{formik.errors.smsTemplateID}</Box>
+                  )}
+                </Grid> */}
+
+              </Grid>
 
 
-                            <Grid item lg={12} md={12} xs={12} marginTop={2}>
+                  {/* Message React Quill */}
+              <Grid item lg={12} md={12} xs={12} marginTop={2}>
 
-                                <ReactQuill
-                                    id="template"
-                                    theme="snow"
-                                    value={editorContent}
-                                    onChange={handleEditorChange}
-                                    modules={modules}
-                                    formats={formats}
-                                />
-                            </Grid>
+                <ReactQuill
+                  id="template"
+                  theme="snow"
+                  value={editorContent}
+                  onChange={handleEditorChange}
+                  modules={modules}
+                  formats={formats}
+                />
+              </Grid>
 
-                            <Grid item lg={6} sm={6} xs={12}>
-                                <Grid>
-                                    <ButtonWithLoader
-                                        buttonText={t("text.save")}
-                                        onClickHandler={handleSubmitWrapper}
-                                        fullWidth={true}
-                                    />
-                                </Grid>
-                            </Grid>
+              {/* Save Button */}
 
-                            <Grid item lg={6} sm={6} xs={12}>
-                                <Button
-                                    type="reset"
-                                    fullWidth
-                                    style={{
-                                        backgroundColor: "#F43F5E",
-                                        color: "white",
-                                        marginTop: "10px",
-                                    }}
-                                    onClick={(e: any) => formik.resetForm()}
-                                >
-                                    {t("text.reset")}
-                                </Button>
-                            </Grid>
-                        </Grid>
-                    </form>
-                </CardContent>
-            </Box>
-        </Box>
-    );
+              <Grid item lg={6} sm={6} xs={12}>
+                <Grid>
+                  <ButtonWithLoader
+                    buttonText={t("text.save")}
+                    onClickHandler={handleSubmitWrapper}
+                    fullWidth={true}
+                  />
+                </Grid>
+              </Grid>
+
+              {/* Reset Button */}
+
+              <Grid item lg={6} sm={6} xs={12}>
+                <Button
+                  type="reset"
+                  fullWidth
+                  style={{
+                    backgroundColor: "#F43F5E",
+                    color: "white",
+                    marginTop: "10px",
+                  }}
+                  onClick={(e: any) => {
+                    formik.resetForm()
+                    setEditorContent("");
+                  }}
+                >
+                  {t("text.reset")}
+                </Button>
+              </Grid>
+            </Grid>
+          </form>
+        </CardContent>
+      </Box>
+    </Box>
+  );
 };
 
 const modules = {
-    toolbar: [
-        [{ header: "1" }, { header: "2" }],
-        [{ font: [] }],
-        [{ size: ["small", false, "large", "huge"] }],
-        ["bold", "italic", "underline", "strike"],
-        [{ color: [] }, { background: [] }],
-        [{ script: "sub" }, { script: "super" }],
-        ["blockquote", "code-block"],
-        [{ list: "ordered" }, { list: "bullet" }],
-        [{ indent: "-1" }, { indent: "+1" }],
-        [{ align: [] }],
-        ["link", "image", "video", "formula"],
-        ["clean"],
-    ],
+  toolbar: [
+    [{ header: "1" }, { header: "2" }],
+    [{ font: [] }],
+    [{ size: ["small", false, "large", "huge"] }],
+    ["bold", "italic", "underline", "strike"],
+    [{ color: [] }, { background: [] }],
+    [{ script: "sub" }, { script: "super" }],
+    ["blockquote", "code-block"],
+    [{ list: "ordered" }, { list: "bullet" }],
+    [{ indent: "-1" }, { indent: "+1" }],
+    [{ align: [] }],
+    ["link", "image", "video", "formula"],
+    ["clean"],
+  ],
 };
 
 const formats = [
-    "header",
-    "font",
-    "size",
-    "bold",
-    "italic",
-    "underline",
-    "strike",
-    "color",
-    "background",
-    "script",
-    "list",
-    "bullet",
-    "indent",
-    "align",
-    "link",
-    "image",
-    "video",
-    "formula",
-    "code-block",
+  "header",
+  "font",
+  "size",
+  "bold",
+  "italic",
+  "underline",
+  "strike",
+  "color",
+  "background",
+  "script",
+  "list",
+  "bullet",
+  "indent",
+  "align",
+  "link",
+  "image",
+  "video",
+  "formula",
+  "code-block",
 ];
 
 export default AddCampagianTemplate;
