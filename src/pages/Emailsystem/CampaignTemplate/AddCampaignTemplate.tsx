@@ -61,14 +61,14 @@ const AddCampagianTemplate = (props: Props) => {
   const [lang, setLang] = useState<Language>("en");
   const [selectedValue, setSelectedValue] = useState('');
   const { defaultValues } = getISTDate();
-  const [toaster, setToaster] = useState(false);
+  // const [toaster, setToaster] = useState(false);
   const [TypeOption, setTypeOption] = useState([{ value: "-1", label: t("text.Type") }]);
   const [editorContent, setEditorContent] = useState<string>("");
 
   const { EmpName } = useSelector((state:any)=> state?.authSlice?.loggedInUser)
 
   const handleEditorChange = (content: any) => {
-    setEditorContent(content);
+    setEditorContent(content.trim());
   };
 
 
@@ -102,7 +102,11 @@ const AddCampagianTemplate = (props: Props) => {
         
         const response = await api.post("Comm/UpsertCampaignTemplate", values);
         if (response.data.status === 1) {
-          setToaster(false);
+
+          // console.log("up toaster",toaster)
+
+          // setToaster(false);
+          // console.log("down toaster",toaster)
           toast.success(response?.data?.message);
           navigate(-1);
 
@@ -110,12 +114,12 @@ const AddCampagianTemplate = (props: Props) => {
           // }, 500)
           
         } else {
-          setToaster(true);
+          // setToaster(true);
           toast.error(response.data.message);
         }
       } catch (error:any) {
         console.log(error)
-        setToaster(true);
+        // setToaster(true);
         toast.error(error.response.data.ErrorMessage || error.response.data.message, 
           {
             position: "top-center",
@@ -204,62 +208,18 @@ const AddCampagianTemplate = (props: Props) => {
           <Divider />
           <br />
           <form onSubmit={formik.handleSubmit}>
-            {toaster === false ? "" : <ToastApp />}
+            {/* {toaster === false ? "" : <ToastApp />} */}
 
             <Grid container spacing={2}>
               <Grid item xs={12} container spacing={2}>
 
-                {/* Redio for SMS and Email */}
-                {/* <Grid item lg={8} xs={12}>
-                  <FormControl component="fieldset">
-                    <RadioGroup
-                      row
-                      aria-label="templateType"
-                      name="templateType"
-                      value={formik.values.templateType}
-                      onChange={(event) => formik.setFieldValue("templateType", event.target.value)}
-                    >
-                      <FormControlLabel
-                        value="SMS"
-                        control={<Radio color="primary" />}
-                        label={t("text.SMS")}
-                        sx={{ marginLeft: 2 }}
-                      />
-                      <FormControlLabel
-                        value="EMAIL"
-                        control={<Radio color="primary" />}
-                        label={t("text.EMAIL")}
-                      />
-                    </RadioGroup>
-                  </FormControl>
-                </Grid> */}
-
-                {/* SMS Template Type */}
-
-                {/* <Grid item lg={4} xs={12}>
-                  <TextField
-                    id="smsTemplateID"
-                    name="smsTemplateID"
-                    label={
-                      <CustomLabel text={t("text.smsTemplateID")} required={true} />
-                    }
-                    value={formik.values.smsTemplateID}
-                    placeholder={t("text.smsTemplateID")}
-                    size="small"
-                    fullWidth
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                  />
-                  {formik.touched.smsTemplateID && formik.errors.smsTemplateID && (
-                    <Box sx={{ color: "red", margin: "5px" }}>{formik.errors.smsTemplateID}</Box>
-                  )}
-                </Grid> */}
+               
 
               </Grid>
 
 
                   {/* Message React Quill */}
-              <Grid item lg={12} md={12} xs={12} marginTop={2}>
+              <Grid item lg={12} md={12} xs={12}  marginTop={2}>
 
                 <ReactQuill
                   id="template"
@@ -268,6 +228,8 @@ const AddCampagianTemplate = (props: Props) => {
                   onChange={handleEditorChange}
                   modules={modules}
                   formats={formats}
+                  placeholder="Write something..."
+                  
                 />
               </Grid>
 

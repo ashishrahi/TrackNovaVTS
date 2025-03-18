@@ -189,7 +189,7 @@ const MainLayout = () => {
       getLoggedInUser();
     }
    
-  }, [loginSuccessStatus]);
+  }, [loginSuccessStatus, location]);
 
   useEffect(()=>{
     if(loginSuccessStatus){

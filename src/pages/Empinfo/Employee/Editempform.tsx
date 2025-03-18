@@ -92,7 +92,7 @@ const Editempform = (props: Props) => {
   useEffect(() => {
     getEmpDesignation();
     getDepartment();
-     getState();
+    getState();
     getCountry();
     getDistrict();
     // setCity();
@@ -110,7 +110,7 @@ const Editempform = (props: Props) => {
         collectData
       )
       .then((res) => {
-        const arr = res.data.data.map((item: any) => ({
+        const arr = res?.data?.data?.map((item: any) => ({
           label: item.designationName,
           value: item.designationId,
         }));
@@ -126,7 +126,7 @@ const Editempform = (props: Props) => {
     api
       .post(`Department/GetDepartmentmaster`, collectData)
       .then((res) => {
-        const arr = res.data.data.map((item: any) => ({
+        const arr = res?.data?.data?.map((item: any) => ({
           label: item.departmentName,
           value: item.departmentId,
         }));
@@ -134,7 +134,7 @@ const Editempform = (props: Props) => {
       });
   };
 
-  const getState = async() => {
+  const getState = async () => {
     const collectData = {
       "stateId": -1,
       "countryId": -1
@@ -142,91 +142,51 @@ const Editempform = (props: Props) => {
     };
 
     const response = await api.post(`State/GetStateMaster`, collectData);
-    const data = response.data.data;
+    const data = response?.data?.data;
     const arr = [];
     for (let index = 0; index < data.length; index++) {
-        arr.push({
-            label: data[index]["stateName"],
-            value: data[index]["stateId"],
-        });
+      arr.push({
+        label: data[index]["stateName"],
+        value: data[index]["stateId"],
+      });
     }
     setStateOption(arr);
-};
-  //   api
-  //     .post(`State/GetStateMaster`, collectData)
-  //     .then((res) => {
-  //       const arr = res.data.data.map((item: any) => ({
-  //         label: item.stateName + " - " + item.stateCode,
-  //         value: item.stateId,
-  //       }));
-  //       setStateOption(arr);
-  //     });
-  // };
+  };
+
 
   const getCountry = async () => {
     const collectData = {
       countryId: -1,
     };
     const response = await api.post(`Country/GetCountryMaster`, collectData);
-    const data = response.data.data;
+    const data = response && response?.data?.data;
     const arr = [];
     for (let index = 0; index < data.length; index++) {
-        arr.push({
-            label: data[index]["countryName"],
-            value: data[index]["countryId"],
-        });
+      arr.push({
+        label: data[index]["countryName"],
+        value: data[index]["countryId"],
+      });
     }
     setCountry(arr);
-};
+  };
 
 
-
-  // const getCountry = () => {
-  //   const collectData = {
-  //     countryId: -1,
-  //   };
-  //   api
-  //     .post(`Country/GetCountryMaster`, collectData)
-  //     .then((res) => {
-  //       const arr = res.data.data.map((item: any) => ({
-  //         label: item.countryName,
-  //         value: item.countryId,
-  //       }));
-  //       setCountry(arr);
-  //     });
-  // };
-
-  // const getDistrict = (id: any) => {
-  //   const collectData = {
-  //     cityId: -1,
-  //     stateId: id
-  //   };
-  //   api
-  //     .post(`M10_District/GetDistrictMaster`, collectData)
-  //     .then((res) => {
-  //       const arr = res.data.data.map((item: any) => ({
-  //         label: item.cityName + " - " + (item.stateName),
-  //         value: item.cityId,
-  //       }));
-  //       setCity(arr);
-  //     });
-  // };
   const getDistrict = async () => {
     const collectData = {
       cityId: -1,
       stateId: -1,
     };
     const response = await api.post(`M10_District/GetDistrictMaster`, collectData);
-    const data = response.data.data;
+    const data = response?.data?.data;
     const arr = [];
     for (let index = 0; index < data.length; index++) {
-        arr.push({
-            label: data[index]["cityName"],
-            value: data[index]["cityId"],
-        });
+      arr.push({
+        label: data[index]["cityName"],
+        value: data[index]["cityId"],
+      });
     }
     setCity(arr);
-};
+  };
 
 
 
@@ -313,18 +273,17 @@ const Editempform = (props: Props) => {
 
         // Convert Base64 to Uint8Array
         const byteArray = base64ToByteArray(base64Data);
-        console.log("🚀 ~ otherDocChangeHandler ~ byteArray:", byteArray);
+
 
         // Convert Uint8Array to base64 string
         const base64String = uint8ArrayToBase64(byteArray);
-        console.log("🚀 ~ otherDocChangeHandler ~ base64String:", base64String);
 
         // Set value in Formik
         formik.setFieldValue(params, base64String);
 
         let outputCheck =
           "data:image/png;base64," + formik.values.imageFile;
-        console.log(outputCheck);
+
       } catch (error) {
         console.error("Error converting image file to Base64:", error);
       }
@@ -389,13 +348,16 @@ const Editempform = (props: Props) => {
         return value && value.trim() !== "";
       }
     ),
-    empJoiningDate: Yup.string().test(
-      "required",
-      t("text.JoiningDateRequired"),
-      function (value: any) {
-        return value && value.trim() !== "";
-      }
-    ),
+    // empJoiningDate: Yup.string().test(
+    //   "required",
+    //   t("text.JoiningDateRequired"),
+    //   function (value: any) {
+    //     return value && value.trim() !== "";
+    //   }
+    // ),
+    empJoiningDate: Yup.date()
+      .typeError(t("text.ValidDateRequired")) // Ensures a valid date format
+      .required(t("text.JoiningDateRequired")),
 
     empDesignationId: Yup.string().test(
       "required",
@@ -448,6 +410,7 @@ const Editempform = (props: Props) => {
 
 
   const formik = useFormik({
+
     initialValues: {
 
       empid: location.state.empid,
@@ -483,6 +446,8 @@ const Editempform = (props: Props) => {
       empCityId: location.state.empCityId,
       "departmentName": location.state.departmentName,
       "designationName": location.state.designationName,
+
+
       "registerModel": {
         "id": "",
         "username": "",
@@ -498,8 +463,9 @@ const Editempform = (props: Props) => {
     validationSchema: validationSchema,
 
     onSubmit: async (values) => {
-
+      console.log("initialValues", values)
       try {
+        console.log("Values is............", values)
         const response = await api.post(
           `Employee/AddUpdateEmployee`, values
           // filteredValues
@@ -512,6 +478,7 @@ const Editempform = (props: Props) => {
           toast.error(response.data.message);
         }
       } catch (error) {
+        console.log(error);
         setToaster(true);
         console.error("Error:", error);
         toast.error("An error occurred. Please try again.");
@@ -1127,82 +1094,82 @@ const Editempform = (props: Props) => {
               </Grid>
 
               <Grid item lg={4} xs={12}>
-    <Autocomplete
-        disablePortal
-        id="combo-box-state"
-        options={StateOption} // State options
-        fullWidth
-        size="small"
-        value={
-            // Match the selected value with the options
-            StateOption.find((option: any) => option.value === formik.values.empStateId) || null
-        }
-        onChange={(event, newValue: any) => {
-            formik.setFieldValue("empStateId", newValue?.value || null); // Update formik state
-            // if (newValue) {
-            //     getDistrict(newValue.value); // Fetch districts when state changes
-            // }
-            formik.setFieldTouched("empStateId", true); // Mark field as touched
-        }}
-        renderInput={(params) => (
-            <TextField
-                {...params}
-                label={
-                    <span>
-                        {t("text.SelectState")}{" "}
-                        {requiredFields.includes("empStateId") && (
+                <Autocomplete
+                  disablePortal
+                  id="combo-box-state"
+                  options={StateOption} // State options
+                  fullWidth
+                  size="small"
+                  value={
+                    // Match the selected value with the options
+                    StateOption.find((option: any) => option.value === formik.values.empStateId) || null
+                  }
+                  onChange={(event, newValue: any) => {
+                    formik.setFieldValue("empStateId", newValue?.value || null); // Update formik state
+                    // if (newValue) {
+                    //     getDistrict(newValue.value); // Fetch districts when state changes
+                    // }
+                    formik.setFieldTouched("empStateId", true); // Mark field as touched
+                  }}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label={
+                        <span>
+                          {t("text.SelectState")}{" "}
+                          {requiredFields.includes("empStateId") && (
                             <span
-                                style={{
-                                    color: formik.values.empStateId ? "green" : "red", // Green if valid
-                                }}
+                              style={{
+                                color: formik.values.empStateId ? "green" : "red", // Green if valid
+                              }}
                             >
-                                *
+                              *
                             </span>
-                        )}
-                    </span>
-                }
-            />
-        )}
-    />
-</Grid>
-  
+                          )}
+                        </span>
+                      }
+                    />
+                  )}
+                />
+              </Grid>
+
 
               <Grid item lg={4} xs={12}>
-    <Autocomplete
-        disablePortal
-        id="combo-box-city"
-        options={City} // City options
-        fullWidth
-        size="small"
-        value={
-            // Match the selected value with the options
-            City.find((option: any) => option.value === formik.values.empCityId) || null
-        }
-        onChange={(event, newValue: any) => {
-            formik.setFieldValue("empCityId", newValue?.value || null); // Update formik city value
-            formik.setFieldTouched("empCityId", true); // Mark field as touched
-        }}
-        renderInput={(params) => (
-            <TextField
-                {...params}
-                label={
-                    <span>
-                        {t("text.SelectCity")}{" "}
-                        {requiredFields.includes("empCityId") && (
+                <Autocomplete
+                  disablePortal
+                  id="combo-box-city"
+                  options={City} // City options
+                  fullWidth
+                  size="small"
+                  value={
+                    // Match the selected value with the options
+                    City.find((option: any) => option.value === formik.values.empCityId) || null
+                  }
+                  onChange={(event, newValue: any) => {
+                    formik.setFieldValue("empCityId", newValue?.value || null); // Update formik city value
+                    formik.setFieldTouched("empCityId", true); // Mark field as touched
+                  }}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label={
+                        <span>
+                          {t("text.SelectCity")}{" "}
+                          {requiredFields.includes("empCityId") && (
                             <span
-                                style={{
-                                    color: formik.values.empCityId ? "green" : "red", // Green if valid
-                                }}
+                              style={{
+                                color: formik.values.empCityId ? "green" : "red", // Green if valid
+                              }}
                             >
-                                *   
+                              *
                             </span>
-                        )}
-                    </span>
-                }
-            />
-        )}
-    />
-</Grid>
+                          )}
+                        </span>
+                      }
+                    />
+                  )}
+                />
+              </Grid>
 
 
               {/* <Grid item lg={4} xs={12}>

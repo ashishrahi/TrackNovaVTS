@@ -41,6 +41,8 @@ import { getISTDate } from "../../../utils/Constant";
 import selecteddata from "../../Empinfo/dpdata";
 import moment from "moment";
 import TranslateTextField from "../../../TranslateTextField";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
 
 type Props = {};
 
@@ -67,7 +69,6 @@ const CreatemailcampgiontForm = (props: Props) => {
     // const [ZoneOption, setZoneOption] = useState([{ value: "-1", label: t("text.SelectZone") }]);
     const [toaster, setToaster] = useState(false);
     const [toTime, setToTime] = useState<string>("");
-    console.log('toTime', toTime)
 
 
     const [empOption, setempOption] = useState([
@@ -81,12 +82,19 @@ const CreatemailcampgiontForm = (props: Props) => {
     const [templateOption, setTemplateOpation] = useState([
         { value: -1, label: t("text.templateId") },
     ]);
+
     const formatTime = (date: Date) => {
         const hours = String(date.getHours()).padStart(2, '0');
         const minutes = String(date.getMinutes()).padStart(2, '0');
         const seconds = String(date.getSeconds()).padStart(2, '0');
         return `${hours}:${minutes}:${seconds}`;
     };
+
+    const { EmpName, Email, Empid } = useSelector((state: RootState) => state?.authSlice?.loggedInUser)
+    // loggerin user role.
+    const { roles } = useSelector((state: RootState) => state?.authSlice?.authUserData?.data?.userDetail)
+
+    const role = Array.isArray(roles) && roles.length > 0 ? roles[0] : "NA";
 
     useEffect(() => {
         const currentTime = new Date();
@@ -97,48 +105,6 @@ const CreatemailcampgiontForm = (props: Props) => {
         getEmpData();
     }, []);
 
-
-    // const getempData = async () => {
-    //     const collectData = {
-    //         "orderby": "",
-    //         "pageNo": 0,
-    //         "pageSize": 0,
-    //         "intnotnullvalue1": 0,
-    //         "userId": "",
-
-    //         "str1": "",
-    //         "str2": "",
-    //         "str3": "",
-    //         "str4": "",
-    //         "str5": "",
-    //         "intvalue1": 0,
-    //         "intvalue2": 0,
-    //         "intvalue3": 0,
-    //         "intvalue4": 0,
-    //         "intnotnullvalue2": 0,
-    //         "intnotnullvalue3": 0,
-    //         "dec1": 0,
-    //         "dec2": 0,
-    //         "dec3": 0,
-    //         "dec4": 0,
-    //         "flag": true,
-    //         "data": "",
-    //         "success": true,
-    //         "error": "",
-    //         "selectPerindex": 0,
-    //         "show": true
-    //     };
-    //     const response = await api.post(`Employee/GetEmployee`, collectData);
-    //     const data = response.data.data;
-    //     const arr = [];
-    //     for (let index = 0; index < data.length; index++) {
-    //         arr.push({
-    //             label: data[index]["empName"],
-    //             value: data[index]["empid"],
-    //         });
-    //     }
-    //     setempOption(arr);
-    // };
 
 
     const getEmpData = async () => {
@@ -171,15 +137,17 @@ const CreatemailcampgiontForm = (props: Props) => {
             show: true,
         };
 
-        const response = await api.post(`Employee/GetEmployee`, collectData);
-        const data = response.data.data;
+        const response = await api.post("Employee/GetEmployee", collectData);
+        const data = response?.data?.data;
 
-        const arr = data.map((item: any) => ({
+        let arr = data && data.length > 0 && data.filter((item: any) => item.email !== "mailnotexists@gmail.com" );
+
+        arr = arr && arr.length > 0 && arr.map((item: any) => ({
             label: item.empName,
             value: item.empid,
             email: item.email,
+            phone: item.empMobileNo
         }));
-
         setempOption([{ label: "Select All", value: "selectAll" }, ...arr]);
     };
 
@@ -198,21 +166,29 @@ const CreatemailcampgiontForm = (props: Props) => {
             updatedList = newValue;
         }
 
+        // console.log("updatedList", updatedList)
+        // const filteredAccordingToEmail = updatedList.filter((employee:any) => employee.email !== "mailnotexists@gmail.com")
+        
+        // console.log("filteredAccordingToEmail", filteredAccordingToEmail.length)
+
         const memberId = updatedList.map((item: any) => ({
             id: 0,
             campaignId: 0,
             groupId: 0,
-            memberId: item.value,
-            message: "",
-            emailId: item.email,
-            mobileNo: "",
-            receiverType: "",
-            name: "",
+            memberId: item.value || null,
+            message: "", // backend will put
+            emailId: item.email || null,
+            mobileNo: item.phone || null,
+            receiverType: Empid === item.value ? role : "Employee",
+            name: item.label,
             isSelected: true,
-        }));
 
+        }));
         formik.setFieldValue("listMembers", memberId);
     };
+
+
+
     const getgroupData = async () => {
         const collectData = {
             "orderby": "",
@@ -244,7 +220,7 @@ const CreatemailcampgiontForm = (props: Props) => {
             "show": true
         };
         const response = await api.post(`Comm/GetCommGroup`, collectData);
-        const data = response.data.data;
+        const data = response?.data?.data;
         const arr = [];
         for (let index = 0; index < data.length; index++) {
             arr.push({
@@ -298,21 +274,22 @@ const CreatemailcampgiontForm = (props: Props) => {
         setTemplateOpation(arr);
     };
 
+    // For Email only campaign
     const formik = useFormik({
         initialValues: {
 
             "campaignId": 0,
             "campaignName": "",
             "campaignDate": defaultValues,
-            "campaignType": "",
+            "campaignType": "Email",
             "tamplateId": 0,
             "message": "",
             "status": "",
             "fromDate": defaultValues,
             "toDate": defaultValues,
             "toTime": "",
-            "createdBy": "",
-            "updatedBy": "",
+            "createdBy": EmpName,
+            "updatedBy": EmpName,
             "createdOn": defaultValues,
             "updatedOn": defaultValues,
             "listGroups": [],
@@ -328,18 +305,24 @@ const CreatemailcampgiontForm = (props: Props) => {
                 .required("Campaign Name is required")
                 .min(2, "Campaign Name must be at least 2 characters")
                 .max(50, "Campaign Name cannot exceed 50 characters"),
+            campaignDate: Yup.string().required('Campaign Date')
 
         }),
         onSubmit: async (values) => {
 
-            values.toTime = toTime.toString();
 
+
+            values.toTime = toTime.toString();
+            values.createdBy = EmpName;
+            values.updatedBy = EmpName;
+            // values.message = ""
+            // console.log("values1",values)
 
             const response = await api.post(
                 `Comm/UpsertCampaign`, values
                 // { ...values, indentinv: validTableData }
             );
-            console.log("to time", values)
+            // console.log("to time", values)
             if (response.data.status === 1) {
                 setToaster(false);
                 toast.success(response.data.message);
@@ -401,8 +384,8 @@ const CreatemailcampgiontForm = (props: Props) => {
                                 value={lang}
                                 onChange={(e) => setLang(e.target.value as Language)}
                             >
-                                {Languages.map((l) => (
-                                    <option key={l.value} value={l.value}>
+                                {Languages.map((l, index) => (
+                                    <option key={index + 10} value={l.value}>
                                         {l.label}
                                     </option>
                                 ))}
@@ -561,26 +544,7 @@ const CreatemailcampgiontForm = (props: Props) => {
                                 />
                             </Grid>
 
-                            {/* <Grid item lg={4} xs={12}>
-                                <TextField
-                                    label={
-                                        <CustomLabel
-                                            text={t("text.EmailtoDate")}
-                                            required={false}
-                                        />
-                                    }
-                                    variant="outlined"
-                                    fullWidth
-                                    size="small"
-                                    name="toDate"
-                                    id="toDate"
-                                    type="date"
-                                    disabled
-                                    placeholder={t("text.EmailtoDate")}
-                                    onChange={formik.handleChange}
-                                    InputLabelProps={{ shrink: true }}
-                                />
-                            </Grid> */}
+                            
 
                             <Grid item lg={4} xs={12}>
                                 <TextField
@@ -602,31 +566,7 @@ const CreatemailcampgiontForm = (props: Props) => {
 
 
 
-                            {/* <Grid item lg={4} xs={12}>
-                                <TextField
-                                    label={
-                                        <CustomLabel
-                                            text={t("text.toTime")}
-                                            required={false}
-                                        />
-                                    }
-                                    variant="outlined"
-                                    fullWidth
-                                    size="small"
-                                    name="toTime"
-                                    id="toTime"
-                                    type="time"
-                                    value={toTime}
-                                    disabled
-                                    onChange={(e) => {
-
-
-                                        setToTime(e.target.value);
-                                        // formik.setFieldValue("toTime", e.target.value); 
-                                    }}
-                                    InputLabelProps={{ shrink: true }}
-                                />
-                            </Grid> */}
+                           
 
 
                             {formik.values.status !== "Scheduled" && ( // Hide in "Scheduled" status
@@ -647,6 +587,9 @@ const CreatemailcampgiontForm = (props: Props) => {
                                     />
                                 </Grid>
                             )}
+
+                            {/* Message */}
+
                             <Grid item lg={4} xs={12}>
                                 <Autocomplete
                                     disablePortal
@@ -660,6 +603,7 @@ const CreatemailcampgiontForm = (props: Props) => {
                                     onChange={(event: any, newValue: { value: string; label: string } | null) => {
                                         formik.setFieldValue("tamplateId", newValue?.value || "");
                                         formik.setFieldValue("message", newValue?.label || "");
+                                        console.log("newValue", newValue)
                                     }}
                                     renderInput={(params) => (
                                         <TextField
@@ -668,91 +612,64 @@ const CreatemailcampgiontForm = (props: Props) => {
                                         />
                                     )}
                                 />
-
                             </Grid>
 
-                            {/* <Grid item xs={12} sm={4} lg={4}>
-                                <Autocomplete
-                                    disableCloseOnSelect
-                                    multiple
-                                    id="combo-box-demo"
-                                    options={groupOption}
-                                    fullWidth
-                                    size="small"
-                                    onChange={(event, newValue: any) => {
+                            
 
-                                        const groupID = newValue.map((item: any) => ({
-                                            "id": 0,
-                                            "campaignId": 0,
-                                            "groupId": item.value,
-                                            "memberId": 0,
-                                            "message": "",
-                                            "emailId": "",
-                                            "mobileNo": "",
-                                            "receiverType": "",
-                                            "name": "",
-                                            "isSelected": true
-                                        }));
-                                        console.log("🚀 ~ serviceID ~ serviceID:", groupID);
 
-                                        formik.setFieldValue("listGroups", groupID);
+                            {/* Group */}
 
-                                        console.log(newValue?.value);
-                                        // formik.setFieldValue("listGroups", newValue?.label);
-                                        // formik.setFieldValue("groupId", newValue?.value?.toString());
-                                    }}
-                                    renderInput={(params) => (
-                                        <TextField
-                                            {...params}
-                                            label={<CustomLabel text={t("text.listGroups")} />}
-                                        />
-                                    )}
-                                />
-                            </Grid> */}
                             <Grid item xs={12} sm={4} lg={4}>
                                 <Autocomplete
-                                    disableCloseOnSelect
-                                    multiple
+                                    // disableCloseOnSelect
+                                    // multiple
                                     id="combo-box-demo"
                                     options={groupOption}
                                     //getOptionLabel={(option: any) => option.label}
                                     fullWidth
                                     size="small"
                                     onChange={(event, newValue: any) => {
-                                        const groupID = newValue.map((item: any) => ({
-                                            id: 0,
-                                            campaignId: 0,
-                                            groupId: item.value,
-                                            memberId: 0,
-                                            message: "",
-                                            emailId: "",
-                                            mobileNo: "",
-                                            receiverType: "",
-                                            name: "",
-                                            isSelected: true,
-                                        }));
-                                        console.log("🚀 ~ groupID:", groupID);
 
-                                        formik.setFieldValue("listGroups", groupID);
+                                        if (newValue) {
+                                            const groupID = {
+                                                id: 0,
+                                                campaignId: 0,
+                                                groupId: newValue.value, // Since it's single select
+                                                memberId: 0,
+                                                message: "",
+                                                emailId: Email,
+                                                mobileNo: "",
+                                                receiverType: role,
+                                                name: newValue.label,
+                                                isSelected: true,
+                                            };
+                                            formik.setFieldValue("listGroups", [groupID]);
+                                        } else {
+                                            formik.setFieldValue("listGroups", null); // Handle clearing
+                                        }
                                     }}
-                                    renderOption={(props, option, { selected }) => (
-                                        <li {...props}>
-                                            <Checkbox
-                                                checked={selected}
-                                                style={{ marginRight: 8 }}
-                                            />
-                                            {option.label}
-                                        </li>
-                                    )}
+                                    getOptionLabel={(option: any) => option.label} // Ensure proper display
+                                    isOptionEqualToValue={(option, value) => option.value === value.groupId} // Ensure matching
+                                    // renderOption={(props, option, { selected }) => (
+                                    //     <li {...props}>
+                                    //         {/* <Checkbox
+                                    //             checked={selected}
+                                    //             style={{ marginRight: 8 }}
+                                    //         /> */}
+                                    //         {option.label}
+                                    //     </li>
+                                    // )}
                                     renderInput={(params) => (
                                         <TextField
-                                            {...params}
-                                            label={<CustomLabel text={t("text.listGroups")} />}
+                                          {...params}
+                                          label={<CustomLabel text={t("text.listGroups")} />}
                                         />
-                                    )}
+                                      )}
+                                  
                                 />
                             </Grid>
 
+                            {/* Members */}
 
                             <Grid item xs={12} sm={4} lg={4}>
                                 <Autocomplete
@@ -782,188 +699,11 @@ const CreatemailcampgiontForm = (props: Props) => {
                                 />
                             </Grid>
 
-                            {/* <Grid item xs={12} sm={4} lg={4}>
-            <Autocomplete
-                disableCloseOnSelect
-                multiple
-                options={empOption}
-                getOptionLabel={(option:any) => option.label}
-                fullWidth
-                size="small"
-                value={formik.values.listMembers || []}
-                onChange={handleChange}
-                renderOption={(props, option, { selected }) => (
-                    <li {...props}>
-                        <Checkbox
-                            checked={selected}
-                            style={{ marginRight: 8 }}
-                        />
-                        <span>{option.label}</span>
-                    </li>
-                )}
-                renderInput={(params) => (
-                    <TextField
-                        {...params}
-                        label={<CustomLabel text={t("text.listMembers")} />}
-                    />
-                )}
-            />
-        </Grid> */}
-
-                            {/* <Grid item xs={12} sm={4} lg={4}>
-                                <Autocomplete
-                                    disableCloseOnSelect
-                                    multiple
-                                    id="combo-box-demo"
-                                    options={empOption}
-                                    fullWidth
-                                    size="small"
-                                    onChange={(event, newValue: any) => {
-                                        const memberId = newValue.map((item: any) => ({
-
-                                            "id": 0,
-                                            "campaignId": 0,
-                                            "groupId": 0,
-                                            "memberId": item.value,
-                                            "message": "",
-                                            "emailId": "",
-                                            "mobileNo": "",
-                                            "receiverType": "",
-                                            "name": "",
-                                            "isSelected": true
-
-                                        }));
-                                        console.log("🚀 ~ serviceID ~ serviceID:", memberId);
-
-                                        formik.setFieldValue("listMembers", memberId);
-
-                                        console.log(newValue?.value);
-                                        // formik.setFieldValue("listMembers", newValue?.label);
-                                        // formik.setFieldValue("empid", newValue?.value?.toString());
-                                    }}
-
-                                    renderOption={(props, option, { selected }) => (
-                                        <li {...props}>
-                                            <Checkbox
-                                                checked={selected}
-                                                style={{ marginRight: 8 }}
-                                            />
-                                            {option.label}
-                                        </li>
-                                    )}
-                                    renderInput={(params) => (
-                                        <TextField
-                                            {...params}
-                                            label={<CustomLabel text={t("text.listMembers")} />}
-                                        />
-                                    )}
-                                />
-                            </Grid> */}
-
-                            {/* <Grid item xs={12} sm={4} lg={4}>
-                                <Autocomplete
-                                    disableCloseOnSelect
-                                    multiple
-                                    id="combo-box-demo"
-                                    options={[{ label: "Select All", value: "selectAll" }, ...empOption]}
-                                    getOptionLabel={(option: any) => option.label}
-                                    fullWidth
-                                    size="small"
-                                    value={formik.values.listMembers || []} // Set the selected values from Formik
-                                    onChange={(event, newValue: any) => {
-                                        if (newValue.some((item: any) => item.value === "selectAll")) {
-                                            const memberId = empOption.map((item: any) => ({
-                                                id: 0,
-                                                campaignId: 0,
-                                                groupId: 0,
-                                                memberId: item.value,
-                                                message: "",
-                                                emailId: "",
-                                                mobileNo: "",
-                                                receiverType: "",
-                                                name: "",
-                                                isSelected: true,
-                                            }));
-
-                                            formik.setFieldValue("listMembers", memberId);
-                                        } else {
-                                            const memberId = newValue.map((item: any) => ({
-                                                id: 0,
-                                                campaignId: 0,
-                                                groupId: 0,
-                                                memberId: item.value,
-                                                message: "",
-                                                emailId: "",
-                                                mobileNo: "",
-                                                receiverType: "",
-                                                name: "",
-                                                isSelected: true,
-                                            }));
-
-                                            formik.setFieldValue("listMembers", memberId);
-                                        }
-                                    }}
-                                    renderOption={(props, option, { selected }) => (
-                                        <li {...props}>
-                                            <Checkbox
-                                                checked={
-                                                    option.value === "selectAll"
-                                                        ? formik.values.listMembers?.length === empOption.length
-                                                        : selected
-                                                }
-                                            //   style={{ marginRight: 8 }}
-                                            />
-                                            {option.label}
-                                        </li>
-                                    )}
-                                    renderInput={(params) => (
-                                        <TextField
-                                            {...params}
-                                            label={<CustomLabel text={t("text.listMembers")} />}
-                                        />
-                                    )}
-                                />
-                            </Grid> */}
-
-
-                            {/* <Grid item lg={4} xs={12}>
-                                <Autocomplete
-                                    disablePortal
-                                    id="combo-box-demo"
-                                    options={templateOption}
-                                    fullWidth
-                                    size="small"
-                                    onChange={(event: any, newValue: any) => {
-                                        formik.setFieldValue("tamplateId", newValue?.value.toString());
-                                    }}
-                                    renderInput={(params) => (
-                                        <TextField
-                                            {...params}
-                                            label={<CustomLabel text={t("text.Template")} required={false} />}
-                                        />
-                                    )}
-                                />
-                            </Grid>
-
-
-                            <Grid item lg={12} xs={12}>
-                                <TranslateTextField
-                                    label={t("text.message")}
-                                    value={formik.values.message}
-                                    onChangeText={(text: string) => formik.setFieldValue("message", text)}
-                                    required={false}
-                                    lang={lang}
-                                />
-                                {formik.touched.message && formik.errors.message ? (
-                                    <div style={{ color: "red", margin: "5px" }}>
-                                        {formik.errors.message}
-                                    </div>
-                                ) : null}
-                            </Grid> */}
+                            
 
 
 
-
+                           
                             <Grid item lg={12} xs={12}>
                                 <TextField
                                     label={t("text.message")}
