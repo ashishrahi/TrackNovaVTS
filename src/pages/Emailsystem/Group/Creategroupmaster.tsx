@@ -13,6 +13,7 @@ import {
   Radio,
   FormControl,
   RadioGroup,
+  Box,
 } from "@mui/material";
 // import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -38,6 +39,8 @@ import api from "../../../utils/Url";
 import Languages from "../../../Languages";
 import { Language } from "react-transliterate";
 import "react-transliterate/dist/index.css";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
 // import TranslateTextField from "../../../TranslateTextField";
 
 type Props = {};
@@ -48,7 +51,6 @@ const Creategroupmaster = (props: Props) => {
   let navigate = useNavigate();
   const { t } = useTranslation();
   const { defaultValuestime } = getISTDate();
-  const [toaster, setToaster] = useState(false);
   const initialRowData = {
 
     "groupId": 0,
@@ -61,6 +63,10 @@ const Creategroupmaster = (props: Props) => {
     createdOn: defaultValuestime,
     updatedOn: defaultValuestime
   };
+
+  const { EmpName } = useSelector((state:RootState)=> state?.authSlice?.loggedInUser)
+
+
   useEffect(() => {
   }, []);
   const [lang, setLang] = useState<Language>("en");
@@ -71,7 +77,7 @@ const Creategroupmaster = (props: Props) => {
       "groupId": 0,
       "name": "",
       "description": "",
-      "type": "",
+      "type": "Email",
       "isActive": true,
       createdBy: "",
       updatedBy: "",
@@ -87,14 +93,30 @@ const Creategroupmaster = (props: Props) => {
 
     }),
     onSubmit: async (values) => {
-      const response = await api.post(`Comm/UpsertCommGroup`, values);
-      if (response.data.status === 1) {
-        setToaster(false);
-        toast.success(response.data.message);
-        navigate("/emailsystem/group");
-      } else {
-        setToaster(true);
-        toast.error(response.data.message);
+      try {
+        values.createdBy= EmpName;
+        values.updatedBy = EmpName;
+        const response = await api.post(`Comm/UpsertCommGroup`, values);
+        if (response.data.status === 1) {
+          toast.success(response.data.message);
+          navigate("/emailsystem/group");
+        } else {
+          toast.error(response.data.message);
+        }
+      } catch (error:any) {
+        // console.log("error ius",)
+        toast.error(error.response.data.ErrorMessage || error.response.data.message, 
+          {
+            position: "top-center",
+            autoClose: 4000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: false,
+            draggable: true,
+            // progress: undefined,
+            theme: "colored",
+            transition: Flip,
+        });
       }
     },
   });
@@ -153,8 +175,7 @@ const Creategroupmaster = (props: Props) => {
           <Divider />
           <br />
           <form onSubmit={formik.handleSubmit}>
-            {toaster === false ? "" : <ToastApp />}
-            <Grid item xs={12} container spacing={2}>
+            <Grid item xs={12} container spacing={2} >
               <Grid item xs={12} sm={4} lg={4}>
                 <TextField
                   label={t("text.name1")}
@@ -188,14 +209,17 @@ const Creategroupmaster = (props: Props) => {
               </Grid>
 
 
-              <Grid item lg={3} md={6} xs={12}>
+              <Grid item lg={13} md={6} xs={12} >
                 <FormControlLabel
                   id="isActive"
                   name="isActive"
                   value={formik.values.isActive}
                   control={<Checkbox />} label={t("text.isActive")} />
               </Grid>
-              <Grid item lg={8} xs={12}>
+
+              {/* Email or SMS */}
+
+              {/* <Grid item lg={8} xs={12}>
                 <FormControl component="fieldset">
                   <RadioGroup
                     row
@@ -217,34 +241,40 @@ const Creategroupmaster = (props: Props) => {
                     />
                   </RadioGroup>
                 </FormControl>
-              </Grid>
-              <Grid item lg={6} sm={6} xs={12}>
-                <Button
-                  type="submit"
-                  fullWidth
-                  style={{
-                    backgroundColor: `var(--header-background)`,
-                    color: "white",
-                    marginTop: "10px",
-                  }}
-                >
-                  {t("text.save")}
-                </Button>
-              </Grid>
-              <Grid item lg={6} sm={6} xs={12}>
-                <Button
-                  type="reset"
-                  fullWidth
-                  style={{
-                    backgroundColor: "#F43F5E",
-                    color: "white",
-                    marginTop: "10px",
-                  }}
-                  onClick={(e: any) => formik.resetForm()}
-                >
-                  {t("text.reset")}
-                </Button>
-              </Grid>
+              </Grid> */}
+              
+              
+
+                <Grid item lg={6} sm={6} xs={12}>
+                  <Button
+                    type="submit"
+                    fullWidth
+                    style={{
+                      backgroundColor: `var(--header-background)`,
+                      color: "white",
+                      marginTop: "10px",
+                    }}
+                  >
+                    {t("text.save")}
+                  </Button>
+                </Grid>
+                <Grid item lg={6} sm={6} xs={12}>
+                  <Button
+                    type="reset"
+                    fullWidth
+                    style={{
+                      backgroundColor: "#F43F5E",
+                      color: "white",
+                      marginTop: "10px",
+                    }}
+                    onClick={(e: any) => formik.resetForm()}
+                  >
+                    {t("text.reset")}
+                  </Button>
+                </Grid>
+              
+
+
             </Grid>
           </form>
         </CardContent>

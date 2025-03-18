@@ -1,6 +1,6 @@
 import * as React from "react";
 import Paper from "@mui/material/Paper";
-import {useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Box,
   Button,
@@ -56,7 +56,7 @@ export default function Empmaster() {
   const { t } = useTranslation();
 
   useEffect(() => {
-                fetchZonesData();
+    fetchZonesData();
   }, [isLoading]);
 
 
@@ -80,13 +80,13 @@ export default function Empmaster() {
     const collectData = {
       empid: delete_id,
       "userId": ""
-     
+
     };
     console.log("collectData " + JSON.stringify(collectData));
     api
-      .post( `Employee/DeleteEmployee`,collectData)
+      .post(`Employee/DeleteEmployee`, collectData)
       .then((response) => {
-        if (response.data.status===1) {
+        if (response.data.status === 1) {
           toast.success(response.data.message);
         } else {
           toast.error(response.data.message);
@@ -117,46 +117,46 @@ export default function Empmaster() {
     try {
       const collectData = {
         "orderby": "",
-  "pageNo": 0,
-  "pageSize": 0,
-  "intnotnullvalue1": 0,
-  "userId": "",
+        "pageNo": 0,
+        "pageSize": 0,
+        "intnotnullvalue1": 0,
+        "userId": "",
 
-  "str1": "",
-  "str2": "",
-  "str3": "",
-  "str4": "",
-  "str5": "",
-  "intvalue1": 0,
-  "intvalue2": 0,
-  "intvalue3": 0,
-  "intvalue4": 0,
-  "intnotnullvalue2": 0,
-  "intnotnullvalue3": 0,
-  "date1":defaultValues ,
-  "date2": defaultValues,
-  "date3":defaultValues ,
-  "date4": defaultValues,
-  "dec1": 0,
-  "dec2": 0,
-  "dec3": 0,
-  "dec4": 0,
-  "flag": true,
-  "data": "",
-  "success": true,
-  "error": "",
-  "selectPerindex": 0,
-  "show": true
-     
+        "str1": "",
+        "str2": "",
+        "str3": "",
+        "str4": "",
+        "str5": "",
+        "intvalue1": 0,
+        "intvalue2": 0,
+        "intvalue3": 0,
+        "intvalue4": 0,
+        "intnotnullvalue2": 0,
+        "intnotnullvalue3": 0,
+        "date1": defaultValues,
+        "date2": defaultValues,
+        "date3": defaultValues,
+        "date4": defaultValues,
+        "dec1": 0,
+        "dec2": 0,
+        "dec3": 0,
+        "dec4": 0,
+        "flag": true,
+        "data": "",
+        "success": true,
+        "error": "",
+        "selectPerindex": 0,
+        "show": true
+
       };
       const response = await api.post(
-         `Employee/GetEmployee`,
+        `Employee/GetEmployee`,
         collectData
       );
       const data = response.data.data;
-      const IndentWithIds = data.map((Item: any, index:any) => ({
+      const IndentWithIds = data.map((Item: any, index: any) => ({
         ...Item,
-        serialNo: index+1,
+        serialNo: index + 1,
         id: Item.empid,
       }));
       setItem(IndentWithIds);
@@ -178,29 +178,29 @@ export default function Empmaster() {
                   sx={{ alignItems: "center", marginTop: "5px" }}
                 >
                   {/* {permissionData?.isEdit ? ( */}
-                    <EditIcon
-                      style={{
-                        fontSize: "20px",
-                        color: "blue",
-                        cursor: "pointer",
-                      }}
-                      className="cursor-pointer"
-                      onClick={() => routeChangeEdit(params.row)}
-                    />
+                  <EditIcon
+                    style={{
+                      fontSize: "20px",
+                      color: "blue",
+                      cursor: "pointer",
+                    }}
+                    className="cursor-pointer"
+                    onClick={() => routeChangeEdit(params.row)}
+                  />
                   {/* ) : ( */}
-                    {/* "" */}
+                  {/* "" */}
                   {/* )} */}
                   {/* {permissionData?.isDel ? ( */}
-                    <DeleteIcon
-                      style={{
-                        fontSize: "20px",
-                        color: "red",
-                        cursor: "pointer",
-                      }}
-                      onClick={() => {
-                        handledeleteClick(params.row.id);
-                      }}
-                    />
+                  <DeleteIcon
+                    style={{
+                      fontSize: "20px",
+                      color: "red",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => {
+                      handledeleteClick(params.row.id);
+                    }}
+                  />
                 </Stack>,
               ];
             },
@@ -248,7 +248,7 @@ export default function Empmaster() {
             flex: 1,
             headerClassName: "MuiDataGrid-colCell",
           },
-         
+
         ];
         setColumns(columns as any);
       }
@@ -263,7 +263,7 @@ export default function Empmaster() {
     ...column,
   }));
 
-  
+
   return (
     <>
       <Card
@@ -272,7 +272,7 @@ export default function Empmaster() {
           // height: "100%",
           backgroundColor: "#E9FDEE",
           border: ".5px solid #FF7722 ",
-          marginTop:"7vh"
+          marginTop: "7vh"
         }}
       >
         <Paper
@@ -280,7 +280,7 @@ export default function Empmaster() {
             width: "100%",
             overflow: "hidden",
             "& .MuiDataGrid-colCell": {
-              backgroundColor:`var(--grid-headerBackground)`,
+              backgroundColor: `var(--grid-headerBackground)`,
               color: `var(--grid-headerColor)`,
               fontSize: 17,
               fontWeight: 900
@@ -290,18 +290,18 @@ export default function Empmaster() {
         >
           <ConfirmDialog />
           <Grid item xs={12} container spacing={1}>
-          <Grid item lg={10} md={10} xs={12}>
-          <Typography
-            gutterBottom
-            variant="h5"
-            component="div"
-            sx={{ padding: "20px" }}
-            align="left"
-          >
-          {t("text.Employee")}
-          </Typography>
-          </Grid>
-          <Grid item lg={2} md={2} xs={12} marginTop={2}>
+            <Grid item lg={10} md={10} xs={12}>
+              <Typography
+                gutterBottom
+                variant="h5"
+                component="div"
+                sx={{ padding: "20px" }}
+                align="left"
+              >
+                {t("text.Employee")}
+              </Typography>
+            </Grid>
+            <Grid item lg={2} md={2} xs={12} marginTop={2}>
               <select
                 className="language-dropdown"
                 value={lang}
@@ -315,22 +315,22 @@ export default function Empmaster() {
               </select>
             </Grid>
           </Grid>
-         
+
           <Divider />
 
           <Box height={10} />
 
           <Stack direction="row" spacing={2} classes="my-2 mb-2">
             {/* {permissionData?.isAdd == true && ( */}
-              <Button
-                onClick={routeChangeAdd}
-                variant="contained"
-                endIcon={<AddCircleIcon />}
-                size="large"
-                style={{backgroundColor:`var(--header-background)`}}
-              >
-                {t("text.add")}
-              </Button>
+            <Button
+              onClick={routeChangeAdd}
+              variant="contained"
+              endIcon={<AddCircleIcon />}
+              size="large"
+              style={{ backgroundColor: `var(--header-background)` }}
+            >
+              {t("text.add")}
+            </Button>
             {/* ) } */}
 
           </Stack>
@@ -345,7 +345,7 @@ export default function Empmaster() {
         </Paper>
       </Card>
       <ToastApp />
-      
+
     </>
   );
 }

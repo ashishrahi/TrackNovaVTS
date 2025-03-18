@@ -582,6 +582,7 @@ export default function MiniDrawer({ items }: any) {
     await api.get("Auth/Logout");
     localStorage.setItem("loginSuccessStatus", "false");
     localStorage.setItem("isLoggedIn", "false");
+    sessionStorage.clear();
     dispatch(removeAuthData());
     dispatch(removeLoggedInUser());
     navigate("/");

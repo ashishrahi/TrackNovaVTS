@@ -153,16 +153,7 @@ const genderOptions = [
       }
       setStateOption(arr);
   };
-    //   api
-    //     .post(`State/GetStateMaster`, collectData)
-    //     .then((res) => {
-    //       const arr = res.data.data.map((item: any) => ({
-    //         label: item.stateName + " - " + item.stateCode,
-    //         value: item.stateId,
-    //       }));
-    //       setStateOption(arr);
-    //     });
-    // };
+    
   
     const getCountry = async () => {
       const collectData = {
@@ -181,37 +172,6 @@ const genderOptions = [
   };
   
   
-  
-    // const getCountry = () => {
-    //   const collectData = {
-    //     countryId: -1,
-    //   };
-    //   api
-    //     .post(`Country/GetCountryMaster`, collectData)
-    //     .then((res) => {
-    //       const arr = res.data.data.map((item: any) => ({
-    //         label: item.countryName,
-    //         value: item.countryId,
-    //       }));
-    //       setCountry(arr);
-    //     });
-    // };
-  
-    // const getDistrict = (id: any) => {
-    //   const collectData = {
-    //     cityId: -1,
-    //     stateId: id
-    //   };
-    //   api
-    //     .post(`M10_District/GetDistrictMaster`, collectData)
-    //     .then((res) => {
-    //       const arr = res.data.data.map((item: any) => ({
-    //         label: item.cityName + " - " + (item.stateName),
-    //         value: item.cityId,
-    //       }));
-    //       setCity(arr);
-    //     });
-    // };
     const getDistrict = async () => {
       const collectData = {
         cityId: -1,
@@ -328,62 +288,7 @@ const genderOptions = [
         }
       }
     };
-    // const ConvertBase64 = (file: Blob) => {
-    //   console.log(file);
-    //   return new Promise((resolve, reject) => {
-    //     const fileReader = new FileReader();
-    //     fileReader.readAsDataURL(file);
-    //     fileReader.onload = () => {
-    //       resolve(fileReader.result);
-    //     };
-    //     fileReader.onerror = (error) => {
-    //       reject(error);
-    //     };
-    //   });
-    // };
-  
-    // const otherDocChangeHandler = async (event:any, params:any) => {
-    //     console.log("check");
-      
-    //     if (event.target.files && event.target.files[0]) {
-    //       const file = event.target.files[0];
-    //       const fileNameParts = file.name.split(".");
-    //       const fileExtension = fileNameParts[fileNameParts.length - 1];
-    //       if (!fileExtension.toLowerCase().match(/(jpg|jpeg)$/)) {
-    //         alert("Only image files (jpg, jpeg) are allowed to be uploaded.");
-    //         event.target.value = null;
-    //         return;
-    //       }
-      
-    //       const base64:any = await ConvertBase64(file);
-      
-    //       // Convert base64 to byte array
-    //       const byteArray = Uint8Array.from(atob(base64.split(",")[1]), c => c.charCodeAt(0));
-    //       formik.setFieldValue(params, byteArray);
-      
-    //       console.log(byteArray);
-    //     }
-    //   };
-      
-    
-    // const otherDocChangeHandler = async (event: any, params: any) => {
-    //   console.log("check");
-  
-    //   if (event.target.files && event.target.files[0]) {
-    //     const file = event.target.files[0];
-    //     const fileNameParts = file.name.split(".");
-    //     const fileExtension = fileNameParts[fileNameParts.length - 1];
-    //     if (!fileExtension.toLowerCase().match(/(jpg|jpeg)$/)) {
-    //       alert("Only image files (jpg, jpeg) are allowed to be uploaded.");
-    //       event.target.value = null;
-    //       return; 
-    //     }
-    
-    //     const base64 = await ConvertBase64(file);
-    //     formik.setFieldValue(params, base64);
-    //     console.log(base64);
-    // };
-   //}
+   
     let navigate = useNavigate();
     
     const [toaster, setToaster] = useState(false);

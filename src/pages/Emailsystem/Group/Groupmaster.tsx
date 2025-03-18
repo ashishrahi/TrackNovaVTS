@@ -135,13 +135,14 @@ export default function Groupmaster() {
 
       };
       const response = await api.post(`Comm/GetCommGroup`, collectData);
-      const data = response.data.data;
-      console.log("🚀 ~ fetchgroupData ~ response.data.data:", response.data.data)
-      const groupWithIds = data.map((group: any, index: any) => ({
+      const data = response?.data?.data;
+      
+      const groupWithIds = data && data.length > 0 &&  data.map((group: any, index: any) => ({
         ...group,
         serialNo: index + 1,
         id: group.groupId,
       }));
+
       setItem(groupWithIds);
       setIsLoading(false);
       if (data.length > 0) {

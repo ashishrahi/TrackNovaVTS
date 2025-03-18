@@ -153,8 +153,8 @@ export default function EmailcampgianMaster() {
         `Comm/GetCampaign`,
         collectData
       );
-      const data = response.data.data;
-      const IndentWithIds = data.map((Item: any, index: any) => ({
+      const data = response?.data?.data;
+      const IndentWithIds = data && data.length>0 && data.map((Item: any, index: any) => ({
         ...Item,
         serialNo: index + 1,
         id: Item.campaignId,
