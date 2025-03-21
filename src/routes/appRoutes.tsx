@@ -101,6 +101,17 @@ const appRoutes: RouteType[] = [
     path: "/companies",
     element: <div>I am div</div>,
     state: "Companies",
+    child: [
+      {
+        path: "/companies/edit",
+        element: <MaterialRecieptNoteMaster />,
+        state: "Inventory.MRNForm",
+        sidebarProps: {
+          displayText: "Material Recpt Notes",
+        }
+      },
+      
+    ]
   },
 
   // "/home" => Dashboard
