@@ -25,15 +25,15 @@ import {
   import * as Yup from "yup";
   import { useTranslation } from "react-i18next";
   import { toast } from "react-toastify";
-  import ToastApp from "../../../ToastApp";
+  import ToastApp from "../../ToastApp";
   import CustomLabel from "../../../CustomLable";
   import api2 from "../../../utils/Url";
   import FormGroup from "@mui/material/FormGroup";
   import FormControlLabel from "@mui/material/FormControlLabel";
   import Checkbox from "@mui/material/Checkbox";
-  import { getISTDate } from "../../../utils/Constant";
+  import { getISTDate } from "../../utils/Constant";
   import { url } from "inspector";
-  import api from "../../../utils/Url";
+  import api from "../../utils/Url";
   import Languages from "../../../Languages";
   import { Language } from "react-transliterate";
   import "react-transliterate/dist/index.css";

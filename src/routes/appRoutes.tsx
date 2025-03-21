@@ -84,7 +84,11 @@ import WardMaster from "../pages/master/WardMaster/WardMaster";
 import PageNotFound from "../pages/PageNotFound/PageNotFound";
 
 
-
+// For managing admin bdashboard
+import CreateCompany from "../pages/Company/CreateCompany";
+import EditCompany from "../pages/Company/EditCompany";
+import CompanyMaster from "../pages/Company/CompanyMaster";
+import { Companies } from "../pages";
 
 const appRoutes: RouteType[] = [
 
@@ -97,22 +101,29 @@ const appRoutes: RouteType[] = [
   // },
   //------------ Only SuperAdmin Dashboard -------->
 
-  {
-    path: "/companies",
-    element: <div>I am div</div>,
-    state: "Companies",
-    child: [
-      {
-        path: "/companies/edit",
-        element: <MaterialRecieptNoteMaster />,
-        state: "Inventory.MRNForm",
-        sidebarProps: {
-          displayText: "Material Recpt Notes",
-        }
-      },
-      
-    ]
-  },
+  // {
+  //   path: "/company",
+  //   element: <CompanyMaster />,
+  //   state: "Companies",
+  //   child: [
+  //     {
+  //       path: "/company/edit",
+  //       element: <EditCompany />,
+  //       state: "Inventory.MRNForm",
+  //       sidebarProps: {
+  //         displayText: "Edit Company",
+  //       }
+  //     },
+  //     {
+  //       path: "/company/create",
+  //       element: <CreateCompany />,
+  //       state: "Inventory.MRNForm",
+  //       sidebarProps: {
+  //         displayText: "Create Company",
+  //       }
+  //     },
+  //   ]
+  // },
 
   // "/home" => Dashboard
   {

@@ -1,3 +1,3 @@
-import Companies from "./Company/Companies";
+import Companies from "./Company/Company";
 
 export { Companies }

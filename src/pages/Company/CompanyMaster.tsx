@@ -51,14 +51,14 @@ export default function CompanyMaster() {
   const routeChangeEdit = (row: any) => {
     console.log("row " + row);
 
-    let path = `/employeeinfo/editempmaster`;
+    let path = "/company/edit";
     navigate(path, {
       state: row,
     });
   };
 
   const routeChangeAdd = () => {
-    let path = `/employeeinfo/creatempmaster`;
+    let path = "/company/create";
     navigate(path);
   };
 
@@ -265,7 +265,7 @@ export default function CompanyMaster() {
 
 
   return (
-    <div className=" flex w-full justify-center mx-auto max-w-[1200px] items-center">
+    <div className=" flex w-full justify-center px-4 sm:mx-auto max-w-[1200px] items-center">
 
       <Card
         style={{
@@ -296,10 +296,11 @@ export default function CompanyMaster() {
                 gutterBottom
                 variant="h5"
                 component="div"
-                sx={{ padding: "20px" }}
+                sx={{  marginLeft: "10px", paddingY: "20px" }}
                 align="left"
               >
                 {t("text.Employee")}
+                Companies Data
               </Typography>
             </Grid>
             <Grid item lg={2} md={2} xs={12} marginTop={2}>
@@ -321,7 +322,9 @@ export default function CompanyMaster() {
 
           <Box height={10} />
 
-          <Stack direction="row" spacing={2} classes="my-2 mb-2">
+          <Stack direction="row"  classes="my-2 mb-2" sx={{
+            marginLeft: "10px",
+            }}>
             {/* {permissionData?.isAdd == true && ( */}
             <Button
               onClick={routeChangeAdd}
@@ -330,7 +333,8 @@ export default function CompanyMaster() {
               size="large"
               style={{ backgroundColor: `var(--header-background)` }}
             >
-              {t("text.add")}
+              {/* {t("text.add")} */}
+              Add Company
             </Button>
             {/* ) } */}
 

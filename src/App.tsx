@@ -6,7 +6,10 @@ import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
 import { setAppState } from "./redux/features/appStateSlice";
 import Login_Page1 from "./loginPage/Login_Page1";
-import { Companies } from "./pages";
+import Company from "./pages/Company/Company";
+import EditCompany from "./pages/Company/EditCompany";
+import CompanyMaster from "./pages/Company/CompanyMaster";
+import CreateCompany from "./pages/Company/CreateCompany";
 
 function App() {
 
@@ -26,17 +29,26 @@ function App() {
     }
   }, [loginMessage]);
 
- 
-  
+
+
   console.log("routes", routes)
   return (
     <BrowserRouter>
       <ToastContainer />
       <Routes>
-        {/* <Route path="/" element={<Login_Page1 />}></Route> */}
-        <Route path="/companies" element={<Companies />} />
+        {/* For SuperAdmin Route Only  */}
+        <Route path="/company" element={<Company />}>
+          <Route index element={<CompanyMaster />} /> {/* Default component for /company */}
+          <Route path="edit" element={<EditCompany />} />
+          <Route path="create" element={<CreateCompany />} />
+        </Route>
+
+        {/* Login Route */}
         <Route path="/login" element={<Login_Page1 />} />
+
+        {/* Company specific route */}
         <Route path="/" element={<MainLayout />}>{routes}</Route>
+
       </Routes>
     </BrowserRouter>
   );

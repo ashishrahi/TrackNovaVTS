@@ -1592,12 +1592,17 @@ const resources = {
         UpdateSendEmail:"Update Send Email",
         Latitude:"Latitude",
 
+        // For Admin
+
         
       },
 
       content: {},
     },
   },
+
+// ----------> Starts Hindi -------------->
+
   hi: {
     translation: {
       label: {},

@@ -1,18 +1,18 @@
-
-import CompanyMaster from "./Companymaster";
+import { Outlet } from "react-router-dom";
 import Header from "./Header";
 
 
-const Companies = () => {
+const Company = () => {
     return (
         <>
             <section className="w-full h-[100vh] bg-blue-200">
 
                 <Header />
-                <CompanyMaster />
+                <Outlet />
+                <div>i am after outlet</div>
             </section>
         </>
     )
 };
 
-export default Companies;
+export default Company;
