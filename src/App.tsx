@@ -2,11 +2,15 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import MainLayout from "./components/layout/MainLayout";
 import { routes } from "./routes";
 import { toast, ToastContainer } from "react-toastify";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
+import { setAppState } from "./redux/features/appStateSlice";
 import Login_Page1 from "./loginPage/Login_Page1";
 
 function App() {
+
+  const dispatch = useDispatch();
+
   const { isSuccess: loginSuccessStatus, message: loginMessage } = useSelector(
     (state: any) => state?.authSlice?.authUserData || {}
   );
@@ -21,11 +25,16 @@ function App() {
     }
   }, [loginMessage]);
 
+ 
+  
+  console.log("routes", routes)
   return (
     <BrowserRouter>
       <ToastContainer />
       <Routes>
-        {/* <Route path="/login" element={<Login_Page1 />}></Route> */}
+        {/* <Route path="/" element={<Login_Page1 />}></Route> */}
+        <Route path="/companies" element={<div>I am companies routes</div>} />
+        <Route path="/login" element={<Login_Page1 />} />
         <Route path="/" element={<MainLayout />}>{routes}</Route>
       </Routes>
     </BrowserRouter>

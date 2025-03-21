@@ -277,7 +277,6 @@ const CreatemailcampgiontForm = (props: Props) => {
     // For Email only campaign
     const formik = useFormik({
         initialValues: {
-
             "campaignId": 0,
             "campaignName": "",
             "campaignDate": defaultValues,
@@ -569,16 +568,16 @@ const CreatemailcampgiontForm = (props: Props) => {
                            
 
 
-                            {formik.values.status !== "Scheduled" && ( // Hide in "Scheduled" status
+                            {/* {formik.values.status !== "Immediately" && ( // Hide in "Scheduled" status */}
                                 <Grid item lg={4} xs={12}>
                                     <TextField
-                                        label={<CustomLabel text={t("text.toTime")} required={false} />}
+                                        label={<CustomLabel text={t("text.toTime")} required={true} />}
                                         variant="outlined"
                                         fullWidth
                                         size="small"
                                         name="toTime"
                                         type="time"
-                                        disabled={formik.values.status !== "Repeated"} // Enable only in "Repeated" status
+                                        disabled={formik.values.status === "Immediately" ? true : false } 
                                         value={formik.values.toTime}
                                         onChange={(e) => {
                                             formik.setFieldValue("toTime", e.target.value);
@@ -586,7 +585,7 @@ const CreatemailcampgiontForm = (props: Props) => {
                                         InputLabelProps={{ shrink: true }}
                                     />
                                 </Grid>
-                            )}
+                            {/* )} */}
 
                             {/* Message */}
 

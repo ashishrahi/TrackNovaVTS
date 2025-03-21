@@ -158,9 +158,9 @@ const MainLayout = () => {
   useEffect(() => {
     if (loginSuccessStatus) {
       // User is logged in, stay on current page
-      const currentPath:string = sessionStorage.getItem("currentPath")
-      console.log("curentPath", currentPath)
-      navigate(currentPath ? currentPath : "/home");
+      const currentPath: string = sessionStorage.getItem("currentPath")
+      // console.log("curentPath", currentPath)
+      // navigate(currentPath ? currentPath : "/home");
     } else {
       navigate("/");
     }
@@ -188,116 +188,111 @@ const MainLayout = () => {
     if (location.pathname !== "/" && loginSuccessStatus) {
       getLoggedInUser();
     }
-   
+
   }, [loginSuccessStatus, location]);
 
-  useEffect(()=>{
-    if(loginSuccessStatus){
+  useEffect(() => {
+    if (loginSuccessStatus) {
       sessionStorage.setItem("currentPath", location.pathname)
     }
   }, [navigate])
-  
+
   // Do not remove this
   useEffect(() => {
     // it is for refresing the side bar menu name
   }, [menuItems])
-  
 
-  if(loginSuccessStatus === false){
-    return <Login_Page1 />
+
+  if (loginSuccessStatus === false) {
+      navigate("/login")
   }
 
 
 
   return (
-    <div className="bg-black text-red-800 font-worksans font-bold">
-      <Box>
-     
-        {location.pathname === "/" && loginSuccessStatus === false  ? (
-          <>
-            {/* <h1 className="text-5xl">i am when not login</h1> */}
-            <Outlet />
-          </>
 
-        ) :
-          <Box>
-            <h1 className="text-5xl">i am box</h1>
-            <Box sx={{ display: "flex" }}>
-              <Sidebar items={menuItems} onClick={handleMenuClick} />
+
+
+
+    <Box>
+      <Box sx={{ display: "flex" }}>
+        {/* <h1 className="text-5xl">i am box</h1> */}
+        {}
+        <Sidebar items={menuItems} onClick={handleMenuClick} />
+        <Box
+          sx={{
+
+            flexGrow: 1,
+            px: 2,
+            py: 2,
+            width: `calc(100% - ${sizeConfigs.sidebar.width})`,
+            minHeight: "100vh",
+            backgroundColor: `var(--main-background)`,
+            backgroundImage: `var(--background-image)`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+            overflow: "hidden"
+          }}
+        >
+          <Toolbar />
+          <div style={{ marginTop: "10vh" }} />
+
+          <Outlet />
+
+          <Draggable>
+            <Box
+              sx={{
+                position: "fixed",
+                bottom: 20,
+                right: 20,
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              {isHovered && (
+                <Typography
+                  variant="body2"
+                  sx={{
+                    marginRight: 1,
+                    background: "rgba(0, 0, 0, 0.7)",
+                    color: "white",
+                    padding: "5px 10px",
+                    borderRadius: "5px",
+                    position: "absolute",
+                    bottom: "70px",
+                    right: "50px",
+                  }}
+                >
+                  Ask Me...
+                </Typography>
+              )}
               <Box
+                component="img"
+                src={ChatBotIcon}
+                alt="Chatbot"
                 sx={{
-
-                  flexGrow: 1,
-                  px: 2,
-                  py: 2,
-                  width: `calc(100% - ${sizeConfigs.sidebar.width})`,
-                  minHeight: "100vh",
-                  backgroundColor: `var(--main-background)`,
-                  backgroundImage: `var(--background-image)`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                  backgroundRepeat: "no-repeat",
-                  overflow: "hidden"
+                  width: 60,
+                  height: 60,
+                  cursor: "pointer",
+                  "&:hover": { opacity: 0.8 },
                 }}
-              >
-                <Toolbar />
-                <div style={{ marginTop: "10vh" }} />
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
+                onClick={() => setIsChatBotOpen(true)}
+              />
+            </Box>
+          </Draggable>
+        </Box>
+      </Box >
+      <CookieConsent />
+      <ChatBot open={isChatBotOpen} onClose={() => setIsChatBotOpen(false)} />
+    </Box >
 
-                <Outlet />
 
-                <Draggable>
-                  <Box
-                    sx={{
-                      position: "fixed",
-                      bottom: 20,
-                      right: 20,
-                      display: "flex",
-                      alignItems: "center",
-                    }}
-                  >
-                    {isHovered && (
-                      <Typography
-                        variant="body2"
-                        sx={{
-                          marginRight: 1,
-                          background: "rgba(0, 0, 0, 0.7)",
-                          color: "white",
-                          padding: "5px 10px",
-                          borderRadius: "5px",
-                          position: "absolute",
-                          bottom: "70px",
-                          right: "50px",
-                        }}
-                      >
-                        Ask Me...
-                      </Typography>
-                    )}
-                    <Box
-                      component="img"
-                      src={ChatBotIcon}
-                      alt="Chatbot"
-                      sx={{
-                        width: 60,
-                        height: 60,
-                        cursor: "pointer",
-                        "&:hover": { opacity: 0.8 },
-                      }}
-                      onMouseEnter={() => setIsHovered(true)}
-                      onMouseLeave={() => setIsHovered(false)}
-                      onClick={() => setIsChatBotOpen(true)}
-                    />
-                  </Box>
-                </Draggable>
-              </Box>
-            </Box >
-            <CookieConsent />
-            <ChatBot open={isChatBotOpen} onClose={() => setIsChatBotOpen(false)} />
-          </Box >
-        
-      
-                    }
-      </Box>
-    </div>
+
+
+
 
   );
 };
