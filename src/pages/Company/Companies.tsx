@@ -1,5 +1,5 @@
 
-import BrandMaster from "./BrandMaster";
+import CompanyMaster from "./Companymaster";
 import Header from "./Header";
 
 
@@ -9,7 +9,7 @@ const Companies = () => {
             <section className="w-full h-[100vh] bg-blue-200">
 
                 <Header />
-                <BrandMaster />
+                <CompanyMaster />
             </section>
         </>
     )
