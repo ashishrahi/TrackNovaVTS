@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
 import { setAppState } from "./redux/features/appStateSlice";
 import Login_Page1 from "./loginPage/Login_Page1";
+import { Companies } from "./pages";
 
 function App() {
 
@@ -33,7 +34,7 @@ function App() {
       <ToastContainer />
       <Routes>
         {/* <Route path="/" element={<Login_Page1 />}></Route> */}
-        <Route path="/companies" element={<div>I am companies routes</div>} />
+        <Route path="/companies" element={<Companies />} />
         <Route path="/login" element={<Login_Page1 />} />
         <Route path="/" element={<MainLayout />}>{routes}</Route>
       </Routes>
