@@ -30,6 +30,10 @@ strong {
     margin-bottom: 1rem;
 }
 
+.wrapper {
+    @apply flex w-full justify-center px-4 sm:mx-auto max-w-[1200px] items-center;
+  }
+
 @font-face {
     font-family: 'WorkSans';
     src: url('./fonts/WorkSans-Black.ttf') format('truetype');

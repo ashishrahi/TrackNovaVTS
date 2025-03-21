@@ -265,7 +265,7 @@ export default function CompanyMaster() {
 
 
   return (
-    <div className=" flex w-full justify-center px-4 sm:mx-auto max-w-[1200px] items-center">
+    <div className="wrapper">
 
       <Card
         style={{
