@@ -1714,7 +1714,7 @@ export default function HomePage() {
                         <>
                           {/* Running Status */}
                           <Typography
-                            variant="h6"
+                            variant="h5"
                             sx={{
                               color: "green",
                               cursor: "pointer",
@@ -1740,7 +1740,7 @@ export default function HomePage() {
 
                           {/* Idle Status */}
                           <Typography
-                            variant="h6"
+                            variant="h5"
                             sx={{
                               color: "#e3be29",
                               cursor: "pointer",
@@ -1760,7 +1760,7 @@ export default function HomePage() {
 
                           {/* Stop Status */}
                           <Typography
-                            variant="h6"
+                            variant="h5"
                             sx={{
                               color: "#f04848",
                               cursor: "pointer",

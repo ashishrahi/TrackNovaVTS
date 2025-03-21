@@ -78,10 +78,10 @@ export default function BinKudaghar() {
     api
       .post(`BinLocation/DeleteBinLocation`, collectData)
       .then((response) => {
-        if (response.data.isSuccess) {
-          toast.success(response.data.message);
+        if (response?.data?.isSuccess) {
+          toast.success(response?.data?.message);
         } else {
-          toast.success(response.data.message);
+          toast.success(response?.data?.message);
         }
         fetchBinKudagharData();
       });

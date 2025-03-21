@@ -297,7 +297,7 @@ const BinKudagharPriorityEdit = (props: Props) => {
     "interval": 0
   };
   useEffect(() => {
-    console.log(location.state);
+    // console.log(location.state);
   }, []);
 
   const formik = useFormik({
@@ -559,13 +559,13 @@ const BinKudagharPriorityEdit = (props: Props) => {
       try {
         const response = await api.post(`BinManage/AddUpdateBinManage`, values);
 
-        if (response.data.isSuccess) {
+        if (response?.data?.isSuccess) {
           setToaster(false);
-          toast.success(response.data.message);
+          toast.success(response?.data?.message);
           navigate("/master/BinKudagharPriority");
         } else {
           setToaster(true);
-          toast.success(response.data.message);
+          toast.success(response?.data?.message);
           navigate("/master/BinKudagharPriority");
         }
 
