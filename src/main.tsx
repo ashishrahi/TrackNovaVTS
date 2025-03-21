@@ -66,8 +66,9 @@ root.render(
   <Provider store={store}>
     <I18nextProvider i18n={i18n}>
       <ThemeProvider theme={theme}>
+
       <CssBaseline />
-      <CallingRefreshRoute /> {/* ✅ Ensures refresh happens before Axios interceptor */}
+      <CallingRefreshRoute />
       </ThemeProvider>
 
     </I18nextProvider>
