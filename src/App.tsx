@@ -25,7 +25,7 @@ function App() {
     <BrowserRouter>
       <ToastContainer />
       <Routes>
-        {/* <Route path="/" element={<Login_Page1 />}></Route> */}
+        {/* <Route path="/login" element={<Login_Page1 />}></Route> */}
         <Route path="/" element={<MainLayout />}>{routes}</Route>
       </Routes>
     </BrowserRouter>
