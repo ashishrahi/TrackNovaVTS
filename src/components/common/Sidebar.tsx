@@ -585,7 +585,7 @@ export default function MiniDrawer({ items }: any) {
     sessionStorage.clear();
     dispatch(removeAuthData());
     dispatch(removeLoggedInUser());
-    navigate("/");
+    // navigate("/");
   };
 
   const { i18n } = useTranslation();

@@ -87,28 +87,34 @@ import PageNotFound from "../pages/PageNotFound/PageNotFound";
 
 
 const appRoutes: RouteType[] = [
+
+  // "/login" => Login Page
+  // {
+  //   path: "/login",
+  //   index: true,
+  //   element: <Login_Page1 />,
+  //   state: "login",
+  // },
+  //------------ Only SuperAdmin Dashboard -------->
+
   {
-    path: "/",
-    index: true,
-    element: <Login_Page1 />,
-    state: "login",
+    path: "/companies",
+    element: <div>I am div</div>,
+    state: "Companies",
   },
+
+  // "/home" => Dashboard
   {
-    element: <HomePage />,
-    state: "home",
     path: "/home",
+    state: "home",
+    element: <HomePage />,
     sidebarProps: {
       displayText: "Home",
       icon: <HomeIcon />,
     },
   },
 
-
-  //======================Master Form End========================
-
-
-
-  /////-------------------start ------Inventory-----------------------
+  //------------- storemanagement ----------->
 
   {
     path: "/storemanagement",
@@ -174,7 +180,7 @@ const appRoutes: RouteType[] = [
 
   },
 
-  //=================Aniket sahu Emailroute start ===================
+  //------------- communication ----------->
   {
     path: "/communication",
     element: <DashboardPageLayout />,
@@ -267,7 +273,7 @@ const appRoutes: RouteType[] = [
   },
 
 
-
+ //------------- emailsystem ----------->
   {
     path: "/emailsystem",
     element: <DashboardPageLayout />,
@@ -353,202 +359,7 @@ const appRoutes: RouteType[] = [
     ],
   },
 
-
-
-
-
-  //====================================vehicleMaster-start================================//
-
-  // {
-  //   path: "/vehiclemaster",
-  //   element: <DashboardPageLayout />,
-  //   state: "vehiclemaster",
-  //   sidebarProps: {
-  //     displayText: "Vehicle Master",
-  //     icon: <DashboardOutlinedIcon />,
-  //   },
-  //   child: [
-  //     {
-  //       index: true,
-  //       element: <DashboardIndex />,
-  //       state: "vehiclemaster.index",
-  //     },
-  //     {
-  //       path: "/vehiclemaster/LicensingInsuranceMaster",
-  //       element: <LicensingInsuranceMaster />,
-  //       state: "vehiclemaster.LicensingInsuranceMaster",
-  //       sidebarProps: {
-  //         displayText: "Licensing/Insurance",
-  //       },
-  //     },
-  //     {
-  //       path: "/vehiclemaster/AddLicensingInsuranceMaster",
-  //       element: <AddLicensingInsuranceMaster />,
-  //       state: "vehiclemaster.AddLicensingInsuranceMaster",
-  //     },
-  //     {
-  //       path: "/vehiclemaster/EditLicensingInsuranceMaster",
-  //       element: <EditLicensingInsuranceMaster />,
-  //       state: "vehiclemaster.EditLicensingInsuranceMaster",
-  //     },
-  //     {
-  //       path: "/vehiclemaster/MaintainanceWarrantyMaster",
-  //       element: <MaintainanceWarrantyMaster />,
-  //       state: "vehiclemaster.MaintainanceWarrantyMaster",
-  //       sidebarProps: {
-  //         displayText: "Licensing/Insurance",
-  //       },
-  //     },
-  //     {
-  //       path: "/vehiclemaster/AddMaintainanceWarrantyMaster",
-  //       element: <AddMaintainanceWarrantyMaster />,
-  //       state: "vehiclemaster.AddMaintainanceWarrantyMaster",
-  //     },
-  //     {
-  //       path: "/vehiclemaster/EditMaintainanceWarrantyMaster",
-  //       element: <EditMaintainanceWarrantyMaster />,
-  //       state: "vehiclemaster.EditMaintainanceWarrantyMaster",
-  //     },
-  //     {
-  //       path: "/vehiclemaster/UtilizationLog",
-  //       element: <UtilizationLog />,
-  //       state: "vehiclemaster.UtilizationLog",
-  //       sidebarProps: {
-  //         displayText: "Licensing/Insurance",
-  //       },
-  //     },
-  //     {
-  //       path: "/vehiclemaster/AddUtilizationLog",
-  //       element: <AddUtilizationLog />,
-  //       state: "vehiclemaster.AddUtilizationLog",
-  //     },
-  //     {
-  //       path: "/vehiclemaster/EditUtilizationLog",
-  //       element: <EditUtilizationLog />,
-  //       state: "vehiclemaster.EditUtilizationLog",
-  //     },
-  //     {
-  //       path: "/vehiclemaster/VehicleTypeMaster",
-  //       element: <VehicleTypeMaster />,
-  //       state: "vehiclemaster.VehicleTypeMaster",
-  //       sidebarProps: {
-  //         displayText: "Gender",
-  //       },
-  //     },
-  //   ],
-  // },
-
-  //=====================================Vehicle Complaint=====================================//
-
-  // {
-  //   path: "/vehiclecomplaint",
-  //   element: <DashboardPageLayout />,
-  //   state: "vehiclecomplaint",
-  //   sidebarProps: {
-  //     displayText: "Vehicle Complaint",
-  //     icon: <DashboardOutlinedIcon />,
-  //   },
-  //   child: [
-  //     {
-  //       index: true,
-  //       element: <DashboardIndex />,
-  //       state: "vehiclemaster.index",
-  //     },
-  //     {
-  //       path: "/vehiclecomplaint/Complaint",
-  //       element: <Complaint />,
-  //       state: "vehiclecomplaint.Complaint",
-  //       sidebarProps: {
-  //         displayText: "Complaint",
-  //       },
-  //     },
-  //     {
-  //       path: "/vehiclecomplaint/AddComplaint",
-  //       element: <AddComplaint />,
-  //       state: "vehiclecomplaint.AddComplaint",
-  //     },
-  //     {
-  //       path: "/vehiclecomplaint/EditComplaint",
-  //       element: <EditComplaint />,
-  //       state: "vehiclecomplaint.EditComplaint",
-  //     },
-  //     {
-  //       path: "/vehiclecomplaint/JobCard",
-  //       element: <JobCard />,
-  //       state: "vehiclecomplaint.JobCard",
-  //       sidebarProps: {
-  //         displayText: "JobCard",
-  //       },
-  //     },
-  //     {
-  //       path: "/vehiclecomplaint/AddJobCard",
-  //       element: <AddJobCard />,
-  //       state: "vehiclecomplaint.AddJobCard",
-  //     },
-  //     {
-  //       path: "/vehiclecomplaint/EditJobCard",
-  //       element: <EditJobCard />,
-  //       state: "vehiclecomplaint.EditJobCard",
-  //     },
-  //     {
-  //       path: "/vehiclecomplaint/JobCard1",
-  //       element: <JobCard1 />,
-  //       state: "vehiclecomplaint.JobCard1",
-  //       sidebarProps: {
-  //         displayText: "JobCard",
-  //       },
-  //     },
-  //     {
-  //       path: "/vehiclecomplaint/AddJobCard1",
-  //       element: <AddJobCard1 />,
-  //       state: "vehiclecomplaint.AddJobCard1",
-  //     },
-  //     {
-  //       path: "/vehiclecomplaint/EditJobCard1",
-  //       element: <EditJobCard1 />,
-  //       state: "vehiclecomplaint.EditJobCard1",
-  //     },
-  //     {
-  //       path: "/vehiclecomplaint/JobWorkChallan",
-  //       element: <JobWorkChallan />,
-  //       state: "vehiclecomplaint.JobWorkChallan",
-  //       sidebarProps: {
-  //         displayText: "JobCard",
-  //       },
-  //     },
-  //     {
-  //       path: "/vehiclecomplaint/AddJobWorkChallan",
-  //       element: <AddJobWorkChallan />,
-  //       state: "vehiclecomplaint.AddJobWorkChallan",
-  //     },
-  //     {
-  //       path: "/vehiclecomplaint/EditJobWorkChallan",
-  //       element: <EditJobWorkChallan />,
-  //       state: "vehiclecomplaint.EditJobWorkChallan",
-  //     },
-  //     {
-  //       path: "/vehiclecomplaint/JobWorkChallanRecieve",
-  //       element: <JobWorkChallanRecieve />,
-  //       state: "vehiclecomplaint.JobWorkChallanRecieve",
-  //       sidebarProps: {
-  //         displayText: "JobCard",
-  //       },
-  //     },
-  //     {
-  //       path: "/vehiclecomplaint/AddJobWorkChallanRecieve",
-  //       element: <AddJobWorkChallanRecieve />,
-  //       state: "vehiclecomplaint.AddJobWorkChallanRecieve",
-  //     },
-  //     {
-  //       path: "/vehiclecomplaint/EditJobWorkChallanRecieve",
-  //       element: <EditJobWorkChallanRecieve />,
-  //       state: "vehiclecomplaint.EditJobWorkChallanRecieve",
-  //     },
-
-  //   ],
-  // },
-
-
+  //------------- reports ----------->
   {
     path: "/reports",
     element: <DashboardPageLayout />,
@@ -613,6 +424,7 @@ const appRoutes: RouteType[] = [
     ],
   },
 
+  //------------- employeeinfo ----------->
   {
     path: "/employeeinfo",
     element: <DashboardPageLayout />,
@@ -687,7 +499,7 @@ const appRoutes: RouteType[] = [
     ],
   },
 
-
+   //------------- Help ----------->
   {
     path: "/Help",
     element: <DashboardPageLayout />,
@@ -713,9 +525,7 @@ const appRoutes: RouteType[] = [
     ],
   },
 
-
-
-  //====================================vehicleMaster-start================================//
+  //------------- vehiclemanagement ----------->
 
 
   {
@@ -878,10 +688,7 @@ const appRoutes: RouteType[] = [
   },
 
 
-  //=====================================Vehicle Complaint=====================================//
-
-
-
+  //------------- vendorinfo ----------->
   {
     path: "/vendorinfo",
     element: <DashboardPageLayout />,
@@ -908,6 +715,8 @@ const appRoutes: RouteType[] = [
 
     ],
   },
+
+  //------------- Admin ----------->
   {
     path: "/Admin",
     element: <DashboardPageLayout />,
@@ -1296,6 +1105,8 @@ const appRoutes: RouteType[] = [
 
     ]
   },
+
+    //------------- Error Routes ----------->
   {
     path: "*",
     element: <PageNotFound />,
@@ -1308,3 +1119,198 @@ const appRoutes: RouteType[] = [
 
 export default appRoutes;
 
+
+
+
+
+
+ //====================================vehicleMaster-start================================//
+
+  // {
+  //   path: "/vehiclemaster",
+  //   element: <DashboardPageLayout />,
+  //   state: "vehiclemaster",
+  //   sidebarProps: {
+  //     displayText: "Vehicle Master",
+  //     icon: <DashboardOutlinedIcon />,
+  //   },
+  //   child: [
+  //     {
+  //       index: true,
+  //       element: <DashboardIndex />,
+  //       state: "vehiclemaster.index",
+  //     },
+  //     {
+  //       path: "/vehiclemaster/LicensingInsuranceMaster",
+  //       element: <LicensingInsuranceMaster />,
+  //       state: "vehiclemaster.LicensingInsuranceMaster",
+  //       sidebarProps: {
+  //         displayText: "Licensing/Insurance",
+  //       },
+  //     },
+  //     {
+  //       path: "/vehiclemaster/AddLicensingInsuranceMaster",
+  //       element: <AddLicensingInsuranceMaster />,
+  //       state: "vehiclemaster.AddLicensingInsuranceMaster",
+  //     },
+  //     {
+  //       path: "/vehiclemaster/EditLicensingInsuranceMaster",
+  //       element: <EditLicensingInsuranceMaster />,
+  //       state: "vehiclemaster.EditLicensingInsuranceMaster",
+  //     },
+  //     {
+  //       path: "/vehiclemaster/MaintainanceWarrantyMaster",
+  //       element: <MaintainanceWarrantyMaster />,
+  //       state: "vehiclemaster.MaintainanceWarrantyMaster",
+  //       sidebarProps: {
+  //         displayText: "Licensing/Insurance",
+  //       },
+  //     },
+  //     {
+  //       path: "/vehiclemaster/AddMaintainanceWarrantyMaster",
+  //       element: <AddMaintainanceWarrantyMaster />,
+  //       state: "vehiclemaster.AddMaintainanceWarrantyMaster",
+  //     },
+  //     {
+  //       path: "/vehiclemaster/EditMaintainanceWarrantyMaster",
+  //       element: <EditMaintainanceWarrantyMaster />,
+  //       state: "vehiclemaster.EditMaintainanceWarrantyMaster",
+  //     },
+  //     {
+  //       path: "/vehiclemaster/UtilizationLog",
+  //       element: <UtilizationLog />,
+  //       state: "vehiclemaster.UtilizationLog",
+  //       sidebarProps: {
+  //         displayText: "Licensing/Insurance",
+  //       },
+  //     },
+  //     {
+  //       path: "/vehiclemaster/AddUtilizationLog",
+  //       element: <AddUtilizationLog />,
+  //       state: "vehiclemaster.AddUtilizationLog",
+  //     },
+  //     {
+  //       path: "/vehiclemaster/EditUtilizationLog",
+  //       element: <EditUtilizationLog />,
+  //       state: "vehiclemaster.EditUtilizationLog",
+  //     },
+  //     {
+  //       path: "/vehiclemaster/VehicleTypeMaster",
+  //       element: <VehicleTypeMaster />,
+  //       state: "vehiclemaster.VehicleTypeMaster",
+  //       sidebarProps: {
+  //         displayText: "Gender",
+  //       },
+  //     },
+  //   ],
+  // },
+
+  //=====================================Vehicle Complaint=====================================//
+
+  // {
+  //   path: "/vehiclecomplaint",
+  //   element: <DashboardPageLayout />,
+  //   state: "vehiclecomplaint",
+  //   sidebarProps: {
+  //     displayText: "Vehicle Complaint",
+  //     icon: <DashboardOutlinedIcon />,
+  //   },
+  //   child: [
+  //     {
+  //       index: true,
+  //       element: <DashboardIndex />,
+  //       state: "vehiclemaster.index",
+  //     },
+  //     {
+  //       path: "/vehiclecomplaint/Complaint",
+  //       element: <Complaint />,
+  //       state: "vehiclecomplaint.Complaint",
+  //       sidebarProps: {
+  //         displayText: "Complaint",
+  //       },
+  //     },
+  //     {
+  //       path: "/vehiclecomplaint/AddComplaint",
+  //       element: <AddComplaint />,
+  //       state: "vehiclecomplaint.AddComplaint",
+  //     },
+  //     {
+  //       path: "/vehiclecomplaint/EditComplaint",
+  //       element: <EditComplaint />,
+  //       state: "vehiclecomplaint.EditComplaint",
+  //     },
+  //     {
+  //       path: "/vehiclecomplaint/JobCard",
+  //       element: <JobCard />,
+  //       state: "vehiclecomplaint.JobCard",
+  //       sidebarProps: {
+  //         displayText: "JobCard",
+  //       },
+  //     },
+  //     {
+  //       path: "/vehiclecomplaint/AddJobCard",
+  //       element: <AddJobCard />,
+  //       state: "vehiclecomplaint.AddJobCard",
+  //     },
+  //     {
+  //       path: "/vehiclecomplaint/EditJobCard",
+  //       element: <EditJobCard />,
+  //       state: "vehiclecomplaint.EditJobCard",
+  //     },
+  //     {
+  //       path: "/vehiclecomplaint/JobCard1",
+  //       element: <JobCard1 />,
+  //       state: "vehiclecomplaint.JobCard1",
+  //       sidebarProps: {
+  //         displayText: "JobCard",
+  //       },
+  //     },
+  //     {
+  //       path: "/vehiclecomplaint/AddJobCard1",
+  //       element: <AddJobCard1 />,
+  //       state: "vehiclecomplaint.AddJobCard1",
+  //     },
+  //     {
+  //       path: "/vehiclecomplaint/EditJobCard1",
+  //       element: <EditJobCard1 />,
+  //       state: "vehiclecomplaint.EditJobCard1",
+  //     },
+  //     {
+  //       path: "/vehiclecomplaint/JobWorkChallan",
+  //       element: <JobWorkChallan />,
+  //       state: "vehiclecomplaint.JobWorkChallan",
+  //       sidebarProps: {
+  //         displayText: "JobCard",
+  //       },
+  //     },
+  //     {
+  //       path: "/vehiclecomplaint/AddJobWorkChallan",
+  //       element: <AddJobWorkChallan />,
+  //       state: "vehiclecomplaint.AddJobWorkChallan",
+  //     },
+  //     {
+  //       path: "/vehiclecomplaint/EditJobWorkChallan",
+  //       element: <EditJobWorkChallan />,
+  //       state: "vehiclecomplaint.EditJobWorkChallan",
+  //     },
+  //     {
+  //       path: "/vehiclecomplaint/JobWorkChallanRecieve",
+  //       element: <JobWorkChallanRecieve />,
+  //       state: "vehiclecomplaint.JobWorkChallanRecieve",
+  //       sidebarProps: {
+  //         displayText: "JobCard",
+  //       },
+  //     },
+  //     {
+  //       path: "/vehiclecomplaint/AddJobWorkChallanRecieve",
+  //       element: <AddJobWorkChallanRecieve />,
+  //       state: "vehiclecomplaint.AddJobWorkChallanRecieve",
+  //     },
+  //     {
+  //       path: "/vehiclecomplaint/EditJobWorkChallanRecieve",
+  //       element: <EditJobWorkChallanRecieve />,
+  //       state: "vehiclecomplaint.EditJobWorkChallanRecieve",
+  //     },
+
+  //   ],
+  // },
