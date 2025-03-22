@@ -1628,8 +1628,8 @@ const resources = {
         },
         Subscription:{
           Plan:"Plan",
-          StartDate:"StartDate",
-          EndDate:"EndDate",
+          FromDate:"FromDate",
+          ToDate:"ToDate",
           Status:"Status"
         },
         Database:{
