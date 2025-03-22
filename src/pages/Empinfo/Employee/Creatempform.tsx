@@ -267,11 +267,11 @@ const genderOptions = [
   
         try {
           const base64Data = (await ConvertBase64(file)) as string;
-          console.log("Base64 image data:", base64Data);
+          // console.log("Base64 image data:", base64Data);
   
           // Convert Base64 to Uint8Array
           const byteArray = base64ToByteArray(base64Data);
-          console.log("🚀 ~ otherDocChangeHandler ~ byteArray:", byteArray);
+          // console.log("🚀 ~ otherDocChangeHandler ~ byteArray:", byteArray);
   
           // Convert Uint8Array to base64 string
           const base64String = uint8ArrayToBase64(byteArray);

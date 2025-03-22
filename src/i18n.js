@@ -75,7 +75,9 @@ const resources = {
         Editempdept:"Edit Department",
         EMAILGroup:"EMAIL Group",
         SMSGroup:"SMS Group",
+
         //campaign template
+        
         CampaignTemplate:"Campaign Template",
         smsTemplateID:"Enter SMS Template ID",
         smsTemplateID1:"SMS Template ID",
@@ -85,6 +87,7 @@ const resources = {
         AddCampaignTemplate:"Create Campaign Template",
 
         //aniket sahu
+
         VehicleDetail: "Vehicle Detail",
         VehicleDetailAdd: "Create Vehicle Detail",
         VehicleDetailEdit: "Edit Vehicle Detail",
@@ -130,6 +133,8 @@ const resources = {
 
 
         //brand master
+
+
         BrandMaster: "Brand Master",
         BrandMasterAdd: "Create Brand Master",
         BrandMasterEdit: "Edit Brand Master ",
@@ -142,6 +147,7 @@ const resources = {
         BrandShortNames: "Short Name",
 
         //fuel Type
+
         FuelTypes: "Fuel Type",
         FuelTypeAdd: "Create Fuel Type",
         FuelTypeEdit: "Edit Fuel Type ",
@@ -153,6 +159,7 @@ const resources = {
         FuelShortNames: "Fuel ShortName",
 
         //Vehicletype
+
         VehicleTypes: "Vehicle Type",
         VehicleTypeAdd: "Create  Vehicle Type",
         VehicleTypeEdit: "Edit Vehicle Type",
@@ -164,6 +171,7 @@ const resources = {
         VehicleShortNames: "Vehicle ShortName",
 
         //vehicletypeIfo
+
         VehicleTypeInfo: "Vehicle Type Info",
         VehicleTypeInfoAdd: "Create Vehicle Type Info",
         VehicleTypeInfoEdit: "Edit Vehicle Type Info",
@@ -181,6 +189,7 @@ const resources = {
         EffectiveDates: "Effective Date",
 
         //VehicleAudit
+
         NewInstallation: "New  Installation",
         Updation: "Updation",
 
@@ -223,6 +232,7 @@ const resources = {
         ServiceEng1: "Service Engineer",
 
         //FuelBalCorrection
+
         FuelBalCorrection: "Fuel Bal Correction",
         FuelBalCorrectionAdd: "Create Fuel Bal Correction",
         FuelBalCorrectionEdit: "Edit Fuel Bal Correction",
@@ -244,12 +254,14 @@ const resources = {
         Editgroupmaster: "Edit Group",
 
         //email compaign
+
         Emailcampaign: "Create Email Campaign",
         toTime: "To Time",
         listGroups: "Select Group",
         listMembers: "Select Member",
 
         //area ward
+
         AreaName: "Area Name",
         WardNumber: "Ward Number",
         Zone: "Zone",
@@ -260,6 +272,7 @@ const resources = {
         EnterZone: "Enter Zone",
 
         //BinKudaghar
+
         BinKudaghar: "Bin/Kudaghar",
         BinSrNo: "Srno",
         BinName: "Bin Name",
@@ -281,6 +294,7 @@ const resources = {
         EditBinData: "Edit Bin Data",
 
         //HandheldInfo
+
         HandheldInfo: "Handheld Info",
         HandheldDeviceName: "Device Name",
         HandheldDeviceCode: "Device Code",
@@ -290,6 +304,7 @@ const resources = {
         EditHandheldInfo: "Edit Handheld Info",
 
         //RouteDetail
+
         RouteDetail: "Route Detail",
         RouteName: "Route Name",
         RouteDesc: "Route Description",
@@ -301,6 +316,7 @@ const resources = {
         EnterRouteDate: "Enter Route Date",
 
         //RosterPlan
+
         RosterPlan: "Roster Plan",
         RosterNumber: "Roster Number",
         RosterDate: "Roster Date",
@@ -314,6 +330,7 @@ const resources = {
         EnterRosterToDate: "Enter To Date",
 
         //BinKudagharPriority
+
         BinPriority: "Bin/Kudaghar Priority",
         BinPriorityRouteName: "Route Name",
         BinPriorityDesc: "Description",
@@ -327,6 +344,7 @@ const resources = {
         EditBinPriority: "Edit Bin/Kudaghar Priority",
 
         //himanshu
+
         groupadd: "Create Group",
         SelectEmployeeName: "Select Employee Name",
         ParentName: "Parent Name",
@@ -1310,6 +1328,7 @@ const resources = {
         PageTitle: "Page Title",
 
        // DepartmentName:'Department Name',
+
         Date:"Date",
         Devid:'Devid',
         TrackTime:"Track Time",
@@ -1357,6 +1376,7 @@ const resources = {
 
 
         //validations
+
         reqHSNCode:"HSN code is required",
         reqSimNum:"Sim number is required",
         reqBrandName:"Brand Name is required",
@@ -1483,6 +1503,7 @@ const resources = {
         PoleTypeName: "Pole Type Name",
 
         //Inventory Module
+
         CreateIndent: "Create Indent",
         EditIndent: "Edit Indent",
         estimateNo: "Enter estimate No",
@@ -1490,6 +1511,7 @@ const resources = {
         indentDate: "Select indent Date",
 
         // email system
+
         EmailSystem: "Email System",
 
 
@@ -1593,7 +1615,28 @@ const resources = {
         Latitude:"Latitude",
 
         // For Admin
-
+        CreateCompanyRegistration:"Create Company Registration",
+        CompanyName:"Company Name",
+        IndustryType:"Industry Type",
+        FleetSize:"Fleet Size",
+        Country:"Country",
+        Admin: {
+            Name:"Name",
+            Email:"Email",
+            Phone:"Phone",
+            Password:"Password"
+        },
+        Subscription:{
+          Plan:"Plan",
+          StartDate:"StartDate",
+          EndDate:"EndDate",
+          Status:"Status"
+        },
+        Database:{
+          DbName:"DbName",
+          Region:"Region",
+          BackupEnabled:"BackupEnabled"
+        }
         
       },
 

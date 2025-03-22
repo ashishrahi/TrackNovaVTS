@@ -505,7 +505,7 @@ const EditCompany = (props: Props) => {
   const back = useNavigate();
 
   return (
-    <div>
+    <div className="wrapper">
       <div
         style={{
           padding: "-5px 5px",
