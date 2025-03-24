@@ -42,6 +42,7 @@ import Languages from "../../Languages";
 import { Language } from "react-transliterate";
 import "react-transliterate/dist/index.css";
 import TranslateTextField from "../../TranslateTextField";
+import { Password } from "@mui/icons-material";
 
 const style = {
   position: "absolute" as "absolute",
@@ -296,6 +297,8 @@ const EmployeeAdd = (props: Props) => {
 
   let navigate = useNavigate();
 
+  console.log("values is: ",Object.values(t("text.subscription.plan")))
+
   const [toaster, setToaster] = useState(false);
 
   const [option, setOption] = useState([
@@ -305,84 +308,33 @@ const EmployeeAdd = (props: Props) => {
     },
   ]);
 
+  const planValues = ["Basic", "Pro", "Enterprises"];
+
   const validationSchema = Yup.object({
-    empName: Yup.string().test(
-      "required",
-      t("text.EmpNameRequired"),
-      function (value: any) {
-        return value && value.trim() !== "";
-      }
-    ),
 
-    empCode: Yup.string().test(
-      "required",
-      t("text.EmpCodeRequired"),
-      function (value: any) {
-        return value && value.trim() !== "";
-      }
-    ),
+    companyName: Yup.string().required(t("text.companyNameRequired")).min(3),
 
-    empFatherName: Yup.string().test(
-      "required",
-      t("text.FatherNameRequired"),
-      function (value: any) {
-        return value && value.trim() !== "";
-      }
-    ),
+    admin: Yup.object().shape({
+      name: Yup.string().required(t("text.admin.adminNameRequired")),
+      email: Yup.string().email().required(t("text.admin.emailRequired")), // ✅ Properly nested validation
+      phone: Yup.string().min(10).max(10).required(t("text.admin.phoneRequired")),
+      password: Yup.string().min(6).max(12).required(t("text.admin.passwordRequired")),
+    }),
 
-    empMobileNo: Yup.string().test(
-      "required",
-      t("text.MobNoRequired"),
-      function (value: any) {
-        return value && value.trim() !== "";
-      }
-    ),
-
-    empPanNumber: Yup.string()
-      .matches(
-        /^[A-Z]{3}[A-ZHPTCF][A-Z]\d{4}[A-Z]$/,
-        'Invalid PAN format'
-      )
-      .required(t("text.PanNoRequired")),
-
-    empDob: Yup.string().test(
-      "required",
-      t("text.DobRequired"),
-      function (value: any) {
-        return value && value.trim() !== "";
-      }
-    ),
-    empJoiningDate: Yup.string().test(
-      "required",
-      t("text.JoiningDateRequired"),
-      function (value: any) {
-        return value && value.trim() !== "";
-      }
-    ),
-
-    empDesignationId: Yup.string().test(
-      "required",
-      t("text.DesignationRequired"),
-      function (value: any) {
-        return value && value.trim() !== "";
-      }
-    ),
-
-    empDeptId: Yup.string().test(
-      "required",
-      t("text.DepartmentRequired"),
-      function (value: any) {
-        return value && value.trim() !== "";
-      }
-    ),
-
-    empPerAddress: Yup.string().test(
-      "required",
-      t("text.PermanentAddressRequired"),
-      function (value: any) {
-        return value && value.trim() !== "";
-      }
-    ),
+    subscription: Yup.object({
+      plan: Yup.mixed()
+        .oneOf(planValues, "Invalid subscription plan")
+        .required("Subscription plan is required"),
+      
+      fromDate: Yup.date().required("From date is required"),
+      toDate: Yup.date()
+        .required("To date is required")
+        .min(Yup.ref("fromDate"), "To date must be after From date"),
+  
+      status: Yup.string()
+        .oneOf(["Active", "Suspended", "Expired"], "Invalid status")
+        .required("Status is required"),
+    }),
 
     empPincode: Yup.string().test(
       "required",
@@ -397,20 +349,19 @@ const EmployeeAdd = (props: Props) => {
       .test("len", ("Aadhaar number must be exactly 12 digits"), (val: any) =>
         val ? val.replace(/\D/g, "").length === 12 : true
       ),
-    email: Yup.string()
-      .required(t("text.reqEmail"))
-      .test(
-        "is-valid-email",
-        "Invalid email format",
-        function (value: any) {
-          const trimmedValue = value.trim();
-          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedValue);
-        }
-      ),
-      // Company Details
-      industryType:Yup.string().required(t("text.industryType")),
-      companyName:Yup.string().required(t("text.companyName")),
-      fleetSize:Yup.string().required(t("text.fleetSize"))
+
+    email: Yup.string().required(t("text.reqEmail")).test(
+      "is-valid-email",
+      "Invalid email format",
+      function (value: any) {
+        const trimmedValue = value.trim();
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedValue);
+      }
+    ),
+
+    // Company Details
+    // industryType: Yup.string().required(t("text.industryType")),
+    // fleetSize: Yup.string().required(t("text.fleetSize"))
   });
 
 
@@ -421,45 +372,18 @@ const EmployeeAdd = (props: Props) => {
       checked: true,
       userId: localStorage.getItem("useR_ID"),
 
-      "empid": 0,
-      "empName": "",
-      "empCode": "",
-      "empPerAddress": "",
-      "empLocalAddress": "",
-      "empFatherName": "",
-      "empspauseName": "",
-      "empMotherName": "",
-      "empMobileNo": "",
-      "empStatus": "",
-      "empPanNumber": "",
-      "empAddharNo": "",
-      "empDob": "",
-      "empJoiningDate": "",
-      "empretirementDate": "",
-      "empDesignationId": 0,
-      "empDeptId": 0,
-      "empStateId": 0,
-      "empCountryID": 0,
-      "empCityId": 0,
-      "empPincode": 0,
-      "createdBy": "",
-      "updatedBy": "",
-      "createdOn": defaultValues,
-      "updatedOn": defaultValues,
-      //  "userId": "",
-      "roleId": "",
-      "imageFile": "",
-      "signatureFile": "",
-      "email": "",
-      "dlno": "",
-      "gender": "",
-      "departmentName": "",
-      "designationName": "",
-      "empStateName": "",
-      "empCountryName": "",
-      "empCityName": "",
-      "srno": 0,
-      "empDepName": "",
+      "companyName": "",
+      "industryType": "",
+      "fleetSize": 0, // default value is zero
+      "admin": {
+        name: null,
+        email: null,
+        phone: null,
+        password: null
+      },
+      subscription: {
+        plan: null,
+      },
       "registerModel": {
         "id": "",
         "username": "",
@@ -469,17 +393,6 @@ const EmployeeAdd = (props: Props) => {
       },
       "userPermission": [
       ],
-      // "checked": true
-
-      // Company Details
-      "industryType":"",
-      "companyName":"",
-      "fleetSize":"",
-
-      // Subscription
-      "plan":"",
-      "fromDate":"",
-      "toDate":""
 
     },
     validationSchema: validationSchema,
@@ -515,1350 +428,833 @@ const EmployeeAdd = (props: Props) => {
   });
 
   const requiredFields = [
-    "empName",
-    "empCode",
-    "empPerAddress",
-    "empFatherName",
-    "empMobileNo",
-    "empPanNumber",
-    "empDob",
-    "empJoiningDate",
-    "empDesignationId",
-    "empDeptId",
-    "empAddharNo",
-    "email",
-    "empPincode",
-
-    // Company Details
-     "industryType",
-     "companyName",
-     "fleetSize",
-
-    //  Subscription
-    "plan",
-    "fromDate",
-    "toDate"
+    "companyName",
+    
   ];
 
   const back = useNavigate();
 
   return (
-    <div>
-      <div
-        style={{
-          padding: "-5px 5px",
-          backgroundColor: "#ffffff",
-          borderRadius: "5px",
-          border: ".5px solid #FF7722",
-          marginTop: "7vh",
-        }}
-      >
-        <CardContent>
-          <Typography
-            variant="h5"
-            textAlign="center"
-            style={{ fontSize: "18px", fontWeight: 500 }}
-          >
-            {t("text.CreateEmployeeRegistration")}
+
+    <div className="wrapper"
+      style={{
+        padding: "-5px 5px",
+        backgroundColor: "#ffffff",
+        borderRadius: "5px",
+        border: ".5px solid #FF7722",
+        marginTop: "7vh",
+      }}
+    >
+      <CardContent>
+
+        {/* Company Name */}
+        <Typography
+          variant="h5"
+          textAlign="center"
+          style={{ fontSize: "18px", fontWeight: 500 }}
+        >
+          {t("text.createCompanyRegistration")}
+        </Typography>
+
+        {/* Back button */}
+        <Grid item sm={4} xs={12}>
+          <Typography style={{ marginTop: "-75px" }}>
+            <Button
+              onClick={() => back(-1)}
+              variant="contained"
+              style={{
+                marginBottom: 15,
+                marginTop: "45px",
+                backgroundColor: "blue",
+                width: 20,
+              }}
+            >
+              <ArrowBackSharpIcon />
+            </Button>
           </Typography>
+        </Grid>
 
-          <Grid item sm={4} xs={12}>
-            <Typography style={{ marginTop: "-75px" }}>
-              <Button
-                type="submit"
-                onClick={() => back(-1)}
-                variant="contained"
-                style={{
-                  marginBottom: 15,
-                  marginTop: "45px",
-                  backgroundColor: "blue",
-                  width: 20,
+        <Divider />
+
+        <br />
+
+        {/* Form Start here */}
+        <form onSubmit={formik.handleSubmit}>
+          {/* {toaster === false ? "" : <ToastApp />} */}
+
+          <Grid item xs={12} container spacing={2} >
+
+
+            {/* Company Name */}
+            <Grid item lg={4} xs={12}>
+              <TextField
+                id="companyName"
+                name="companyName"
+                label={
+                  <span>
+                    {t("text.companyName")}{" "}
+                    {requiredFields.includes("companyName") && (
+                      <span style={{ color: formik.values.empName ? "green" : "red" }}>*</span>
+                    )}
+                  </span>
+                }
+                value={formik.values.companyName}
+                placeholder={t("text.companyName")}
+                size="small"
+                fullWidth
+                error={Boolean(formik.touched.companyName && formik.errors.companyName)} // ✅ MUI built-in error handling
+                helperText={formik.touched.companyName && formik.errors.companyName} // ✅ Shows error message inline
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                sx={{
+                  backgroundColor: "white",
+                  "& .MuiOutlinedInput-root": {
+                    "&.Mui-error fieldset": {
+                      borderColor: "red", // ✅ Error border color
+                    },
+                  },
                 }}
+              />
+            </Grid>
+
+            {/* industry Type */}
+            <Grid item lg={4} xs={12}>
+              <TextField
+                id="industryType"
+                name="industryType"
+                label={t("text.industryType")}
+                value={formik.values.industryType}
+                placeholder={t("text.industryType")}
+                size="small"
+                fullWidth
+                // error={Boolean(formik.touched.industryType && formik.errors.industryType)} // ✅ MUI built-in error handling
+                // helperText={formik.touched.industryType && formik.errors.industryType} // ✅ Shows error message inline
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                sx={{
+                  backgroundColor: "white",
+                  "& .MuiOutlinedInput-root": {
+                    "&.Mui-error fieldset": {
+                      borderColor: "red", // ✅ Error border color
+                    },
+                  },
+                }}
+              />
+            </Grid>
+
+            {/* Fleet Size */}
+            <Grid item lg={4} xs={12}>
+              <TextField
+                type="number"
+                InputProps={{ inputProps: { min: 0 } }}
+                id="fleetSize"
+                name="fleetSize"
+                label={t("text.fleetSize")}
+                value={formik.values.fleetSize}
+                placeholder={t("text.fleetSize")}
+                size="small"
+                fullWidth
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                sx={{
+                  backgroundColor: "white",
+                  "& .MuiOutlinedInput-root": {
+                    "&.Mui-error fieldset": {
+                      borderColor: "red", // ✅ Error border color
+                    },
+                  },
+                }}
+              />
+            </Grid>
+
+            {/* Mobile No. */}
+            <Grid item lg={4} xs={12}>
+              <TextField
+                id="empMobileNo"
+                name="empMobileNo"
+                inputProps={{ maxLength: 10 }}
+                label={
+                  <span>
+                    {t("text.EnterMobileNo")} {" "}
+                    {requiredFields.includes("empMobileNo") && (
+                      <span
+                        style={{
+                          color: formik.values.empMobileNo ? "green" : "red",
+                        }}
+                      >
+                        *
+                      </span>
+                    )}
+                  </span>
+                }
+                value={formik.values.empMobileNo}
+                placeholder={t("text.EnterMobileNo")}
+                size="small"
+                fullWidth
+                style={{
+                  backgroundColor: "white",
+                  borderColor:
+                    formik.touched.empMobileNo && formik.errors.empMobileNo
+                      ? "red"
+                      : "initial",
+                }}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              />
+              {formik.touched.empMobileNo && formik.errors.empMobileNo ? (
+                <div style={{ color: "red", margin: "5px" }}>
+                  {formik.errors.empMobileNo}
+                </div>
+              ) : null}
+            </Grid>
+
+
+            {/* Email */}
+            <Grid item lg={4} xs={12}>
+              <TextField
+                id="email"
+                name="email"
+                label={
+                  <span>
+                    {t("text.EnterEmail")} {" "}
+                    {requiredFields.includes("email") && (
+                      <span
+                        style={{
+                          color: formik.values.email ? "green" : "red",
+                        }}
+                      >
+                        *
+                      </span>
+                    )}
+                  </span>
+                }
+                value={formik.values.email}
+                placeholder={t("text.EnterEmail")}
+                inputProps={{}}
+                size="small"
+                type="email"
+                fullWidth
+                style={{ backgroundColor: "white" }}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              />
+              {formik.touched.email && formik.errors.email ? (
+                <div style={{ color: "red", margin: "5px" }}>
+                  {formik.errors.email}
+                </div>
+              ) : null}
+            </Grid>
+
+            {/* Pan Card */}
+            <Grid item lg={4} xs={12}>
+              <TextField
+                id="empPanNumber"
+                name="empPanNumber"
+                label={
+                  <span>
+                    {t("text.EnterPanNo")} {" "}
+                    {requiredFields.includes("empPanNumber") && (
+                      <span
+                        style={{
+                          color: formik.values.empPanNumber ? "green" : "red",
+                        }}
+                      >
+                        *
+                      </span>
+                    )}
+                  </span>
+                }
+                value={formik.values.empPanNumber}
+                placeholder={t("text.EnterPanNo")}
+                size="small"
+                fullWidth
+                style={{
+                  backgroundColor: "white",
+                  borderColor:
+                    formik.touched.empPanNumber && formik.errors.empPanNumber
+                      ? "red"
+                      : "initial",
+                }}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              />
+              {formik.touched.empPanNumber && formik.errors.empPanNumber ? (
+                <div style={{ color: "red", margin: "5px" }}>
+                  {formik.errors.empPanNumber}
+                </div>
+              ) : null}
+            </Grid>
+
+            {/* Aadhar no */}
+            <Grid item lg={4} xs={12}>
+              <TextField
+                id="empAddharNo"
+                name="empAddharNo"
+                label={
+                  <span>
+                    {t("text.EnterAdharNumber")} {" "}
+                    {requiredFields.includes("empAddharNo") && (
+                      <span
+                        style={{
+                          color: formik.values.empAddharNo ? "green" : "red",
+                        }}
+                      >
+                        *
+                      </span>
+                    )}
+                  </span>
+                }
+                value={formik.values.empAddharNo}
+                placeholder={t("text.EnterAdharNumber")}
+                size="small"
+                fullWidth
+                style={{ backgroundColor: "white" }}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                inputProps={{ maxLength: 12 }}
+              />
+              {formik.touched.empAddharNo && formik.errors.empAddharNo ? (
+                <div style={{ color: "red", margin: "5px" }}>
+                  {formik.errors.empAddharNo}
+                </div>
+              ) : null}
+            </Grid>
+
+
+            <Grid item lg={4} xs={12}>
+              <TextField
+                id="empJoiningDate"
+                name="empJoiningDate"
+                type="date"
+                InputLabelProps={{ shrink: true }}
+                label={
+                  <span>
+                    {t("text.EnterJoiningDate")} {" "}
+                    {requiredFields.includes("empJoiningDate") && (
+                      <span
+                        style={{
+                          color: formik.values.empJoiningDate
+                            ? "green"
+                            : "red",
+                        }}
+                      >
+                        *
+                      </span>
+                    )}
+                  </span>
+                }
+                value={formik.values.empJoiningDate}
+                placeholder={t("text.EnterJoiningDate")}
+                size="small"
+                fullWidth
+                style={{
+                  backgroundColor: "white",
+                  borderColor:
+                    formik.touched.empJoiningDate &&
+                      formik.errors.empJoiningDate
+                      ? "red"
+                      : "initial",
+                }}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              />
+              {formik.touched.empJoiningDate &&
+                formik.errors.empJoiningDate ? (
+                <div style={{ color: "red", margin: "5px" }}>
+                  {formik.errors.empJoiningDate}
+                </div>
+              ) : null}
+            </Grid>
+
+            <Grid item lg={4} xs={12}>
+              <TextField
+                id="empretirementDate"
+                name="empretirementDate"
+                label={t("text.EnterRetirementDate")}
+                value={formik.values.empretirementDate}
+                placeholder={t("text.EnterRetirementDate")}
+                InputLabelProps={{ shrink: true }}
+                size="small"
+                type="date"
+                fullWidth
+                style={{ backgroundColor: "white" }}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              />
+            </Grid>
+
+            {/* Gender */}
+            <Grid item lg={4} xs={12}>
+              <Autocomplete
+                disablePortal
+                id="combo-box-demo"
+                options={genderOptions}
+                fullWidth
+                size="small"
+                // value={
+                //   option.find(
+                //     (option:any) => option.value === formik.values.gender
+                //   ) || null
+                // }
+
+                onChange={(event, newValue: any) => {
+                  formik.setFieldValue("gender", newValue?.value + "");
+                  formik.setFieldTouched("gender", true);
+                  formik.setFieldTouched("gender", false);
+                }}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label={
+                      <span>
+                        {t("text.SelectGender")} {""}
+                        {requiredFields.includes("gender") && (
+                          <span
+                            style={{
+                              color: formik.values.gender ? "green" : "red",
+                            }}
+                          >
+                            *
+                          </span>
+                        )}
+                      </span>
+                    }
+                  />
+                )}
+              />
+              {formik.touched.gender && formik.errors.gender ? (
+                <div style={{ color: "red", margin: "5px" }}>
+                  {formik.errors.gender}
+                </div>
+              ) : null}
+            </Grid>
+
+            {/* Address */}
+            <Grid item lg={4} xs={12}>
+              <TextField
+                id="empLocalAddress"
+                name="empLocalAddress"
+                label={t("text.EnterLocalAddress")}
+                value={formik.values.empLocalAddress}
+                placeholder={t("text.EnterLocalAddress")}
+                inputProps={{}}
+                size="small"
+                type="text"
+                fullWidth
+                style={{ backgroundColor: "white" }}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              />
+            </Grid>
+
+            {/* Pincode */}
+            <Grid item lg={4} xs={12}>
+              <TextField
+                id="empPincode"
+                name="empPincode"
+                label={
+                  <span>
+                    {t("text.EnterPincode")} {" "}
+                    {requiredFields.includes("empPincode") && (
+                      <span
+                        style={{
+                          color: formik.values.empPincode
+                            ? "green"
+                            : "red",
+                        }}
+                      >
+                        *
+                      </span>
+                    )}
+                  </span>
+                }
+                value={formik.values.empPincode}
+                placeholder={t("text.EnterPincode")}
+                inputProps={{ maxLength: 6 }}
+                size="small"
+                type="text"
+                fullWidth
+                style={{ backgroundColor: "white" }}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              />
+              {formik.touched.empPincode && formik.errors.empPincode ? (
+                <div style={{ color: "red", margin: "5px" }}>
+                  {formik.errors.empPincode}
+                </div>
+              ) : null}
+            </Grid>
+
+            {/* Image */}
+            {/* <Grid container spacing={1} item>
+              <Grid
+                xs={12}
+                md={4}
+                sm={4}
+                item
+                style={{ marginBottom: "30px", marginTop: "30px" }}
               >
-                <ArrowBackSharpIcon />
-              </Button>
-            </Typography>
-          </Grid>
-          <Divider />
-          <br />
-          <form onSubmit={formik.handleSubmit}>
-            {toaster === false ? "" : <ToastApp />}
-            <Grid item xs={12} container spacing={2}>
-              <Grid item lg={4} xs={12}>
                 <TextField
-                  id="empName"
-                  name="empName"
-                  label={
-                    <span>
-                      {t("text.EnterEmployeeName")} {" "}
-                      {requiredFields.includes("empName") && (
-                        <span
-                          style={{
-                            color: formik.values.empName ? "green" : "red",
-                          }}
-                        >
-                          *
-                        </span>
-                      )}
-                    </span>
-                  }
-                  value={formik.values.empName}
-                  placeholder={t("text.EnterEmployeeName")}
-                  size="small"
-                  fullWidth
-                  style={{
-                    backgroundColor: "white",
-                    borderColor:
-                      formik.touched.empName && formik.errors.empName
-                        ? "red"
-                        : "initial",
-                  }}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                />
-                {formik.touched.empName && formik.errors.empName ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.empName}
-                  </div>
-                ) : null}
-              </Grid>
-
-              <Grid item lg={4} xs={12}>
-                <TextField
-                  id="empCode"
-                  name="empCode"
-                  label={
-                    <span>
-                      {t("text.EnterEmployeeCode")} {" "}
-                      {requiredFields.includes("empCode") && (
-                        <span
-                          style={{
-                            color: formik.values.empCode ? "green" : "red",
-                          }}
-                        >
-                          *
-                        </span>
-                      )}
-                    </span>
-                  }
-                  value={formik.values.empCode}
-                  placeholder={t("text.EnterEmployeeCode")}
-                  size="small"
-                  fullWidth
-                  style={{
-                    backgroundColor: "white",
-                    borderColor:
-                      formik.touched.empCode && formik.errors.empCode
-                        ? "red"
-                        : "initial",
-                  }}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                />
-                {formik.touched.empCode && formik.errors.empCode ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.empCode}
-                  </div>
-                ) : null}
-              </Grid>
-
-              <Grid item lg={4} xs={12}>
-                <TextField
-                  id="empFatherName"
-                  name="empFatherName"
-                  label={
-                    <span>
-                      {t("text.EnterFatherName")} {" "}
-                      {requiredFields.includes("empFatherName") && (
-                        <span
-                          style={{
-                            color: formik.values.empFatherName ? "green" : "red",
-                          }}
-                        >
-                          *
-                        </span>
-                      )}
-                    </span>
-                  }
-                  value={formik.values.empFatherName}
-                  placeholder={t("text.EnterFatherName")}
-                  size="small"
-                  fullWidth
-                  style={{
-                    backgroundColor: "white",
-                  }}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  inputProps={{ pattern: "[A-Za-z\\s'-]*" }}
-                />
-                {formik.touched.empFatherName && formik.errors.empFatherName ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.empFatherName}
-                  </div>
-                ) : null}
-              </Grid>
-
-
-
-              <Grid item lg={4} xs={12}>
-                <TextField
-                  id="empMotherName"
-                  name="empMotherName"
-                  label={t("text.EnterMotherName")}
-                  value={formik.values.empMotherName}
-                  placeholder={t("text.EnterMotherName")}
-                  size="small"
-                  fullWidth
-                  style={{ backgroundColor: "white" }}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                />
-              </Grid>
-
-              <Grid item lg={4} xs={12}>
-                <TextField
-                  id="empMobileNo"
-                  name="empMobileNo"
-                  inputProps={{ maxLength: 10 }}
-                  label={
-                    <span>
-                      {t("text.EnterMobileNo")} {" "}
-                      {requiredFields.includes("empMobileNo") && (
-                        <span
-                          style={{
-                            color: formik.values.empMobileNo ? "green" : "red",
-                          }}
-                        >
-                          *
-                        </span>
-                      )}
-                    </span>
-                  }
-                  value={formik.values.empMobileNo}
-                  placeholder={t("text.EnterMobileNo")}
-                  size="small"
-                  fullWidth
-                  style={{
-                    backgroundColor: "white",
-                    borderColor:
-                      formik.touched.empMobileNo && formik.errors.empMobileNo
-                        ? "red"
-                        : "initial",
-                  }}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                />
-                {formik.touched.empMobileNo && formik.errors.empMobileNo ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.empMobileNo}
-                  </div>
-                ) : null}
-              </Grid>
-
-
-
-              <Grid item lg={4} xs={12}>
-                <TextField
-                  id="email"
-                  name="email"
-                  label={
-                    <span>
-                      {t("text.EnterEmail")} {" "}
-                      {requiredFields.includes("email") && (
-                        <span
-                          style={{
-                            color: formik.values.email ? "green" : "red",
-                          }}
-                        >
-                          *
-                        </span>
-                      )}
-                    </span>
-                  }
-                  value={formik.values.email}
-                  placeholder={t("text.EnterEmail")}
-                  inputProps={{}}
-                  size="small"
-                  type="email"
-                  fullWidth
-                  style={{ backgroundColor: "white" }}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                />
-                {formik.touched.email && formik.errors.email ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.email}
-                  </div>
-                ) : null}
-              </Grid>
-
-              <Grid item lg={4} xs={12}>
-                <TextField
-                  id="empPanNumber"
-                  name="empPanNumber"
-                  label={
-                    <span>
-                      {t("text.EnterPanNo")} {" "}
-                      {requiredFields.includes("empPanNumber") && (
-                        <span
-                          style={{
-                            color: formik.values.empPanNumber ? "green" : "red",
-                          }}
-                        >
-                          *
-                        </span>
-                      )}
-                    </span>
-                  }
-                  value={formik.values.empPanNumber}
-                  placeholder={t("text.EnterPanNo")}
-                  size="small"
-                  fullWidth
-                  style={{
-                    backgroundColor: "white",
-                    borderColor:
-                      formik.touched.empPanNumber && formik.errors.empPanNumber
-                        ? "red"
-                        : "initial",
-                  }}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                />
-                {formik.touched.empPanNumber && formik.errors.empPanNumber ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.empPanNumber}
-                  </div>
-                ) : null}
-              </Grid>
-
-              <Grid item lg={4} xs={12}>
-                <TextField
-                  id="empAddharNo"
-                  name="empAddharNo"
-                  label={
-                    <span>
-                      {t("text.EnterAdharNumber")} {" "}
-                      {requiredFields.includes("empAddharNo") && (
-                        <span
-                          style={{
-                            color: formik.values.empAddharNo ? "green" : "red",
-                          }}
-                        >
-                          *
-                        </span>
-                      )}
-                    </span>
-                  }
-                  value={formik.values.empAddharNo}
-                  placeholder={t("text.EnterAdharNumber")}
-                  size="small"
-                  fullWidth
-                  style={{ backgroundColor: "white" }}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  inputProps={{ maxLength: 12 }}
-                />
-                {formik.touched.empAddharNo && formik.errors.empAddharNo ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.empAddharNo}
-                  </div>
-                ) : null}
-              </Grid>
-
-              <Grid item lg={4} xs={12}>
-                <TextField
-                  id="dlno"
-                  name="dlno"
-                  label={t("text.EnterDrivingLicense")}
-                  value={formik.values.dlno}
-                  placeholder={t("text.EnterDrivingLicense")}
-                  size="small"
-                  fullWidth
-                  style={{ backgroundColor: "white" }}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                />
-              </Grid>
-
-              <Grid item lg={4} xs={12}>
-                <TextField
-                  id="empDob"
-                  type="date"
-                  name="empDob"
-                  label={
-                    <span>
-                      {t("text.EnterDOB")} {" "}
-                      {requiredFields.includes("empDob") && (
-                        <span
-                          style={{
-                            color: formik.values.empDob ? "green" : "red",
-                          }}
-                        >
-                          *
-                        </span>
-                      )}
-                    </span>
-                  }
-                  value={formik.values.empDob}
-                  placeholder={t("text.EnterDOB")}
-                  size="small"
-                  fullWidth
-                  style={{
-                    backgroundColor: "white",
-                    borderColor:
-                      formik.touched.empDob && formik.errors.empDob
-                        ? "red"
-                        : "initial",
-                  }}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  InputLabelProps={{ shrink: true }}
-                />
-                {formik.touched.empDob && formik.errors.empDob ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.empDob}
-                  </div>
-                ) : null}
-              </Grid>
-
-              <Grid item lg={4} xs={12}>
-                <TextField
-                  id="empJoiningDate"
-                  name="empJoiningDate"
-                  type="date"
+                  type="file"
+                  inputProps={{ accept: "image/*" }}
                   InputLabelProps={{ shrink: true }}
                   label={
-                    <span>
-                      {t("text.EnterJoiningDate")} {" "}
-                      {requiredFields.includes("empJoiningDate") && (
-                        <span
-                          style={{
-                            color: formik.values.empJoiningDate
-                              ? "green"
-                              : "red",
-                          }}
-                        >
-                          *
-                        </span>
-                      )}
-                    </span>
+                    <strong style={{ color: "#000" }}>
+                      {t("text.AttachedImage")}
+                    </strong>
                   }
-                  value={formik.values.empJoiningDate}
-                  placeholder={t("text.EnterJoiningDate")}
                   size="small"
-                  fullWidth
-                  style={{
-                    backgroundColor: "white",
-                    borderColor:
-                      formik.touched.empJoiningDate &&
-                        formik.errors.empJoiningDate
-                        ? "red"
-                        : "initial",
-                  }}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                />
-                {formik.touched.empJoiningDate &&
-                  formik.errors.empJoiningDate ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.empJoiningDate}
-                  </div>
-                ) : null}
-              </Grid>
-
-              <Grid item lg={4} xs={12}>
-                <TextField
-                  id="empretirementDate"
-                  name="empretirementDate"
-                  label={t("text.EnterRetirementDate")}
-                  value={formik.values.empretirementDate}
-                  placeholder={t("text.EnterRetirementDate")}
-                  InputLabelProps={{ shrink: true }}
-                  size="small"
-                  type="date"
                   fullWidth
                   style={{ backgroundColor: "white" }}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
+                  onChange={(e) => otherDocChangeHandler(e, "imageFile")}
                 />
               </Grid>
+              <Grid xs={12} md={4} sm={4} item></Grid>
 
-
-
-              <Grid item lg={4} xs={12}>
-                <Autocomplete
-                  disablePortal
-                  id="combo-box-demo"
-                  options={EmpDesignation}
-                  fullWidth
-                  style={{
-                    backgroundColor: "white",
-                  }}
-                  size="small"
-                  // value={
-                  //   option.find(
-                  //     (option) => option.value === formik.values.empDesignationId
-                  //   ) || null
-                  // }
-                  onChange={(event, newValue: any) => {
-                    formik.setFieldValue("empDesignationId", newValue?.value);
-                    formik.setFieldTouched("empDesignationId", true);
-                    formik.setFieldTouched("empDesignationId", false);
-                  }}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      label={
-                        <span>
-                          {t("text.SelectDesignation")} {" "}
-                          {requiredFields.includes("empDesignationId") && (
-                            <span
-                              style={{
-                                color: formik.values.empDesignationId
-                                  ? "green"
-                                  : "red",
-                              }}
-                            >
-                              *
-                            </span>
-                          )}
-                        </span>
-                      }
-                    />
-                  )}
-                />
-                {formik.touched.empDesignationId &&
-                  formik.errors.empDesignationId ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.empDesignationId}
-                  </div>
-                ) : null}
-              </Grid>
-
-
-              <Grid item lg={4} xs={12}>
-                <Autocomplete
-                  disablePortal
-                  id="combo-box-demo"
-                  options={Department}
-                  fullWidth
-                  size="small"
-                  value={
-                    Department.find(
-                      (option: any) => option.value === formik.values.empDeptId
-                    ) || null // Ensure it's either a matching option or null
-                  }
-                  onChange={(event, newValue: any) => {
-                    if (newValue) {
-                      formik.setFieldValue("empDeptId", newValue.value);
-                    } else {
-                      formik.setFieldValue("empDeptId", ""); // Reset if no selection
-                    }
-                    formik.setFieldTouched("empDeptId", true);
-                  }}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      label={
-                        <span>
-                          {t("text.SelectDepartment")}{" "}
-                          {requiredFields.includes("empDeptId") && (
-                            <span
-                              style={{
-                                color: formik.values.empDeptId ? "green" : "red",
-                              }}
-                            >
-                              *
-                            </span>
-                          )}
-                        </span>
-                      }
-                    />
-                  )}
-                />
-                {formik.touched.empDeptId && formik.errors.empDeptId ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {String(formik.errors.empDeptId)}
-                  </div>
-                ) : null}
-              </Grid>
-              {/* <Grid item lg={4} xs={12}>
-                  <Autocomplete
-                    disablePortal
-                    id="combo-box-demo"
-                    options={Department}
-                    fullWidth
-                    size="small"
-                    //  value={
-                    //    option.find(
-                    //      (option) => option.value === formik.values.empDeptId
-                    //    ) || null
-                    //  }
-                    onChange={(event, newValue: any) => {
-                      formik.setFieldValue("empDeptId", 1);
-                      formik.setFieldTouched("empDeptId", true);
-                      formik.setFieldTouched("empDeptId", false);
-                    }}
-                    renderInput={(params) => (
-                      <TextField
-                        {...params}
-                        label={
-                          <span>
-                            {t("text.SelectDepartment")} {" "}
-                            {requiredFields.includes("empDeptId") && (
-                              <span
-                                style={{
-                                  color: formik.values.empDeptId
-                                    ? "green":"red",
-                                }}
-                              >
-                                *
-                              </span>
-                            )}
-                          </span>
-                        }
-                      />
-                    )}
-                  />
-                  {formik.touched.empDeptId && formik.errors.empDeptId ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.empDeptId}
-                    </div>
-                  ) : null}
-                </Grid> */}
-
-
-              <Grid item lg={4} xs={12}>
-                <Autocomplete
-                  disablePortal
-                  id="combo-box-demo"
-                  options={Country}
-                  fullWidth
-                  size="small"
-
-                  value={
-                    Country.find(
-                      (option: any) => option.value === formik.values.empCountryID
-                    ) || null
-                  }
-                  onChange={(event, newValue: any) => {
-                    formik.setFieldValue("empCountryID", newValue?.value);
-                    // if (newValue) {
-                    //   getState(newValue?.value);
-                    // }
-                    formik.setFieldTouched("empCountryID", true);
-                    formik.setFieldTouched("empCountryID", false);
-                  }}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      label={
-                        <span>
-                          {t("text.SelectCountry")}  {""}
-                          {requiredFields.includes("empCountryID") && (
-                            <span
-                              style={{
-                                color: formik.values.empCountryID
-                                  ? "green"
-                                  : "red",
-                              }}
-                            >
-                              *
-                            </span>
-                          )}
-                        </span>
-                      }
-                    />
-                  )}
-                />
-                {formik.touched.empCountryID && formik.errors.empCountryID ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {String(formik.errors.empCountryID)}
-                  </div>
-                ) : null}
-              </Grid>
-
-              <Grid item lg={4} xs={12}>
-                <Autocomplete
-                  disablePortal
-                  id="combo-box-state"
-                  options={StateOption} // State options
-                  fullWidth
-                  size="small"
-                  value={
-                    // Match the selected value with the options
-                    StateOption.find((option: any) => option.value === formik.values.empStateId) || null
-                  }
-                  onChange={(event, newValue: any) => {
-                    formik.setFieldValue("empStateId", newValue?.value || null); // Update formik state
-                    // if (newValue) {
-                    //     getDistrict(newValue.value); // Fetch districts when state changes
-                    // }
-                    formik.setFieldTouched("empStateId", true); // Mark field as touched
-                  }}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      label={
-                        <span>
-                          {t("text.SelectState")}{" "}
-                          {requiredFields.includes("empStateId") && (
-                            <span
-                              style={{
-                                color: formik.values.empStateId ? "green" : "red", // Green if valid
-                              }}
-                            >
-                              *
-                            </span>
-                          )}
-                        </span>
-                      }
-                    />
-                  )}
-                />
-              </Grid>
-
-
-              <Grid item lg={4} xs={12}>
-                <Autocomplete
-                  disablePortal
-                  id="combo-box-city"
-                  options={City} // City options
-                  fullWidth
-                  size="small"
-                  value={
-                    // Match the selected value with the options
-                    City.find((option: any) => option.value === formik.values.empCityId) || null
-                  }
-                  onChange={(event, newValue: any) => {
-                    formik.setFieldValue("empCityId", newValue?.value || null); // Update formik city value
-                    formik.setFieldTouched("empCityId", true); // Mark field as touched
-                  }}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      label={
-                        <span>
-                          {t("text.SelectCity")}{" "}
-                          {requiredFields.includes("empCityId") && (
-                            <span
-                              style={{
-                                color: formik.values.empCityId ? "green" : "red", // Green if valid
-                              }}
-                            >
-                              *
-                            </span>
-                          )}
-                        </span>
-                      }
-                    />
-                  )}
-                />
-              </Grid>
-              {/* <Grid item lg={4} xs={12}>
-                  <Autocomplete
-                    disablePortal
-                    id="combo-box-demo"
-                    options={Country}
-                    fullWidth
-                    size="small"
-                    onChange={(event, newValue: any) => {
-                      formik.setFieldValue("empCountryID", newValue?.value);
-                      if(newValue){
-                        getState(newValue?.value);
-                      }
-                      formik.setFieldTouched("empCountryID", true);
-                      formik.setFieldTouched("empCountryID", false);
-                    }}
-                    renderInput={(params) => (
-                      <TextField
-                        {...params}
-                        label={
-                          <span>
-                            {t("text.SelectCountry")}  {""}
-                            {requiredFields.includes("empCountryID") && (
-                              <span
-                                style={{
-                                  color: formik.values.empCountryID
-                                    ? "green"
-                                    : "red",
-                                }}
-                              >
-                                *
-                              </span>
-                            )}
-                          </span>
-                        }
-                      />
-                    )}
-                  />
-                  {formik.touched.empCountryID && formik.errors.empCountryID ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.empCountryID}
-                    </div>
-                  ) : null}
-                </Grid>
-  
-                <Grid item lg={4} xs={12}>
-                  <Autocomplete
-                    disablePortal
-                    id="combo-box-demo"
-                    options={StateOption}
-                    fullWidth
-                    size="small"
-                    onChange={(event, newValue: any) => {
-                      formik.setFieldValue("empStateId", newValue?.value);
-                      if(newValue){
-                        getDistrict(newValue?.value);
-                      }
-                      formik.setFieldTouched("empStateId", true);
-                      formik.setFieldTouched("empStateId", false);
-                    }}
-                    renderInput={(params) => (
-                      <TextField
-                        {...params}
-                        label={
-                          <span>
-                            {t("text.SelectState")} {""}
-                            {requiredFields.includes("empStateId") && (
-                              <span
-                                style={{
-                                  color: formik.values.empStateId
-                                    ? "green"
-                                    : "red",
-                                }}
-                              >
-                                *
-                              </span>
-                            )}
-                          </span>
-                        }
-                      />
-                    )}
-                  />
-                  {formik.touched.empStateId && formik.errors.empStateId ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.empStateId}
-                    </div>
-                  ) : null}
-                </Grid>
-  
-                <Grid item lg={4} xs={12}>
-                  <Autocomplete
-                    disablePortal
-                    id="combo-box-demo"
-                    options={City}
-                    fullWidth
-                    size="small"
-                    onChange={(event, newValue: any) => {
-                      formik.setFieldValue("empCityId", newValue?.value);
-                      formik.setFieldTouched("empCityId", true);
-                      formik.setFieldTouched("empCityId", false);
-                    }}
-                    renderInput={(params) => (
-                      <TextField
-                        {...params}
-                        label={
-                          <span>
-                            {t("text.SelectCity")} {""}
-                            {requiredFields.includes("cityId") && (
-                              <span
-                                style={{
-                                  color: formik.values.empCityId
-                                    ? "green"
-                                    : "red",
-                                }}
-                              >
-                                *
-                              </span>
-                            )}
-                          </span>
-                        }
-                      />
-                    )}
-                  />
-               
-                </Grid>  */}
-
-              <Grid item lg={4} xs={12}>
-                <Autocomplete
-                  disablePortal
-                  id="combo-box-demo"
-                  options={genderOptions}
-                  fullWidth
-                  size="small"
-                  // value={
-                  //   option.find(
-                  //     (option:any) => option.value === formik.values.gender
-                  //   ) || null
-                  // }
-
-                  onChange={(event, newValue: any) => {
-                    formik.setFieldValue("gender", newValue?.value + "");
-                    formik.setFieldTouched("gender", true);
-                    formik.setFieldTouched("gender", false);
-                  }}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      label={
-                        <span>
-                          {t("text.SelectGender")} {""}
-                          {requiredFields.includes("gender") && (
-                            <span
-                              style={{
-                                color: formik.values.gender ? "green" : "red",
-                              }}
-                            >
-                              *
-                            </span>
-                          )}
-                        </span>
-                      }
-                    />
-                  )}
-                />
-                {formik.touched.gender && formik.errors.gender ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.gender}
-                  </div>
-                ) : null}
-              </Grid>
-
-              <Grid item lg={4} xs={12}>
-                <TextField
-                  id="empLocalAddress"
-                  name="empLocalAddress"
-                  label={t("text.EnterLocalAddress")}
-                  value={formik.values.empLocalAddress}
-                  placeholder={t("text.EnterLocalAddress")}
-                  inputProps={{}}
-                  size="small"
-                  type="text"
-                  fullWidth
-                  style={{ backgroundColor: "white" }}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                />
-              </Grid>
-
-              <Grid item lg={4} xs={12}>
-                <TextField
-                  id="empPerAddress"
-                  name="empPerAddress"
-                  label={
-                    <span>
-                      {t("text.EnterPermanentAddress")} {" "}
-                      {requiredFields.includes("empPerAddress") && (
-                        <span
-                          style={{
-                            color: formik.values.empPerAddress
-                              ? "green"
-                              : "red",
-                          }}
-                        >
-                          *
-                        </span>
-                      )}
-                    </span>
-                  }
-                  value={formik.values.empPerAddress}
-                  placeholder={t("text.EnterPermanentAddress")}
-                  size="small"
-                  fullWidth
-                  style={{
-                    backgroundColor: "white",
-                    borderColor:
-                      formik.touched.empPerAddress &&
-                        formik.errors.empPerAddress
-                        ? "red"
-                        : "initial",
-                  }}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                />
-                {formik.touched.empPerAddress && formik.errors.empPerAddress ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.empPerAddress}
-                  </div>
-                ) : null}
-              </Grid>
-
-              <Grid item lg={4} xs={12}>
-                <TextField
-                  id="empPincode"
-                  name="empPincode"
-                  label={
-                    <span>
-                      {t("text.EnterPincode")} {" "}
-                      {requiredFields.includes("empPincode") && (
-                        <span
-                          style={{
-                            color: formik.values.empPincode
-                              ? "green"
-                              : "red",
-                          }}
-                        >
-                          *
-                        </span>
-                      )}
-                    </span>
-                  }
-                  value={formik.values.empPincode}
-                  placeholder={t("text.EnterPincode")}
-                  inputProps={{ maxLength: 6 }}
-                  size="small"
-                  type="text"
-                  fullWidth
-                  style={{ backgroundColor: "white" }}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                />
-                {formik.touched.empPincode && formik.errors.empPincode ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.empPincode}
-                  </div>
-                ) : null}
-              </Grid>
-              {/* <Grid item xs={12} sm={4} lg={4}>
-                                <Autocomplete
-                                    disablePortal
-                                    id="combo-box-demo"
-                                    options={unitOptions}
-                                    fullWidth
-                                    size="small"
-                                    onChange={(event: any, newValue: any) => {
-                                        formik.setFieldValue("empStatus", newValue?.value.toString());
-                                    }}
-                                    renderInput={(params) => (
-                                        <TextField
-                                            {...params}
-                                            label={<CustomLabel text={t("text.Status")} required={false} />}
-                                        />
-                                    )}
-                                />
-                            </Grid> */}
-
-
-
-
-
-
-              <Grid container spacing={1} item>
+              <Grid xs={12} md={4} sm={4} item>
                 <Grid
-                  xs={12}
-                  md={4}
-                  sm={4}
-                  item
-                  style={{ marginBottom: "30px", marginTop: "30px" }}
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-around",
+                    alignItems: "center",
+                    margin: "10px",
+                  }}
                 >
-                  <TextField
-                    type="file"
-                    inputProps={{ accept: "image/*" }}
-                    InputLabelProps={{ shrink: true }}
-                    label={
-                      <strong style={{ color: "#000" }}>
-                        {t("text.AttachedImage")}
-                      </strong>
-                    }
-                    size="small"
-                    fullWidth
-                    style={{ backgroundColor: "white" }}
-                    onChange={(e) => otherDocChangeHandler(e, "imageFile")}
-                  />
-                </Grid>
-                <Grid xs={12} md={4} sm={4} item></Grid>
+                  {formik.values.imageFile == "" ? (
+                    <img
+                      // src={nopdf}
+                      style={{
+                        width: 150,
+                        height: 100,
+                        border: "1px solid grey",
+                        borderRadius: 10,
+                      }}
+                    />
+                  ) : (
+                    <img
 
-                <Grid xs={12} md={4} sm={4} item>
-                  <Grid
+                      src={"data:image/png;base64," + formik.values.imageFile}
+                      style={{
+                        width: 150,
+                        height: 100,
+                        border: "1px solid grey",
+                        borderRadius: 10,
+                        padding: "2px",
+                      }}
+                    />
+                  )}
+                  <Typography
+                    onClick={() => modalOpenHandle("imageFile")}
                     style={{
-                      display: "flex",
-                      justifyContent: "space-around",
-                      alignItems: "center",
-                      margin: "10px",
+                      textDecorationColor: "blue",
+                      textDecorationLine: "underline",
+                      color: "blue",
+                      fontSize: "15px",
+                      cursor: "pointer",
                     }}
                   >
-                    {formik.values.imageFile == "" ? (
-                      <img
-                        // src={nopdf}
-                        style={{
-                          width: 150,
-                          height: 100,
-                          border: "1px solid grey",
-                          borderRadius: 10,
-                        }}
-                      />
-                    ) : (
-                      <img
-
-                        src={"data:image/png;base64," + formik.values.imageFile}
-                        style={{
-                          width: 150,
-                          height: 100,
-                          border: "1px solid grey",
-                          borderRadius: 10,
-                          padding: "2px",
-                        }}
-                      />
-                    )}
-                    <Typography
-                      onClick={() => modalOpenHandle("imageFile")}
-                      style={{
-                        textDecorationColor: "blue",
-                        textDecorationLine: "underline",
-                        color: "blue",
-                        fontSize: "15px",
-                        cursor: "pointer",
-                      }}
-                    >
-                      {t("text.Preview")}
-                    </Typography>
-                  </Grid>
+                    {t("text.Preview")}
+                  </Typography>
                 </Grid>
-                <Modal open={panOpens} onClose={handlePanClose}>
-                  <Box sx={style}>
-                    {modalImg == "" ? (
-                      <img
-                        //  src={nopdf}
-                        style={{
-                          width: "170vh",
-                          height: "75vh",
-                        }}
-                      />
-                    ) : (
-                      <img
-                        alt="preview image"
-                        src={"data:image/png;base64," + modalImg}
-                        style={{
-                          width: "170vh",
-                          height: "75vh",
-                          borderRadius: 10,
-                        }}
-                      />
-                    )}
-                  </Box>
-                </Modal>
               </Grid>
+              <Modal open={panOpens} onClose={handlePanClose}>
+                <Box sx={style}>
+                  {modalImg == "" ? (
+                    <img
+                      //  src={nopdf}
+                      style={{
+                        width: "170vh",
+                        height: "75vh",
+                      }}
+                    />
+                  ) : (
+                    <img
+                      alt="preview image"
+                      src={"data:image/png;base64," + modalImg}
+                      style={{
+                        width: "170vh",
+                        height: "75vh",
+                        borderRadius: 10,
+                      }}
+                    />
+                  )}
+                </Box>
+              </Modal>
+            </Grid> */}
 
-              <Grid container spacing={1} item>
+            {/* Signature */}
+            {/* <Grid container spacing={1} item >
+              <Grid
+                xs={12}
+                md={4}
+                sm={4}
+                item
+                style={{ marginBottom: "30px", marginTop: "30px" }}
+              >
+                <TextField
+                  type="file"
+                  inputProps={{ accept: "image/*" }}
+                  InputLabelProps={{ shrink: true }}
+                  label={
+                    <strong style={{ color: "#000" }}>
+                      {t("text.AttachedSignature")}
+                    </strong>
+                  }
+                  size="small"
+                  fullWidth
+                  style={{ backgroundColor: "white" }}
+                  onChange={(e) => otherDocChangeHandler(e, "signatureFile")}
+                />
+              </Grid>
+              <Grid xs={12} md={4} sm={4} item></Grid>
+
+              <Grid xs={12} md={4} sm={4} item>
                 <Grid
-                  xs={12}
-                  md={4}
-                  sm={4}
-                  item
-                  style={{ marginBottom: "30px", marginTop: "30px" }}
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-around",
+                    alignItems: "center",
+                    margin: "10px",
+                  }}
                 >
-                  <TextField
-                    type="file"
-                    inputProps={{ accept: "image/*" }}
-                    InputLabelProps={{ shrink: true }}
-                    label={
-                      <strong style={{ color: "#000" }}>
-                        {t("text.AttachedSignature")}
-                      </strong>
-                    }
-                    size="small"
-                    fullWidth
-                    style={{ backgroundColor: "white" }}
-                    onChange={(e) => otherDocChangeHandler(e, "signatureFile")}
-                  />
-                </Grid>
-                <Grid xs={12} md={4} sm={4} item></Grid>
-
-                <Grid xs={12} md={4} sm={4} item>
-                  <Grid
+                  {formik.values.signatureFile == "" ? (
+                    <img
+                      //  src={nopdf}
+                      style={{
+                        width: 150,
+                        height: 100,
+                        border: "1px solid grey",
+                        borderRadius: 10,
+                      }}
+                    />
+                  ) : (
+                    <img
+                      src={"data:image/png;base64," + formik.values.signatureFile}
+                      style={{
+                        width: 150,
+                        height: 100,
+                        border: "1px solid grey",
+                        borderRadius: 10,
+                        padding: "2px",
+                      }}
+                    />
+                  )}
+                  <Typography
+                    onClick={() => modalOpenHandle1("signatureFile")}
                     style={{
-                      display: "flex",
-                      justifyContent: "space-around",
-                      alignItems: "center",
-                      margin: "10px",
+                      textDecorationColor: "blue",
+                      textDecorationLine: "underline",
+                      color: "blue",
+                      fontSize: "15px",
+                      cursor: "pointer",
                     }}
                   >
-                    {formik.values.signatureFile == "" ? (
-                      <img
-                        //  src={nopdf}
-                        style={{
-                          width: 150,
-                          height: 100,
-                          border: "1px solid grey",
-                          borderRadius: 10,
-                        }}
-                      />
-                    ) : (
-                      <img
-                        src={"data:image/png;base64," + formik.values.signatureFile}
-                        style={{
-                          width: 150,
-                          height: 100,
-                          border: "1px solid grey",
-                          borderRadius: 10,
-                          padding: "2px",
-                        }}
-                      />
-                    )}
-                    <Typography
-                      onClick={() => modalOpenHandle1("signatureFile")}
-                      style={{
-                        textDecorationColor: "blue",
-                        textDecorationLine: "underline",
-                        color: "blue",
-                        fontSize: "15px",
-                        cursor: "pointer",
-                      }}
-                    >
-                      {t("text.Preview")}
-                    </Typography>
-                  </Grid>
+                    {t("text.Preview")}
+                  </Typography>
                 </Grid>
-
-
-                <Modal open={Opens} onClose={handlePanClose1}>
-                  <Box sx={style}>
-                    {Img == "" ? (
-                      <img
-                        //  src={nopdf}
-                        style={{
-                          width: "170vh",
-                          height: "75vh",
-                        }}
-                      />
-                    ) : (
-                      <img
-                        alt="preview image"
-                        src={"data:image/png;base64," + Img}
-                        style={{
-                          width: "170vh",
-                          height: "75vh",
-                          borderRadius: 10,
-                        }}
-                      />
-                    )}
-                  </Box>
-                </Modal>
               </Grid>
-              
-            {/* Company Details */}
-         <Grid container spacing={1} item>
-                <Grid xs={12} md={4} sm={4} item>
-                   <Accordion sx={{ boxShadow: "none", border: "1px solid #ddd",width:"200%" }}
-                  //  expanded={expanded === "panel3"} onChange={handleChange("panel3")}
-                  >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                      <Typography variant="h6">Company Details</Typography>
-                    </AccordionSummary>
-                    <AccordionDetails>
+
+
+              <Modal open={Opens} onClose={handlePanClose1}>
+                <Box sx={style}>
+                  {Img == "" ? (
+                    <img
+                      //  src={nopdf}
+                      style={{
+                        width: "170vh",
+                        height: "75vh",
+                      }}
+                    />
+                  ) : (
+                    <img
+                      alt="preview image"
+                      src={"data:image/png;base64," + Img}
+                      style={{
+                        width: "170vh",
+                        height: "75vh",
+                        borderRadius: 10,
+                      }}
+                    />
+                  )}
+                </Box>
+              </Modal>
+            </Grid> */}
+
+
+            <div className="w-full flex flex-col gap-4  ml-4 mt-4 ">
+
+              {/* Company Details */}
+              <Grid item>
+                <Accordion sx={{ boxShadow: "none", border: "1px solid #ddd" }}
+                //  expanded={expanded === "panel3"} onChange={handleChange("panel3")}
+                >
+                  <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                    <Typography variant="h6">{t("text.admin.heading")}</Typography>
+                  </AccordionSummary>
+
+                  <AccordionDetails>
                     <Grid container spacing={2}>
-                  <Grid item xs={12} sm={6}>
-                    <TextField fullWidth id="industryType" name="industryType" label="Industry Type"
-                      value={formik.values.industryType} onChange={formik.handleChange} onBlur={formik.handleBlur}
-                      error={formik.touched.industryType && Boolean(formik.errors.industryType)}
-                      helperText={formik.touched.industryType && formik.errors.industryType} />
-                  </Grid>
 
-                  <Grid item xs={12} sm={6}>
-                    <TextField fullWidth id="companyName" name="companyName" label="Company Name"
-                      value={formik.values.companyName} onChange={formik.handleChange} onBlur={formik.handleBlur}
-                      error={formik.touched.companyName && Boolean(formik.errors.companyName)}
-                      helperText={formik.touched.companyName && formik.errors.companyName} />
-                  </Grid>
-                  <Grid item xs={12} sm={6}>
-                    <TextField fullWidth id="fleetSize" name="fleetSize" label="Fleet Size"
-                      value={formik.values.fleetSize} onChange={formik.handleChange} onBlur={formik.handleBlur}
-                      error={formik.touched.fleetSize && Boolean(formik.errors.fleetSize)}
-                      helperText={formik.touched.fleetSize && formik.errors.fleetSize} />
-                  </Grid>
-                </Grid>
-                    </AccordionDetails>
-                  </Accordion>
-                </Grid>
-              </Grid>
-
-                  {/* Subscription Details */}
-                <Grid container spacing={1} item>
-                <Grid xs={12} md={4} sm={4} item>
-                   <Accordion sx={{ boxShadow: "none", border: "1px solid #ddd",width:"200%" }}
-                  //  expanded={expanded === "panel3"} onChange={handleChange("panel3")}
-                  >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                      <Typography variant="h6">Subscription Details</Typography>
-                    </AccordionSummary>
-                    <AccordionDetails>
-                      <Grid container spacing={2}>
-                        <Grid item xs={12} sm={6}>
-                          <Autocomplete
-                            fullWidth
-                            id="plan"
-                            // name="plan"
-                            // options={planOptions}
-                            // value={formik.values.plan}
-                            // onChange={(event, newValue) => formik.setFieldValue("plan", newValue)}
-                            onBlur={formik.handleBlur}
-                            renderInput={(params) => (
-                              <TextField
-                                {...params}
-                                label="Plan"
-                                error={formik.touched.plan && Boolean(formik.errors.plan)}
-                                helperText={formik.touched.plan && formik.errors.plan}
-                              />
-                            )}
-                          />;
-                        </Grid>
-                        <Grid item xs={12} sm={6}>
-                          <TextField fullWidth id="fromDate" name="fromDate" label="From Date" type="date"
-                            InputLabelProps={{ shrink: true }}
-                            value={formik.values.fromDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
-                            error={formik.touched.fromDate && Boolean(formik.errors.fromDate)}
-                            helperText={formik.touched.fromDate && formik.errors.fromDate} />
-                        </Grid>
-                        <Grid item xs={12} sm={6}>
-                          <TextField fullWidth id="toDate" name="toDate" label="From Date" type="date"
-                            InputLabelProps={{ shrink: true }}
-                            value={formik.values.toDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
-                            error={formik.touched.toDate && Boolean(formik.errors.toDate)}
-                            helperText={formik.touched.toDate && formik.errors.toDate} />
-                        </Grid>
+                      <Grid item xs={12} sm={6}>
+                        <TextField
+                          fullWidth
+                          id="admin.name"
+                          name="admin.name"
+                          label={t("text.admin.name")}
+                          size="small"
+                          required={true}
+                          value={formik.values.admin.name}
+                          onChange={formik.handleChange}
+                          onBlur={formik.handleBlur}
+                          error={Boolean(formik.touched.admin?.name) && Boolean(formik.errors.admin?.name)}
+                          helperText={formik.touched.admin?.name && formik.errors.admin?.name} />
                       </Grid>
-                    </AccordionDetails>
-                  </Accordion>
-                </Grid>
+
+                      <Grid item xs={12} sm={6}>
+                        <TextField
+
+                          size="small" fullWidth
+                          id="admin.email"
+                          name="admin.email"
+                          label={t("text.admin.email")}
+                          required={true}
+                          value={formik.values.admin.email} onChange={formik.handleChange} onBlur={formik.handleBlur}
+                          error={formik.touched.admin?.email && Boolean(formik.errors.admin?.email)}
+                          helperText={formik.touched.admin?.email && formik.errors.admin?.email} />
+                      </Grid>
+
+                      <Grid item xs={12} sm={6}>
+                        <TextField
+
+                          size="small" fullWidth
+                          id="admin.phone"
+                          name="admin.phone"
+                          label={t("text.admin.phone")}
+                          required={true}
+                          value={formik.values.admin.phone} 
+                          onChange={formik.handleChange} onBlur={formik.handleBlur}
+                          error={formik.touched.admin?.phone && Boolean(formik.errors.admin?.phone)}
+                          helperText={formik.touched.admin?.phone && formik.errors.admin?.phone} />
+                      </Grid>
+                      <Grid item xs={12} sm={6}>
+                        <TextField
+
+                          size="small" fullWidth
+                          id="admin.password"
+                          name="admin.password"
+                          label={t("text.admin.password")}
+                          required={true}
+                          value={formik.values.admin.password} 
+                          onChange={formik.handleChange} onBlur={formik.handleBlur}
+                          error={formik.touched.admin?.password && Boolean(formik.errors.admin?.password)}
+                          helperText={formik.touched.admin?.password && formik.errors.admin?.password} />
+                      </Grid>
+
+                      
+
+                    </Grid>
+                  </AccordionDetails>
+                </Accordion>
               </Grid>
 
-              <Grid item lg={6} sm={6} xs={12}>
-                <Grid>
-                  <Button
-                    type="submit"
-                    fullWidth
-                    style={{
-                      backgroundColor: "#059669",
-                      color: "white",
-                      marginTop: "10px",
-                    }}
-                  >
-                    {t("text.save")}
-                  </Button>
-                </Grid>
-              </Grid>
 
-              <Grid item lg={6} sm={6} xs={12}>
+              {/* Subscription Details */}
+              <Grid item sx={{ backgroundColor: "red", flex: 2 }}>
+
+                <Accordion sx={{ boxShadow: "none", border: "1px solid #ddd" }}
+                //  expanded={expanded === "panel3"} onChange={handleChange("panel3")}
+                >
+                  <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                    <Typography variant="h6">Subscription Details</Typography>
+                  </AccordionSummary>
+                  <AccordionDetails>
+                    <Grid container spacing={2}>
+
+                      {/* Plan */}
+                      <Grid item xs={12} sm={6}>
+                        <Autocomplete
+                          fullWidth
+                          id="subscription.plan"
+                          size="small"
+                          // name="subscription.plan"
+                          options={planValues}
+                          onChange={(event, newValue) => formik.setFieldValue("subscription.plan", newValue)}
+                          onBlur={formik.handleBlur}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              label={t("text.subscription.plan")}
+                              required 
+                              error={
+                                Boolean(formik.touched.subscription?.plan) && Boolean(formik.errors.subscription?.plan)
+                              }
+                              helperText={formik.touched.subscription?.plan && formik.errors.subscription?.plan}
+                            />
+                          )}
+                        />
+                      </Grid>
+
+                      {/* Plan start date */}
+                      <Grid item xs={12} sm={6}>
+                        <TextField 
+                        fullWidth 
+                        id="subscription.fromDate" name="subscription.fromDate" label={t("text.subscription.fromDate")} type="date"
+                          InputLabelProps={{ shrink: true }}
+                          value={formik.values.fromDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
+                          error={formik.touched.fromDate && Boolean(formik.errors.fromDate)}
+                          helperText={formik.touched.fromDate && formik.errors.fromDate} />
+                      </Grid>
+                      <Grid item xs={12} sm={6}>
+                        <TextField fullWidth id="toDate" name="toDate" label="From Date" type="date"
+                          InputLabelProps={{ shrink: true }}
+                          value={formik.values.toDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
+                          error={formik.touched.toDate && Boolean(formik.errors.toDate)}
+                          helperText={formik.touched.toDate && formik.errors.toDate} />
+                      </Grid>
+                    </Grid>
+                  </AccordionDetails>
+                </Accordion>
+
+              </Grid>
+            </div>
+            {/* Submit Button */}
+            <Grid item lg={6} sm={6} xs={12}>
+              <Grid>
                 <Button
-                  type="reset"
+                  type="submit"
                   fullWidth
                   style={{
-                    backgroundColor: "#F43F5E",
+                    backgroundColor: "#059669",
                     color: "white",
                     marginTop: "10px",
                   }}
-                  onClick={(e) => formik.resetForm()}
                 >
-                  {t("text.reset")}
+                  {t("text.save")}
                 </Button>
               </Grid>
-
             </Grid>
-          </form>
-        </CardContent>
-      </div>
+
+            {/* Reset button */}
+            <Grid item lg={6} sm={6} xs={12}>
+              <Button
+                type="reset"
+                fullWidth
+                style={{
+                  backgroundColor: "#F43F5E",
+                  color: "white",
+                  marginTop: "10px",
+                }}
+                onClick={(e) => formik.resetForm()}
+              >
+                {t("text.reset")}
+              </Button>
+            </Grid>
+
+          </Grid>
+        </form>
+      </CardContent>
     </div>
+
   );
 };
 

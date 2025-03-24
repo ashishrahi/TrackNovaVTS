@@ -1615,27 +1615,41 @@ const resources = {
         Latitude:"Latitude",
 
         // For Admin
-        CreateCompanyRegistration:"Create Company Registration",
-        CompanyName:"Company Name",
-        IndustryType:"Industry Type",
-        FleetSize:"Fleet Size",
-        Country:"Country",
-        Admin: {
-            Name:"Name",
-            Email:"Email",
-            Phone:"Phone",
-            Password:"Password"
+        createCompanyRegistration:"Register New Company",
+        companyName:"Company Name",
+        companyNameRequired: "Company name is required",
+        industryType:"Industry Type",
+        fleetSize:"Fleet Size",
+        country:"Country",
+        admin: {
+          heading: "Admin",
+          name:"Name",
+          adminNameRequired: "Name is required",
+          email:"Email",
+          emailRequired: "Email is required",
+          phone:"Phone",
+          phoneRequired: "Phone number is required",
+          password:"Password",
+          passwordRequired: "Password is required"
         },
-        Subscription:{
-          Plan:"Plan",
-          FromDate:"FromDate",
-          ToDate:"ToDate",
-          Status:"Status"
+        subscription:{
+          plan: "Plan",
+          planRequired: "Plan is required",
+          fromDate:"FromDate",
+          fromDateRequired: "Subscription date is required",
+          toDate:"ToDate",
+          toDateRequired: "Subscription end is required",
+          
+          status: Object.freeze({
+            pending: "Pending",
+            contacted: "Contacted",
+            paid: "Paid",
+            rejected: "Rejected"
+          })
         },
-        Database:{
-          DbName:"DbName",
-          Region:"Region",
-          BackupEnabled:"BackupEnabled"
+        database:{
+          dbName:"DbName",
+          backupEnabled:"BackupEnabled"
         }
         
       },
