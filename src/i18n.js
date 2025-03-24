@@ -1617,9 +1617,18 @@ const resources = {
         // For Admin
         createCompanyRegistration:"Register New Company",
         companyName:"Company Name",
-        companyNameRequired: "Company name is required",
+        companyNameRequired: "Company name is required*",
         industryType:"Industry Type",
         fleetSize:"Fleet Size",
+        phone:"Enter Phone No.",
+        phoneNameRequired: "Phone number is required*",
+        email:"Enter Email No.",
+        pan:"Enter Pan Number No.",
+        Aadhaar :"Enter Aadhaar No.",
+        localaddress:"Local Address",
+        pincode:"Enter Pincode",
+        city:"Enter City",
+        state:"Enter State",
         country:"Country",
         admin: {
           heading: "Admin",
@@ -1639,18 +1648,19 @@ const resources = {
           fromDateRequired: "Subscription date is required",
           toDate:"ToDate",
           toDateRequired: "Subscription end is required",
-          
-          status: Object.freeze({
+          status:{
+            name:"Status",
             pending: "Pending",
             contacted: "Contacted",
             paid: "Paid",
             rejected: "Rejected"
-          })
-        },
+            },
+           },
+         
         database:{
           dbName:"DbName",
           backupEnabled:"BackupEnabled"
-        }
+          }
         
       },
 

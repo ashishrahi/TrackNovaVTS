@@ -70,7 +70,7 @@ const genderOptions = [
 
 ];
 
-const EmployeeAdd = (props: Props) => {
+const CreateCompany = (props: Props) => {
   const { defaultValues } = getISTDate();
   const { i18n, t } = useTranslation();
 
@@ -297,7 +297,7 @@ const EmployeeAdd = (props: Props) => {
 
   let navigate = useNavigate();
 
-  console.log("values is: ",Object.values(t("text.subscription.plan")))
+  // console.log("values is: ",Object.values(t("text.subscription.plan")))
 
   const [toaster, setToaster] = useState(false);
 
@@ -308,11 +308,22 @@ const EmployeeAdd = (props: Props) => {
     },
   ]);
 
+  // Values For Plans
   const planValues = ["Basic", "Pro", "Enterprises"];
+
+  // Status for Subscription
+  const statusValues = ["Active", "Suspended", "Expired"]
+
+  // Status for Database Backup
+  const statusBackup = ["Active", "Inactive"]
+
+  // Validation For Schema
 
   const validationSchema = Yup.object({
 
     companyName: Yup.string().required(t("text.companyNameRequired")).min(3),
+    phone: Yup.string().required(t("text.phoneNameRequired")).min(3),
+
 
     admin: Yup.object().shape({
       name: Yup.string().required(t("text.admin.adminNameRequired")),
@@ -321,16 +332,17 @@ const EmployeeAdd = (props: Props) => {
       password: Yup.string().min(6).max(12).required(t("text.admin.passwordRequired")),
     }),
 
+    // Subscription 
+
     subscription: Yup.object({
       plan: Yup.mixed()
         .oneOf(planValues, "Invalid subscription plan")
         .required("Subscription plan is required"),
-      
       fromDate: Yup.date().required("From date is required"),
       toDate: Yup.date()
         .required("To date is required")
         .min(Yup.ref("fromDate"), "To date must be after From date"),
-  
+
       status: Yup.string()
         .oneOf(["Active", "Suspended", "Expired"], "Invalid status")
         .required("Status is required"),
@@ -375,6 +387,15 @@ const EmployeeAdd = (props: Props) => {
       "companyName": "",
       "industryType": "",
       "fleetSize": 0, // default value is zero
+      "phone":"",
+      "email":"",
+      "pan":"",
+      "localaddress":"",
+      "pincode":"",
+      "city":"",
+      "state":"",
+      "country":"",
+      "Aadhaar":"",
       "admin": {
         name: null,
         email: null,
@@ -383,6 +404,13 @@ const EmployeeAdd = (props: Props) => {
       },
       subscription: {
         plan: null,
+        fromDate: null,
+        toDate: null,
+        status: null,
+      },
+      database: {
+        dbName: null,
+        backupEnabled: null
       },
       "registerModel": {
         "id": "",
@@ -429,7 +457,19 @@ const EmployeeAdd = (props: Props) => {
 
   const requiredFields = [
     "companyName",
-    
+    "companyName",
+    "industryType",
+    "fleetSize",
+    "phone",
+    "email",
+    "pan",
+    "localaddress",
+    "pincode",
+    "city",
+    "state",
+    "country",
+    "Aadhaar",
+
   ];
 
   const back = useNavigate();
@@ -494,7 +534,7 @@ const EmployeeAdd = (props: Props) => {
                   <span>
                     {t("text.companyName")}{" "}
                     {requiredFields.includes("companyName") && (
-                      <span style={{ color: formik.values.empName ? "green" : "red" }}>*</span>
+                      <span style={{ color: formik.values.companyName ? "green" : "red" }}>*</span>
                     )}
                   </span>
                 }
@@ -549,7 +589,14 @@ const EmployeeAdd = (props: Props) => {
                 InputProps={{ inputProps: { min: 0 } }}
                 id="fleetSize"
                 name="fleetSize"
-                label={t("text.fleetSize")}
+                label={
+                  <span>
+                    {t("text.fleetSize")}{" "}
+                    {requiredFields.includes("fleetSize") && (
+                      <span style={{ color: formik.values.companyName ? "green" : "red" }}>*</span>
+                    )}
+                  </span>
+                }
                 value={formik.values.fleetSize}
                 placeholder={t("text.fleetSize")}
                 size="small"
@@ -567,45 +614,41 @@ const EmployeeAdd = (props: Props) => {
               />
             </Grid>
 
-            {/* Mobile No. */}
+            {/* phone No. */}
             <Grid item lg={4} xs={12}>
               <TextField
-                id="empMobileNo"
-                name="empMobileNo"
+                id="phone"
+                name="phone"
                 inputProps={{ maxLength: 10 }}
+                value={formik.values.phone}
+                placeholder={t("text.phone")}
+                size="small"
+                fullWidth
                 label={
                   <span>
-                    {t("text.EnterMobileNo")} {" "}
-                    {requiredFields.includes("empMobileNo") && (
-                      <span
-                        style={{
-                          color: formik.values.empMobileNo ? "green" : "red",
-                        }}
-                      >
-                        *
-                      </span>
+                    {t("text.phone")}{" "}
+                    {requiredFields.includes("phone") && (
+                      <span style={{ color: formik.values.phone ? "green" : "red" }}>*</span>
                     )}
                   </span>
                 }
-                value={formik.values.empMobileNo}
-                placeholder={t("text.EnterMobileNo")}
-                size="small"
-                fullWidth
                 style={{
                   backgroundColor: "white",
                   borderColor:
-                    formik.touched.empMobileNo && formik.errors.empMobileNo
+                    formik.touched.phone && formik.errors.phone
                       ? "red"
                       : "initial",
                 }}
+                error={Boolean(formik.touched.phone && formik.errors.phone)} 
+                helperText={formik.touched.phone && formik.errors.phone}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
               />
-              {formik.touched.empMobileNo && formik.errors.empMobileNo ? (
+              {/* {formik.touched.phone && formik.errors.phone ? (
                 <div style={{ color: "red", margin: "5px" }}>
-                  {formik.errors.empMobileNo}
+                  {formik.errors.phone}
                 </div>
-              ) : null}
+              ) : null} */}
             </Grid>
 
 
@@ -616,7 +659,7 @@ const EmployeeAdd = (props: Props) => {
                 name="email"
                 label={
                   <span>
-                    {t("text.EnterEmail")} {" "}
+                    {t("text.email")} {" "}
                     {requiredFields.includes("email") && (
                       <span
                         style={{
@@ -629,7 +672,7 @@ const EmployeeAdd = (props: Props) => {
                   </span>
                 }
                 value={formik.values.email}
-                placeholder={t("text.EnterEmail")}
+                placeholder={t("text.email")}
                 inputProps={{}}
                 size="small"
                 type="email"
@@ -637,26 +680,24 @@ const EmployeeAdd = (props: Props) => {
                 style={{ backgroundColor: "white" }}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
+                error={Boolean(formik.touched.email && formik.errors.email)} 
+                helperText={formik.touched.email && formik.errors.email}
               />
-              {formik.touched.email && formik.errors.email ? (
-                <div style={{ color: "red", margin: "5px" }}>
-                  {formik.errors.email}
-                </div>
-              ) : null}
+              
             </Grid>
 
             {/* Pan Card */}
             <Grid item lg={4} xs={12}>
               <TextField
-                id="empPanNumber"
-                name="empPanNumber"
+                id="pan"
+                name="pan"
                 label={
                   <span>
-                    {t("text.EnterPanNo")} {" "}
-                    {requiredFields.includes("empPanNumber") && (
+                    {t("text.pan")} {" "}
+                    {requiredFields.includes("pan") && (
                       <span
                         style={{
-                          color: formik.values.empPanNumber ? "green" : "red",
+                          color: formik.values.pan ? "green" : "red",
                         }}
                       >
                         *
@@ -664,23 +705,23 @@ const EmployeeAdd = (props: Props) => {
                     )}
                   </span>
                 }
-                value={formik.values.empPanNumber}
-                placeholder={t("text.EnterPanNo")}
+                value={formik.values.pan}
+                placeholder={t("text.pan")}
                 size="small"
                 fullWidth
                 style={{
                   backgroundColor: "white",
                   borderColor:
-                    formik.touched.empPanNumber && formik.errors.empPanNumber
+                    formik.touched.pan && formik.errors.pan
                       ? "red"
                       : "initial",
                 }}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
               />
-              {formik.touched.empPanNumber && formik.errors.empPanNumber ? (
+              {formik.touched.pan && formik.errors.pan ? (
                 <div style={{ color: "red", margin: "5px" }}>
-                  {formik.errors.empPanNumber}
+                  {formik.errors.pan}
                 </div>
               ) : null}
             </Grid>
@@ -688,15 +729,15 @@ const EmployeeAdd = (props: Props) => {
             {/* Aadhar no */}
             <Grid item lg={4} xs={12}>
               <TextField
-                id="empAddharNo"
-                name="empAddharNo"
+                id="Aadhaar"
+                name="Aadhaar"
                 label={
                   <span>
-                    {t("text.EnterAdharNumber")} {" "}
-                    {requiredFields.includes("empAddharNo") && (
+                    {t("text.Aadhaar")} {" "}
+                    {requiredFields.includes("Aadhaar") && (
                       <span
                         style={{
-                          color: formik.values.empAddharNo ? "green" : "red",
+                          color: formik.values.Aadhaar ? "green" : "red",
                         }}
                       >
                         *
@@ -704,7 +745,7 @@ const EmployeeAdd = (props: Props) => {
                     )}
                   </span>
                 }
-                value={formik.values.empAddharNo}
+                value={formik.values.Aadhaar}
                 placeholder={t("text.EnterAdharNumber")}
                 size="small"
                 fullWidth
@@ -713,9 +754,9 @@ const EmployeeAdd = (props: Props) => {
                 onBlur={formik.handleBlur}
                 inputProps={{ maxLength: 12 }}
               />
-              {formik.touched.empAddharNo && formik.errors.empAddharNo ? (
+              {formik.touched.Aadhaar && formik.errors.Aadhaar ? (
                 <div style={{ color: "red", margin: "5px" }}>
-                  {formik.errors.empAddharNo}
+                  {formik.errors.Aadhaar}
                 </div>
               ) : null}
             </Grid>
@@ -1131,7 +1172,7 @@ const EmployeeAdd = (props: Props) => {
                           name="admin.phone"
                           label={t("text.admin.phone")}
                           required={true}
-                          value={formik.values.admin.phone} 
+                          value={formik.values.admin.phone}
                           onChange={formik.handleChange} onBlur={formik.handleBlur}
                           error={formik.touched.admin?.phone && Boolean(formik.errors.admin?.phone)}
                           helperText={formik.touched.admin?.phone && formik.errors.admin?.phone} />
@@ -1144,13 +1185,13 @@ const EmployeeAdd = (props: Props) => {
                           name="admin.password"
                           label={t("text.admin.password")}
                           required={true}
-                          value={formik.values.admin.password} 
+                          value={formik.values.admin.password}
                           onChange={formik.handleChange} onBlur={formik.handleBlur}
                           error={formik.touched.admin?.password && Boolean(formik.errors.admin?.password)}
                           helperText={formik.touched.admin?.password && formik.errors.admin?.password} />
                       </Grid>
 
-                      
+
 
                     </Grid>
                   </AccordionDetails>
@@ -1184,7 +1225,7 @@ const EmployeeAdd = (props: Props) => {
                             <TextField
                               {...params}
                               label={t("text.subscription.plan")}
-                              required 
+                              required
                               error={
                                 Boolean(formik.touched.subscription?.plan) && Boolean(formik.errors.subscription?.plan)
                               }
@@ -1196,26 +1237,108 @@ const EmployeeAdd = (props: Props) => {
 
                       {/* Plan start date */}
                       <Grid item xs={12} sm={6}>
-                        <TextField 
-                        fullWidth 
-                        id="subscription.fromDate" name="subscription.fromDate" label={t("text.subscription.fromDate")} type="date"
+                        <TextField
+                          fullWidth
+                          id="subscription.fromDate" name="subscription.fromDate" label={t("text.subscription.fromDate")} type="date"
                           InputLabelProps={{ shrink: true }}
                           value={formik.values.fromDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
-                          error={formik.touched.fromDate && Boolean(formik.errors.fromDate)}
-                          helperText={formik.touched.fromDate && formik.errors.fromDate} />
+                          error={formik.touched.subscription?.fromDate && Boolean(formik.errors.subscription?.fromDate)}
+                          helperText={formik.touched.subscription?.fromDate && formik.errors.subscription?.fromDate} />
                       </Grid>
+                      {/* Plan ToDate */}
                       <Grid item xs={12} sm={6}>
                         <TextField fullWidth id="toDate" name="toDate" label="From Date" type="date"
                           InputLabelProps={{ shrink: true }}
-                          value={formik.values.toDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
-                          error={formik.touched.toDate && Boolean(formik.errors.toDate)}
-                          helperText={formik.touched.toDate && formik.errors.toDate} />
+                          value={formik.values.subscription.toDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
+                          error={formik.touched.subscription?.toDate && Boolean(formik.errors.subscription?.toDate)}
+                          helperText={formik.touched.subscription?.toDate && formik.errors.subscription?.toDate} />
+                      </Grid>
+                      {/* Status */}
+                      <Grid item xs={12} sm={6}>
+                        <Autocomplete
+                          fullWidth
+                          id="subscription.status"
+                          size="small"
+                          // name="subscription.plan"
+                          options={statusValues}
+                          onChange={(event, newValue) => formik.setFieldValue("subscription.status", newValue)}
+                          onBlur={formik.handleBlur}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              label={t("text.subscription.status.name")}
+                              required
+                              error={
+                                Boolean(formik.touched.subscription?.status) && Boolean(formik.errors.subscription?.status)
+                              }
+                              helperText={formik.touched.subscription?.status && formik.errors.subscription?.status}
+                            />
+                          )}
+                        />
                       </Grid>
                     </Grid>
                   </AccordionDetails>
                 </Accordion>
 
               </Grid>
+
+              {/* Databse */}
+              <Grid item sx={{ backgroundColor: "red", flex: 2 }}>
+
+                <Accordion sx={{ boxShadow: "none", border: "1px solid #ddd" }}
+                //  expanded={expanded === "panel3"} onChange={handleChange("panel3")}
+                >
+                  <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                    <Typography variant="h6">Database Details</Typography>
+                  </AccordionSummary>
+                  <AccordionDetails>
+                    <Grid container spacing={2}>
+                      <Grid item xs={12} sm={6}>
+                        <TextField
+                          fullWidth
+                          id="database.name"
+                          name="database.name"
+                          label={t("text.database.dbName")}
+                          size="small"
+                          required={true}
+                          value={formik.values.database.dbName}
+                          onChange={formik.handleChange}
+                          onBlur={formik.handleBlur}
+                          error={Boolean(formik.touched.database?.dbName) && Boolean(formik.errors.database?.dbName)}
+                          helperText={formik.touched.database?.dbName && formik.errors.database?.dbName} />
+                      </Grid>
+
+                      {/* Database Enabled */}
+                      <Grid item xs={12} sm={6}>
+                        <Autocomplete
+                          fullWidth
+                          id="database.backupEnabled"
+                          size="small"
+                          // name="subscription.plan"
+                          options={statusBackup}
+                          onChange={(event, newValue) => formik.setFieldValue("database.backupEnabled", newValue)}
+                          onBlur={formik.handleBlur}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              label={t("text.database.backupEnabled")}
+                              required
+                              error={
+                                Boolean(formik.touched.database?.backupEnabled) && Boolean(formik.errors.subscription?.plan)
+                              }
+                              helperText={formik.touched.database?.backupEnabled && formik.errors.database?.backupEnabled}
+                            />
+                          )}
+                        />
+                      </Grid>
+
+                    </Grid>
+
+                  </AccordionDetails>
+                </Accordion>
+
+              </Grid>
+
             </div>
             {/* Submit Button */}
             <Grid item lg={6} sm={6} xs={12}>
@@ -1258,4 +1381,4 @@ const EmployeeAdd = (props: Props) => {
   );
 };
 
-export default EmployeeAdd;
+export default CreateCompany;
