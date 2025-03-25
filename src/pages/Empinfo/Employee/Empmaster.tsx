@@ -63,14 +63,14 @@ export default function Empmaster() {
   const routeChangeEdit = (row: any) => {
     console.log("row " + row);
 
-    let path = `/company/edit`;
+    let path = `/employeeinfo/editempmaster`;
     navigate(path, {
       state: row,
     });
   };
 
   const routeChangeAdd = () => {
-    let path = `/company/create`;
+    let path = `/employeeinfo/creatempmaster`;
     navigate(path);
   };
 

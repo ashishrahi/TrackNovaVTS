@@ -83,20 +83,21 @@ const CreateCompany = (props: Props) => {
     { value: "-1", label: t("text.SelectDepartment") },
   ]);
   const [StateOption, setStateOption] = useState<any>([
-    { value: "-1", label: t("text.SelectState") },
+    { value: "-1", label: t("text.state") },
   ]);
   const [Country, setCountry] = useState<any>([
-    { value: "-1", label: t("text.SelectCountry") },
+    { value: "-1", label: t("text.country") },
   ]);
-  const [City, setCity] = useState<any>([{ value: "-1", label: t("text.SelectCity") }]);
+  const [City, setCity] = useState<any>([{ value: "-1", label: t("text.city") }]);
+  // console.log("City:",City)
   // const [Gender, setGender] = useState<any>([
   //   { value: "-1", label: t("text.SelectGender") },
   // ]);
   // const [Role, setRole] = useState<any>([{ value: "-1", label: t("text.SelectRole") }]);
 
   useEffect(() => {
-    getEmpDesignation();
-    getDepartment();
+    // getEmpDesignation();
+    // getDepartment();
     getState();
     getCountry();
     getDistrict();
@@ -184,6 +185,8 @@ const CreateCompany = (props: Props) => {
     };
     const response = await api.post(`M10_District/GetDistrictMaster`, collectData);
     const data = response.data.data;
+    console.log('response:',response)   
+
     const arr = [];
     for (let index = 0; index < data.length; index++) {
       arr.push({
@@ -322,14 +325,21 @@ const CreateCompany = (props: Props) => {
   const validationSchema = Yup.object({
 
     companyName: Yup.string().required(t("text.companyNameRequired")).min(3),
-    phone: Yup.string().required(t("text.phoneNameRequired")).min(3),
-
+    phone: Yup.string().required(t("text.phoneNameRequired")).min(10),
+    aadhaar: Yup.string()
+      .required(t("text.AadhaarRequired"))
+      .test("len", ("Aadhaar number must be exactly 12 digits"), (val: any) =>
+        val ? val.replace(/\D/g, "").length === 12 : true
+      ),
+      pan: Yup.string()
+      .required(t("text.panRequired"))
+      .matches(/^[A-Z]{5}[0-9]{4}[A-Z]$/, t("text.invalidPAN")),
 
     admin: Yup.object().shape({
       name: Yup.string().required(t("text.admin.adminNameRequired")),
-      email: Yup.string().email().required(t("text.admin.emailRequired")), // ✅ Properly nested validation
+      email: Yup.string().email().required(t("text.admin.emailRequired")), 
       phone: Yup.string().min(10).max(10).required(t("text.admin.phoneRequired")),
-      password: Yup.string().min(6).max(12).required(t("text.admin.passwordRequired")),
+      password: Yup.string().min(6).required(t("text.admin.passwordRequired")),
     }),
 
     // Subscription 
@@ -348,21 +358,17 @@ const CreateCompany = (props: Props) => {
         .required("Status is required"),
     }),
 
-    empPincode: Yup.string().test(
+    pincode: Yup.string().test(
       "required",
-      t("text.PincodeRequired"),
+      t("text.pincodeRequired"),
       function (value: any) {
         return value && value.trim() !== "";
       }
     ),
 
-    empAddharNo: Yup.string()
-      .required(t("text.AdharNoRequired"))
-      .test("len", ("Aadhaar number must be exactly 12 digits"), (val: any) =>
-        val ? val.replace(/\D/g, "").length === 12 : true
-      ),
+    
 
-    email: Yup.string().required(t("text.reqEmail")).test(
+    email: Yup.string().required(t("text.emailRequired")).test(
       "is-valid-email",
       "Invalid email format",
       function (value: any) {
@@ -395,22 +401,22 @@ const CreateCompany = (props: Props) => {
       "city":"",
       "state":"",
       "country":"",
-      "Aadhaar":"",
+      "aadhaar":"",
       "admin": {
-        name: null,
-        email: null,
-        phone: null,
-        password: null
+        "name": null,
+        "email": null,
+        "phone": null,
+        "password": null
       },
-      subscription: {
-        plan: null,
-        fromDate: null,
-        toDate: null,
-        status: null,
+      "subscription": {
+        "plan": null,
+        "fromDate": null,
+        "toDate": null,
+        "status": null,
       },
-      database: {
-        dbName: null,
-        backupEnabled: null
+      "database": {
+        "dbName": null,
+        "backupEnabled": null
       },
       "registerModel": {
         "id": "",
@@ -426,6 +432,7 @@ const CreateCompany = (props: Props) => {
     validationSchema: validationSchema,
 
     onSubmit: async (values) => {
+      console.log("values:",values)
       // console.log("Before submission formik values", values);
 
       // const filteredValues = Object.fromEntries(
@@ -468,7 +475,7 @@ const CreateCompany = (props: Props) => {
     "city",
     "state",
     "country",
-    "Aadhaar",
+    "aadhaar",
 
   ];
 
@@ -718,26 +725,29 @@ const CreateCompany = (props: Props) => {
                 }}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
+                error={Boolean(formik.touched.pan && formik.errors.pan)} 
+                helperText={formik.touched.pan && formik.errors.pan}
+              
               />
-              {formik.touched.pan && formik.errors.pan ? (
+              {/* {formik.touched.pan && formik.errors.pan ? (
                 <div style={{ color: "red", margin: "5px" }}>
                   {formik.errors.pan}
                 </div>
-              ) : null}
+              ) : null} */}
             </Grid>
 
             {/* Aadhar no */}
             <Grid item lg={4} xs={12}>
               <TextField
-                id="Aadhaar"
-                name="Aadhaar"
+                id="aadhaar"
+                name="aadhaar"
                 label={
                   <span>
                     {t("text.Aadhaar")} {" "}
-                    {requiredFields.includes("Aadhaar") && (
+                    {requiredFields.includes("aadhaar") && (
                       <span
                         style={{
-                          color: formik.values.Aadhaar ? "green" : "red",
+                          color: formik.values.aadhaar ? "green" : "red",
                         }}
                       >
                         *
@@ -745,7 +755,7 @@ const CreateCompany = (props: Props) => {
                     )}
                   </span>
                 }
-                value={formik.values.Aadhaar}
+                value={formik.values.aadhaar}
                 placeholder={t("text.EnterAdharNumber")}
                 size="small"
                 fullWidth
@@ -753,16 +763,13 @@ const CreateCompany = (props: Props) => {
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
                 inputProps={{ maxLength: 12 }}
+                error={Boolean(formik.touched.aadhaar && formik.errors.aadhaar)} 
+                helperText={formik.touched.aadhaar && formik.errors.aadhaar}
               />
-              {formik.touched.Aadhaar && formik.errors.Aadhaar ? (
-                <div style={{ color: "red", margin: "5px" }}>
-                  {formik.errors.Aadhaar}
-                </div>
-              ) : null}
             </Grid>
 
 
-            <Grid item lg={4} xs={12}>
+            {/* <Grid item lg={4} xs={12}>
               <TextField
                 id="empJoiningDate"
                 name="empJoiningDate"
@@ -805,9 +812,9 @@ const CreateCompany = (props: Props) => {
                   {formik.errors.empJoiningDate}
                 </div>
               ) : null}
-            </Grid>
+            </Grid> */}
 
-            <Grid item lg={4} xs={12}>
+            {/* <Grid item lg={4} xs={12}>
               <TextField
                 id="empretirementDate"
                 name="empretirementDate"
@@ -822,9 +829,9 @@ const CreateCompany = (props: Props) => {
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
               />
-            </Grid>
+            </Grid> */}
 
-            {/* Gender */}
+            {/* Gender
             <Grid item lg={4} xs={12}>
               <Autocomplete
                 disablePortal
@@ -868,16 +875,16 @@ const CreateCompany = (props: Props) => {
                   {formik.errors.gender}
                 </div>
               ) : null}
-            </Grid>
+            </Grid> */}
 
             {/* Address */}
             <Grid item lg={4} xs={12}>
               <TextField
-                id="empLocalAddress"
-                name="empLocalAddress"
-                label={t("text.EnterLocalAddress")}
-                value={formik.values.empLocalAddress}
-                placeholder={t("text.EnterLocalAddress")}
+                id="localaddress"
+                name="localaddress"
+                label={t("text.localaddress")}
+                value={formik.values.localaddress}
+                placeholder={t("text.localaddress")}
                 inputProps={{}}
                 size="small"
                 type="text"
@@ -891,15 +898,15 @@ const CreateCompany = (props: Props) => {
             {/* Pincode */}
             <Grid item lg={4} xs={12}>
               <TextField
-                id="empPincode"
-                name="empPincode"
+                id="pincode"
+                name="pincode"
                 label={
                   <span>
-                    {t("text.EnterPincode")} {" "}
-                    {requiredFields.includes("empPincode") && (
+                    {t("text.pincode")} {" "}
+                    {requiredFields.includes("pincode") && (
                       <span
                         style={{
-                          color: formik.values.empPincode
+                          color: formik.values.pincode
                             ? "green"
                             : "red",
                         }}
@@ -909,8 +916,8 @@ const CreateCompany = (props: Props) => {
                     )}
                   </span>
                 }
-                value={formik.values.empPincode}
-                placeholder={t("text.EnterPincode")}
+                value={formik.values.pincode}
+                placeholder={t("text.pincode")}
                 inputProps={{ maxLength: 6 }}
                 size="small"
                 type="text"
@@ -919,12 +926,81 @@ const CreateCompany = (props: Props) => {
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
               />
-              {formik.touched.empPincode && formik.errors.empPincode ? (
+              {formik.touched.pincode && formik.errors.pincode ? (
                 <div style={{ color: "red", margin: "5px" }}>
-                  {formik.errors.empPincode}
+                  {formik.errors.pincode}
                 </div>
               ) : null}
             </Grid>
+                {/* City */}
+                <Grid item lg={4} xs={12}>
+                        <Autocomplete
+                          fullWidth
+                          id="city"
+                          size="small"
+                          // name="subscription.plan"
+                          options={City}
+                          onChange={(event, newValue) => formik.setFieldValue("city", newValue)}
+                          onBlur={formik.handleBlur}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              label={t("text.city")}
+                              required
+                              error={
+                                Boolean(formik.touched.city) && Boolean(formik.errors.city)
+                              }
+                              helperText={formik.touched.city && formik.errors.city}
+                            />
+                          )}
+                        />
+                      </Grid>
+                        {/* State */}
+                        <Grid item lg={4} xs={12}>
+                        <Autocomplete
+                          fullWidth
+                          id="state"
+                          size="small"
+                          // name="subscription.plan"
+                          options={StateOption}
+                          onChange={(event, newValue) => formik.setFieldValue("state", newValue)}
+                          onBlur={formik.handleBlur}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              label={t("text.state")}
+                              required
+                              error={
+                                Boolean(formik.touched.state) && Boolean(formik.errors.state)
+                              }
+                              helperText={formik.touched.state && formik.errors.state}
+                            />
+                          )}
+                        />
+                      </Grid>
+                         {/* Country */}
+                <Grid item lg={4} xs={12}>
+                        <Autocomplete
+                          fullWidth
+                          id="country"
+                          size="small"
+                          // name="subscription.plan"
+                          options={Country}
+                          onChange={(event, newValue) => formik.setFieldValue("country", newValue)}
+                          onBlur={formik.handleBlur}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              label={t("text.country")}
+                              required
+                              error={
+                                Boolean(formik.touched.country) && Boolean(formik.errors.country)
+                              }
+                              helperText={formik.touched.country && formik.errors.country}
+                            />
+                          )}
+                        />
+                      </Grid>
 
             {/* Image */}
             {/* <Grid container spacing={1} item>
@@ -1239,15 +1315,27 @@ const CreateCompany = (props: Props) => {
                       <Grid item xs={12} sm={6}>
                         <TextField
                           fullWidth
-                          id="subscription.fromDate" name="subscription.fromDate" label={t("text.subscription.fromDate")} type="date"
+                          size="small"
+                          id="subscription.fromDate"
+                          name="subscription.fromDate" 
+                          label={t("text.subscription.fromDate")} 
+                          type="date"
                           InputLabelProps={{ shrink: true }}
-                          value={formik.values.fromDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
+                          value={formik.values.subscription.fromDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
                           error={formik.touched.subscription?.fromDate && Boolean(formik.errors.subscription?.fromDate)}
                           helperText={formik.touched.subscription?.fromDate && formik.errors.subscription?.fromDate} />
                       </Grid>
+
                       {/* Plan ToDate */}
+                      
                       <Grid item xs={12} sm={6}>
-                        <TextField fullWidth id="toDate" name="toDate" label="From Date" type="date"
+                        <TextField 
+                        size="small" 
+                        fullWidth 
+                        id="subscription.toDate" 
+                        name="subscription.toDate" 
+                        label={t("text.subscription.toDate")}
+                        type="date"
                           InputLabelProps={{ shrink: true }}
                           value={formik.values.subscription.toDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
                           error={formik.touched.subscription?.toDate && Boolean(formik.errors.subscription?.toDate)}
@@ -1267,7 +1355,7 @@ const CreateCompany = (props: Props) => {
                             <TextField
                               {...params}
                               label={t("text.subscription.status.name")}
-                              required
+                              // required
                               error={
                                 Boolean(formik.touched.subscription?.status) && Boolean(formik.errors.subscription?.status)
                               }
