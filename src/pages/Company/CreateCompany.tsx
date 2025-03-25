@@ -300,7 +300,7 @@ const CreateCompany = (props: Props) => {
 
   let navigate = useNavigate();
 
- 
+
 
   // console.log("values is: ",Object.values(t("text.subscription.plan")))
 
@@ -332,7 +332,7 @@ const CreateCompany = (props: Props) => {
 
     // Company
     companyName: Yup.string().required(t("text.companyNameRequired")).min(3),
-    phone: Yup.string().required(t("text.phoneNameRequired")).min(10),
+    companyPhone: Yup.string().required(t("text.phoneNameRequired")).min(10),
     aadhaar: Yup.string()
       .required(t("text.AadhaarRequired"))
       .test("len", ("Aadhaar number must be exactly 12 digits"), (val: any) =>
@@ -340,7 +340,7 @@ const CreateCompany = (props: Props) => {
       ),
     pan: Yup.string()
       .required(t("text.panRequired")),
-      // .matches(/^[A-Z]{5}[0-9]{4}[A-Z]$/, t("text.invalidPAN")),
+    // .matches(/^[A-Z]{5}[0-9]{4}[A-Z]$/, t("text.invalidPAN")),
     pincode: Yup.string().test(
       "required",
       t("text.pincodeRequired"),
@@ -348,7 +348,7 @@ const CreateCompany = (props: Props) => {
         return value && value.trim() !== "";
       }
     ),
-    address: Yup.string().required(t("text.addressRequired")),
+    companyAddress: Yup.string().required(t("text.addressRequired")),
     city: Yup.string().required(t("text.cityRequired")),
     state: Yup.string().required(t("text.stateRequired")),
     country: Yup.string().required(t("text.countryRequired")),
@@ -362,7 +362,7 @@ const CreateCompany = (props: Props) => {
       email: Yup.string().email().required(t("text.admin.emailRequired")),
       role: Yup.string().oneOf(["SuperAdmin", "Admin", "User"], "Invalid status").required(t("text.admin.roleRequired")),
       phone: Yup.string().min(10).max(10).required(t("text.admin.phoneRequired")),
-      
+
     }),
 
     // Subscription 
@@ -384,7 +384,7 @@ const CreateCompany = (props: Props) => {
       dbName: Yup.string().required(t("text.database.dbNameRequired")),
     }),
 
-   
+
     // Company Details
     // industryType: Yup.string().required(t("text.industryType")),
     // fleetSize: Yup.string().required(t("text.fleetSize"))
@@ -400,10 +400,10 @@ const CreateCompany = (props: Props) => {
       "companyName": "",
       "industryType": "",
       "fleetSize": 0, // default value is zero
-      "phone": "",
-      "email": "",
+      "companyPhone": "",
+      "companyEmail": "",
       "pan": "",
-      "address": "",
+      "companyAddress": "",
       "pincode": "",
       "city": "",
       "state": "",
@@ -423,7 +423,7 @@ const CreateCompany = (props: Props) => {
         "status": null,
       },
       "database": {
-        "dbName": "null",
+        "dbName": null,
         "backupEnabled": null
       },
       // "registerModel": {
@@ -440,11 +440,11 @@ const CreateCompany = (props: Props) => {
     validationSchema: validationSchema,
 
     onSubmit: async (values) => {
-      console.log("values:",values)
+      console.log("values:", values)
       try {
         const response = await api.post(
           `Employee/AddUpdakjhgteEmployee`, values
-          
+
         );
         if (response.data.status === 1) {
           setToaster(false);
@@ -462,7 +462,7 @@ const CreateCompany = (props: Props) => {
   });
 
   const requiredFields = [
-    "companyName",
+    // "companyName",
     "companyName",
     "industryType",
     "fleetSize",
@@ -473,7 +473,7 @@ const CreateCompany = (props: Props) => {
     "adminemail",
     "adminphone",
     "adminpassword",
-    "address",
+    "companyAddress",
     "pincode",
     "city",
     "state",
@@ -491,10 +491,10 @@ const CreateCompany = (props: Props) => {
 
   const back = useNavigate();
 
-  function handleSaveClick(e:any){
+  function handleSaveClick(e: any) {
     console.log("I am clicked")
     e.preventDefault();
-    formik.handleSubmit;
+    formik.handleSubmit();
     console.log("I am after clicked")
   }
 
@@ -641,10 +641,10 @@ const CreateCompany = (props: Props) => {
             {/* phone No. */}
             <Grid item lg={4} xs={12}>
               <TextField
-                id="phone"
-                name="phone"
+                id="companyPhone"
+                name="companyPhone"
                 inputProps={{ maxLength: 10 }}
-                value={formik.values.phone}
+                value={formik.values.companyPhone}
                 // placeholder={t("text.phone")}
                 size="small"
                 fullWidth
@@ -652,19 +652,19 @@ const CreateCompany = (props: Props) => {
                   <span>
                     {t("text.phone")}{" "}
                     {requiredFields.includes("phone") && (
-                      <span style={{ color: formik.values.phone ? "green" : "red" }}>*</span>
+                      <span style={{ color: formik.values.companyPhone ? "green" : "red" }}>*</span>
                     )}
                   </span>
                 }
                 style={{
                   backgroundColor: "white",
                   borderColor:
-                    formik.touched.phone && formik.errors.phone
+                    formik.touched.companyPhone && formik.errors.companyPhone
                       ? "red"
                       : "initial",
                 }}
-                error={Boolean(formik.touched.phone && formik.errors.phone)}
-                helperText={formik.touched.phone && formik.errors.phone}
+                error={Boolean(formik.touched.companyPhone && formik.errors.companyPhone)}
+                helperText={formik.touched.companyPhone && formik.errors.companyPhone}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
               />
@@ -679,15 +679,15 @@ const CreateCompany = (props: Props) => {
             {/* Email */}
             <Grid item lg={4} xs={12}>
               <TextField
-                id="email"
-                name="email"
+                id="companyEmail"
+                name="companyEmail"
                 label={
                   <span>
                     {t("text.email")} {" "}
                     {requiredFields.includes("email") && (
                       <span
                         style={{
-                          color: formik.values.email ? "green" : "red",
+                          color: formik.values.companyEmail ? "green" : "red",
                         }}
                       >
                         *
@@ -695,7 +695,7 @@ const CreateCompany = (props: Props) => {
                     )}
                   </span>
                 }
-                value={formik.values.email}
+                value={formik.values.companyEmail}
                 // placeholder={t("text.email")}
                 inputProps={{}}
                 size="small"
@@ -704,8 +704,8 @@ const CreateCompany = (props: Props) => {
                 style={{ backgroundColor: "white" }}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={Boolean(formik.touched.email && formik.errors.email)}
-                helperText={formik.touched.email && formik.errors.email}
+                error={Boolean(formik.touched.companyEmail && formik.errors.companyEmail)}
+                helperText={formik.touched.companyEmail && formik.errors.companyEmail}
               />
 
             </Grid>
@@ -897,15 +897,15 @@ const CreateCompany = (props: Props) => {
             {/* Address */}
             <Grid item lg={4} xs={12}>
               <TextField
-                id="address"
-                name="address"
+                id="companyAddress"
+                name="companyAddress"
                 label={
                   <span>
                     {t("text.address")} {" "}
-                    {requiredFields.includes("address") && (
+                    {requiredFields.includes("companyAddress") && (
                       <span
                         style={{
-                          color: formik.values.address ? "green" : "red",
+                          color: formik.values.companyAddress ? "green" : "red",
                         }}
                       >
                         *
@@ -913,7 +913,7 @@ const CreateCompany = (props: Props) => {
                     )}
                   </span>
                 }
-                value={formik.values.address}
+                value={formik.values.companyAddress}
                 // placeholder={t("text.EnterAdharNumber")}
                 size="small"
                 fullWidth
@@ -921,8 +921,8 @@ const CreateCompany = (props: Props) => {
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
                 inputProps={{ maxLength: 12 }}
-                error={Boolean(formik.touched.address && formik.errors.address)}
-                helperText={formik.touched.address && formik.errors.address}
+                error={Boolean(formik.touched.companyAddress && formik.errors.companyAddress)}
+                helperText={formik.touched.companyAddress && formik.errors.companyAddress}
               />
             </Grid>
 
@@ -1591,7 +1591,7 @@ const CreateCompany = (props: Props) => {
                   <AccordionDetails>
                     <Grid container spacing={2}>
                       <Grid item xs={12} sm={6}>
-                      <TextField
+                        <TextField
                           fullWidth
                           id="database.dbName"
                           name="database.dbName"
@@ -1674,7 +1674,7 @@ const CreateCompany = (props: Props) => {
               <Grid>
                 <Button
                   type="button"
-                  onClick={(e)=>handleSaveClick(e)}
+                  onClick={(e) => handleSaveClick(e)}
                   fullWidth
                   style={{
                     backgroundColor: "#059669",
