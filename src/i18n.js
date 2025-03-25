@@ -1629,6 +1629,7 @@ const resources = {
         Aadhaar :"Enter Aadhaar No.",
         AadhaarRequired :"Aadhaar no. is required",
         address:"Address",
+        addressRequired :"Address is required",
         pincode:"Enter Pincode",
         pincodeRequired :"Pincode is required",
         city:"Select City",

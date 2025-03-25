@@ -185,7 +185,7 @@ const CreateCompany = (props: Props) => {
     };
     const response = await api.post(`M10_District/GetDistrictMaster`, collectData);
     const data = response.data.data;
-    console.log('response:',response)   
+    console.log('response:', response)
 
     const arr = [];
     for (let index = 0; index < data.length; index++) {
@@ -300,6 +300,8 @@ const CreateCompany = (props: Props) => {
 
   let navigate = useNavigate();
 
+ 
+
   // console.log("values is: ",Object.values(t("text.subscription.plan")))
 
   const [toaster, setToaster] = useState(false);
@@ -321,12 +323,14 @@ const CreateCompany = (props: Props) => {
   const statusBackup = ["Active", "Inactive"]
 
   // Status for Role
-  const roleList = ["SuperAdmin", "Admin","User"]
+  const roleList = ["SuperAdmin", "Admin", "User"]
 
   // Validation For Schema
 
   const validationSchema = Yup.object({
 
+
+    // Company
     companyName: Yup.string().required(t("text.companyNameRequired")).min(3),
     phone: Yup.string().required(t("text.phoneNameRequired")).min(10),
     aadhaar: Yup.string()
@@ -334,38 +338,9 @@ const CreateCompany = (props: Props) => {
       .test("len", ("Aadhaar number must be exactly 12 digits"), (val: any) =>
         val ? val.replace(/\D/g, "").length === 12 : true
       ),
-      pan: Yup.string()
-      .required(t("text.panRequired"))
-      .matches(/^[A-Z]{5}[0-9]{4}[A-Z]$/, t("text.invalidPAN")),
-    city: Yup.string().required(t("text.cityRequired")),
-    state: Yup.string().required(t("text.stateRequired")),
-
-
-
-    admin: Yup.object().shape({
-      name: Yup.string().required(t("text.admin.adminNameRequired")),
-      email: Yup.string().email().required(t("text.admin.emailRequired")), 
-      role: Yup.string().email().required(t("text.admin.roleRequired")), 
-      phone: Yup.string().min(10).max(10).required(t("text.admin.phoneRequired")),
-      password: Yup.string().min(6).required(t("text.admin.passwordRequired")),
-    }),
-
-    // Subscription 
-
-    subscription: Yup.object({
-      plan: Yup.mixed()
-        .oneOf(planValues, "Invalid subscription plan")
-        .required("Subscription plan is required"),
-      fromDate: Yup.date().required("From date is required"),
-      toDate: Yup.date()
-        .required("To date is required")
-        .min(Yup.ref("fromDate"), "To date must be after From date"),
-
-      status: Yup.string()
-        .oneOf(["Active", "Suspended", "Expired"], "Invalid status")
-        .required("Status is required"),
-    }),
-
+    pan: Yup.string()
+      .required(t("text.panRequired")),
+      // .matches(/^[A-Z]{5}[0-9]{4}[A-Z]$/, t("text.invalidPAN")),
     pincode: Yup.string().test(
       "required",
       t("text.pincodeRequired"),
@@ -373,18 +348,43 @@ const CreateCompany = (props: Props) => {
         return value && value.trim() !== "";
       }
     ),
+    address: Yup.string().required(t("text.addressRequired")),
+    city: Yup.string().required(t("text.cityRequired")),
+    state: Yup.string().required(t("text.stateRequired")),
+    country: Yup.string().required(t("text.countryRequired")),
 
-    
 
-    email: Yup.string().required(t("text.emailRequired")).test(
-      "is-valid-email",
-      "Invalid email format",
-      function (value: any) {
-        const trimmedValue = value.trim();
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedValue);
-      }
-    ),
 
+
+    // Admin
+    admin: Yup.object().shape({
+      name: Yup.string().required(t("text.admin.adminNameRequired")),
+      email: Yup.string().email().required(t("text.admin.emailRequired")),
+      role: Yup.string().oneOf(["SuperAdmin", "Admin", "User"], "Invalid status").required(t("text.admin.roleRequired")),
+      phone: Yup.string().min(10).max(10).required(t("text.admin.phoneRequired")),
+      
+    }),
+
+    // Subscription 
+    subscription: Yup.object({
+      plan: Yup.mixed()
+        .oneOf(planValues, "Invalid subscription plan")
+        .required("Subscription plan is required"),
+      fromDate: Yup.date().required(t("text.subscription.fromDateRequired")),
+      toDate: Yup.date()
+        .required(t("text.subscription.toDateRequired"))
+        .min(Yup.ref("fromDate"), "To date must be after From date"),
+
+      status: Yup.string()
+        .oneOf(["Active", "Suspended", "Expired"], "Invalid status")
+        .required(t("text.status.name")),
+    }),
+    // Database
+    database: Yup.object({
+      dbName: Yup.string().required(t("text.database.dbNameRequired")),
+    }),
+
+   
     // Company Details
     // industryType: Yup.string().required(t("text.industryType")),
     // fleetSize: Yup.string().required(t("text.fleetSize"))
@@ -393,28 +393,27 @@ const CreateCompany = (props: Props) => {
 
   const formik = useFormik({
     initialValues: {
-
-      sortOrder: 0,
-      checked: true,
-      userId: localStorage.getItem("useR_ID"),
+      // sortOrder: 0,
+      // checked: true,
+      // userId: localStorage.getItem("useR_ID"),
 
       "companyName": "",
       "industryType": "",
       "fleetSize": 0, // default value is zero
-      "phone":"",
-      "email":"",
-      "pan":"",
-      "address":"",
-      "pincode":"",
-      "city":"",
-      "state":"",
-      "country":"",
-      "aadhaar":"",
+      "phone": "",
+      "email": "",
+      "pan": "",
+      "address": "",
+      "pincode": "",
+      "city": "",
+      "state": "",
+      "country": "",
+      "aadhaar": "",
       "admin": {
         "name": null,
         "email": null,
         "phone": null,
-        "role":null,
+        "role": null,
         // "password": null
       },
       "subscription": {
@@ -424,37 +423,28 @@ const CreateCompany = (props: Props) => {
         "status": null,
       },
       "database": {
-        "dbName": null,
+        "dbName": "null",
         "backupEnabled": null
       },
-      "registerModel": {
-        "id": "",
-        "username": "",
-        "email": "user@example.com",
-        "password": "1234",
-        "role": ""
-      },
-      "userPermission": [
-      ],
+      // "registerModel": {
+      //   "id": "",
+      //   "username": "",
+      //   "email": "user@example.com",
+      //   "password": "1234",
+      //   "role": ""
+      // },
+      // "userPermission": [
+      // ],
 
     },
     validationSchema: validationSchema,
 
     onSubmit: async (values) => {
-      // console.log("values:",values)
-      // console.log("Before submission formik values", values);
-
-      // const filteredValues = Object.fromEntries(
-      //   Object.entries(values).filter(([_, value]) => value !== "")
-      // );
-
-      // console.log("Before submission formik values", filteredValues);
-
-      // Handle form submission
+      console.log("values:",values)
       try {
         const response = await api.post(
-          `Employee/AddUpdateEmployee`, values
-          // filteredValues
+          `Employee/AddUpdakjhgteEmployee`, values
+          
         );
         if (response.data.status === 1) {
           setToaster(false);
@@ -501,6 +491,13 @@ const CreateCompany = (props: Props) => {
 
   const back = useNavigate();
 
+  function handleSaveClick(e:any){
+    console.log("I am clicked")
+    e.preventDefault();
+    formik.handleSubmit;
+    console.log("I am after clicked")
+  }
+
   return (
 
     <div className="wrapper"
@@ -546,7 +543,7 @@ const CreateCompany = (props: Props) => {
         <br />
 
         {/* Form Start here */}
-        <form onSubmit={formik.handleSubmit}>
+        <form >
           {/* {toaster === false ? "" : <ToastApp />} */}
 
           <Grid item xs={12} container spacing={2} >
@@ -666,7 +663,7 @@ const CreateCompany = (props: Props) => {
                       ? "red"
                       : "initial",
                 }}
-                error={Boolean(formik.touched.phone && formik.errors.phone)} 
+                error={Boolean(formik.touched.phone && formik.errors.phone)}
                 helperText={formik.touched.phone && formik.errors.phone}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
@@ -707,10 +704,10 @@ const CreateCompany = (props: Props) => {
                 style={{ backgroundColor: "white" }}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={Boolean(formik.touched.email && formik.errors.email)} 
+                error={Boolean(formik.touched.email && formik.errors.email)}
                 helperText={formik.touched.email && formik.errors.email}
               />
-              
+
             </Grid>
 
             {/* Pan Card */}
@@ -745,9 +742,9 @@ const CreateCompany = (props: Props) => {
                 }}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={Boolean(formik.touched.pan && formik.errors.pan)} 
+                error={Boolean(formik.touched.pan && formik.errors.pan)}
                 helperText={formik.touched.pan && formik.errors.pan}
-              
+
               />
               {/* {formik.touched.pan && formik.errors.pan ? (
                 <div style={{ color: "red", margin: "5px" }}>
@@ -783,7 +780,7 @@ const CreateCompany = (props: Props) => {
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
                 inputProps={{ maxLength: 12 }}
-                error={Boolean(formik.touched.aadhaar && formik.errors.aadhaar)} 
+                error={Boolean(formik.touched.aadhaar && formik.errors.aadhaar)}
                 helperText={formik.touched.aadhaar && formik.errors.aadhaar}
               />
             </Grid>
@@ -900,18 +897,15 @@ const CreateCompany = (props: Props) => {
             {/* Address */}
             <Grid item lg={4} xs={12}>
               <TextField
-                id="localaddress"
-                name="localaddress"
-                // label={t("text.localaddress")}
+                id="address"
+                name="address"
                 label={
                   <span>
                     {t("text.address")} {" "}
                     {requiredFields.includes("address") && (
                       <span
                         style={{
-                          color: formik.values.address
-                            ? "green"
-                            : "red",
+                          color: formik.values.address ? "green" : "red",
                         }}
                       >
                         *
@@ -920,14 +914,15 @@ const CreateCompany = (props: Props) => {
                   </span>
                 }
                 value={formik.values.address}
-                // placeholder={t("text.localaddress")}
-                inputProps={{}}
+                // placeholder={t("text.EnterAdharNumber")}
                 size="small"
-                type="text"
                 fullWidth
                 style={{ backgroundColor: "white" }}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
+                inputProps={{ maxLength: 12 }}
+                error={Boolean(formik.touched.address && formik.errors.address)}
+                helperText={formik.touched.address && formik.errors.address}
               />
             </Grid>
 
@@ -942,9 +937,7 @@ const CreateCompany = (props: Props) => {
                     {requiredFields.includes("pincode") && (
                       <span
                         style={{
-                          color: formik.values.pincode
-                            ? "green"
-                            : "red",
+                          color: formik.values.pincode ? "green" : "red",
                         }}
                       >
                         *
@@ -953,133 +946,136 @@ const CreateCompany = (props: Props) => {
                   </span>
                 }
                 value={formik.values.pincode}
-                // placeholder={t("text.pincode")}
-                inputProps={{ maxLength: 6 }}
+                // placeholder={t("text.EnterAdharNumber")}
                 size="small"
-                type="text"
                 fullWidth
                 style={{ backgroundColor: "white" }}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
+                inputProps={{ maxLength: 12 }}
+                error={Boolean(formik.touched.pincode && formik.errors.pincode)}
+                helperText={formik.touched.pincode && formik.errors.pincode}
               />
-              {formik.touched.pincode && formik.errors.pincode ? (
+              {/* {formik.touched.pincode && formik.errors.pincode ? (
                 <div style={{ color: "red", margin: "5px" }}>
                   {formik.errors.pincode}
                 </div>
-              ) : null}
+              ) : null} */}
             </Grid>
-                {/* City */}
-                <Grid item lg={4} xs={12}>
-                        <Autocomplete
-                          fullWidth
-                          id="city"
-                          size="small"
-                          // name="subscription.plan"
-                          options={City}
-                          onChange={(event, newValue) => formik.setFieldValue("city", newValue)}
-                          onBlur={formik.handleBlur}
-                          renderInput={(params) => (
-                            <TextField
-                              {...params}
-                              label={
-                                <span>
-                                  {t("text.city")} {" "}
-                                  {requiredFields.includes("city") && (
-                                    <span
-                                      style={{
-                                        color: formik.values.city
-                                          ? "green"
-                                          : "red",
-                                      }}
-                                    >
-                                      *
-                                    </span>
-                                  )}
-                                </span>
-                              }
-                              error={
-                                Boolean(formik.touched.city) && Boolean(formik.errors.city)
-                              }
-                              helperText={formik.touched.city && formik.errors.city}
-                            />
-                          )}
-                        />
-                      </Grid>
-                        {/* State */}
-                        <Grid item lg={4} xs={12}>
-                        <Autocomplete
-                          fullWidth
-                          id="state"
-                          size="small"
-                          // name="subscription.plan"
-                          options={StateOption}
-                          onChange={(event, newValue) => formik.setFieldValue("state", newValue)}
-                          onBlur={formik.handleBlur}
-                          renderInput={(params) => (
-                            <TextField
-                              {...params}
-                              label={
-                                <span>
-                                  {t("text.state")} {" "}
-                                  {requiredFields.includes("state") && (
-                                    <span
-                                      style={{
-                                        color: formik.values.city
-                                          ? "green"
-                                          : "red",
-                                      }}
-                                    >
-                                      *
-                                    </span>
-                                  )}
-                                </span>
-                              }
-                              error={
-                                Boolean(formik.touched.state) && Boolean(formik.errors.state)
-                              }
-                              helperText={formik.touched.state && formik.errors.state}
-                            />
-                          )}
-                        />
-                      </Grid>
-                         {/* Country */}
-                <Grid item lg={4} xs={12}>
-                        <Autocomplete
-                          fullWidth
-                          id="country"
-                          size="small"
-                          // name="subscription.plan"
-                          options={Country}
-                          onChange={(event, newValue) => formik.setFieldValue("country", newValue)}
-                          onBlur={formik.handleBlur}
-                          renderInput={(params) => (
-                            <TextField
-                              {...params}
-                              label={
-                                <span>
-                                  {t("text.country")} {" "}
-                                  {requiredFields.includes("country") && (
-                                    <span
-                                      style={{
-                                        color: formik.values.country
-                                          ? "green"
-                                          : "red",
-                                      }}
-                                    >
-                                      *
-                                    </span>
-                                  )}
-                                </span>
-                              }
-                              // required
-                              error={
-                                Boolean(formik.touched.country) && Boolean(formik.errors.country)
-                              }
-                              helperText={formik.touched.country && formik.errors.country}
-                            />
-                          )}
-                        />
-                      </Grid>
+
+
+            {/* City */}
+            <Grid item lg={4} xs={12}>
+              <Autocomplete
+                fullWidth
+                id="city"
+                size="small"
+                // name="subscription.plan"
+                options={["Kanpur"]}
+                onChange={(event, newValue) => formik.setFieldValue("city", newValue)}
+                onBlur={formik.handleBlur}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label={
+                      <span>
+                        {t("text.city")} {" "}
+                        {requiredFields.includes("city") && (
+                          <span
+                            style={{
+                              color: formik.values.city
+                                ? "green"
+                                : "red",
+                            }}
+                          >
+                            *
+                          </span>
+                        )}
+                      </span>
+                    }
+                    error={Boolean(formik.touched.city) && Boolean(formik.errors.city)}
+                    helperText={formik.touched.city && formik.errors.city}
+                  />
+                )}
+              />
+            </Grid>
+
+            {/* State */}
+            <Grid item lg={4} xs={12}>
+              <Autocomplete
+                fullWidth
+                id="state"
+                size="small"
+                // name="subscription.plan"
+                options={["Uttar Pradesh"]}
+                onChange={(event, newValue) => formik.setFieldValue("state", newValue)}
+                onBlur={formik.handleBlur}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label={
+                      <span>
+                        {t("text.state")} {" "}
+                        {requiredFields.includes("state") && (
+                          <span
+                            style={{
+                              color: formik.values.city
+                                ? "green"
+                                : "red",
+                            }}
+                          >
+                            *
+                          </span>
+                        )}
+                      </span>
+                    }
+                    error={
+                      Boolean(formik.touched.state) && Boolean(formik.errors.state)
+                    }
+                    helperText={formik.touched.state && formik.errors.state}
+                  />
+                )}
+              />
+            </Grid>
+
+            {/* Country */}
+            <Grid item lg={4} xs={12}>
+              <Autocomplete
+                fullWidth
+                id="country"
+                size="small"
+                // name="subscription.plan"
+                options={["India"]}
+                onChange={(event, newValue) => formik.setFieldValue("country", newValue)}
+                onBlur={formik.handleBlur}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label={
+                      <span>
+                        {t("text.country")} {" "}
+                        {requiredFields.includes("country") && (
+                          <span
+                            style={{
+                              color: formik.values.country
+                                ? "green"
+                                : "red",
+                            }}
+                          >
+                            *
+                          </span>
+                        )}
+                      </span>
+                    }
+                    // required
+                    error={
+                      Boolean(formik.touched.country) && Boolean(formik.errors.country)
+                    }
+                    helperText={formik.touched.country && formik.errors.country}
+                  />
+                )}
+              />
+            </Grid>
 
             {/* Image */}
             {/* <Grid container spacing={1} item>
@@ -1380,7 +1376,7 @@ const CreateCompany = (props: Props) => {
                       </Grid>
 
                       <Grid item xs={12} sm={6}>
-                       <Autocomplete
+                        <Autocomplete
                           fullWidth
                           id="admin.role"
                           size="small"
@@ -1427,7 +1423,7 @@ const CreateCompany = (props: Props) => {
 
 
               {/* Subscription Details */}
-              <Grid item sx={{flex: 2 }}>
+              <Grid item sx={{ flex: 2 }}>
 
                 <Accordion sx={{ boxShadow: "none", border: "1px solid #ddd" }}
                 //  expanded={expanded === "panel3"} onChange={handleChange("panel3")}
@@ -1483,7 +1479,7 @@ const CreateCompany = (props: Props) => {
                           fullWidth
                           size="small"
                           id="subscription.fromDate"
-                          name="subscription.fromDate" 
+                          name="subscription.fromDate"
                           // label={t("text.subscription.fromDate")} 
                           label={
                             <span>
@@ -1509,30 +1505,30 @@ const CreateCompany = (props: Props) => {
                       </Grid>
 
                       {/* Plan ToDate */}
-                      
+
                       <Grid item xs={12} sm={6}>
-                        <TextField 
-                        size="small" 
-                        fullWidth 
-                        id="subscription.toDate" 
-                        name="subscription.toDate" 
-                        label={
-                          <span>
-                            {t("text.subscription.toDate")} {" "}
-                            {requiredFields.includes("toDate") && (
-                              <span
-                                style={{
-                                  color: formik.values.subscription.toDate
-                                    ? "green"
-                                    : "red",
-                                }}
-                              >
-                                *
-                              </span>
-                            )}
-                          </span>
-                        }
-                        type="date"
+                        <TextField
+                          size="small"
+                          fullWidth
+                          id="subscription.toDate"
+                          name="subscription.toDate"
+                          label={
+                            <span>
+                              {t("text.subscription.toDate")} {" "}
+                              {requiredFields.includes("toDate") && (
+                                <span
+                                  style={{
+                                    color: formik.values.subscription.toDate
+                                      ? "green"
+                                      : "red",
+                                  }}
+                                >
+                                  *
+                                </span>
+                              )}
+                            </span>
+                          }
+                          type="date"
                           InputLabelProps={{ shrink: true }}
                           value={formik.values.subscription.toDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
                           error={formik.touched.subscription?.toDate && Boolean(formik.errors.subscription?.toDate)}
@@ -1584,7 +1580,7 @@ const CreateCompany = (props: Props) => {
               </Grid>
 
               {/* Databse */}
-              <Grid item sx={{flex: 2 }}>
+              <Grid item sx={{ flex: 2 }}>
 
                 <Accordion sx={{ boxShadow: "none", border: "1px solid #ddd" }}
                 //  expanded={expanded === "panel3"} onChange={handleChange("panel3")}
@@ -1595,18 +1591,17 @@ const CreateCompany = (props: Props) => {
                   <AccordionDetails>
                     <Grid container spacing={2}>
                       <Grid item xs={12} sm={6}>
-                        <TextField
+                      <TextField
                           fullWidth
-                          id="database.name"
-                          name="database.name"
-                          // label={t("text.database.dbName")}
+                          id="database.dbName"
+                          name="database.dbName"
                           label={
                             <span>
                               {t("text.database.dbName")} {" "}
                               {requiredFields.includes("dbName") && (
                                 <span
                                   style={{
-                                    color: formik.values.subscription.status
+                                    color: formik.values.database.dbName
                                       ? "green"
                                       : "red",
                                   }}
@@ -1616,6 +1611,7 @@ const CreateCompany = (props: Props) => {
                               )}
                             </span>
                           }
+                          // label={t("text.admin.name")}
                           size="small"
                           // required={true}
                           value={formik.values.database.dbName}
@@ -1677,7 +1673,8 @@ const CreateCompany = (props: Props) => {
             <Grid item lg={6} sm={6} xs={12}>
               <Grid>
                 <Button
-                  type="submit"
+                  type="button"
+                  onClick={(e)=>handleSaveClick(e)}
                   fullWidth
                   style={{
                     backgroundColor: "#059669",
