@@ -320,6 +320,9 @@ const CreateCompany = (props: Props) => {
   // Status for Database Backup
   const statusBackup = ["Active", "Inactive"]
 
+  // Status for Role
+  const roleList = ["SuperAdmin", "Admin","User"]
+
   // Validation For Schema
 
   const validationSchema = Yup.object({
@@ -334,10 +337,15 @@ const CreateCompany = (props: Props) => {
       pan: Yup.string()
       .required(t("text.panRequired"))
       .matches(/^[A-Z]{5}[0-9]{4}[A-Z]$/, t("text.invalidPAN")),
+    city: Yup.string().required(t("text.cityRequired")),
+    state: Yup.string().required(t("text.stateRequired")),
+
+
 
     admin: Yup.object().shape({
       name: Yup.string().required(t("text.admin.adminNameRequired")),
       email: Yup.string().email().required(t("text.admin.emailRequired")), 
+      role: Yup.string().email().required(t("text.admin.roleRequired")), 
       phone: Yup.string().min(10).max(10).required(t("text.admin.phoneRequired")),
       password: Yup.string().min(6).required(t("text.admin.passwordRequired")),
     }),
@@ -396,7 +404,7 @@ const CreateCompany = (props: Props) => {
       "phone":"",
       "email":"",
       "pan":"",
-      "localaddress":"",
+      "address":"",
       "pincode":"",
       "city":"",
       "state":"",
@@ -406,12 +414,13 @@ const CreateCompany = (props: Props) => {
         "name": null,
         "email": null,
         "phone": null,
-        "password": null
+        "role":null,
+        // "password": null
       },
       "subscription": {
         "plan": null,
         "fromDate": null,
-        "toDate": null,
+        "toDate": new Date().toISOString().split("T")[0],
         "status": null,
       },
       "database": {
@@ -432,7 +441,7 @@ const CreateCompany = (props: Props) => {
     validationSchema: validationSchema,
 
     onSubmit: async (values) => {
-      console.log("values:",values)
+      // console.log("values:",values)
       // console.log("Before submission formik values", values);
 
       // const filteredValues = Object.fromEntries(
@@ -470,12 +479,23 @@ const CreateCompany = (props: Props) => {
     "phone",
     "email",
     "pan",
-    "localaddress",
+    "adminname",
+    "adminemail",
+    "adminphone",
+    "adminpassword",
+    "address",
     "pincode",
     "city",
     "state",
     "country",
     "aadhaar",
+    "plan",
+    "fromDate",
+    "toDate",
+    "status",
+    "dbName",
+    "backupEnabled",
+    "adminrole"
 
   ];
 
@@ -546,7 +566,7 @@ const CreateCompany = (props: Props) => {
                   </span>
                 }
                 value={formik.values.companyName}
-                placeholder={t("text.companyName")}
+                // placeholder={t("text.companyName")}
                 size="small"
                 fullWidth
                 error={Boolean(formik.touched.companyName && formik.errors.companyName)} // ✅ MUI built-in error handling
@@ -571,7 +591,7 @@ const CreateCompany = (props: Props) => {
                 name="industryType"
                 label={t("text.industryType")}
                 value={formik.values.industryType}
-                placeholder={t("text.industryType")}
+                // placeholder={t("text.industryType")}
                 size="small"
                 fullWidth
                 // error={Boolean(formik.touched.industryType && formik.errors.industryType)} // ✅ MUI built-in error handling
@@ -605,7 +625,7 @@ const CreateCompany = (props: Props) => {
                   </span>
                 }
                 value={formik.values.fleetSize}
-                placeholder={t("text.fleetSize")}
+                // placeholder={t("text.fleetSize")}
                 size="small"
                 fullWidth
                 onChange={formik.handleChange}
@@ -628,7 +648,7 @@ const CreateCompany = (props: Props) => {
                 name="phone"
                 inputProps={{ maxLength: 10 }}
                 value={formik.values.phone}
-                placeholder={t("text.phone")}
+                // placeholder={t("text.phone")}
                 size="small"
                 fullWidth
                 label={
@@ -679,7 +699,7 @@ const CreateCompany = (props: Props) => {
                   </span>
                 }
                 value={formik.values.email}
-                placeholder={t("text.email")}
+                // placeholder={t("text.email")}
                 inputProps={{}}
                 size="small"
                 type="email"
@@ -713,7 +733,7 @@ const CreateCompany = (props: Props) => {
                   </span>
                 }
                 value={formik.values.pan}
-                placeholder={t("text.pan")}
+                // placeholder={t("text.pan")}
                 size="small"
                 fullWidth
                 style={{
@@ -756,7 +776,7 @@ const CreateCompany = (props: Props) => {
                   </span>
                 }
                 value={formik.values.aadhaar}
-                placeholder={t("text.EnterAdharNumber")}
+                // placeholder={t("text.EnterAdharNumber")}
                 size="small"
                 fullWidth
                 style={{ backgroundColor: "white" }}
@@ -882,9 +902,25 @@ const CreateCompany = (props: Props) => {
               <TextField
                 id="localaddress"
                 name="localaddress"
-                label={t("text.localaddress")}
-                value={formik.values.localaddress}
-                placeholder={t("text.localaddress")}
+                // label={t("text.localaddress")}
+                label={
+                  <span>
+                    {t("text.address")} {" "}
+                    {requiredFields.includes("address") && (
+                      <span
+                        style={{
+                          color: formik.values.address
+                            ? "green"
+                            : "red",
+                        }}
+                      >
+                        *
+                      </span>
+                    )}
+                  </span>
+                }
+                value={formik.values.address}
+                // placeholder={t("text.localaddress")}
                 inputProps={{}}
                 size="small"
                 type="text"
@@ -917,7 +953,7 @@ const CreateCompany = (props: Props) => {
                   </span>
                 }
                 value={formik.values.pincode}
-                placeholder={t("text.pincode")}
+                // placeholder={t("text.pincode")}
                 inputProps={{ maxLength: 6 }}
                 size="small"
                 type="text"
@@ -945,8 +981,22 @@ const CreateCompany = (props: Props) => {
                           renderInput={(params) => (
                             <TextField
                               {...params}
-                              label={t("text.city")}
-                              required
+                              label={
+                                <span>
+                                  {t("text.city")} {" "}
+                                  {requiredFields.includes("city") && (
+                                    <span
+                                      style={{
+                                        color: formik.values.city
+                                          ? "green"
+                                          : "red",
+                                      }}
+                                    >
+                                      *
+                                    </span>
+                                  )}
+                                </span>
+                              }
                               error={
                                 Boolean(formik.touched.city) && Boolean(formik.errors.city)
                               }
@@ -968,8 +1018,22 @@ const CreateCompany = (props: Props) => {
                           renderInput={(params) => (
                             <TextField
                               {...params}
-                              label={t("text.state")}
-                              required
+                              label={
+                                <span>
+                                  {t("text.state")} {" "}
+                                  {requiredFields.includes("state") && (
+                                    <span
+                                      style={{
+                                        color: formik.values.city
+                                          ? "green"
+                                          : "red",
+                                      }}
+                                    >
+                                      *
+                                    </span>
+                                  )}
+                                </span>
+                              }
                               error={
                                 Boolean(formik.touched.state) && Boolean(formik.errors.state)
                               }
@@ -991,8 +1055,23 @@ const CreateCompany = (props: Props) => {
                           renderInput={(params) => (
                             <TextField
                               {...params}
-                              label={t("text.country")}
-                              required
+                              label={
+                                <span>
+                                  {t("text.country")} {" "}
+                                  {requiredFields.includes("country") && (
+                                    <span
+                                      style={{
+                                        color: formik.values.country
+                                          ? "green"
+                                          : "red",
+                                      }}
+                                    >
+                                      *
+                                    </span>
+                                  )}
+                                </span>
+                              }
+                              // required
                               error={
                                 Boolean(formik.touched.country) && Boolean(formik.errors.country)
                               }
@@ -1217,9 +1296,25 @@ const CreateCompany = (props: Props) => {
                           fullWidth
                           id="admin.name"
                           name="admin.name"
-                          label={t("text.admin.name")}
+                          label={
+                            <span>
+                              {t("text.admin.name")} {" "}
+                              {requiredFields.includes("adminname") && (
+                                <span
+                                  style={{
+                                    color: formik.values.country
+                                      ? "green"
+                                      : "red",
+                                  }}
+                                >
+                                  *
+                                </span>
+                              )}
+                            </span>
+                          }
+                          // label={t("text.admin.name")}
                           size="small"
-                          required={true}
+                          // required={true}
                           value={formik.values.admin.name}
                           onChange={formik.handleChange}
                           onBlur={formik.handleBlur}
@@ -1233,8 +1328,23 @@ const CreateCompany = (props: Props) => {
                           size="small" fullWidth
                           id="admin.email"
                           name="admin.email"
-                          label={t("text.admin.email")}
-                          required={true}
+                          label={
+                            <span>
+                              {t("text.admin.email")} {" "}
+                              {requiredFields.includes("adminemail") && (
+                                <span
+                                  style={{
+                                    color: formik.values.admin.email
+                                      ? "green"
+                                      : "red",
+                                  }}
+                                >
+                                  *
+                                </span>
+                              )}
+                            </span>
+                          }
+                          // required={true}
                           value={formik.values.admin.email} onChange={formik.handleChange} onBlur={formik.handleBlur}
                           error={formik.touched.admin?.email && Boolean(formik.errors.admin?.email)}
                           helperText={formik.touched.admin?.email && formik.errors.admin?.email} />
@@ -1246,25 +1356,66 @@ const CreateCompany = (props: Props) => {
                           size="small" fullWidth
                           id="admin.phone"
                           name="admin.phone"
-                          label={t("text.admin.phone")}
-                          required={true}
+                          label={
+                            <span>
+                              {t("text.admin.phone")} {" "}
+                              {requiredFields.includes("adminphone") && (
+                                <span
+                                  style={{
+                                    color: formik.values.admin.phone
+                                      ? "green"
+                                      : "red",
+                                  }}
+                                >
+                                  *
+                                </span>
+                              )}
+                            </span>
+                          }
+                          // required={true}
                           value={formik.values.admin.phone}
                           onChange={formik.handleChange} onBlur={formik.handleBlur}
                           error={formik.touched.admin?.phone && Boolean(formik.errors.admin?.phone)}
                           helperText={formik.touched.admin?.phone && formik.errors.admin?.phone} />
                       </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <TextField
 
-                          size="small" fullWidth
-                          id="admin.password"
-                          name="admin.password"
-                          label={t("text.admin.password")}
-                          required={true}
-                          value={formik.values.admin.password}
-                          onChange={formik.handleChange} onBlur={formik.handleBlur}
-                          error={formik.touched.admin?.password && Boolean(formik.errors.admin?.password)}
-                          helperText={formik.touched.admin?.password && formik.errors.admin?.password} />
+                      <Grid item xs={12} sm={6}>
+                       <Autocomplete
+                          fullWidth
+                          id="admin.role"
+                          size="small"
+                          // name="subscription.plan"
+                          options={roleList}
+                          onChange={(event, newValue) => formik.setFieldValue("admin.role", newValue)}
+                          onBlur={formik.handleBlur}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              // label={t("text.subscription.status.name")}
+                              label={
+                                <span>
+                                  {t("text.admin.role")} {" "}
+                                  {requiredFields.includes("adminrole") && (
+                                    <span
+                                      style={{
+                                        color: formik.values.admin.role
+                                          ? "green"
+                                          : "red",
+                                      }}
+                                    >
+                                      *
+                                    </span>
+                                  )}
+                                </span>
+                              }
+                              // required
+                              error={
+                                Boolean(formik.touched.admin?.role) && Boolean(formik.errors.admin?.role)
+                              }
+                              helperText={formik.touched.admin?.role && formik.errors.admin?.role}
+                            />
+                          )}
+                        />
                       </Grid>
 
 
@@ -1276,7 +1427,7 @@ const CreateCompany = (props: Props) => {
 
 
               {/* Subscription Details */}
-              <Grid item sx={{ backgroundColor: "red", flex: 2 }}>
+              <Grid item sx={{flex: 2 }}>
 
                 <Accordion sx={{ boxShadow: "none", border: "1px solid #ddd" }}
                 //  expanded={expanded === "panel3"} onChange={handleChange("panel3")}
@@ -1300,8 +1451,23 @@ const CreateCompany = (props: Props) => {
                           renderInput={(params) => (
                             <TextField
                               {...params}
-                              label={t("text.subscription.plan")}
-                              required
+                              label={
+                                <span>
+                                  {t("text.subscription.plan")} {" "}
+                                  {requiredFields.includes("plan") && (
+                                    <span
+                                      style={{
+                                        color: formik.values.subscription.plan
+                                          ? "green"
+                                          : "red",
+                                      }}
+                                    >
+                                      *
+                                    </span>
+                                  )}
+                                </span>
+                              }
+                              // required
                               error={
                                 Boolean(formik.touched.subscription?.plan) && Boolean(formik.errors.subscription?.plan)
                               }
@@ -1318,7 +1484,23 @@ const CreateCompany = (props: Props) => {
                           size="small"
                           id="subscription.fromDate"
                           name="subscription.fromDate" 
-                          label={t("text.subscription.fromDate")} 
+                          // label={t("text.subscription.fromDate")} 
+                          label={
+                            <span>
+                              {t("text.subscription.fromDate")} {" "}
+                              {requiredFields.includes("fromDate") && (
+                                <span
+                                  style={{
+                                    color: formik.values.subscription.fromDate
+                                      ? "green"
+                                      : "red",
+                                  }}
+                                >
+                                  *
+                                </span>
+                              )}
+                            </span>
+                          }
                           type="date"
                           InputLabelProps={{ shrink: true }}
                           value={formik.values.subscription.fromDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
@@ -1334,7 +1516,22 @@ const CreateCompany = (props: Props) => {
                         fullWidth 
                         id="subscription.toDate" 
                         name="subscription.toDate" 
-                        label={t("text.subscription.toDate")}
+                        label={
+                          <span>
+                            {t("text.subscription.toDate")} {" "}
+                            {requiredFields.includes("toDate") && (
+                              <span
+                                style={{
+                                  color: formik.values.subscription.toDate
+                                    ? "green"
+                                    : "red",
+                                }}
+                              >
+                                *
+                              </span>
+                            )}
+                          </span>
+                        }
                         type="date"
                           InputLabelProps={{ shrink: true }}
                           value={formik.values.subscription.toDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
@@ -1354,7 +1551,23 @@ const CreateCompany = (props: Props) => {
                           renderInput={(params) => (
                             <TextField
                               {...params}
-                              label={t("text.subscription.status.name")}
+                              // label={t("text.subscription.status.name")}
+                              label={
+                                <span>
+                                  {t("text.subscription.status.name")} {" "}
+                                  {requiredFields.includes("status") && (
+                                    <span
+                                      style={{
+                                        color: formik.values.subscription.status
+                                          ? "green"
+                                          : "red",
+                                      }}
+                                    >
+                                      *
+                                    </span>
+                                  )}
+                                </span>
+                              }
                               // required
                               error={
                                 Boolean(formik.touched.subscription?.status) && Boolean(formik.errors.subscription?.status)
@@ -1371,7 +1584,7 @@ const CreateCompany = (props: Props) => {
               </Grid>
 
               {/* Databse */}
-              <Grid item sx={{ backgroundColor: "red", flex: 2 }}>
+              <Grid item sx={{flex: 2 }}>
 
                 <Accordion sx={{ boxShadow: "none", border: "1px solid #ddd" }}
                 //  expanded={expanded === "panel3"} onChange={handleChange("panel3")}
@@ -1386,9 +1599,25 @@ const CreateCompany = (props: Props) => {
                           fullWidth
                           id="database.name"
                           name="database.name"
-                          label={t("text.database.dbName")}
+                          // label={t("text.database.dbName")}
+                          label={
+                            <span>
+                              {t("text.database.dbName")} {" "}
+                              {requiredFields.includes("dbName") && (
+                                <span
+                                  style={{
+                                    color: formik.values.subscription.status
+                                      ? "green"
+                                      : "red",
+                                  }}
+                                >
+                                  *
+                                </span>
+                              )}
+                            </span>
+                          }
                           size="small"
-                          required={true}
+                          // required={true}
                           value={formik.values.database.dbName}
                           onChange={formik.handleChange}
                           onBlur={formik.handleBlur}
@@ -1409,8 +1638,24 @@ const CreateCompany = (props: Props) => {
                           renderInput={(params) => (
                             <TextField
                               {...params}
-                              label={t("text.database.backupEnabled")}
-                              required
+                              // label={t("text.database.backupEnabled")}
+                              label={
+                                <span>
+                                  {t("text.database.backupEnabled")} {" "}
+                                  {requiredFields.includes("backupEnabled") && (
+                                    <span
+                                      style={{
+                                        color: formik.values.subscription.status
+                                          ? "green"
+                                          : "red",
+                                      }}
+                                    >
+                                      *
+                                    </span>
+                                  )}
+                                </span>
+                              }
+                              // required
                               error={
                                 Boolean(formik.touched.database?.backupEnabled) && Boolean(formik.errors.subscription?.plan)
                               }

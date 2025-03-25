@@ -1617,23 +1617,26 @@ const resources = {
         // For Admin
         createCompanyRegistration:"Register New Company",
         companyName:"Company Name",
-        companyNameRequired: "Company name is required*",
+        companyNameRequired: "Company name is required",
         industryType:"Industry Type",
         fleetSize:"Fleet Size",
         phone:"Enter Phone No.",
-        phoneNameRequired: "Phone number is required*",
+        phoneNameRequired: "Phone number is required",
         email:"Enter Email No.",
-        emailRequired: "Email is required*",
+        emailRequired: "Email is required",
         pan:"Enter Pan Number No.",
-        panRequired: "PAN number is required*",
+        panRequired: "PAN number is required",
         Aadhaar :"Enter Aadhaar No.",
-        AadhaarRequired :"Aadhaar no. is required*",
-        localaddress:"Local Address",
+        AadhaarRequired :"Aadhaar no. is required",
+        address:"Address",
         pincode:"Enter Pincode",
-        pincodeRequired :"Pincode is required*",
+        pincodeRequired :"Pincode is required",
         city:"Select City",
+        cityRequired :"City is required",
         state:"Select State",
+        stateRequired :"State is required",
         country:"Select Country",
+        countryRequired :"Country is required",
         admin: {
           heading: "Admin",
           name:"Name",
@@ -1643,7 +1646,9 @@ const resources = {
           phone:"Phone",
           phoneRequired: "Phone number is required",
           password:"Password",
-          passwordRequired: "Password is required"
+          passwordRequired: "Password is required",
+          role:"Role",
+          roleRequired:"Role is required"
         },
         subscription:{
           plan: "Plan",
@@ -1663,7 +1668,9 @@ const resources = {
          
         database:{
           dbName:"DbName",
-          backupEnabled:"BackupEnabled"
+          dbNameRequired:"Database name is required",
+          backupEnabled:"BackupEnabled",
+
           }
         
       },
