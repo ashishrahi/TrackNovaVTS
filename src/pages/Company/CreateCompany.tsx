@@ -348,6 +348,7 @@ const CreateCompany = (props: Props) => {
         return value && value.trim() !== "";
       }
     ),
+    companyEmail: Yup.string().email().required(t("text.companyEmailRequired")),
     companyAddress: Yup.string().required(t("text.addressRequired")),
     city: Yup.string().required(t("text.cityRequired")),
     state: Yup.string().required(t("text.stateRequired")),
@@ -467,12 +468,12 @@ const CreateCompany = (props: Props) => {
     "industryType",
     "fleetSize",
     "phone",
-    "email",
+    "companyEmail",
     "pan",
-    "adminname",
-    "adminemail",
-    "adminphone",
-    "adminpassword",
+    "adminName",
+    "adminEmail",
+    "adminPhone",
+    "adminPassword",
     "companyAddress",
     "pincode",
     "city",
@@ -485,7 +486,7 @@ const CreateCompany = (props: Props) => {
     "status",
     "dbName",
     "backupEnabled",
-    "adminrole"
+    "adminRole"
 
   ];
 
@@ -683,8 +684,8 @@ const CreateCompany = (props: Props) => {
                 name="companyEmail"
                 label={
                   <span>
-                    {t("text.email")} {" "}
-                    {requiredFields.includes("email") && (
+                    {t("text.companyEmail")} {" "}
+                    {requiredFields.includes("companyEmail") && (
                       <span
                         style={{
                           color: formik.values.companyEmail ? "green" : "red",
@@ -901,7 +902,7 @@ const CreateCompany = (props: Props) => {
                 name="companyAddress"
                 label={
                   <span>
-                    {t("text.address")} {" "}
+                    {t("text.companyAddress")} {" "}
                     {requiredFields.includes("companyAddress") && (
                       <span
                         style={{
@@ -1295,7 +1296,7 @@ const CreateCompany = (props: Props) => {
                           label={
                             <span>
                               {t("text.admin.name")} {" "}
-                              {requiredFields.includes("adminname") && (
+                              {requiredFields.includes("adminName") && (
                                 <span
                                   style={{
                                     color: formik.values.country
@@ -1327,7 +1328,7 @@ const CreateCompany = (props: Props) => {
                           label={
                             <span>
                               {t("text.admin.email")} {" "}
-                              {requiredFields.includes("adminemail") && (
+                              {requiredFields.includes("adminEmail") && (
                                 <span
                                   style={{
                                     color: formik.values.admin.email
@@ -1355,7 +1356,7 @@ const CreateCompany = (props: Props) => {
                           label={
                             <span>
                               {t("text.admin.phone")} {" "}
-                              {requiredFields.includes("adminphone") && (
+                              {requiredFields.includes("adminPhone") && (
                                 <span
                                   style={{
                                     color: formik.values.admin.phone
@@ -1391,7 +1392,7 @@ const CreateCompany = (props: Props) => {
                               label={
                                 <span>
                                   {t("text.admin.role")} {" "}
-                                  {requiredFields.includes("adminrole") && (
+                                  {requiredFields.includes("adminRole") && (
                                     <span
                                       style={{
                                         color: formik.values.admin.role
