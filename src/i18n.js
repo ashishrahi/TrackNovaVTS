@@ -1615,12 +1615,17 @@ const resources = {
         Latitude:"Latitude",
 
         // For Admin
-        createCompanyRegistration:"Register New Company",
+        createCompanyRegistration:"Registration of New Company",
+        addCompany:"Add",
+        companyList:"Lists of Companies",
         companyName:"Company Name",
         companyNameRequired: "Company name is required",
         industryType:"Industry Type",
         fleetSize:"Fleet Size",
+        fleetSizeRequired:"Fleet Size is required",
         phone:"Enter Company Phone No.",
+        companyPhone:"Phone No.",
+
         phoneNameRequired: "Company Phone number is required",
         companyEmail:"Company Email",
         companyEmailRequired: "Company Email is required",

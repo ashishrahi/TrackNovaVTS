@@ -64,13 +64,15 @@ export default function CompanyMaster() {
 
   let delete_id = "";
 
+
+  // Delete Employee
   const accept = () => {
     const collectData = {
       empid: delete_id,
       "userId": ""
 
     };
-    console.log("collectData " + JSON.stringify(collectData));
+    // console.log("collectData " + JSON.stringify(collectData));
     api
       .post(`Employee/DeleteEmployee`, collectData)
       .then((response) => {
@@ -83,6 +85,7 @@ export default function CompanyMaster() {
       });
   };
 
+  // Reject Employee
   const reject = () => {
     // toast.warn({summary: 'Rejected', detail: 'You have rejected', life: 3000 });
     toast.warn("Rejected: You have rejected", { autoClose: 3000 });
@@ -157,12 +160,12 @@ export default function CompanyMaster() {
           {
             field: "serialNo",
             headerName: t("text.SrNo"),
-            width:50,
+            width:70,
             headerClassName: "MuiDataGrid-colCell",
           },
           {
-            field: "empName",
-            headerName: t("text.Empname"),
+            field: "companyName",
+            headerName: t("text.companyName"),
             width:190,
             headerClassName: "MuiDataGrid-colCell",
           },
@@ -179,20 +182,20 @@ export default function CompanyMaster() {
           //   headerClassName: "MuiDataGrid-colCell",
           // },
           {
-            field: "empCode",
-            headerName: t("text.Code"),
+            field: "industryType",
+            headerName: t("text.industryType"),
             width:150,
             headerClassName: "MuiDataGrid-colCell",
           },
           {
-            field: "empMobileNo",
-            headerName: t("text.Mobileno"),
+            field: "phone",
+            headerName: t("text.companyPhone"),
             width:150,
             headerClassName: "MuiDataGrid-colCell",
           },
           {
-            field: "empPerAddress",
-            headerName: t("text.Address"),
+            field: "companyAddress",
+            headerName: t("text.companyAddress"),
             flex: 1,
             headerClassName: "MuiDataGrid-colCell",
           },
@@ -299,8 +302,7 @@ export default function CompanyMaster() {
                 sx={{  marginLeft: "10px", paddingY: "20px" }}
                 align="left"
               >
-                {t("text.Employee")}
-                Companies Data
+                {t("text.companyList")}
               </Typography>
             </Grid>
             <Grid item lg={2} md={2} xs={12} marginTop={2}>
@@ -331,10 +333,10 @@ export default function CompanyMaster() {
               variant="contained"
               endIcon={<AddCircleIcon />}
               size="large"
-              style={{ backgroundColor: `var(--header-background)` }}
+              // style={{ backgroundColor: `var(--header-background)` }}
             >
-              {/* {t("text.add")} */}
-              Add Company
+              {t("text.addCompany")}
+              {/* Add Company */}
             </Button>
             {/* ) } */}
 
