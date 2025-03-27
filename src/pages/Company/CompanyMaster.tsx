@@ -13,7 +13,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import Card from "@mui/material/Card";
 import Grid from "@mui/material/Grid";
 import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
-import { useNavigate} from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import ToastApp from "../../ToastApp";
@@ -26,6 +26,8 @@ import Languages from "../../Languages";
 import { Language } from "react-transliterate";
 import DataGrids from "../../utils/Datagrids";
 import { getISTDate } from "../../utils/Constant";
+import { useDispatch } from "react-redux";
+import { addCompanies } from "../../redux/features/companySlice";
 
 interface MenuPermission {
   isAdd: boolean;
@@ -41,17 +43,19 @@ export default function CompanyMaster() {
   const [lang, setLang] = useState<Language>("en");
   const { defaultValues } = getISTDate();
   let navigate = useNavigate();
+  const dispatch = useDispatch();
+ 
   const { t } = useTranslation();
 
   useEffect(() => {
-    fetchZonesData();
+    fetchCompanyData();
   }, [isLoading]);
 
 
   const routeChangeEdit = (row: any) => {
     console.log("row " + row);
 
-    let path = "/company/edit";
+    let path = `/company/edit`;
     navigate(path, {
       state: row,
     });
@@ -81,7 +85,7 @@ export default function CompanyMaster() {
         } else {
           toast.error(response.data.message);
         }
-        fetchZonesData();
+        fetchCompanyData();
       });
   };
 
@@ -104,56 +108,23 @@ export default function CompanyMaster() {
     });
   };
 
-  const fetchZonesData = async () => {
+  const fetchCompanyData = async () => {
     try {
-      const collectData = {
-        "orderby": "",
-        "pageNo": 0,
-        "pageSize": 0,
-        "intnotnullvalue1": 0,
-        "userId": "",
-
-        "str1": "",
-        "str2": "",
-        "str3": "",
-        "str4": "",
-        "str5": "",
-        "intvalue1": 0,
-        "intvalue2": 0,
-        "intvalue3": 0,
-        "intvalue4": 0,
-        "intnotnullvalue2": 0,
-        "intnotnullvalue3": 0,
-        "date1": defaultValues,
-        "date2": defaultValues,
-        "date3": defaultValues,
-        "date4": defaultValues,
-        "dec1": 0,
-        "dec2": 0,
-        "dec3": 0,
-        "dec4": 0,
-        "flag": true,
-        "data": "",
-        "success": true,
-        "error": "",
-        "selectPerindex": 0,
-        "show": true
-
-      };
-      const response = await api.post(
-        `Employee/GetEmployee`,
-        collectData
+      const response = await api.get(
+        "/v2/company",
       );
-      const data = response.data.data;
-      const IndentWithIds = data.map((Item: any, index: any) => ({
+      const company = response?.data?.data;
+      const IndentWithIds = company.map((Item: any, index: any) => ({
         ...Item,
         serialNo: index + 1,
-        id: Item.empid,
+        id: Item._id,
       }));
       setItem(IndentWithIds);
+
+      dispatch(addCompanies(IndentWithIds));
       setIsLoading(false);
 
-      if (data.length > 0) {
+      if (company.length > 0) {
         const columns: GridColDef[] = [
         
 
@@ -188,7 +159,7 @@ export default function CompanyMaster() {
             headerClassName: "MuiDataGrid-colCell",
           },
           {
-            field: "phone",
+            field: "companyPhone",
             headerName: t("text.companyPhone"),
             width:150,
             headerClassName: "MuiDataGrid-colCell",
@@ -206,13 +177,14 @@ export default function CompanyMaster() {
             width: 150,
 
             renderCell: (params) => {
+              console.log("params", params)
               return [
                 <Stack
                   spacing={1}
                   direction="row"
                   sx={{ alignItems: "center", marginTop: "5px" }}
                 >
-                  {/* {permissionData?.isEdit ? ( */}
+                  {/* For Edit Company */}
                   <EditIcon
                     style={{
                       fontSize: "20px",
@@ -220,12 +192,10 @@ export default function CompanyMaster() {
                       cursor: "pointer",
                     }}
                     className="cursor-pointer"
-                    onClick={() => routeChangeEdit(params.row)}
+                    onClick={() => routeChangeEdit(params.row._id)}
                   />
-                  {/* ) : ( */}
-                  {/* "" */}
-                  {/* )} */}
-                  {/* {permissionData?.isDel ? ( */}
+                 
+                 {/* Only for viewing company */}
                   <VisibilityIcon 
 
                     sx={{
@@ -237,6 +207,7 @@ export default function CompanyMaster() {
                       // handleViewClick(params.row.id);
                     }}
                   />
+                  {/* For deleting company */}
                   <DeleteIcon
                     style={{
                       fontSize: "20px",

@@ -1616,6 +1616,7 @@ const resources = {
 
         // For Admin
         createCompanyRegistration:"Registration of New Company",
+        editCompanyRegistration:"Edit Details of Registered Company",
         addCompany:"Add",
         companyList:"Lists of Companies",
         companyName:"Company Name",

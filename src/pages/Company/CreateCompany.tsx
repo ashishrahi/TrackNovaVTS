@@ -158,98 +158,98 @@ const CreateCompany = (props: Props) => {
   const handlePanClose = () => {
     setPanOpen(false);
   };
-  const modalOpenHandle = (event: any) => {
-    setPanOpen(true);
-    if (event === "imageFile") {
-      setModalImg(formik.values.imageFile);
-    }
-  };
+  // const modalOpenHandle = (event: any) => {
+  //   setPanOpen(true);
+  //   if (event === "imageFile") {
+  //     setModalImg(formik.values.imageFile);
+  //   }
+  // };
 
-  const handlePanClose1 = () => {
-    setOpen(false);
-  };
-  const modalOpenHandle1 = (event: any) => {
-    setOpen(true);
-    if (event === "signatureFile") {
-      setImg(formik.values.signatureFile);
-    }
-  };
+  // const handlePanClose1 = () => {
+  //   setOpen(false);
+  // };
+  // const modalOpenHandle1 = (event: any) => {
+  //   setOpen(true);
+  //   if (event === "signatureFile") {
+  //     setImg(formik.values.signatureFile);
+  //   }
+  // };
 
-  const ConvertBase64 = (file: File): Promise<string> => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.readAsDataURL(file);
-      reader.onload = () => resolve(reader.result as string);
-      reader.onerror = (error) => reject(error);
-    });
-  };
+  // const ConvertBase64 = (file: File): Promise<string> => {
+  //   return new Promise((resolve, reject) => {
+  //     const reader = new FileReader();
+  //     reader.readAsDataURL(file);
+  //     reader.onload = () => resolve(reader.result as string);
+  //     reader.onerror = (error) => reject(error);
+  //   });
+  // };
 
-  const base64ToByteArray = (base64: string): Uint8Array => {
-    // Remove the data URL scheme if it exists
-    const base64String = base64.split(",")[1];
+  // const base64ToByteArray = (base64: string): Uint8Array => {
+  //   // Remove the data URL scheme if it exists
+  //   const base64String = base64.split(",")[1];
 
-    // Decode the Base64 string
-    const binaryString = window.atob(base64String);
-    const len = binaryString.length;
-    const bytes = new Uint8Array(len);
+  //   // Decode the Base64 string
+  //   const binaryString = window.atob(base64String);
+  //   const len = binaryString.length;
+  //   const bytes = new Uint8Array(len);
 
-    // Convert binary string to Uint8Array
-    for (let i = 0; i < len; i++) {
-      bytes[i] = binaryString.charCodeAt(i);
-    }
+  //   // Convert binary string to Uint8Array
+  //   for (let i = 0; i < len; i++) {
+  //     bytes[i] = binaryString.charCodeAt(i);
+  //   }
 
-    return bytes;
-  };
+  //   return bytes;
+  // };
 
-  const uint8ArrayToBase64 = (uint8Array: Uint8Array): string => {
-    let binary = "";
-    const len = uint8Array.byteLength;
-    for (let i = 0; i < len; i++) {
-      binary += String.fromCharCode(uint8Array[i]);
-    }
-    return window.btoa(binary);
-  };
+  // const uint8ArrayToBase64 = (uint8Array: Uint8Array): string => {
+  //   let binary = "";
+  //   const len = uint8Array.byteLength;
+  //   for (let i = 0; i < len; i++) {
+  //     binary += String.fromCharCode(uint8Array[i]);
+  //   }
+  //   return window.btoa(binary);
+  // };
 
-  const otherDocChangeHandler = async (event: any, params: string) => {
-    console.log("Image file change detected");
+  // const otherDocChangeHandler = async (event: any, params: string) => {
+  //   console.log("Image file change detected");
 
-    if (event.target.files && event.target.files[0]) {
-      const file = event.target.files[0];
-      const fileNameParts = file.name.split(".");
-      const fileExtension =
-        fileNameParts[fileNameParts.length - 1].toLowerCase();
+  //   if (event.target.files && event.target.files[0]) {
+  //     const file = event.target.files[0];
+  //     const fileNameParts = file.name.split(".");
+  //     const fileExtension =
+  //       fileNameParts[fileNameParts.length - 1].toLowerCase();
 
-      if (!fileExtension.match(/(jpg|jpeg|bmp|gif|png)$/)) {
-        alert(
-          "Only image files (.jpg, .jpeg, .bmp, .gif, .png) are allowed to be uploaded."
-        );
-        event.target.value = null;
-        return;
-      }
+  //     if (!fileExtension.match(/(jpg|jpeg|bmp|gif|png)$/)) {
+  //       alert(
+  //         "Only image files (.jpg, .jpeg, .bmp, .gif, .png) are allowed to be uploaded."
+  //       );
+  //       event.target.value = null;
+  //       return;
+  //     }
 
-      try {
-        const base64Data = (await ConvertBase64(file)) as string;
-        // console.log("Base64 image data:", base64Data);
+  //     try {
+  //       const base64Data = (await ConvertBase64(file)) as string;
+  //       // console.log("Base64 image data:", base64Data);
 
-        // Convert Base64 to Uint8Array
-        const byteArray = base64ToByteArray(base64Data);
-        // console.log("🚀 ~ otherDocChangeHandler ~ byteArray:", byteArray);
+  //       // Convert Base64 to Uint8Array
+  //       const byteArray = base64ToByteArray(base64Data);
+  //       // console.log("🚀 ~ otherDocChangeHandler ~ byteArray:", byteArray);
 
-        // Convert Uint8Array to base64 string
-        const base64String = uint8ArrayToBase64(byteArray);
-        console.log("🚀 ~ otherDocChangeHandler ~ base64String:", base64String);
+  //       // Convert Uint8Array to base64 string
+  //       const base64String = uint8ArrayToBase64(byteArray);
+  //       console.log("🚀 ~ otherDocChangeHandler ~ base64String:", base64String);
 
-        // Set value in Formik
-        formik.setFieldValue(params, base64String);
+  //       // Set value in Formik
+  //       formik.setFieldValue(params, base64String);
 
-        let outputCheck =
-          "data:image/png;base64," + formik.values.imageFile;
-        console.log(outputCheck);
-      } catch (error) {
-        console.error("Error converting image file to Base64:", error);
-      }
-    }
-  };
+  //       let outputCheck =
+  //         "data:image/png;base64," + formik.values.imageFile;
+  //       console.log(outputCheck);
+  //     } catch (error) {
+  //       console.error("Error converting image file to Base64:", error);
+  //     }
+  //   }
+  // };
 
   let navigate = useNavigate();
 
@@ -292,7 +292,7 @@ const CreateCompany = (props: Props) => {
       .test("len", ("Aadhaar number must be exactly 12 digits"), (val: any) =>
         val ? val.replace(/\D/g, "").length === 12 : true
       ),
-    pan: Yup.string()
+    pan: Yup.string().uppercase()
       .required(t("text.panRequired")),
     // .matches(/^[A-Z]{5}[0-9]{4}[A-Z]$/, t("text.invalidPAN")),
     pincode: Yup.string().test(
@@ -338,6 +338,7 @@ const CreateCompany = (props: Props) => {
     // Database
     database: Yup.object({
       dbName: Yup.string().required(t("text.database.dbNameRequired")),
+
     }),
 
 
@@ -349,10 +350,6 @@ const CreateCompany = (props: Props) => {
 
   const formik = useFormik({
     initialValues: {
-      // sortOrder: 0,
-      // checked: true,
-      // userId: localStorage.getItem("useR_ID"),
-
       "companyName": "",
       "industryType": "",
       "fleetSize": 1, // default value is zero
@@ -399,20 +396,20 @@ const CreateCompany = (props: Props) => {
       // console.log("values:", values)
       try {
         const response = await api.post(
-          `Employee/AddUpdakjhgteEmployee`, values
+          "/v2/company/register", values
 
         );
-        if (response.data.status === 1) {
-          setToaster(false);
+        if (response?.data?.isSuccess) {
+          // setToaster(false);
           toast.success(response.data.message);
-          navigate("/employeeinfo/employee");
+          navigate(-1);
         } else {
-          toast.error(response.data.message);
+          toast.error(response.data.ErrorMessage || response.data.message);
         }
-      } catch (error) {
+      } catch (error:any) {
         setToaster(true);
         console.error("Error:", error);
-        toast.error("An error occurred. Please try again.");
+        toast.error(error.data.ErrorMessage || "Try Again");
       }
     },
   });
@@ -651,7 +648,7 @@ const CreateCompany = (props: Props) => {
                     )}
                   </span>
                 }
-                value={formik.values.companyEmail}
+                value={formik.values.companyEmail.toLowerCase()}
                 // placeholder={t("text.email")}
                 inputProps={{}}
                 size="small"
@@ -685,7 +682,7 @@ const CreateCompany = (props: Props) => {
                     )}
                   </span>
                 }
-                value={formik.values.pan}
+                value={formik.values.pan.toUpperCase()}
                 // placeholder={t("text.pan")}
                 size="small"
                 fullWidth
@@ -876,7 +873,7 @@ const CreateCompany = (props: Props) => {
                 style={{ backgroundColor: "white" }}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                inputProps={{ maxLength: 12 }}
+                // inputProps={{ maxLength: 12 }}
                 error={Boolean(formik.touched.companyAddress && formik.errors.companyAddress)}
                 helperText={formik.touched.companyAddress && formik.errors.companyAddress}
               />
@@ -930,8 +927,8 @@ const CreateCompany = (props: Props) => {
                 size="small"
                 // name="subscription.plan"
                 // options={["India"]}
-                options={Country}
-                onChange={(event, newValue) => formik.setFieldValue("country", newValue?.label)}
+                options={["India"]}
+                onChange={(event, newValue) => formik.setFieldValue("country", newValue)}
                 onBlur={formik.handleBlur}
                 renderInput={(params) => (
                   <TextField
@@ -970,9 +967,9 @@ const CreateCompany = (props: Props) => {
                 size="small"
                 // name="subscription.plan"
                 // options={["Uttar Pradesh"]}
-                options={StateOption}
+                options={["Uttar Pradesh"]}
 
-                onChange={(event, newValue) => formik.setFieldValue("state", newValue?.label)}
+                onChange={(event, newValue) => formik.setFieldValue("state", newValue)}
                 onBlur={formik.handleBlur}
                 renderInput={(params) => (
                   <TextField
@@ -1009,10 +1006,10 @@ const CreateCompany = (props: Props) => {
                 id="city"
                 size="small"
                 // name="subscription.plan"
-                // options={["Kanpur"]}
-                options={City}
+                options={["Kanpur"]}
+                // options={City}
 
-                onChange={(event, newValue) => formik.setFieldValue("city", newValue?.label)}
+                onChange={(event, newValue) => formik.setFieldValue("city", newValue)}
                 onBlur={formik.handleBlur}
                 renderInput={(params) => (
                   <TextField
@@ -1497,6 +1494,7 @@ const CreateCompany = (props: Props) => {
                           error={formik.touched.subscription?.toDate && Boolean(formik.errors.subscription?.toDate)}
                           helperText={formik.touched.subscription?.toDate && formik.errors.subscription?.toDate} />
                       </Grid>
+
                       {/* Status */}
                       <Grid item xs={12} sm={6}>
                         <Autocomplete
@@ -1553,11 +1551,14 @@ const CreateCompany = (props: Props) => {
                   </AccordionSummary>
                   <AccordionDetails>
                     <Grid container spacing={2}>
+
                       <Grid item xs={12} sm={6}>
                         <TextField
                           fullWidth
+                          disabled
                           id="database.dbName"
                           name="database.dbName"
+                          value={formik.values.companyName.split(" ")[0] + "_db"}
                           label={
                             <span>
                               {t("text.database.dbName")} {" "}
@@ -1577,11 +1578,12 @@ const CreateCompany = (props: Props) => {
                           // label={t("text.admin.name")}
                           size="small"
                           // required={true}
-                          value={formik.values.database.dbName}
+                          // value={formik.values.database.dbName}
                           onChange={formik.handleChange}
                           onBlur={formik.handleBlur}
-                          error={Boolean(formik.touched.database?.dbName) && Boolean(formik.errors.database?.dbName)}
-                          helperText={formik.touched.database?.dbName && formik.errors.database?.dbName} />
+                          // error={Boolean(formik.touched.database?.dbName) && Boolean(formik.errors.database?.dbName)}
+                          // helperText={formik.touched.database?.dbName && formik.errors.database?.dbName} 
+                          />
                       </Grid>
 
                       {/* Database Enabled */}
@@ -1589,6 +1591,7 @@ const CreateCompany = (props: Props) => {
                         <Autocomplete
                           fullWidth
                           id="database.backupEnabled"
+                          // name={"data"}
                           size="small"
                           // name="subscription.plan"
                           options={statusBackup}
@@ -1633,6 +1636,7 @@ const CreateCompany = (props: Props) => {
 
             </div>
             {/* Submit Button */}
+
             <Grid item lg={6} sm={6} xs={12}>
               <Grid>
                 <Button
