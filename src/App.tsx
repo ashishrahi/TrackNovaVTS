@@ -10,6 +10,7 @@ import Company from "./pages/Company/Company";
 import EditCompany from "./pages/Company/EditCompany";
 import CompanyMaster from "./pages/Company/CompanyMaster";
 import CreateCompany from "./pages/Company/CreateCompany";
+import SaaS_Login from "./loginPage/SaaS_Login";
 
 function App() {
 
@@ -44,7 +45,7 @@ function App() {
         </Route>
 
         {/* Login Route */}
-        <Route path="/login" element={<Login_Page1 />} />
+        <Route path="/login" element={<SaaS_Login />} />
 
         {/* Company specific route */}
         <Route path="/" element={<MainLayout />}>{routes}</Route>

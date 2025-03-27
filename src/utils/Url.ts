@@ -9,6 +9,7 @@ import { addAuthData } from "../redux/features/authSlice.js";
 export const HOST_URL = "http://localhost:5000/api/";
 export const Bot_URL = "http://103.12.1.132:8171/";
 export const NodeApi_URL = "http://103.12.1.132:8204/api/";
+export const GLOBAL_URL = "http://localhost:5000/api/v1";
 
 export const Chat = axios.create({
   baseURL: Bot_URL,
@@ -24,6 +25,11 @@ const api = axios.create({
   headers: { "Content-Type": "application/json" },
   withCredentials: true, // Ensures cookies like refreshToken are sent
 });
+// const global_api = axios.create({
+//   baseURL: GLOBAL_URL,
+//   headers: { "Content-Type": "application/json" },
+//   withCredentials: true, // Ensures cookies like refreshToken are sent
+// });
 
 // (Runs Only Once in `App.js`)
 export function useAxiosPrivate() {

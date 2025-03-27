@@ -1,52 +1,57 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-export interface AuthDataState  {
-    authUserData : {
-        token:string | null;
-        expiration?: string| null;
+export interface AuthDataState {
+    authUserData: {
+        token: string | null;
+        expiration?: string | null;
         isSuccess: boolean;
         message: string;
         data: any;
         // userId:string | null;
         // userPermissions:string[];
     },
-    loggedInUser:any
+    loggedInUser: any,
+    saasLoginToken: any,
 }
 
 const initialState: AuthDataState = {
-    authUserData : {
+    authUserData: {
         token: "",
         expiration: "",
         isSuccess: false,
         message: "",
         data: null,
     },
-   loggedInUser: {}
+    loggedInUser: {},
+    saasLoginToken: {}
 }
 export const authSlice = createSlice({
     name: "authSlice",
     initialState,
-    reducers : {
-        addAuthData : (state, action) => {
+    reducers: {
+        addAuthData: (state, action) => {
             state.authUserData = action.payload;
         },
-        removeAuthData: (state)=>{
+        removeAuthData: (state) => {
             state.authUserData = { token: null, expiration: null, isSuccess: false, message: "", data: null };
 
         },
         updateAccessToken: (state, action) => {
-            console.log("from redux",action?.payload)
+            console.log("from redux", action?.payload)
             state.authUserData.token = action.payload || null;
         },
-        loggedInUserData: (state, action) =>{
+        loggedInUserData: (state, action) => {
             state.loggedInUser = action.payload;
         },
-        removeLoggedInUser : (state) => {
+        removeLoggedInUser: (state) => {
             state.loggedInUser = null;
+        },
+        addSaaSLoginToken: (state, action) => {
+            state.saasLoginToken = action.payload;
         }
-        
+
     }
 })
 
-export const { addAuthData, removeAuthData, updateAccessToken, loggedInUserData, removeLoggedInUser } = authSlice.actions;
+export const { addAuthData, removeAuthData, updateAccessToken, loggedInUserData, removeLoggedInUser, addSaaSLoginToken } = authSlice.actions;
 export default authSlice.reducer
