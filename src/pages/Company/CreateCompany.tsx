@@ -1056,8 +1056,8 @@ const handleStateChange = async (event: any, newValue: any) => {
                 id="city"
                 size="small"
                 // name="subscription.plan"
-                options={["Kanpur"]}
-                // options={City}
+                // options={}
+                options={City}
 
                 // onChange={(event, newValue) => formik.setFieldValue("city", newValue?.label)}
                 onChange={(event, newValue) => formik.setFieldValue("city", newValue?.label)}
