@@ -392,7 +392,8 @@ const CreateCompany = (props: Props) => {
     validationSchema: validationSchema,
 
     onSubmit: async (values) => {
-      // console.log("values:", values)
+      console.log("values:", values)
+      
       try {
         const response = await api.post(
           "/v2/company/register", values
@@ -486,10 +487,11 @@ const handleStateChange = async (event: any, newValue: any) => {
   }
 };
   function handleSaveClick(e: any) {
-    // console.log("I am clicked")
+    formik.values.database.dbName = formik.values.companyName.split(" ")[0] + "_db";
+    console.log("I am clicked")
     e.preventDefault();
     formik.handleSubmit();
-    // console.log("I am after clicked")
+    console.log("I am after clicked")
   }
 
   return (
@@ -780,113 +782,6 @@ const handleStateChange = async (event: any, newValue: any) => {
             </Grid>
 
 
-            {/* <Grid item lg={4} xs={12}>
-              <TextField
-                id="empJoiningDate"
-                name="empJoiningDate"
-                type="date"
-                InputLabelProps={{ shrink: true }}
-                label={
-                  <span>
-                    {t("text.EnterJoiningDate")} {" "}
-                    {requiredFields.includes("empJoiningDate") && (
-                      <span
-                        style={{
-                          color: formik.values.empJoiningDate
-                            ? "green"
-                            : "red",
-                        }}
-                      >
-                        *
-                      </span>
-                    )}
-                  </span>
-                }
-                value={formik.values.empJoiningDate}
-                placeholder={t("text.EnterJoiningDate")}
-                size="small"
-                fullWidth
-                style={{
-                  backgroundColor: "white",
-                  borderColor:
-                    formik.touched.empJoiningDate &&
-                      formik.errors.empJoiningDate
-                      ? "red"
-                      : "initial",
-                }}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              />
-              {formik.touched.empJoiningDate &&
-                formik.errors.empJoiningDate ? (
-                <div style={{ color: "red", margin: "5px" }}>
-                  {formik.errors.empJoiningDate}
-                </div>
-              ) : null}
-            </Grid> */}
-
-            {/* <Grid item lg={4} xs={12}>
-              <TextField
-                id="empretirementDate"
-                name="empretirementDate"
-                label={t("text.EnterRetirementDate")}
-                value={formik.values.empretirementDate}
-                placeholder={t("text.EnterRetirementDate")}
-                InputLabelProps={{ shrink: true }}
-                size="small"
-                type="date"
-                fullWidth
-                style={{ backgroundColor: "white" }}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              />
-            </Grid> */}
-
-            {/* Gender
-            <Grid item lg={4} xs={12}>
-              <Autocomplete
-                disablePortal
-                id="combo-box-demo"
-                options={genderOptions}
-                fullWidth
-                size="small"
-                // value={
-                //   option.find(
-                //     (option:any) => option.value === formik.values.gender
-                //   ) || null
-                // }
-
-                onChange={(event, newValue: any) => {
-                  formik.setFieldValue("gender", newValue?.value + "");
-                  formik.setFieldTouched("gender", true);
-                  formik.setFieldTouched("gender", false);
-                }}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label={
-                      <span>
-                        {t("text.SelectGender")} {""}
-                        {requiredFields.includes("gender") && (
-                          <span
-                            style={{
-                              color: formik.values.gender ? "green" : "red",
-                            }}
-                          >
-                            *
-                          </span>
-                        )}
-                      </span>
-                    }
-                  />
-                )}
-              />
-              {formik.touched.gender && formik.errors.gender ? (
-                <div style={{ color: "red", margin: "5px" }}>
-                  {formik.errors.gender}
-                </div>
-              ) : null}
-            </Grid> */}
 
             {/* Address */}
             <Grid item lg={4} xs={12}>
@@ -1088,200 +983,7 @@ const handleStateChange = async (event: any, newValue: any) => {
               />
             </Grid>
 
-            {/* Image */}
-            {/* <Grid container spacing={1} item>
-              <Grid
-                xs={12}
-                md={4}
-                sm={4}
-                item
-                style={{ marginBottom: "30px", marginTop: "30px" }}
-              >
-                <TextField
-                  type="file"
-                  inputProps={{ accept: "image/*" }}
-                  InputLabelProps={{ shrink: true }}
-                  label={
-                    <strong style={{ color: "#000" }}>
-                      {t("text.AttachedImage")}
-                    </strong>
-                  }
-                  size="small"
-                  fullWidth
-                  style={{ backgroundColor: "white" }}
-                  onChange={(e) => otherDocChangeHandler(e, "imageFile")}
-                />
-              </Grid>
-              <Grid xs={12} md={4} sm={4} item></Grid>
-
-              <Grid xs={12} md={4} sm={4} item>
-                <Grid
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-around",
-                    alignItems: "center",
-                    margin: "10px",
-                  }}
-                >
-                  {formik.values.imageFile == "" ? (
-                    <img
-                      // src={nopdf}
-                      style={{
-                        width: 150,
-                        height: 100,
-                        border: "1px solid grey",
-                        borderRadius: 10,
-                      }}
-                    />
-                  ) : (
-                    <img
-
-                      src={"data:image/png;base64," + formik.values.imageFile}
-                      style={{
-                        width: 150,
-                        height: 100,
-                        border: "1px solid grey",
-                        borderRadius: 10,
-                        padding: "2px",
-                      }}
-                    />
-                  )}
-                  <Typography
-                    onClick={() => modalOpenHandle("imageFile")}
-                    style={{
-                      textDecorationColor: "blue",
-                      textDecorationLine: "underline",
-                      color: "blue",
-                      fontSize: "15px",
-                      cursor: "pointer",
-                    }}
-                  >
-                    {t("text.Preview")}
-                  </Typography>
-                </Grid>
-              </Grid>
-              <Modal open={panOpens} onClose={handlePanClose}>
-                <Box sx={style}>
-                  {modalImg == "" ? (
-                    <img
-                      //  src={nopdf}
-                      style={{
-                        width: "170vh",
-                        height: "75vh",
-                      }}
-                    />
-                  ) : (
-                    <img
-                      alt="preview image"
-                      src={"data:image/png;base64," + modalImg}
-                      style={{
-                        width: "170vh",
-                        height: "75vh",
-                        borderRadius: 10,
-                      }}
-                    />
-                  )}
-                </Box>
-              </Modal>
-            </Grid> */}
-
-            {/* Signature */}
-            {/* <Grid container spacing={1} item >
-              <Grid
-                xs={12}
-                md={4}
-                sm={4}
-                item
-                style={{ marginBottom: "30px", marginTop: "30px" }}
-              >
-                <TextField
-                  type="file"
-                  inputProps={{ accept: "image/*" }}
-                  InputLabelProps={{ shrink: true }}
-                  label={
-                    <strong style={{ color: "#000" }}>
-                      {t("text.AttachedSignature")}
-                    </strong>
-                  }
-                  size="small"
-                  fullWidth
-                  style={{ backgroundColor: "white" }}
-                  onChange={(e) => otherDocChangeHandler(e, "signatureFile")}
-                />
-              </Grid>
-              <Grid xs={12} md={4} sm={4} item></Grid>
-
-              <Grid xs={12} md={4} sm={4} item>
-                <Grid
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-around",
-                    alignItems: "center",
-                    margin: "10px",
-                  }}
-                >
-                  {formik.values.signatureFile == "" ? (
-                    <img
-                      //  src={nopdf}
-                      style={{
-                        width: 150,
-                        height: 100,
-                        border: "1px solid grey",
-                        borderRadius: 10,
-                      }}
-                    />
-                  ) : (
-                    <img
-                      src={"data:image/png;base64," + formik.values.signatureFile}
-                      style={{
-                        width: 150,
-                        height: 100,
-                        border: "1px solid grey",
-                        borderRadius: 10,
-                        padding: "2px",
-                      }}
-                    />
-                  )}
-                  <Typography
-                    onClick={() => modalOpenHandle1("signatureFile")}
-                    style={{
-                      textDecorationColor: "blue",
-                      textDecorationLine: "underline",
-                      color: "blue",
-                      fontSize: "15px",
-                      cursor: "pointer",
-                    }}
-                  >
-                    {t("text.Preview")}
-                  </Typography>
-                </Grid>
-              </Grid>
-
-
-              <Modal open={Opens} onClose={handlePanClose1}>
-                <Box sx={style}>
-                  {Img == "" ? (
-                    <img
-                      //  src={nopdf}
-                      style={{
-                        width: "170vh",
-                        height: "75vh",
-                      }}
-                    />
-                  ) : (
-                    <img
-                      alt="preview image"
-                      src={"data:image/png;base64," + Img}
-                      style={{
-                        width: "170vh",
-                        height: "75vh",
-                        borderRadius: 10,
-                      }}
-                    />
-                  )}
-                </Box>
-              </Modal>
-            </Grid> */}
+           
 
 
             <div className="w-full flex flex-col gap-4  ml-4 mt-4 ">
@@ -1352,7 +1054,7 @@ const handleStateChange = async (event: any, newValue: any) => {
                             </span>
                           }
                           // required={true}
-                          value={formik.values.admin.email} onChange={formik.handleChange} onBlur={formik.handleBlur}
+                          value={formik.values?.admin?.email?.toLowerCase()} onChange={formik.handleChange} onBlur={formik.handleBlur}
                           error={formik.touched.admin?.email && Boolean(formik.errors.admin?.email)}
                           helperText={formik.touched.admin?.email && formik.errors.admin?.email} />
                       </Grid>
@@ -1591,7 +1293,7 @@ const handleStateChange = async (event: any, newValue: any) => {
 
               </Grid>
 
-              {/* Databse */}
+              {/* Database */}
               <Grid item sx={{ flex: 2 }}>
 
                 <Accordion sx={{ boxShadow: "none", border: "1px solid #ddd" }}
@@ -1613,13 +1315,14 @@ const handleStateChange = async (event: any, newValue: any) => {
                           label={
                             <span>
                               {t("text.database.dbName")} {" "}
-                              {requiredFields.includes("dbName") && (
+                              {requiredFields.includes("companyName") && (
                                 <span
                                   style={{
-                                    color: formik.values.database.dbName
+                                    color: formik.values.companyName
                                       ? "green"
                                       : "red",
-                                  }}
+                                  }
+                                }
                                 >
                                   *
                                 </span>
@@ -1630,8 +1333,8 @@ const handleStateChange = async (event: any, newValue: any) => {
                           size="small"
                           // required={true}
                           // value={formik.values.database.dbName}
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
+                          // onChange={formik.handleChange}
+                          // onBlur={formik.handleBlur}
                           // error={Boolean(formik.touched.database?.dbName) && Boolean(formik.errors.database?.dbName)}
                           // helperText={formik.touched.database?.dbName && formik.errors.database?.dbName} 
                           />
