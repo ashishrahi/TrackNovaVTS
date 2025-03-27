@@ -65,15 +65,15 @@ const CreateCompany = (props: Props) => {
 
 
 
+// Country
+  const [Country, setCountry] = useState<any>([{ value: "-1", label: t("text.country") },]);  
+  // State
+  const [StateOption, setStateOption] = useState<any>([{ value: "", label: t("text.state") },]);
+  // City
+  const [City, setCity] = useState<any>([{ value: "", label: t("text.city") }]);
+  // const [City, setCity] = useState<any>([]);
 
-  const [StateOption, setStateOption] = useState<any>([
-    { value: "-1", label: t("text.state") },
-  ]);
-  const [Country, setCountry] = useState<any>([
-    { value: "-1", label: t("text.country") },
-  ]);
-  const [City, setCity] = useState<any>([{ value: "-1", label: t("text.city") }]);
-  // console.log("City:",City)
+  console.log("City:",City)
   // const [Gender, setGender] = useState<any>([
   //   { value: "-1", label: t("text.SelectGender") },
   // ]);
@@ -82,9 +82,9 @@ const CreateCompany = (props: Props) => {
   useEffect(() => {
     // getEmpDesignation();
     // getDepartment();
-    getState();
+    // getState();
     getCountry();
-    getDistrict();
+    // getDistrict();
     // setCity();
     // getGender();
     //   getRole();
@@ -92,26 +92,25 @@ const CreateCompany = (props: Props) => {
 
  
 
-  
 
-  const getState = async () => {
-    const collectData = {
-      "stateId": -1,
-      "countryId": -1
-      //"countryId": id
-    };
-
-    const response = await api.post(`State/GetStateMaster`, collectData);
-    const data = response.data.data;
-    const arr = [];
-    for (let index = 0; index < data.length; index++) {
-      arr.push({
-        label: data[index]["stateName"],
-        value: data[index]["stateId"],
-      });
-    }
-    setStateOption(arr);
-  };
+  // const getState = async () => {
+  //   // const collectData = {
+  //   //   "stateId": -1,
+  //   //   "countryId": -1
+  //   //   //"countryId": id
+  //   // };
+  //   formik.setFieldValue("state", newValue?.value)
+  //   const response = await api.post(`State/States/${newValue?.value}`);
+  //   const data = response.data.data;
+  //   const arr = [];
+  //   for (let index = 0; index < data.length; index++) {
+  //     arr.push({
+  //       label: data[index]["stateName"],
+  //       value: data[index]["stateId"],
+  //     });
+  //   }
+  //   setStateOption(arr);
+  // };
 
 
   const getCountry = async () => {
@@ -131,24 +130,24 @@ const CreateCompany = (props: Props) => {
   };
 
 
-  const getDistrict = async () => {
-    const collectData = {
-      cityId: -1,
-      stateId: -1,
-    };
-    const response = await api.post(`M10_District/GetDistrictMaster`, collectData);
-    const data = response.data.data;
-    console.log('response:', response)
+  // const getDistrict = async () => {
+  //   const collectData = {
+  //     cityId: -1,
+  //     stateId: -1,
+  //   };
+  //   const response = await api.post(`M10_District/GetDistrictMaster`, collectData);
+  //   const data = response.data.data;
+  //   console.log('response:', response)
 
-    const arr = [];
-    for (let index = 0; index < data.length; index++) {
-      arr.push({
-        label: data[index]["cityName"],
-        value: data[index]["cityId"],
-      });
-    }
-    setCity(arr);
-  };
+  //   const arr = [];
+  //   for (let index = 0; index < data.length; index++) {
+  //     arr.push({
+  //       label: data[index]["cityName"],
+  //       value: data[index]["cityId"],
+  //     });
+  //   }
+  //   setCity(arr);
+  // };
 
 
   const [panOpens, setPanOpen] = React.useState(false);
@@ -447,11 +446,53 @@ const CreateCompany = (props: Props) => {
 
   const back = useNavigate();
 
+  // ChangeCountry
+  const handleCountryChange = async (event: any, newValue: any) => {
+    if (newValue) {
+      formik.setFieldValue("country", newValue?.label);
+      formik.setFieldValue("state", "");
+      formik.setFieldValue("city", "");
+      setStateOption([]);
+      setCity([]); 
+      
+      // State fetch karne ka function call karein
+      const response = await api.post(`State/States/${newValue.value}`);
+      const data = response?.data?.data;
+      // console.log("data:",data)
+      const stateArr = data.map((item: any) => ({
+        label: item.StateName,
+        value: item.StateId,
+      }));
+      // const stateArr = data.map((item: any) => item.stateName);
+      console.log("stateArr:",stateArr)
+
+      setStateOption(stateArr);
+      setCity([]); // State badalne par city reset karni hai
+    }
+  };
+// ChangeState
+const handleStateChange = async (event: any, newValue: any) => {
+  if (newValue) {
+    formik.setFieldValue("state", newValue?.label);
+    // console.log('newValue',newValue?.value)
+    
+    // City fetch karne ka function call karein
+    const response = await api.post(`M10_District/Cities/${newValue.value}`);
+    const data = response.data.data;
+    console.log("cityData:",data)
+    const stateArr = data?.map((item: any) => ({
+      label: item?.CityName,
+      value: item?.StateId,
+    }));
+    console.log('stateArr:',stateArr)
+    setCity(stateArr);
+  }
+};
   function handleSaveClick(e: any) {
-    console.log("I am clicked")
+    // console.log("I am clicked")
     e.preventDefault();
     formik.handleSubmit();
-    console.log("I am after clicked")
+    // console.log("I am after clicked")
   }
 
   return (
@@ -931,7 +972,8 @@ const CreateCompany = (props: Props) => {
                 // name="subscription.plan"
                 // options={["India"]}
                 options={Country}
-                onChange={(event, newValue) => formik.setFieldValue("country", newValue?.label)}
+                // onChange={(event, newValue) => formik.setFieldValue("country", newValue?.label)}
+                onChange={handleCountryChange}
                 onBlur={formik.handleBlur}
                 renderInput={(params) => (
                   <TextField
@@ -971,9 +1013,17 @@ const CreateCompany = (props: Props) => {
                 // name="subscription.plan"
                 // options={["Uttar Pradesh"]}
                 options={StateOption}
-
-                onChange={(event, newValue) => formik.setFieldValue("state", newValue?.label)}
+                
+                getOptionLabel={(option) => option?.label || ""}
+                // onChange={(event, newValue) => formik.setFieldValue("state", newValue?.label)}
+                onChange={handleStateChange}
                 onBlur={formik.handleBlur}
+                // renderInput={(params) => (
+                //   <TextField
+                //     {...params}
+                //     label="State"
+                //   />
+                // )}
                 renderInput={(params) => (
                   <TextField
                     {...params}
@@ -1012,6 +1062,7 @@ const CreateCompany = (props: Props) => {
                 // options={["Kanpur"]}
                 options={City}
 
+                // onChange={(event, newValue) => formik.setFieldValue("city", newValue?.label)}
                 onChange={(event, newValue) => formik.setFieldValue("city", newValue?.label)}
                 onBlur={formik.handleBlur}
                 renderInput={(params) => (
@@ -1590,7 +1641,7 @@ const CreateCompany = (props: Props) => {
                           fullWidth
                           id="database.backupEnabled"
                           size="small"
-                          // name="subscription.plan"
+                          // name="database.backupEnabled"
                           options={statusBackup}
                           onChange={(event, newValue) => formik.setFieldValue("database.backupEnabled", newValue)}
                           onBlur={formik.handleBlur}
