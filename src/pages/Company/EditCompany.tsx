@@ -380,8 +380,8 @@ const CreateCompany = (props: Props) => {
       },
       "subscription": {
         "plan": companies?.subscription.plan,
-        "fromDate": companies?.subscription.fromDate,
-        "toDate": companies?.subscription.toDate,
+        "fromDate": companies?.subscription.fromDate.split("T")[0],
+        "toDate": companies?.subscription.toDate.split("T")[0],
         "status": companies?.subscription.status,
       },
       "database": {
@@ -1474,9 +1474,10 @@ const CreateCompany = (props: Props) => {
                               )}
                             </span>
                           }
-                          type="date"
+                          type="date"    
                           InputLabelProps={{ shrink: true }}
-                          value={formik.values.subscription.fromDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
+                          // value={formik.values.subscription.fromDate}
+                           onChange={formik.handleChange} onBlur={formik.handleBlur}
                           error={formik.touched.subscription?.fromDate && Boolean(formik.errors.subscription?.fromDate)}
                           helperText={formik.touched.subscription?.fromDate && formik.errors.subscription?.fromDate} />
                       </Grid>
@@ -1508,7 +1509,8 @@ const CreateCompany = (props: Props) => {
                           }
                           type="date"
                           InputLabelProps={{ shrink: true }}
-                          value={formik.values.subscription.toDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
+                          // value={formik.values.subscription.toDate}
+                           onChange={formik.handleChange} onBlur={formik.handleBlur}
                           error={formik.touched.subscription?.toDate && Boolean(formik.errors.subscription?.toDate)}
                           helperText={formik.touched.subscription?.toDate && formik.errors.subscription?.toDate} />
                       </Grid>
@@ -1611,7 +1613,7 @@ const CreateCompany = (props: Props) => {
                           options={statusBackup}
                           onChange={(event, newValue) => formik.setFieldValue("database.backupEnabled", newValue)}
                           onBlur={formik.handleBlur}
-                          value={companies?.database.backupEnabled}
+                          // value={companies.database.backupEnabled}
                           renderInput={(params) => (
                             <TextField
                               {...params}
