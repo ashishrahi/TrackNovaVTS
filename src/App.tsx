@@ -10,6 +10,8 @@ import Company from "./pages/Company/Company";
 import EditCompany from "./pages/Company/EditCompany";
 import CompanyMaster from "./pages/Company/CompanyMaster";
 import CreateCompany from "./pages/Company/CreateCompany";
+import ViewCompany from "./pages/Company/ViewCompany";
+
 import SaaS_Login from "./loginPage/SaaS_Login";
 
 function App() {
@@ -32,7 +34,7 @@ function App() {
 
 
 
-  console.log("routes", routes)
+  // console.log("routes", routes)
   return (
     <BrowserRouter>
       <ToastContainer />
@@ -41,6 +43,7 @@ function App() {
         <Route path="/company" element={<Company />}>
           <Route index element={<CompanyMaster />} /> {/* Default component for /company */}
           <Route path="edit" element={<EditCompany />} />
+          <Route path="view" element={<ViewCompany />} />
           <Route path="create" element={<CreateCompany />} />
         </Route>
 

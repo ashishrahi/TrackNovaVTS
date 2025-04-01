@@ -140,7 +140,7 @@ const CreatemailcampgiontForm = (props: Props) => {
         const response = await api.post("Employee/GetEmployee", collectData);
         const data = response?.data?.data;
 
-        let arr = data && data.length > 0 && data.filter((item: any) => item.email !== "mailnotexists@gmail.com" );
+        let arr = data && data.length > 0 && data.filter((item: any) => item.email !== "mailnotexists@gmail.com");
 
         arr = arr && arr.length > 0 && arr.map((item: any) => ({
             label: item.empName,
@@ -168,7 +168,7 @@ const CreatemailcampgiontForm = (props: Props) => {
 
         // console.log("updatedList", updatedList)
         // const filteredAccordingToEmail = updatedList.filter((employee:any) => employee.email !== "mailnotexists@gmail.com")
-        
+
         // console.log("filteredAccordingToEmail", filteredAccordingToEmail.length)
 
         const memberId = updatedList.map((item: any) => ({
@@ -543,7 +543,7 @@ const CreatemailcampgiontForm = (props: Props) => {
                                 />
                             </Grid>
 
-                            
+
 
                             <Grid item lg={4} xs={12}>
                                 <TextField
@@ -565,26 +565,26 @@ const CreatemailcampgiontForm = (props: Props) => {
 
 
 
-                           
+
 
 
                             {/* {formik.values.status !== "Immediately" && ( // Hide in "Scheduled" status */}
-                                <Grid item lg={4} xs={12}>
-                                    <TextField
-                                        label={<CustomLabel text={t("text.toTime")} required={true} />}
-                                        variant="outlined"
-                                        fullWidth
-                                        size="small"
-                                        name="toTime"
-                                        type="time"
-                                        disabled={formik.values.status === "Immediately" ? true : false } 
-                                        value={formik.values.toTime}
-                                        onChange={(e) => {
-                                            formik.setFieldValue("toTime", e.target.value);
-                                        }}
-                                        InputLabelProps={{ shrink: true }}
-                                    />
-                                </Grid>
+                            <Grid item lg={4} xs={12}>
+                                <TextField
+                                    label={<CustomLabel text={t("text.toTime")} required={true} />}
+                                    variant="outlined"
+                                    fullWidth
+                                    size="small"
+                                    name="toTime"
+                                    type="time"
+                                    disabled={formik.values.status === "Immediately" ? true : false}
+                                    value={formik.values.toTime}
+                                    onChange={(e) => {
+                                        formik.setFieldValue("toTime", e.target.value);
+                                    }}
+                                    InputLabelProps={{ shrink: true }}
+                                />
+                            </Grid>
                             {/* )} */}
 
                             {/* Message */}
@@ -613,7 +613,7 @@ const CreatemailcampgiontForm = (props: Props) => {
                                 />
                             </Grid>
 
-                            
+
 
 
                             {/* Group */}
@@ -660,11 +660,11 @@ const CreatemailcampgiontForm = (props: Props) => {
                                     // )}
                                     renderInput={(params) => (
                                         <TextField
-                                          {...params}
-                                          label={<CustomLabel text={t("text.listGroups")} />}
+                                            {...params}
+                                            label={<CustomLabel text={t("text.listGroups")} />}
                                         />
-                                      )}
-                                  
+                                    )}
+
                                 />
                             </Grid>
 
@@ -698,11 +698,11 @@ const CreatemailcampgiontForm = (props: Props) => {
                                 />
                             </Grid>
 
-                            
 
 
 
-                           
+
+
                             <Grid item lg={12} xs={12}>
                                 <TextField
                                     label={t("text.message")}

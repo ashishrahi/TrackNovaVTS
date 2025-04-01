@@ -154,7 +154,7 @@ export default function EmailcampgianMaster() {
         collectData
       );
       const data = response?.data?.data;
-      const IndentWithIds = data && data.length>0 && data.map((Item: any, index: any) => ({
+      const IndentWithIds = data && data.length > 0 && data.map((Item: any, index: any) => ({
         ...Item,
         serialNo: index + 1,
         id: Item.campaignId,
@@ -223,7 +223,7 @@ export default function EmailcampgianMaster() {
             headerName: t("text.Emailcampgiandate"),
             flex: 1,
             headerClassName: "MuiDataGrid-colCell",
-            
+
           },
           // {
           //   field: "fromDate",

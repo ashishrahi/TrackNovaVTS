@@ -65,15 +65,15 @@ const CreateCompany = (props: Props) => {
 
 
 
-// Country
-  const [Country, setCountry] = useState<any>([{ value: "-1", label: t("text.country") },]);  
+  // Country
+  const [Country, setCountry] = useState<any>([{ value: "-1", label: t("text.country") },]);
   // State
   const [StateOption, setStateOption] = useState<any>([{ value: "", label: t("text.state") },]);
   // City
   const [City, setCity] = useState<any>([{ value: "", label: t("text.city") }]);
   // const [City, setCity] = useState<any>([]);
 
-  console.log("City:",City)
+  // console.log("City:",City)
   // const [Gender, setGender] = useState<any>([
   //   { value: "-1", label: t("text.SelectGender") },
   // ]);
@@ -90,7 +90,7 @@ const CreateCompany = (props: Props) => {
     //   getRole();
   }, []);
 
- 
+
 
 
   // const getState = async () => {
@@ -266,7 +266,7 @@ const CreateCompany = (props: Props) => {
   ]);
 
   // Values For Plans
-  const planValues = ["Basic", "Pro", "Enterprises"];
+  const planValues = ["Basic", "Pro", "Enterprise"];
 
   // Status for Subscription
   const statusValues = ["Active", "Suspended", "Expired"]
@@ -284,7 +284,7 @@ const CreateCompany = (props: Props) => {
 
     // Company
     companyName: Yup.string().required(t("text.companyNameRequired")).min(3),
-    fleetSize: Yup.number().min(1,"Fleet size must be greater than zero").required(t("text.fleetSizeRequired")).min(3),
+    fleetSize: Yup.number().min(1, "Fleet size must be greater than zero").required(t("text.fleetSizeRequired")).min(3),
     companyPhone: Yup.string().required(t("text.phoneNameRequired")).min(10),
     aadhaar: Yup.string()
       .required(t("text.AadhaarRequired"))
@@ -335,10 +335,10 @@ const CreateCompany = (props: Props) => {
     }),
 
     // Database
-    database: Yup.object({
-      dbName: Yup.string().required(t("text.database.dbNameRequired")),
+    // database: Yup.object({
+    //   dbName: Yup.string(),
 
-    }),
+    // }),
 
 
     // Company Details
@@ -370,7 +370,7 @@ const CreateCompany = (props: Props) => {
       },
       "subscription": {
         "plan": "",
-        "fromDate": new Date().toISOString().split("T")[0],
+        "fromDate": new Date().toISOString(),
         "toDate": "",
         "status": "",
       },
@@ -392,8 +392,10 @@ const CreateCompany = (props: Props) => {
     validationSchema: validationSchema,
 
     onSubmit: async (values) => {
-      console.log("values:", values)
-      
+      // console.log("values:", values)
+      const dbName = values.companyName.split(" ")[0] + "_db";
+      formik.setFieldValue("database.dbName", dbName);
+
       try {
         const response = await api.post(
           "/v2/company/register", values
@@ -406,7 +408,7 @@ const CreateCompany = (props: Props) => {
         } else {
           toast.error(response.data.ErrorMessage || response.data.message);
         }
-      } catch (error:any) {
+      } catch (error: any) {
         setToaster(true);
         console.error("Error:", error);
         toast.error(error.data.ErrorMessage || "Try Again");
@@ -436,7 +438,7 @@ const CreateCompany = (props: Props) => {
     "fromDate",
     "toDate",
     "status",
-    "dbName",
+    // "dbName",
     "backupEnabled",
     "adminRole"
 
@@ -446,13 +448,14 @@ const CreateCompany = (props: Props) => {
 
   // ChangeCountry
   const handleCountryChange = async (event: any, newValue: any) => {
+    // console.log("newValue:",newValue)
     if (newValue) {
       formik.setFieldValue("country", newValue?.label);
       formik.setFieldValue("state", "");
       formik.setFieldValue("city", "");
       setStateOption([]);
-      setCity([]); 
-      
+      setCity([]);
+
       // State fetch karne ka function call karein
       const response = await api.post(`State/States/${newValue.value}`);
       const data = response?.data?.data;
@@ -462,32 +465,30 @@ const CreateCompany = (props: Props) => {
         value: item.StateId,
       }));
       // const stateArr = data.map((item: any) => item.stateName);
-      console.log("stateArr:",stateArr)
+      // console.log("stateArr:",stateArr)
 
       setStateOption(stateArr);
       setCity([]); // State badalne par city reset karni hai
     }
   };
-
   // ChangeState
   const handleStateChange = async (event: any, newValue: any) => {
     if (newValue) {
       formik.setFieldValue("state", newValue?.label);
       // console.log('newValue',newValue?.value)
-      
+
       // City fetch karne ka function call karein
       const response = await api.post(`M10_District/Cities/${newValue.value}`);
       const data = response.data.data;
-      console.log("cityData:",data)
+      // console.log("cityData:",data)
       const stateArr = data?.map((item: any) => ({
         label: item?.CityName,
         value: item?.StateId,
       }));
-      console.log('stateArr:',stateArr)
+      // console.log('stateArr:',stateArr)
       setCity(stateArr);
     }
   };
-
   function handleSaveClick(e: any) {
     formik.values.database.dbName = formik.values.companyName.split(" ")[0] + "_db";
     console.log("I am clicked")
@@ -585,7 +586,8 @@ const CreateCompany = (props: Props) => {
                 id="industryType"
                 name="industryType"
                 label={t("text.industryType")}
-                value={formik.values.industryType}
+                value={formik.values.companyName ? formik.values.industryType : ""}
+                disabled={!formik.values.companyName}
                 // placeholder={t("text.industryType")}
                 size="small"
                 fullWidth
@@ -619,7 +621,8 @@ const CreateCompany = (props: Props) => {
                     )}
                   </span>
                 }
-                value={formik.values.fleetSize}
+                value={formik.values.industryType ? formik.values.fleetSize : ""}
+                disabled={!formik.values.industryType}
                 // placeholder={t("text.fleetSize")}
                 size="small"
                 fullWidth
@@ -642,7 +645,8 @@ const CreateCompany = (props: Props) => {
                 id="companyPhone"
                 name="companyPhone"
                 inputProps={{ maxLength: 10 }}
-                value={formik.values.companyPhone}
+                value={formik.values.industryType ? formik.values.companyPhone : " "}
+                disabled={!formik.values.industryType}
                 // placeholder={t("text.phone")}
                 size="small"
                 fullWidth
@@ -693,7 +697,8 @@ const CreateCompany = (props: Props) => {
                     )}
                   </span>
                 }
-                value={formik.values.companyEmail.toLowerCase()}
+                value={formik.values.companyPhone ? formik.values.companyEmail.toLowerCase() : ""}
+                disabled={!formik.values.companyPhone}
                 // placeholder={t("text.email")}
                 inputProps={{}}
                 size="small"
@@ -727,7 +732,8 @@ const CreateCompany = (props: Props) => {
                     )}
                   </span>
                 }
-                value={formik.values.pan.toUpperCase()}
+                value={formik.values.companyEmail ? formik.values.pan.toUpperCase() : ""}
+                disabled={!formik.values.companyEmail}
                 // placeholder={t("text.pan")}
                 size="small"
                 fullWidth
@@ -770,7 +776,8 @@ const CreateCompany = (props: Props) => {
                     )}
                   </span>
                 }
-                value={formik.values.aadhaar}
+                value={formik.values.companyEmail ? formik.values.aadhaar : " "}
+                disabled={!formik.values.companyEmail}
                 // placeholder={t("text.EnterAdharNumber")}
                 size="small"
                 fullWidth
@@ -804,7 +811,8 @@ const CreateCompany = (props: Props) => {
                     )}
                   </span>
                 }
-                value={formik.values.companyAddress}
+                value={formik.values.aadhaar ? formik.values.companyAddress : ""}
+                disabled={!formik.values.aadhaar}
                 // placeholder={t("text.EnterAdharNumber")}
                 size="small"
                 fullWidth
@@ -836,7 +844,8 @@ const CreateCompany = (props: Props) => {
                     )}
                   </span>
                 }
-                value={formik.values.pincode}
+                value={formik.values.companyAddress ? formik.values.pincode : ""}
+                disabled={!formik.values.companyAddress}
                 // placeholder={t("text.EnterAdharNumber")}
                 size="small"
                 fullWidth
@@ -854,9 +863,6 @@ const CreateCompany = (props: Props) => {
               ) : null} */}
             </Grid>
 
-
-
-
             {/* Country */}
             <Grid item lg={4} xs={12}>
               <Autocomplete
@@ -865,7 +871,8 @@ const CreateCompany = (props: Props) => {
                 size="small"
                 // name="subscription.plan"
                 // options={["India"]}
-                options={Country}
+                options={formik.values.pincode ? Country : ""}
+                disabled={!formik.values.pincode}
                 // onChange={(event, newValue) => formik.setFieldValue("country", newValue?.label)}
                 onChange={handleCountryChange}
                 onBlur={formik.handleBlur}
@@ -906,8 +913,8 @@ const CreateCompany = (props: Props) => {
                 size="small"
                 // name="subscription.plan"
                 // options={["Uttar Pradesh"]}
-                options={StateOption}
-                
+                options={formik.values.country ? StateOption : ""}
+                disabled={!formik.values.country}
                 getOptionLabel={(option) => option?.label || ""}
                 // onChange={(event, newValue) => formik.setFieldValue("state", newValue?.label)}
                 onChange={handleStateChange}
@@ -954,7 +961,9 @@ const CreateCompany = (props: Props) => {
                 size="small"
                 // name="subscription.plan"
                 // options={}
-                options={City}
+                options={formik.values.state ? City : ""}
+                disabled={!formik.values.state}
+
 
                 // onChange={(event, newValue) => formik.setFieldValue("city", newValue?.label)}
                 onChange={(event, newValue) => formik.setFieldValue("city", newValue?.label)}
@@ -1013,7 +1022,7 @@ const CreateCompany = (props: Props) => {
                               {requiredFields.includes("adminName") && (
                                 <span
                                   style={{
-                                    color: formik.values.country
+                                    color: formik.values.admin.name
                                       ? "green"
                                       : "red",
                                   }}
@@ -1026,7 +1035,8 @@ const CreateCompany = (props: Props) => {
                           // label={t("text.admin.name")}
                           size="small"
                           // required={true}
-                          value={formik.values.admin.name}
+                          value={formik.values.companyName ? formik.values.admin.name : ""}
+                          disabled={!formik.values.companyName}
                           onChange={formik.handleChange}
                           onBlur={formik.handleBlur}
                           error={Boolean(formik.touched.admin?.name) && Boolean(formik.errors.admin?.name)}
@@ -1056,14 +1066,16 @@ const CreateCompany = (props: Props) => {
                             </span>
                           }
                           // required={true}
-                          value={formik.values?.admin?.email?.toLowerCase()} onChange={formik.handleChange} onBlur={formik.handleBlur}
+                          value={formik.values.admin.name ? formik.values.admin.email : ""}
+                          disabled={!formik.values.admin.name}
+                          onChange={formik.handleChange}
+                          onBlur={formik.handleBlur}
                           error={formik.touched.admin?.email && Boolean(formik.errors.admin?.email)}
                           helperText={formik.touched.admin?.email && formik.errors.admin?.email} />
                       </Grid>
 
                       <Grid item xs={12} sm={6}>
                         <TextField
-
                           size="small" fullWidth
                           id="admin.phone"
                           name="admin.phone"
@@ -1084,7 +1096,8 @@ const CreateCompany = (props: Props) => {
                             </span>
                           }
                           // required={true}
-                          value={formik.values.admin.phone}
+                          value={formik.values.admin.email ? formik.values.admin.phone : ""}
+                          disabled={!formik.values.admin.email}
                           onChange={formik.handleChange} onBlur={formik.handleBlur}
                           error={formik.touched.admin?.phone && Boolean(formik.errors.admin?.phone)}
                           helperText={formik.touched.admin?.phone && formik.errors.admin?.phone} />
@@ -1096,7 +1109,8 @@ const CreateCompany = (props: Props) => {
                           id="admin.role"
                           size="small"
                           // name="subscription.plan"
-                          options={roleList}
+                          options={formik.values.admin.phone ? roleList : ""}
+                          disabled={!formik.values.admin.phone}
                           onChange={(event, newValue) => formik.setFieldValue("admin.role", newValue)}
                           onBlur={formik.handleBlur}
                           renderInput={(params) => (
@@ -1156,7 +1170,8 @@ const CreateCompany = (props: Props) => {
                           id="subscription.plan"
                           size="small"
                           // name="subscription.plan"
-                          options={planValues}
+                          options={formik.values.admin.name ? planValues : ""}
+                          disabled={!formik.values.admin.name}
                           onChange={(event, newValue) => formik.setFieldValue("subscription.plan", newValue)}
                           onBlur={formik.handleBlur}
                           renderInput={(params) => (
@@ -1214,7 +1229,10 @@ const CreateCompany = (props: Props) => {
                           }
                           type="date"
                           InputLabelProps={{ shrink: true }}
-                          value={formik.values.subscription.fromDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
+                          value={formik.values.subscription.plan ? formik.values.subscription.fromDate : " "}
+                          disabled={!formik.values.subscription.plan}
+                          onChange={formik.handleChange}
+                          onBlur={formik.handleBlur}
                           error={formik.touched.subscription?.fromDate && Boolean(formik.errors.subscription?.fromDate)}
                           helperText={formik.touched.subscription?.fromDate && formik.errors.subscription?.fromDate} />
                       </Grid>
@@ -1245,7 +1263,9 @@ const CreateCompany = (props: Props) => {
                           }
                           type="date"
                           InputLabelProps={{ shrink: true }}
-                          value={formik.values.subscription.toDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
+                          value={formik.values.subscription.plan ? formik.values.subscription.toDate : ""}
+                          disabled={!formik.values.subscription.plan}
+                          onChange={formik.handleChange} onBlur={formik.handleBlur}
                           error={formik.touched.subscription?.toDate && Boolean(formik.errors.subscription?.toDate)}
                           helperText={formik.touched.subscription?.toDate && formik.errors.subscription?.toDate} />
                       </Grid>
@@ -1257,7 +1277,8 @@ const CreateCompany = (props: Props) => {
                           id="subscription.status"
                           size="small"
                           // name="subscription.plan"
-                          options={statusValues}
+                          options={formik.values.subscription.toDate ? statusValues : ""}
+                          disabled={!formik.values.subscription.toDate}
                           onChange={(event, newValue) => formik.setFieldValue("subscription.status", newValue)}
                           onBlur={formik.handleBlur}
                           renderInput={(params) => (
@@ -1311,35 +1332,44 @@ const CreateCompany = (props: Props) => {
                         <TextField
                           fullWidth
                           disabled
+                          //   sx={{
+                          //     "& .MuiInputBase-input.Mui-disabled": {
+                          //         color: "black", // Ensure text is dark when disabled
+                          //         WebkitTextFillColor: "black", // Override browser default
+                          //     },
+                          // }}
                           id="database.dbName"
                           name="database.dbName"
                           value={formik.values.companyName.split(" ")[0] + "_db"}
-                          label={
-                            <span>
-                              {t("text.database.dbName")} {" "}
-                              {requiredFields.includes("companyName") && (
-                                <span
-                                  style={{
-                                    color: formik.values.companyName
-                                      ? "green"
-                                      : "red",
-                                  }
-                                }
-                                >
-                                  *
-                                </span>
-                              )}
-                            </span>
-                          }
+                          // value={formik.values.database.dbName}
+
+                          // label={
+                          //   <span>
+                          //     {t("text.database.dbName")} {" "}
+                          //     {requiredFields.includes("dbName") && (
+                          //       <span
+                          //         style={{
+                          //           color: formik.values.database.dbName
+                          //             ? "green"
+                          //             : "red",
+                          //         }}
+                          //       >
+                          //         *
+                          //       </span>
+                          //     )}
+                          //   </span>
+                          // }
                           // label={t("text.admin.name")}
                           size="small"
                           // required={true}
                           // value={formik.values.database.dbName}
-                          // onChange={formik.handleChange}
-                          // onBlur={formik.handleBlur}
-                          // error={Boolean(formik.touched.database?.dbName) && Boolean(formik.errors.database?.dbName)}
-                          // helperText={formik.touched.database?.dbName && formik.errors.database?.dbName} 
-                          />
+                          onChange={formik.handleChange}
+
+
+                          onBlur={formik.handleBlur}
+                        // error={Boolean(formik.touched.database?.dbName) && Boolean(formik.errors.database?.dbName)}
+                        // helperText={formik.touched.database?.dbName && formik.errors.database?.dbName} 
+                        />
                       </Grid>
 
                       {/* Database Enabled */}
@@ -1350,7 +1380,8 @@ const CreateCompany = (props: Props) => {
                           // name={"data"}
                           size="small"
                           // name="database.backupEnabled"
-                          options={statusBackup}
+                          options={formik.values.database.dbName ? statusBackup : ""}
+                          disabled={!formik.values.database.dbName}
                           onChange={(event, newValue) => formik.setFieldValue("database.backupEnabled", newValue)}
                           onBlur={formik.handleBlur}
                           renderInput={(params) => (

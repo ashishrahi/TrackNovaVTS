@@ -54,7 +54,7 @@ const unitOptions = [
 
 const EditemailcampgiontForm = (props: Props) => {
     const location = useLocation();
-    console.log('location',location.state)
+    console.log('location', location.state)
     let navigate = useNavigate();
     const { t } = useTranslation();
     const [lang, setLang] = useState<Language>("en");
@@ -127,7 +127,7 @@ const EditemailcampgiontForm = (props: Props) => {
         const response = await api.post(`Employee/GetEmployee`, collectData);
         const data = response.data.data;
 
-        const arr = data.map((item:any) => ({
+        const arr = data.map((item: any) => ({
             label: item.empName,
             value: item.empid,
         }));
@@ -135,10 +135,10 @@ const EditemailcampgiontForm = (props: Props) => {
         setempOption([{ label: "Select All", value: "selectAll" }, ...arr]);
     };
 
-    const handleChange = (event:any, newValue:any) => {
+    const handleChange = (event: any, newValue: any) => {
         let updatedList;
 
-        if (newValue.some((option:any) => option.value === "selectAll")) {
+        if (newValue.some((option: any) => option.value === "selectAll")) {
             if (newValue.length === empOption.length) {
                 // Deselect all
                 updatedList = [];
@@ -150,7 +150,7 @@ const EditemailcampgiontForm = (props: Props) => {
             updatedList = newValue;
         }
 
-        const memberId = updatedList.map((item:any) => ({
+        const memberId = updatedList.map((item: any) => ({
             id: 0,
             campaignId: 0,
             groupId: 0,
@@ -413,7 +413,7 @@ const EditemailcampgiontForm = (props: Props) => {
                                 />
                             </Grid>
 
-                        
+
 
                             <Grid item lg={4} xs={12}>
                                 <TextField
@@ -430,7 +430,7 @@ const EditemailcampgiontForm = (props: Props) => {
                                     name="fromDate"
                                     id="fromDate"
                                     type="date"
-                                    disabled={formik.values.status !== "Scheduled"} 
+                                    disabled={formik.values.status !== "Scheduled"}
                                     placeholder={t("text.Emailfromdate")}
                                     onChange={formik.handleChange}
                                     InputLabelProps={{ shrink: true }}
@@ -462,35 +462,35 @@ const EditemailcampgiontForm = (props: Props) => {
 
                             {formik.values.status !== "Scheduled" && ( // Hide in "Scheduled" status
 
+                                <Grid item lg={4} xs={12}>
+                                    <TextField
+                                        label={
+                                            <CustomLabel
+                                                text={t("text.toTime")}
+                                                required={false}
+                                            />
+                                        }
+                                        value={formik.values.toTime}
+                                        variant="outlined"
+                                        fullWidth
+                                        size="small"
+                                        name="toTime"
+                                        id="toTime"
+                                        type="time"
+                                        // value={toTime}
+                                        onChange={(e) => {
+
+
+                                            setToTime(e.target.value);
+                                            // formik.setFieldValue("toTime", e.target.value); 
+                                        }}
+                                        InputLabelProps={{ shrink: true }}
+                                    />
+                                </Grid>
+
+
+                            )}
                             <Grid item lg={4} xs={12}>
-                                <TextField
-                                    label={
-                                        <CustomLabel
-                                            text={t("text.toTime")}
-                                            required={false}
-                                        />
-                                    }
-                                    value={formik.values.toTime}
-                                    variant="outlined"
-                                    fullWidth
-                                    size="small"
-                                    name="toTime"
-                                    id="toTime"
-                                    type="time"
-                                    // value={toTime}
-                                    onChange={(e) => {
-
-
-                                        setToTime(e.target.value);
-                                        // formik.setFieldValue("toTime", e.target.value); 
-                                    }}
-                                    InputLabelProps={{ shrink: true }}
-                                />
-                            </Grid>
-
-                            
-    )}
-        <Grid item lg={4} xs={12}>
                                 <Autocomplete
                                     disablePortal
                                     id="combo-box-demo"
@@ -556,7 +556,7 @@ const EditemailcampgiontForm = (props: Props) => {
   />
 </Grid> */}
 
-<Grid item xs={12} sm={4} lg={4}>
+                            <Grid item xs={12} sm={4} lg={4}>
                                 <Autocomplete
                                     disableCloseOnSelect
                                     multiple
@@ -599,7 +599,7 @@ const EditemailcampgiontForm = (props: Props) => {
                                     )}
                                 />
                             </Grid>
-{/* <Grid item xs={12} sm={4} lg={4}>
+                            {/* <Grid item xs={12} sm={4} lg={4}>
   <Autocomplete
     disableCloseOnSelect
     multiple
@@ -637,33 +637,33 @@ const EditemailcampgiontForm = (props: Props) => {
   />
 </Grid> */}
 
-<Grid item xs={12} sm={4} lg={4}>
-    <Autocomplete
-        disableCloseOnSelect
-        multiple
-        options={empOption}
-        getOptionLabel={(option) => option.label} // Display the label
-        fullWidth
-        size="small"
-      //  value={formik.values.listMembers || []}
-        onChange={handleChange}
-        renderOption={(props, option, { selected }) => (
-            <li {...props} style={{ display: "flex", alignItems: "center" }}>
-                <Checkbox
-                    checked={selected}
-                    style={{ marginRight: 8 }}
-                />
-                <span>{option.label}</span> {/* Ensure the label is displayed */}
-            </li>
-        )}
-        renderInput={(params) => (
-            <TextField
-                {...params}
-                label={<CustomLabel text={t("text.listMembers")} />}
-            />
-        )}
-    />
-</Grid>
+                            <Grid item xs={12} sm={4} lg={4}>
+                                <Autocomplete
+                                    disableCloseOnSelect
+                                    multiple
+                                    options={empOption}
+                                    getOptionLabel={(option) => option.label} // Display the label
+                                    fullWidth
+                                    size="small"
+                                    //  value={formik.values.listMembers || []}
+                                    onChange={handleChange}
+                                    renderOption={(props, option, { selected }) => (
+                                        <li {...props} style={{ display: "flex", alignItems: "center" }}>
+                                            <Checkbox
+                                                checked={selected}
+                                                style={{ marginRight: 8 }}
+                                            />
+                                            <span>{option.label}</span> {/* Ensure the label is displayed */}
+                                        </li>
+                                    )}
+                                    renderInput={(params) => (
+                                        <TextField
+                                            {...params}
+                                            label={<CustomLabel text={t("text.listMembers")} />}
+                                        />
+                                    )}
+                                />
+                            </Grid>
 
 
                             <Grid item lg={12} xs={12}>

@@ -61,6 +61,15 @@ export default function CompanyMaster() {
     });
   };
 
+  const routeChangeView = (row: any) => {
+    console.log("row " + row);
+
+    let path = `/company/view`;
+    navigate(path, {
+      state: row,
+    });
+  };
+
   const routeChangeAdd = () => {
     let path = "/company/create";
     navigate(path);
@@ -166,6 +175,18 @@ export default function CompanyMaster() {
             headerClassName: "MuiDataGrid-colCell",
           },
           {
+            field: "fromDate",
+            headerName: t("text.startSubscription"),
+            flex: 1,
+            headerClassName: "MuiDataGrid-colCell",
+          },
+          {
+            field: "toDate",
+            headerName: t("text.endSubscription"),
+            flex: 1,
+            headerClassName: "MuiDataGrid-colCell",
+          },
+          {
             field: "actions",
             headerClassName: "MuiDataGrid-colCell",
             headerName: t("text.Action"),
@@ -199,7 +220,7 @@ export default function CompanyMaster() {
                       cursor: "pointer",
                     }}
                     onClick={() => {
-                      // handleViewClick(params.row.id);
+                      routeChangeView(params.row.id);
                     }}
                   />
                   {/* For deleting company */}
