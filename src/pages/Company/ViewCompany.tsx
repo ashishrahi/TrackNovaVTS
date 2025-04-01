@@ -79,9 +79,9 @@ const CreateCompany = (props: Props) => {
   // ]);
   // const [Role, setRole] = useState<any>([{ value: "-1", label: t("text.SelectRole") }]);
   const location = useLocation();
-  
+
   const companies = useSelector((state: RootState) => state.companySlice.companies
-  .find(company => company._id === location?.state));
+    .find(company => company._id === location?.state));
 
   console.log("companis", companies)
 
@@ -96,9 +96,9 @@ const CreateCompany = (props: Props) => {
     //   getRole();
   }, []);
 
- 
 
-  
+
+
 
   const getState = async () => {
     const collectData = {
@@ -291,7 +291,7 @@ const CreateCompany = (props: Props) => {
 
     // Company
     companyName: Yup.string().required(t("text.companyNameRequired")).min(3),
-    fleetSize: Yup.number().min(1,"Fleet size must be greater than zero").required(t("text.fleetSizeRequired")).min(3),
+    fleetSize: Yup.number().min(1, "Fleet size must be greater than zero").required(t("text.fleetSizeRequired")).min(3),
     companyPhone: Yup.string().required(t("text.phoneNameRequired")).min(10),
     aadhaar: Yup.number()
       .required(t("text.AadhaarRequired"))
@@ -462,344 +462,344 @@ const CreateCompany = (props: Props) => {
 
   return (
     <div className="wrapper">
-    <div 
-      style={{
-        padding: "-5px 5px",
-        backgroundColor: "#ffffff",
-        borderRadius: "5px",
-        border: ".5px solid #FF7722",
-        marginTop: "7vh",
-      }}
-    >
-      <CardContent>
+      <div
+        style={{
+          padding: "-5px 5px",
+          backgroundColor: "#ffffff",
+          borderRadius: "5px",
+          border: ".5px solid #FF7722",
+          marginTop: "7vh",
+        }}
+      >
+        <CardContent>
 
-        {/* Company Name */}
-        <Typography
-          variant="h5"
-          textAlign="center"
-          style={{ fontSize: "18px", fontWeight: 500 }}
-        >
-          {t("text.viewCompanyRegistration")}
-        </Typography>
-
-        {/* Back button */}
-        <Grid item sm={4} xs={12}>
-          <Typography style={{ marginTop: "-75px" }}>
-            <Button
-              onClick={() => back(-1)}
-              variant="contained"
-              style={{
-                marginBottom: 15,
-                marginTop: "45px",
-                backgroundColor: "blue",
-                width: 20,
-              }}
-            >
-              <ArrowBackSharpIcon />
-            </Button>
+          {/* Company Name */}
+          <Typography
+            variant="h5"
+            textAlign="center"
+            style={{ fontSize: "18px", fontWeight: 500 }}
+          >
+            {t("text.viewCompanyRegistration")}
           </Typography>
-        </Grid>
 
-        <Divider />
-
-        <br />
-
-        {/* Form Start here */}
-        <form >
-          {/* {toaster === false ? "" : <ToastApp />} */}
-
-          <Grid item xs={12} container spacing={2} >
-
-
-            {/* Company Name */}
-            <Grid item lg={4} xs={12}>
-              <TextField
-                id="companyName"
-                sx={{
-                  "& .MuiInputBase-input.Mui-disabled": {
-                      color: "black", // Ensure text is dark when disabled
-                      WebkitTextFillColor: "black", // Override browser default
-                  },
-              }}
-                name="companyName"
-                disabled
-                label={
-                  <span>
-                    {t("text.companyName")}{" "}
-                    {requiredFields.includes("companyName") && (
-                      <span style={{ color: formik.values.companyName ? "green" : "red" }}>*</span>
-                    )}
-                  </span>
-                }
-                value={formik.values.companyName}
-                // placeholder={t("text.companyName")}
-                size="small"
-                fullWidth
-                error={Boolean(formik.touched.companyName && formik.errors.companyName)} // ✅ MUI built-in error handling
-                helperText={formik.touched.companyName && formik.errors.companyName} // ✅ Shows error message inline
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                // sx={{
-                //   backgroundColor: "white",
-                //   "& .MuiOutlinedInput-root": {
-                //     "&.Mui-error fieldset": {
-                //       borderColor: "red", // ✅ Error border color
-                //     },
-                //   },
-                // }}
-              />
-            </Grid>
-
-            {/* industry Type */}
-            <Grid item lg={4} xs={12}>
-              <TextField
-              sx={{
-                "& .MuiInputBase-input.Mui-disabled": {
-                    color: "black", // Ensure text is dark when disabled
-                    WebkitTextFillColor: "black", // Override browser default
-                },
-            }}
-                id="industryType"
-                name="industryType"
-                disabled
-                label={t("text.industryType")}
-                value={formik.values.industryType}
-                // placeholder={t("text.industryType")}
-                size="small"
-                fullWidth
-                // error={Boolean(formik.touched.industryType && formik.errors.industryType)} // ✅ MUI built-in error handling
-                // helperText={formik.touched.industryType && formik.errors.industryType} // ✅ Shows error message inline
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                // sx={{
-                //   backgroundColor: "white",
-                //   "& .MuiOutlinedInput-root": {
-                //     "&.Mui-error fieldset": {
-                //       borderColor: "red", // ✅ Error border color
-                //     },
-                //   },
-                // }}
-              />
-            </Grid>
-
-            {/* Fleet Size */}
-            <Grid item lg={4} xs={12}>
-              <TextField
-                type="number"
-                disabled
-                sx={{
-                  "& .MuiInputBase-input.Mui-disabled": {
-                      color: "black", // Ensure text is dark when disabled
-                      WebkitTextFillColor: "black", // Override browser default
-                  },
-              }}
-                InputProps={{ inputProps: { min: 0 } }}
-                id="fleetSize"
-                name="fleetSize"
-                label={
-                  <span>
-                    {t("text.fleetSize")}{" "}
-                    {requiredFields.includes("fleetSize") && (
-                      <span style={{ color: formik.values.companyName ? "green" : "red" }}>*</span>
-                    )}
-                  </span>
-                }
-                value={formik.values.fleetSize}
-                // placeholder={t("text.fleetSize")}
-                size="small"
-                fullWidth
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                // sx={{
-                //   backgroundColor: "white",
-                //   "& .MuiOutlinedInput-root": {
-                //     "&.Mui-error fieldset": {
-                //       borderColor: "red", // ✅ Error border color
-                //     },
-                //   },
-                // }}
-              />
-            </Grid>
-
-            {/* phone No. */}
-            <Grid item lg={4} xs={12}>
-              <TextField
-                disabled
-                sx={{
-                  "& .MuiInputBase-input.Mui-disabled": {
-                      color: "black", // Ensure text is dark when disabled
-                      WebkitTextFillColor: "black", // Override browser default
-                  },
-              }}
-                id="companyPhone"
-                name="companyPhone"
-                inputProps={{ maxLength: 10 }}
-                value={formik.values.companyPhone}
-                // placeholder={t("text.phone")}
-                size="small"
-                fullWidth
-                label={
-                  <span>
-                    {t("text.phone")}{" "}
-                    {requiredFields.includes("phone") && (
-                      <span style={{ color: formik.values.companyPhone ? "green" : "red" }}>*</span>
-                    )}
-                  </span>
-                }
+          {/* Back button */}
+          <Grid item sm={4} xs={12}>
+            <Typography style={{ marginTop: "-75px" }}>
+              <Button
+                onClick={() => back(-1)}
+                variant="contained"
                 style={{
-                  backgroundColor: "white",
-                  borderColor:
-                    formik.touched.companyPhone && formik.errors.companyPhone
-                      ? "red"
-                      : "initial",
+                  marginBottom: 15,
+                  marginTop: "45px",
+                  backgroundColor: "blue",
+                  width: 20,
                 }}
-                error={Boolean(formik.touched.companyPhone && formik.errors.companyPhone)}
-                helperText={formik.touched.companyPhone && formik.errors.companyPhone}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              />
-              {/* {formik.touched.phone && formik.errors.phone ? (
+              >
+                <ArrowBackSharpIcon />
+              </Button>
+            </Typography>
+          </Grid>
+
+          <Divider />
+
+          <br />
+
+          {/* Form Start here */}
+          <form >
+            {/* {toaster === false ? "" : <ToastApp />} */}
+
+            <Grid item xs={12} container spacing={2} >
+
+
+              {/* Company Name */}
+              <Grid item lg={4} xs={12}>
+                <TextField
+                  id="companyName"
+                  sx={{
+                    "& .MuiInputBase-input.Mui-disabled": {
+                      color: "black", // Ensure text is dark when disabled
+                      WebkitTextFillColor: "black", // Override browser default
+                    },
+                  }}
+                  name="companyName"
+                  disabled
+                  label={
+                    <span>
+                      {t("text.companyName")}{" "}
+                      {requiredFields.includes("companyName") && (
+                        <span style={{ color: formik.values.companyName ? "green" : "red" }}>*</span>
+                      )}
+                    </span>
+                  }
+                  value={formik.values.companyName}
+                  // placeholder={t("text.companyName")}
+                  size="small"
+                  fullWidth
+                  error={Boolean(formik.touched.companyName && formik.errors.companyName)} // ✅ MUI built-in error handling
+                  helperText={formik.touched.companyName && formik.errors.companyName} // ✅ Shows error message inline
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                // sx={{
+                //   backgroundColor: "white",
+                //   "& .MuiOutlinedInput-root": {
+                //     "&.Mui-error fieldset": {
+                //       borderColor: "red", // ✅ Error border color
+                //     },
+                //   },
+                // }}
+                />
+              </Grid>
+
+              {/* industry Type */}
+              <Grid item lg={4} xs={12}>
+                <TextField
+                  sx={{
+                    "& .MuiInputBase-input.Mui-disabled": {
+                      color: "black", // Ensure text is dark when disabled
+                      WebkitTextFillColor: "black", // Override browser default
+                    },
+                  }}
+                  id="industryType"
+                  name="industryType"
+                  disabled
+                  label={t("text.industryType")}
+                  value={formik.values.industryType}
+                  // placeholder={t("text.industryType")}
+                  size="small"
+                  fullWidth
+                  // error={Boolean(formik.touched.industryType && formik.errors.industryType)} // ✅ MUI built-in error handling
+                  // helperText={formik.touched.industryType && formik.errors.industryType} // ✅ Shows error message inline
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                // sx={{
+                //   backgroundColor: "white",
+                //   "& .MuiOutlinedInput-root": {
+                //     "&.Mui-error fieldset": {
+                //       borderColor: "red", // ✅ Error border color
+                //     },
+                //   },
+                // }}
+                />
+              </Grid>
+
+              {/* Fleet Size */}
+              <Grid item lg={4} xs={12}>
+                <TextField
+                  type="number"
+                  disabled
+                  sx={{
+                    "& .MuiInputBase-input.Mui-disabled": {
+                      color: "black", // Ensure text is dark when disabled
+                      WebkitTextFillColor: "black", // Override browser default
+                    },
+                  }}
+                  InputProps={{ inputProps: { min: 0 } }}
+                  id="fleetSize"
+                  name="fleetSize"
+                  label={
+                    <span>
+                      {t("text.fleetSize")}{" "}
+                      {requiredFields.includes("fleetSize") && (
+                        <span style={{ color: formik.values.companyName ? "green" : "red" }}>*</span>
+                      )}
+                    </span>
+                  }
+                  value={formik.values.fleetSize}
+                  // placeholder={t("text.fleetSize")}
+                  size="small"
+                  fullWidth
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                // sx={{
+                //   backgroundColor: "white",
+                //   "& .MuiOutlinedInput-root": {
+                //     "&.Mui-error fieldset": {
+                //       borderColor: "red", // ✅ Error border color
+                //     },
+                //   },
+                // }}
+                />
+              </Grid>
+
+              {/* phone No. */}
+              <Grid item lg={4} xs={12}>
+                <TextField
+                  disabled
+                  sx={{
+                    "& .MuiInputBase-input.Mui-disabled": {
+                      color: "black", // Ensure text is dark when disabled
+                      WebkitTextFillColor: "black", // Override browser default
+                    },
+                  }}
+                  id="companyPhone"
+                  name="companyPhone"
+                  inputProps={{ maxLength: 10 }}
+                  value={formik.values.companyPhone}
+                  // placeholder={t("text.phone")}
+                  size="small"
+                  fullWidth
+                  label={
+                    <span>
+                      {t("text.phone")}{" "}
+                      {requiredFields.includes("phone") && (
+                        <span style={{ color: formik.values.companyPhone ? "green" : "red" }}>*</span>
+                      )}
+                    </span>
+                  }
+                  style={{
+                    backgroundColor: "white",
+                    borderColor:
+                      formik.touched.companyPhone && formik.errors.companyPhone
+                        ? "red"
+                        : "initial",
+                  }}
+                  error={Boolean(formik.touched.companyPhone && formik.errors.companyPhone)}
+                  helperText={formik.touched.companyPhone && formik.errors.companyPhone}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                />
+                {/* {formik.touched.phone && formik.errors.phone ? (
                 <div style={{ color: "red", margin: "5px" }}>
                   {formik.errors.phone}
                 </div>
               ) : null} */}
-            </Grid>
+              </Grid>
 
 
-            {/* Email */}
-            <Grid item lg={4} xs={12}>
-              <TextField
-                disabled
-                sx={{
-                  "& .MuiInputBase-input.Mui-disabled": {
+              {/* Email */}
+              <Grid item lg={4} xs={12}>
+                <TextField
+                  disabled
+                  sx={{
+                    "& .MuiInputBase-input.Mui-disabled": {
                       color: "black", // Ensure text is dark when disabled
                       WebkitTextFillColor: "black", // Override browser default
-                  },
-              }}
-                id="companyEmail"
-                name="companyEmail"
-                label={
-                  <span>
-                    {t("text.companyEmail")} {" "}
-                    {requiredFields.includes("companyEmail") && (
-                      <span
-                        style={{
-                          color: formik.values.companyEmail ? "green" : "red",
-                        }}
-                      >
-                        *
-                      </span>
-                    )}
-                  </span>
-                }
-                value={formik.values.companyEmail}
-                // placeholder={t("text.email")}
-                inputProps={{}}
-                size="small"
-                type="email"
-                fullWidth
-                style={{ backgroundColor: "white" }}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                error={Boolean(formik.touched.companyEmail && formik.errors.companyEmail)}
-                helperText={formik.touched.companyEmail && formik.errors.companyEmail}
-              />
+                    },
+                  }}
+                  id="companyEmail"
+                  name="companyEmail"
+                  label={
+                    <span>
+                      {t("text.companyEmail")} {" "}
+                      {requiredFields.includes("companyEmail") && (
+                        <span
+                          style={{
+                            color: formik.values.companyEmail ? "green" : "red",
+                          }}
+                        >
+                          *
+                        </span>
+                      )}
+                    </span>
+                  }
+                  value={formik.values.companyEmail}
+                  // placeholder={t("text.email")}
+                  inputProps={{}}
+                  size="small"
+                  type="email"
+                  fullWidth
+                  style={{ backgroundColor: "white" }}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={Boolean(formik.touched.companyEmail && formik.errors.companyEmail)}
+                  helperText={formik.touched.companyEmail && formik.errors.companyEmail}
+                />
 
-            </Grid>
+              </Grid>
 
-            {/* Pan Card */}
-            <Grid item lg={4} xs={12}>
-              <TextField
-                id="pan"
-                sx={{
-                  "& .MuiInputBase-input.Mui-disabled": {
+              {/* Pan Card */}
+              <Grid item lg={4} xs={12}>
+                <TextField
+                  id="pan"
+                  sx={{
+                    "& .MuiInputBase-input.Mui-disabled": {
                       color: "black", // Ensure text is dark when disabled
                       WebkitTextFillColor: "black", // Override browser default
-                  },
-              }}
-                disabled
-                name="pan"
-                label={
-                  <span>
-                    {t("text.pan")} {" "}
-                    {requiredFields.includes("pan") && (
-                      <span
-                        style={{
-                          color: formik.values.pan ? "green" : "red",
-                        }}
-                      >
-                        *
-                      </span>
-                    )}
-                  </span>
-                }
-                value={formik.values.pan?.toUpperCase()}
-                // placeholder={t("text.pan")}
-                size="small"
-                fullWidth
-                style={{
-                  backgroundColor: "white",
-                  borderColor:
-                    formik.touched.pan && formik.errors.pan
-                      ? "red"
-                      : "initial",
-                }}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                error={Boolean(formik.touched.pan && formik.errors.pan)}
-                helperText={formik.touched.pan && formik.errors.pan}
+                    },
+                  }}
+                  disabled
+                  name="pan"
+                  label={
+                    <span>
+                      {t("text.pan")} {" "}
+                      {requiredFields.includes("pan") && (
+                        <span
+                          style={{
+                            color: formik.values.pan ? "green" : "red",
+                          }}
+                        >
+                          *
+                        </span>
+                      )}
+                    </span>
+                  }
+                  value={formik.values.pan?.toUpperCase()}
+                  // placeholder={t("text.pan")}
+                  size="small"
+                  fullWidth
+                  style={{
+                    backgroundColor: "white",
+                    borderColor:
+                      formik.touched.pan && formik.errors.pan
+                        ? "red"
+                        : "initial",
+                  }}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={Boolean(formik.touched.pan && formik.errors.pan)}
+                  helperText={formik.touched.pan && formik.errors.pan}
 
-              />
-              {/* {formik.touched.pan && formik.errors.pan ? (
+                />
+                {/* {formik.touched.pan && formik.errors.pan ? (
                 <div style={{ color: "red", margin: "5px" }}>
                   {formik.errors.pan}
                 </div>
               ) : null} */}
-            </Grid>
+              </Grid>
 
-            {/* Aadhar no */}
-            
-            <Grid item lg={4} xs={12}>
-              <TextField
-                id="aadhaar"
-                sx={{
-                  "& .MuiInputBase-input.Mui-disabled": {
+              {/* Aadhar no */}
+
+              <Grid item lg={4} xs={12}>
+                <TextField
+                  id="aadhaar"
+                  sx={{
+                    "& .MuiInputBase-input.Mui-disabled": {
                       color: "black", // Ensure text is dark when disabled
                       WebkitTextFillColor: "black", // Override browser default
-                  },
-              }}
-                disabled
-                type="number"
-                name="aadhaar"
-                label={
-                  <span>
-                    {t("text.Aadhaar")} {" "}
-                    {requiredFields.includes("aadhaar") && (
-                      <span
-                        style={{
-                          color: formik.values.aadhaar ? "green" : "red",
-                        }}
-                      >
-                        *
-                      </span>
-                    )}
-                  </span>
-                }
-                value={formik.values.aadhaar}
-                // placeholder={t("text.EnterAdharNumber")}
-                size="small"
-                fullWidth
-                style={{ backgroundColor: "white" }}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                inputProps={{ maxLength: 12 }}
-                error={Boolean(formik.touched.aadhaar && formik.errors.aadhaar)}
-                helperText={formik.touched.aadhaar && formik.errors.aadhaar}
-              />
-            </Grid>
+                    },
+                  }}
+                  disabled
+                  type="number"
+                  name="aadhaar"
+                  label={
+                    <span>
+                      {t("text.Aadhaar")} {" "}
+                      {requiredFields.includes("aadhaar") && (
+                        <span
+                          style={{
+                            color: formik.values.aadhaar ? "green" : "red",
+                          }}
+                        >
+                          *
+                        </span>
+                      )}
+                    </span>
+                  }
+                  value={formik.values.aadhaar}
+                  // placeholder={t("text.EnterAdharNumber")}
+                  size="small"
+                  fullWidth
+                  style={{ backgroundColor: "white" }}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  inputProps={{ maxLength: 12 }}
+                  error={Boolean(formik.touched.aadhaar && formik.errors.aadhaar)}
+                  helperText={formik.touched.aadhaar && formik.errors.aadhaar}
+                />
+              </Grid>
 
 
-            {/* <Grid item lg={4} xs={12}>
+              {/* <Grid item lg={4} xs={12}>
               <TextField
                 id="empJoiningDate"
                 name="empJoiningDate"
@@ -844,7 +844,7 @@ const CreateCompany = (props: Props) => {
               ) : null}
             </Grid> */}
 
-            {/* <Grid item lg={4} xs={12}>
+              {/* <Grid item lg={4} xs={12}>
               <TextField
                 id="empretirementDate"
                 name="empretirementDate"
@@ -861,7 +861,7 @@ const CreateCompany = (props: Props) => {
               />
             </Grid> */}
 
-            {/* Gender
+              {/* Gender
             <Grid item lg={4} xs={12}>
               <Autocomplete
                 disablePortal
@@ -907,237 +907,237 @@ const CreateCompany = (props: Props) => {
               ) : null}
             </Grid> */}
 
-            {/* Address */}
-            <Grid item lg={4} xs={12}>
-              <TextField
-                disabled
-                sx={{
-                  "& .MuiInputBase-input.Mui-disabled": {
+              {/* Address */}
+              <Grid item lg={4} xs={12}>
+                <TextField
+                  disabled
+                  sx={{
+                    "& .MuiInputBase-input.Mui-disabled": {
                       color: "black", // Ensure text is dark when disabled
                       WebkitTextFillColor: "black", // Override browser default
-                  },
-              }}
-                id="companyAddress"
-                name="companyAddress"
-                label={
-                  <span>
-                    {t("text.companyAddress")} {" "}
-                    {requiredFields.includes("companyAddress") && (
-                      <span
-                        style={{
-                          color: formik.values.companyAddress ? "green" : "red",
-                        }}
-                      >
-                        *
-                      </span>
-                    )}
-                  </span>
-                }
-                value={formik.values.companyAddress}
-                // placeholder={t("text.EnterAdharNumber")}
-                size="small"
-                fullWidth
-                style={{ backgroundColor: "white" }}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                inputProps={{ maxLength: 12 }}
-                error={Boolean(formik.touched.companyAddress && formik.errors.companyAddress)}
-                helperText={formik.touched.companyAddress && formik.errors.companyAddress}
-              />
-            </Grid>
+                    },
+                  }}
+                  id="companyAddress"
+                  name="companyAddress"
+                  label={
+                    <span>
+                      {t("text.companyAddress")} {" "}
+                      {requiredFields.includes("companyAddress") && (
+                        <span
+                          style={{
+                            color: formik.values.companyAddress ? "green" : "red",
+                          }}
+                        >
+                          *
+                        </span>
+                      )}
+                    </span>
+                  }
+                  value={formik.values.companyAddress}
+                  // placeholder={t("text.EnterAdharNumber")}
+                  size="small"
+                  fullWidth
+                  style={{ backgroundColor: "white" }}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  inputProps={{ maxLength: 12 }}
+                  error={Boolean(formik.touched.companyAddress && formik.errors.companyAddress)}
+                  helperText={formik.touched.companyAddress && formik.errors.companyAddress}
+                />
+              </Grid>
 
-            {/* Pincode */}
-            <Grid item lg={4} xs={12}>
-              <TextField
-                disabled
-                sx={{
-                  "& .MuiInputBase-input.Mui-disabled": {
+              {/* Pincode */}
+              <Grid item lg={4} xs={12}>
+                <TextField
+                  disabled
+                  sx={{
+                    "& .MuiInputBase-input.Mui-disabled": {
                       color: "black", // Ensure text is dark when disabled
                       WebkitTextFillColor: "black", // Override browser default
-                  },
-              }}
-                id="pincode"
-                name="pincode"
-                label={
-                  <span>
-                    {t("text.pincode")} {" "}
-                    {requiredFields.includes("pincode") && (
-                      <span
-                        style={{
-                          color: formik.values.pincode ? "green" : "red",
-                        }}
-                      >
-                        *
-                      </span>
-                    )}
-                  </span>
-                }
-                value={formik.values.pincode}
-                // placeholder={t("text.EnterAdharNumber")}
-                size="small"
-                fullWidth
-                style={{ backgroundColor: "white" }}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                inputProps={{ maxLength: 12 }}
-                error={Boolean(formik.touched.pincode && formik.errors.pincode)}
-                helperText={formik.touched.pincode && formik.errors.pincode}
-              />
-              {/* {formik.touched.pincode && formik.errors.pincode ? (
+                    },
+                  }}
+                  id="pincode"
+                  name="pincode"
+                  label={
+                    <span>
+                      {t("text.pincode")} {" "}
+                      {requiredFields.includes("pincode") && (
+                        <span
+                          style={{
+                            color: formik.values.pincode ? "green" : "red",
+                          }}
+                        >
+                          *
+                        </span>
+                      )}
+                    </span>
+                  }
+                  value={formik.values.pincode}
+                  // placeholder={t("text.EnterAdharNumber")}
+                  size="small"
+                  fullWidth
+                  style={{ backgroundColor: "white" }}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  inputProps={{ maxLength: 12 }}
+                  error={Boolean(formik.touched.pincode && formik.errors.pincode)}
+                  helperText={formik.touched.pincode && formik.errors.pincode}
+                />
+                {/* {formik.touched.pincode && formik.errors.pincode ? (
                 <div style={{ color: "red", margin: "5px" }}>
                   {formik.errors.pincode}
                 </div>
               ) : null} */}
-            </Grid>
+              </Grid>
 
 
 
 
-            {/* Country */}
-            <Grid item lg={4} xs={12}>
-              <Autocomplete
-                disabled
-                sx={{
-                  "& .MuiInputBase-input.Mui-disabled": {
+              {/* Country */}
+              <Grid item lg={4} xs={12}>
+                <Autocomplete
+                  disabled
+                  sx={{
+                    "& .MuiInputBase-input.Mui-disabled": {
                       color: "black", // Ensure text is dark when disabled
                       WebkitTextFillColor: "black", // Override browser default
-                  },
-              }}
-                fullWidth
-                id="country"
-                size="small"
-                // name="subscription.plan"
-                // options={["India"]}
-                value={companies?.country}
-                options={Country}
-                onChange={(event, newValue) => formik.setFieldValue("country", newValue?.label)}
-                onBlur={formik.handleBlur}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label={
-                      <span>
-                        {t("text.country")} {" "}
-                        {requiredFields.includes("country") && (
-                          <span
-                            style={{
-                              color: formik.values.country
-                                ? "green"
-                                : "red",
-                            }}
-                          >
-                            *
-                          </span>
-                        )}
-                      </span>
-                    }
-                    // required
-                    error={
-                      Boolean(formik.touched.country) && Boolean(formik.errors.country)
-                    }
-                    helperText={formik.touched.country && formik.errors.country}
-                  />
-                )}
-              />
-            </Grid>
+                    },
+                  }}
+                  fullWidth
+                  id="country"
+                  size="small"
+                  // name="subscription.plan"
+                  // options={["India"]}
+                  value={companies?.country}
+                  options={Country}
+                  onChange={(event, newValue) => formik.setFieldValue("country", newValue?.label)}
+                  onBlur={formik.handleBlur}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label={
+                        <span>
+                          {t("text.country")} {" "}
+                          {requiredFields.includes("country") && (
+                            <span
+                              style={{
+                                color: formik.values.country
+                                  ? "green"
+                                  : "red",
+                              }}
+                            >
+                              *
+                            </span>
+                          )}
+                        </span>
+                      }
+                      // required
+                      error={
+                        Boolean(formik.touched.country) && Boolean(formik.errors.country)
+                      }
+                      helperText={formik.touched.country && formik.errors.country}
+                    />
+                  )}
+                />
+              </Grid>
 
-            {/* State */}
-            <Grid item lg={4} xs={12}>
-              <Autocomplete
-                disabled
-                sx={{
-                  "& .MuiInputBase-input.Mui-disabled": {
+              {/* State */}
+              <Grid item lg={4} xs={12}>
+                <Autocomplete
+                  disabled
+                  sx={{
+                    "& .MuiInputBase-input.Mui-disabled": {
                       color: "black", // Ensure text is dark when disabled
                       WebkitTextFillColor: "black", // Override browser default
-                  },
-              }}
-                fullWidth
-                id="state"
-                size="small"
-                // name="subscription.plan"
-                // options={["Uttar Pradesh"]}
-                value={companies?.state}
-                options={StateOption}
+                    },
+                  }}
+                  fullWidth
+                  id="state"
+                  size="small"
+                  // name="subscription.plan"
+                  // options={["Uttar Pradesh"]}
+                  value={companies?.state}
+                  options={StateOption}
 
-                onChange={(event, newValue) => formik.setFieldValue("state", newValue?.label)}
-                onBlur={formik.handleBlur}
-                renderInput={(params) => (
-                  <TextField
+                  onChange={(event, newValue) => formik.setFieldValue("state", newValue?.label)}
+                  onBlur={formik.handleBlur}
+                  renderInput={(params) => (
+                    <TextField
 
-                    {...params}
-                    label={
-                      <span>
-                        {t("text.state")} {" "}
-                        {requiredFields.includes("state") && (
-                          <span
-                            style={{
-                              color: formik.values.city
-                                ? "green"
-                                : "red",
-                            }}
-                          >
-                            *
-                          </span>
-                        )}
-                      </span>
-                    }
-                    error={
-                      Boolean(formik.touched.state) && Boolean(formik.errors.state)
-                    }
-                    helperText={formik.touched.state && formik.errors.state}
-                  />
-                )}
-              />
-            </Grid>
+                      {...params}
+                      label={
+                        <span>
+                          {t("text.state")} {" "}
+                          {requiredFields.includes("state") && (
+                            <span
+                              style={{
+                                color: formik.values.city
+                                  ? "green"
+                                  : "red",
+                              }}
+                            >
+                              *
+                            </span>
+                          )}
+                        </span>
+                      }
+                      error={
+                        Boolean(formik.touched.state) && Boolean(formik.errors.state)
+                      }
+                      helperText={formik.touched.state && formik.errors.state}
+                    />
+                  )}
+                />
+              </Grid>
 
-            {/* City */}
-            <Grid item lg={4} xs={12}>
-              <Autocomplete
-                disabled
-                sx={{
-                  "& .MuiInputBase-input.Mui-disabled": {
+              {/* City */}
+              <Grid item lg={4} xs={12}>
+                <Autocomplete
+                  disabled
+                  sx={{
+                    "& .MuiInputBase-input.Mui-disabled": {
                       color: "black", // Ensure text is dark when disabled
                       WebkitTextFillColor: "black", // Override browser default
-                  },
-              }}
-                fullWidth
-                id="city"
-                size="small"
-                // name="subscription.plan"
-                // options={["Kanpur"]}
-                value={companies?.city}
-                options={City}
+                    },
+                  }}
+                  fullWidth
+                  id="city"
+                  size="small"
+                  // name="subscription.plan"
+                  // options={["Kanpur"]}
+                  value={companies?.city}
+                  options={City}
 
-                onChange={(event, newValue) => formik.setFieldValue("city", newValue?.label)}
-                onBlur={formik.handleBlur}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label={
-                      <span>
-                        {t("text.city")} {" "}
-                        {requiredFields.includes("city") && (
-                          <span
-                            style={{
-                              color: formik.values.city
-                                ? "green"
-                                : "red",
-                            }}
-                          >
-                            *
-                          </span>
-                        )}
-                      </span>
-                    }
-                    error={Boolean(formik.touched.city) && Boolean(formik.errors.city)}
-                    helperText={formik.touched.city && formik.errors.city}
-                  />
-                )}
-              />
-            </Grid>
+                  onChange={(event, newValue) => formik.setFieldValue("city", newValue?.label)}
+                  onBlur={formik.handleBlur}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label={
+                        <span>
+                          {t("text.city")} {" "}
+                          {requiredFields.includes("city") && (
+                            <span
+                              style={{
+                                color: formik.values.city
+                                  ? "green"
+                                  : "red",
+                              }}
+                            >
+                              *
+                            </span>
+                          )}
+                        </span>
+                      }
+                      error={Boolean(formik.touched.city) && Boolean(formik.errors.city)}
+                      helperText={formik.touched.city && formik.errors.city}
+                    />
+                  )}
+                />
+              </Grid>
 
-            {/* Image */}
-            {/* <Grid container spacing={1} item>
+              {/* Image */}
+              {/* <Grid container spacing={1} item>
               <Grid
                 xs={12}
                 md={4}
@@ -1233,8 +1233,8 @@ const CreateCompany = (props: Props) => {
               </Modal>
             </Grid> */}
 
-            {/* Signature */}
-            {/* <Grid container spacing={1} item >
+              {/* Signature */}
+              {/* <Grid container spacing={1} item >
               <Grid
                 xs={12}
                 md={4}
@@ -1332,483 +1332,483 @@ const CreateCompany = (props: Props) => {
             </Grid> */}
 
 
-            <div className="w-full flex flex-col gap-4  ml-4 mt-4 ">
+              <div className="w-full flex flex-col gap-4  ml-4 mt-4 ">
 
-              {/* Company Details */}
-              <Grid item>
-                <Accordion sx={{ boxShadow: "none", border: "1px solid #ddd" }}
-                //  expanded={expanded === "panel3"} onChange={handleChange("panel3")}
-                >
-                  <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                    <Typography variant="h6">{t("text.admin.heading")}</Typography>
-                  </AccordionSummary>
+                {/* Company Details */}
+                <Grid item>
+                  <Accordion sx={{ boxShadow: "none", border: "1px solid #ddd" }}
+                  //  expanded={expanded === "panel3"} onChange={handleChange("panel3")}
+                  >
+                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                      <Typography variant="h6">{t("text.admin.heading")}</Typography>
+                    </AccordionSummary>
 
-                  <AccordionDetails>
-                    <Grid container spacing={2}>
+                    <AccordionDetails>
+                      <Grid container spacing={2}>
 
-                      <Grid item xs={12} sm={6}>
-                        <TextField
-                          disabled
-                          sx={{
-                            "& .MuiInputBase-input.Mui-disabled": {
+                        <Grid item xs={12} sm={6}>
+                          <TextField
+                            disabled
+                            sx={{
+                              "& .MuiInputBase-input.Mui-disabled": {
                                 color: "black", // Ensure text is dark when disabled
                                 WebkitTextFillColor: "black", // Override browser default
-                            },
-                        }}
-                          fullWidth
-                          id="admin.name"
-                          name="admin.name"
-                          label={
-                            <span>
-                              {t("text.admin.name")} {" "}
-                              {requiredFields.includes("adminName") && (
-                                <span
-                                  style={{
-                                    color: formik.values.country
-                                      ? "green"
-                                      : "red",
-                                  }}
-                                >
-                                  *
-                                </span>
-                              )}
-                            </span>
-                          }
-                          // label={t("text.admin.name")}
-                          size="small"
-                          // required={true}
-                          value={formik.values.admin.name}
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
-                          error={Boolean(formik.touched.admin?.name) && Boolean(formik.errors.admin?.name)}
-                          helperText={formik.touched.admin?.name && formik.errors.admin?.name} />
-                      </Grid>
+                              },
+                            }}
+                            fullWidth
+                            id="admin.name"
+                            name="admin.name"
+                            label={
+                              <span>
+                                {t("text.admin.name")} {" "}
+                                {requiredFields.includes("adminName") && (
+                                  <span
+                                    style={{
+                                      color: formik.values.country
+                                        ? "green"
+                                        : "red",
+                                    }}
+                                  >
+                                    *
+                                  </span>
+                                )}
+                              </span>
+                            }
+                            // label={t("text.admin.name")}
+                            size="small"
+                            // required={true}
+                            value={formik.values.admin.name}
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={Boolean(formik.touched.admin?.name) && Boolean(formik.errors.admin?.name)}
+                            helperText={formik.touched.admin?.name && formik.errors.admin?.name} />
+                        </Grid>
 
-                      <Grid item xs={12} sm={6}>
-                        <TextField
-                         disabled
-                         sx={{
-                          "& .MuiInputBase-input.Mui-disabled": {
-                              color: "black", // Ensure text is dark when disabled
-                              WebkitTextFillColor: "black", // Override browser default
-                          },
-                      }}
-                          size="small" fullWidth
-                          id="admin.email"
-                          name="admin.email"
-                          label={
-                            <span>
-                              {t("text.admin.email")} {" "}
-                              {requiredFields.includes("adminEmail") && (
-                                <span
-                                  style={{
-                                    color: formik.values.admin.email
-                                      ? "green"
-                                      : "red",
-                                  }}
-                                >
-                                  *
-                                </span>
-                              )}
-                            </span>
-                          }
-                          // required={true}
-                          value={formik.values.admin.email} onChange={formik.handleChange} onBlur={formik.handleBlur}
-                          error={formik.touched.admin?.email && Boolean(formik.errors.admin?.email)}
-                          helperText={formik.touched.admin?.email && formik.errors.admin?.email} />
-                      </Grid>
-
-                      <Grid item xs={12} sm={6}>
-                        <TextField
-                          disabled
-                          sx={{
-                            "& .MuiInputBase-input.Mui-disabled": {
+                        <Grid item xs={12} sm={6}>
+                          <TextField
+                            disabled
+                            sx={{
+                              "& .MuiInputBase-input.Mui-disabled": {
                                 color: "black", // Ensure text is dark when disabled
                                 WebkitTextFillColor: "black", // Override browser default
-                            },
-                        }}
-                          size="small" fullWidth
-                          id="admin.phone"
-                          name="admin.phone"
-                          label={
-                            <span>
-                              {t("text.admin.phone")} {" "}
-                              {requiredFields.includes("adminPhone") && (
-                                <span
-                                  style={{
-                                    color: formik.values.admin.phone
-                                      ? "green"
-                                      : "red",
-                                  }}
-                                >
-                                  *
-                                </span>
-                              )}
-                            </span>
-                          }
-                          // required={true}
-                          value={formik.values.admin.phone}
-                          onChange={formik.handleChange} onBlur={formik.handleBlur}
-                          error={formik.touched.admin?.phone && Boolean(formik.errors.admin?.phone)}
-                          helperText={formik.touched.admin?.phone && formik.errors.admin?.phone} />
-                      </Grid>
+                              },
+                            }}
+                            size="small" fullWidth
+                            id="admin.email"
+                            name="admin.email"
+                            label={
+                              <span>
+                                {t("text.admin.email")} {" "}
+                                {requiredFields.includes("adminEmail") && (
+                                  <span
+                                    style={{
+                                      color: formik.values.admin.email
+                                        ? "green"
+                                        : "red",
+                                    }}
+                                  >
+                                    *
+                                  </span>
+                                )}
+                              </span>
+                            }
+                            // required={true}
+                            value={formik.values.admin.email} onChange={formik.handleChange} onBlur={formik.handleBlur}
+                            error={formik.touched.admin?.email && Boolean(formik.errors.admin?.email)}
+                            helperText={formik.touched.admin?.email && formik.errors.admin?.email} />
+                        </Grid>
 
-                      <Grid item xs={12} sm={6}>
-                        <Autocomplete
-                          disabled
-                          sx={{
-                            "& .MuiInputBase-input.Mui-disabled": {
+                        <Grid item xs={12} sm={6}>
+                          <TextField
+                            disabled
+                            sx={{
+                              "& .MuiInputBase-input.Mui-disabled": {
                                 color: "black", // Ensure text is dark when disabled
                                 WebkitTextFillColor: "black", // Override browser default
-                            },
-                        }}
-                          fullWidth
-                          id="admin.role"
-                          size="small"
-                          // name="subscription.plan"
-                          value={companies?.admin.role}
-                          options={roleList}
-                          onChange={(event, newValue) => formik.setFieldValue("admin.role", newValue)}
-                          onBlur={formik.handleBlur}
-                          renderInput={(params) => (
-                            <TextField
-                              {...params}
-                              // label={t("text.subscription.status.name")}
-                              label={
-                                <span>
-                                  {t("text.admin.role")} {" "}
-                                  {requiredFields.includes("adminRole") && (
-                                    <span
-                                      style={{
-                                        color: formik.values.admin.role
-                                          ? "green"
-                                          : "red",
-                                      }}
-                                    >
-                                      *
-                                    </span>
-                                  )}
-                                </span>
-                              }
-                              // required
-                              error={
-                                Boolean(formik.touched.admin?.role) && Boolean(formik.errors.admin?.role)
-                              }
-                              helperText={formik.touched.admin?.role && formik.errors.admin?.role}
-                            />
-                          )}
-                        />
-                      </Grid>
+                              },
+                            }}
+                            size="small" fullWidth
+                            id="admin.phone"
+                            name="admin.phone"
+                            label={
+                              <span>
+                                {t("text.admin.phone")} {" "}
+                                {requiredFields.includes("adminPhone") && (
+                                  <span
+                                    style={{
+                                      color: formik.values.admin.phone
+                                        ? "green"
+                                        : "red",
+                                    }}
+                                  >
+                                    *
+                                  </span>
+                                )}
+                              </span>
+                            }
+                            // required={true}
+                            value={formik.values.admin.phone}
+                            onChange={formik.handleChange} onBlur={formik.handleBlur}
+                            error={formik.touched.admin?.phone && Boolean(formik.errors.admin?.phone)}
+                            helperText={formik.touched.admin?.phone && formik.errors.admin?.phone} />
+                        </Grid>
 
-
-
-                    </Grid>
-                  </AccordionDetails>
-                </Accordion>
-              </Grid>
-
-
-              {/* Subscription Details */}
-              <Grid item sx={{ flex: 2 }}>
-
-                <Accordion sx={{ boxShadow: "none", border: "1px solid #ddd" }}
-                //  expanded={expanded === "panel3"} onChange={handleChange("panel3")}
-                >
-                  <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                    <Typography variant="h6">Subscription Details</Typography>
-                  </AccordionSummary>
-                  <AccordionDetails>
-                    <Grid container spacing={2}>
-
-                      {/* Plan */}
-                      <Grid item xs={12} sm={6}>
-                        <Autocomplete
-                          disabled
-                          sx={{
-                            "& .MuiInputBase-input.Mui-disabled": {
+                        <Grid item xs={12} sm={6}>
+                          <Autocomplete
+                            disabled
+                            sx={{
+                              "& .MuiInputBase-input.Mui-disabled": {
                                 color: "black", // Ensure text is dark when disabled
                                 WebkitTextFillColor: "black", // Override browser default
-                            },
-                        }}
-                          fullWidth
-                          id="subscription.plan"
-                          size="small"
-                          // name="subscription.plan"
-                          value={companies?.subscription.plan}
-                          options={planValues}
-                          onChange={(event, newValue) => formik.setFieldValue("subscription.plan", newValue)}
-                          onBlur={formik.handleBlur}
-                          renderInput={(params) => (
-                            <TextField
-                              {...params}
-                              label={
-                                <span>
-                                  {t("text.subscription.plan")} {" "}
-                                  {requiredFields.includes("plan") && (
-                                    <span
-                                      style={{
-                                        color: formik.values.subscription.plan
-                                          ? "green"
-                                          : "red",
-                                      }}
-                                    >
-                                      *
-                                    </span>
-                                  )}
-                                </span>
-                              }
-                              // required
-                              error={
-                                Boolean(formik.touched.subscription?.plan) && Boolean(formik.errors.subscription?.plan)
-                              }
-                              helperText={formik.touched.subscription?.plan && formik.errors.subscription?.plan}
-                            />
-                          )}
-                        />
-                      </Grid>
+                              },
+                            }}
+                            fullWidth
+                            id="admin.role"
+                            size="small"
+                            // name="subscription.plan"
+                            value={companies?.admin.role}
+                            options={roleList}
+                            onChange={(event, newValue) => formik.setFieldValue("admin.role", newValue)}
+                            onBlur={formik.handleBlur}
+                            renderInput={(params) => (
+                              <TextField
+                                {...params}
+                                // label={t("text.subscription.status.name")}
+                                label={
+                                  <span>
+                                    {t("text.admin.role")} {" "}
+                                    {requiredFields.includes("adminRole") && (
+                                      <span
+                                        style={{
+                                          color: formik.values.admin.role
+                                            ? "green"
+                                            : "red",
+                                        }}
+                                      >
+                                        *
+                                      </span>
+                                    )}
+                                  </span>
+                                }
+                                // required
+                                error={
+                                  Boolean(formik.touched.admin?.role) && Boolean(formik.errors.admin?.role)
+                                }
+                                helperText={formik.touched.admin?.role && formik.errors.admin?.role}
+                              />
+                            )}
+                          />
+                        </Grid>
 
-                      {/* Plan start date */}
-                      <Grid item xs={12} sm={6}>
-                        <TextField
-                          disabled
-                          sx={{
-                            "& .MuiInputBase-input.Mui-disabled": {
+
+
+                      </Grid>
+                    </AccordionDetails>
+                  </Accordion>
+                </Grid>
+
+
+                {/* Subscription Details */}
+                <Grid item sx={{ flex: 2 }}>
+
+                  <Accordion sx={{ boxShadow: "none", border: "1px solid #ddd" }}
+                  //  expanded={expanded === "panel3"} onChange={handleChange("panel3")}
+                  >
+                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                      <Typography variant="h6">Subscription Details</Typography>
+                    </AccordionSummary>
+                    <AccordionDetails>
+                      <Grid container spacing={2}>
+
+                        {/* Plan */}
+                        <Grid item xs={12} sm={6}>
+                          <Autocomplete
+                            disabled
+                            sx={{
+                              "& .MuiInputBase-input.Mui-disabled": {
                                 color: "black", // Ensure text is dark when disabled
                                 WebkitTextFillColor: "black", // Override browser default
-                            },
-                        }}
-                          fullWidth
-                          size="small"
-                          id="subscription.fromDate"
-                          name="subscription.fromDate"
-                          // label={t("text.subscription.fromDate")} 
-                          value={companies?.subscription.fromDate}
-                          label={
-                            <span>
-                              {t("text.subscription.fromDate")} {" "}
-                              {requiredFields.includes("fromDate") && (
-                                <span
-                                  style={{
-                                    color: formik.values.subscription.fromDate
-                                      ? "green"
-                                      : "red",
-                                  }}
-                                >
-                                  *
-                                </span>
-                              )}
-                            </span>
-                          }
-                          type="date"
-                          InputLabelProps={{ shrink: true }}
-                          // value={formik.values.subscription.fromDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
-                          error={formik.touched.subscription?.fromDate && Boolean(formik.errors.subscription?.fromDate)}
-                          helperText={formik.touched.subscription?.fromDate && formik.errors.subscription?.fromDate} />
-                      </Grid>
+                              },
+                            }}
+                            fullWidth
+                            id="subscription.plan"
+                            size="small"
+                            // name="subscription.plan"
+                            value={companies?.subscription.plan}
+                            options={planValues}
+                            onChange={(event, newValue) => formik.setFieldValue("subscription.plan", newValue)}
+                            onBlur={formik.handleBlur}
+                            renderInput={(params) => (
+                              <TextField
+                                {...params}
+                                label={
+                                  <span>
+                                    {t("text.subscription.plan")} {" "}
+                                    {requiredFields.includes("plan") && (
+                                      <span
+                                        style={{
+                                          color: formik.values.subscription.plan
+                                            ? "green"
+                                            : "red",
+                                        }}
+                                      >
+                                        *
+                                      </span>
+                                    )}
+                                  </span>
+                                }
+                                // required
+                                error={
+                                  Boolean(formik.touched.subscription?.plan) && Boolean(formik.errors.subscription?.plan)
+                                }
+                                helperText={formik.touched.subscription?.plan && formik.errors.subscription?.plan}
+                              />
+                            )}
+                          />
+                        </Grid>
 
-                      {/* Plan ToDate */}
-
-                      <Grid item xs={12} sm={6}>
-                        <TextField
-                          disabled
-                          sx={{
-                            "& .MuiInputBase-input.Mui-disabled": {
+                        {/* Plan start date */}
+                        <Grid item xs={12} sm={6}>
+                          <TextField
+                            disabled
+                            sx={{
+                              "& .MuiInputBase-input.Mui-disabled": {
                                 color: "black", // Ensure text is dark when disabled
                                 WebkitTextFillColor: "black", // Override browser default
-                            },
-                        }}
-                          size="small"
-                          fullWidth
-                          id="subscription.toDate"
-                          name="subscription.toDate"
-                          value={companies?.subscription.toDate}
-                          label={
-                            <span>
-                              {t("text.subscription.toDate")} {" "}
-                              {requiredFields.includes("toDate") && (
-                                <span
-                                  style={{
-                                    color: formik.values.subscription.toDate
-                                      ? "green"
-                                      : "red",
-                                  }}
-                                >
-                                  *
-                                </span>
-                              )}
-                            </span>
-                          }
-                          type="date"
-                          InputLabelProps={{ shrink: true }}
-                          // value={formik.values.subscription.toDate} 
-                          onChange={formik.handleChange} onBlur={formik.handleBlur}
-                          error={formik.touched.subscription?.toDate && Boolean(formik.errors.subscription?.toDate)}
-                          helperText={formik.touched.subscription?.toDate && formik.errors.subscription?.toDate} />
-                      </Grid>
+                              },
+                            }}
+                            fullWidth
+                            size="small"
+                            id="subscription.fromDate"
+                            name="subscription.fromDate"
+                            // label={t("text.subscription.fromDate")} 
+                            value={companies?.subscription.fromDate}
+                            label={
+                              <span>
+                                {t("text.subscription.fromDate")} {" "}
+                                {requiredFields.includes("fromDate") && (
+                                  <span
+                                    style={{
+                                      color: formik.values.subscription.fromDate
+                                        ? "green"
+                                        : "red",
+                                    }}
+                                  >
+                                    *
+                                  </span>
+                                )}
+                              </span>
+                            }
+                            type="date"
+                            InputLabelProps={{ shrink: true }}
+                            // value={formik.values.subscription.fromDate} onChange={formik.handleChange} onBlur={formik.handleBlur}
+                            error={formik.touched.subscription?.fromDate && Boolean(formik.errors.subscription?.fromDate)}
+                            helperText={formik.touched.subscription?.fromDate && formik.errors.subscription?.fromDate} />
+                        </Grid>
 
-                      {/* Status */}
-                      <Grid item xs={12} sm={6}>
-                        <Autocomplete
-                         disabled
-                          fullWidth
-                          sx={{
-                            "& .MuiInputBase-input.Mui-disabled": {
+                        {/* Plan ToDate */}
+
+                        <Grid item xs={12} sm={6}>
+                          <TextField
+                            disabled
+                            sx={{
+                              "& .MuiInputBase-input.Mui-disabled": {
                                 color: "black", // Ensure text is dark when disabled
                                 WebkitTextFillColor: "black", // Override browser default
-                            },
-                        }}
-                          id="subscription.status"
-                          size="small"
-                          // name="subscription.plan"
-                          options={statusValues}
-                          value={companies?.subscription.status} 
-                          onChange={(event, newValue) => formik.setFieldValue("subscription.status", newValue)}
-                          onBlur={formik.handleBlur}
-                          renderInput={(params) => (
-                            <TextField
-                              {...params}
-                              // label={t("text.subscription.status.name")}
-                              label={
-                                <span>
-                                  {t("text.subscription.status.name")} {" "}
-                                  {requiredFields.includes("status") && (
-                                    <span
-                                      style={{
-                                        color: formik.values.subscription.status
-                                          ? "green"
-                                          : "red",
-                                      }}
-                                    >
-                                      *
-                                    </span>
-                                  )}
-                                </span>
-                              }
-                              // required
-                              error={
-                                Boolean(formik.touched.subscription?.status) && Boolean(formik.errors.subscription?.status)
-                              }
-                              helperText={formik.touched.subscription?.status && formik.errors.subscription?.status}
-                            />
-                          )}
-                        />
-                      </Grid>
-                    </Grid>
-                  </AccordionDetails>
-                </Accordion>
+                              },
+                            }}
+                            size="small"
+                            fullWidth
+                            id="subscription.toDate"
+                            name="subscription.toDate"
+                            value={companies?.subscription.toDate}
+                            label={
+                              <span>
+                                {t("text.subscription.toDate")} {" "}
+                                {requiredFields.includes("toDate") && (
+                                  <span
+                                    style={{
+                                      color: formik.values.subscription.toDate
+                                        ? "green"
+                                        : "red",
+                                    }}
+                                  >
+                                    *
+                                  </span>
+                                )}
+                              </span>
+                            }
+                            type="date"
+                            InputLabelProps={{ shrink: true }}
+                            // value={formik.values.subscription.toDate} 
+                            onChange={formik.handleChange} onBlur={formik.handleBlur}
+                            error={formik.touched.subscription?.toDate && Boolean(formik.errors.subscription?.toDate)}
+                            helperText={formik.touched.subscription?.toDate && formik.errors.subscription?.toDate} />
+                        </Grid>
 
-              </Grid>
-
-              {/* Databse */}
-              <Grid item sx={{ flex: 2 }}>
-
-                <Accordion sx={{ boxShadow: "none", border: "1px solid #ddd" }}
-                //  expanded={expanded === "panel3"} onChange={handleChange("panel3")}
-                >
-                  <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                    <Typography variant="h6">Database Details</Typography>
-                  </AccordionSummary>
-                  <AccordionDetails>
-                    <Grid container spacing={2}>
-                      <Grid item xs={12} sm={6}>
-                        <TextField
-                          disabled
-                          fullWidth
-                          id="database.dbName"
-                          name="database.dbName"
-                          sx={{
-                            "& .MuiInputBase-input.Mui-disabled": {
+                        {/* Status */}
+                        <Grid item xs={12} sm={6}>
+                          <Autocomplete
+                            disabled
+                            fullWidth
+                            sx={{
+                              "& .MuiInputBase-input.Mui-disabled": {
                                 color: "black", // Ensure text is dark when disabled
                                 WebkitTextFillColor: "black", // Override browser default
-                            },
-                        }}
-                          label={
-                            <span>
-                              {t("text.database.dbName")} {" "}
-                              {requiredFields.includes("dbName") && (
-                                <span
-                                  style={{
-                                    color: formik.values.database.dbName
-                                      ? "green"
-                                      : "red",
-                                  }}
-                                >
-                                  *
-                                </span>
-                              )}
-                            </span>
-                          }
-                          // label={t("text.admin.name")}
-                          size="small"
-                          // required={true}
-
-                          value={formik.values.database.dbName}
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
-                          error={Boolean(formik.touched.database?.dbName) && Boolean(formik.errors.database?.dbName)}
-                          helperText={formik.touched.database?.dbName && formik.errors.database?.dbName} />
+                              },
+                            }}
+                            id="subscription.status"
+                            size="small"
+                            // name="subscription.plan"
+                            options={statusValues}
+                            value={companies?.subscription.status}
+                            onChange={(event, newValue) => formik.setFieldValue("subscription.status", newValue)}
+                            onBlur={formik.handleBlur}
+                            renderInput={(params) => (
+                              <TextField
+                                {...params}
+                                // label={t("text.subscription.status.name")}
+                                label={
+                                  <span>
+                                    {t("text.subscription.status.name")} {" "}
+                                    {requiredFields.includes("status") && (
+                                      <span
+                                        style={{
+                                          color: formik.values.subscription.status
+                                            ? "green"
+                                            : "red",
+                                        }}
+                                      >
+                                        *
+                                      </span>
+                                    )}
+                                  </span>
+                                }
+                                // required
+                                error={
+                                  Boolean(formik.touched.subscription?.status) && Boolean(formik.errors.subscription?.status)
+                                }
+                                helperText={formik.touched.subscription?.status && formik.errors.subscription?.status}
+                              />
+                            )}
+                          />
+                        </Grid>
                       </Grid>
+                    </AccordionDetails>
+                  </Accordion>
 
-                      {/* Database Enabled */}
-                      <Grid item xs={12} sm={6}>
-                        <Autocomplete
-                          disabled
-                          sx={{
-                            "& .MuiInputBase-input.Mui-disabled": {
+                </Grid>
+
+                {/* Databse */}
+                <Grid item sx={{ flex: 2 }}>
+
+                  <Accordion sx={{ boxShadow: "none", border: "1px solid #ddd" }}
+                  //  expanded={expanded === "panel3"} onChange={handleChange("panel3")}
+                  >
+                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                      <Typography variant="h6">Database Details</Typography>
+                    </AccordionSummary>
+                    <AccordionDetails>
+                      <Grid container spacing={2}>
+                        <Grid item xs={12} sm={6}>
+                          <TextField
+                            disabled
+                            fullWidth
+                            id="database.dbName"
+                            name="database.dbName"
+                            sx={{
+                              "& .MuiInputBase-input.Mui-disabled": {
                                 color: "black", // Ensure text is dark when disabled
                                 WebkitTextFillColor: "black", // Override browser default
-                            },
-                        }}
-                          fullWidth
-                          id="database.backupEnabled"
-                          size="small"
-                          // name="subscription.plan"
-                          options={statusBackup}
-                          onChange={(event, newValue) => formik.setFieldValue("database.backupEnabled", newValue)}
-                          onBlur={formik.handleBlur}
-                          // value={companies?.database.backupEnabled}
-                          value={companies?.database.backupEnabled === true ? "Active" : "Inactive"} 
+                              },
+                            }}
+                            label={
+                              <span>
+                                {t("text.database.dbName")} {" "}
+                                {requiredFields.includes("dbName") && (
+                                  <span
+                                    style={{
+                                      color: formik.values.database.dbName
+                                        ? "green"
+                                        : "red",
+                                    }}
+                                  >
+                                    *
+                                  </span>
+                                )}
+                              </span>
+                            }
+                            // label={t("text.admin.name")}
+                            size="small"
+                            // required={true}
 
-                          renderInput={(params) => (
-                            <TextField
-                              {...params}
-                              // label={t("text.database.backupEnabled")}
-                              label={
-                                <span>
-                                  {t("text.database.backupEnabled")} {" "}
-                                  {requiredFields.includes("backupEnabled") && (
-                                    <span
-                                      style={{
-                                        color: formik.values.subscription.status
-                                          ? "green"
-                                          : "red",
-                                      }}
-                                    >
-                                      *
-                                    </span>
-                                  )}
-                                </span>
-                              }
-                              // required
-                              error={
-                                Boolean(formik.touched.database?.backupEnabled) && Boolean(formik.errors.subscription?.plan)
-                              }
-                              helperText={formik.touched.database?.backupEnabled && formik.errors.database?.backupEnabled}
-                            />
-                          )}
-                        />
+                            value={formik.values.database.dbName}
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={Boolean(formik.touched.database?.dbName) && Boolean(formik.errors.database?.dbName)}
+                            helperText={formik.touched.database?.dbName && formik.errors.database?.dbName} />
+                        </Grid>
+
+                        {/* Database Enabled */}
+                        <Grid item xs={12} sm={6}>
+                          <Autocomplete
+                            disabled
+                            sx={{
+                              "& .MuiInputBase-input.Mui-disabled": {
+                                color: "black", // Ensure text is dark when disabled
+                                WebkitTextFillColor: "black", // Override browser default
+                              },
+                            }}
+                            fullWidth
+                            id="database.backupEnabled"
+                            size="small"
+                            // name="subscription.plan"
+                            options={statusBackup}
+                            onChange={(event, newValue) => formik.setFieldValue("database.backupEnabled", newValue)}
+                            onBlur={formik.handleBlur}
+                            // value={companies?.database.backupEnabled}
+                            value={companies?.database.backupEnabled === true ? "Active" : "Inactive"}
+
+                            renderInput={(params) => (
+                              <TextField
+                                {...params}
+                                // label={t("text.database.backupEnabled")}
+                                label={
+                                  <span>
+                                    {t("text.database.backupEnabled")} {" "}
+                                    {requiredFields.includes("backupEnabled") && (
+                                      <span
+                                        style={{
+                                          color: formik.values.subscription.status
+                                            ? "green"
+                                            : "red",
+                                        }}
+                                      >
+                                        *
+                                      </span>
+                                    )}
+                                  </span>
+                                }
+                                // required
+                                error={
+                                  Boolean(formik.touched.database?.backupEnabled) && Boolean(formik.errors.subscription?.plan)
+                                }
+                                helperText={formik.touched.database?.backupEnabled && formik.errors.database?.backupEnabled}
+                              />
+                            )}
+                          />
+                        </Grid>
+
                       </Grid>
 
-                    </Grid>
+                    </AccordionDetails>
+                  </Accordion>
 
-                  </AccordionDetails>
-                </Accordion>
+                </Grid>
 
-              </Grid>
-
-            </div>
-            {/* Submit Button */}
-            {/* <Grid item lg={6} sm={6} xs={12}>
+              </div>
+              {/* Submit Button */}
+              {/* <Grid item lg={6} sm={6} xs={12}>
               <Grid>
                 <Button
                   type="button"
@@ -1825,8 +1825,8 @@ const CreateCompany = (props: Props) => {
               </Grid>
             </Grid> */}
 
-            {/* Reset button */}
-            {/* <Grid item lg={6} sm={6} xs={12}>
+              {/* Reset button */}
+              {/* <Grid item lg={6} sm={6} xs={12}>
               <Button
                 type="reset"
                 fullWidth
@@ -1841,10 +1841,10 @@ const CreateCompany = (props: Props) => {
               </Button>
             </Grid> */}
 
-          </Grid>
-        </form>
-      </CardContent>
-    </div>
+            </Grid>
+          </form>
+        </CardContent>
+      </div>
     </div>
 
   );

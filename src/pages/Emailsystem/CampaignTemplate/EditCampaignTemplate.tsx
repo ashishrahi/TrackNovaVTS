@@ -175,52 +175,52 @@ const EditCampagianTemplate = (props: Props) => {
                         {toaster === false ? "" : <ToastApp />}
 
                         <Grid container spacing={2}>
-                        <Grid item xs={12} container spacing={2}>
-                            
-                            <Grid item xs={12} lg={8}>
-                                <FormControl component="fieldset">
-                                    <RadioGroup
-                                        row
-                                        aria-label="templateType"
-                                        name="templateType"
-                                        value={formik.values.templateType}
-                                        onChange={(event) => formik.setFieldValue("templateType", event.target.value)}
-                                    >
-                                        <FormControlLabel
-                                            value="SMS"
-                                            control={<Radio color="primary" />}
-                                            label={t("text.SMS")}
-                                            sx={{ marginLeft: 2 }}
-                                        />
-                                        <FormControlLabel
-                                            value="EMAIL"
-                                            control={<Radio color="primary" />}
-                                            label={t("text.EMAIL")}
-                                        />
-                                    </RadioGroup>
-                                </FormControl>
-                            </Grid>
-                        
+                            <Grid item xs={12} container spacing={2}>
 
-                           
-                            <Grid item lg={3} md={6} xs={12}>
-                                <TextField
-                                    id="smsTemplateID"
-                                    name="smsTemplateID"
-                                    label={
-                                        <CustomLabel text={t("text.smsTemplateID")} required={false} />
-                                    }
-                                    value={formik.values.smsTemplateID}
-                                    placeholder={t("text.smsTemplateID")}
-                                    size="small"
-                                    fullWidth
-                                    onChange={formik.handleChange}
-                                    onBlur={formik.handleBlur}
-                                />
-                            </Grid>
+                                <Grid item xs={12} lg={8}>
+                                    <FormControl component="fieldset">
+                                        <RadioGroup
+                                            row
+                                            aria-label="templateType"
+                                            name="templateType"
+                                            value={formik.values.templateType}
+                                            onChange={(event) => formik.setFieldValue("templateType", event.target.value)}
+                                        >
+                                            <FormControlLabel
+                                                value="SMS"
+                                                control={<Radio color="primary" />}
+                                                label={t("text.SMS")}
+                                                sx={{ marginLeft: 2 }}
+                                            />
+                                            <FormControlLabel
+                                                value="EMAIL"
+                                                control={<Radio color="primary" />}
+                                                label={t("text.EMAIL")}
+                                            />
+                                        </RadioGroup>
+                                    </FormControl>
+                                </Grid>
+
+
+
+                                <Grid item lg={3} md={6} xs={12}>
+                                    <TextField
+                                        id="smsTemplateID"
+                                        name="smsTemplateID"
+                                        label={
+                                            <CustomLabel text={t("text.smsTemplateID")} required={false} />
+                                        }
+                                        value={formik.values.smsTemplateID}
+                                        placeholder={t("text.smsTemplateID")}
+                                        size="small"
+                                        fullWidth
+                                        onChange={formik.handleChange}
+                                        onBlur={formik.handleBlur}
+                                    />
+                                </Grid>
 
                             </Grid>
-                           
+
 
                             <Grid item lg={12} md={12} xs={12} marginTop={2}>
 

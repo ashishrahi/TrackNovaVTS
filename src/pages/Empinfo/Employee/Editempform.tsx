@@ -39,6 +39,7 @@ import { Language } from "react-transliterate";
 import "react-transliterate/dist/index.css";
 import TranslateTextField from "../../../TranslateTextField";
 import dayjs from "dayjs";
+
 const style = {
   position: "absolute" as "absolute",
   top: "50%",
@@ -66,10 +67,12 @@ const genderOptions = [
 ];
 
 const Editempform = (props: Props) => {
-  const { defaultValues } = getISTDate();
-  const { i18n, t } = useTranslation();
-  const location = useLocation();
 
+  const { defaultValues } = getISTDate();
+  
+  const { i18n, t } = useTranslation();
+
+  const location = useLocation();
 
   const [EmpDesignation, setEmpDesignation] = useState<any>([
     { value: "-1", label: t("text.SelectDesignation") },
@@ -90,6 +93,7 @@ const Editempform = (props: Props) => {
   // const [Role, setRole] = useState<any>([{ value: "-1", label: t("text.SelectRole") }]);
 
   useEffect(() => {
+
     getEmpDesignation();
     getDepartment();
     getState();
@@ -98,6 +102,7 @@ const Editempform = (props: Props) => {
     // setCity();
     // getGender();
     //   getRole();
+  
   }, []);
 
   const getEmpDesignation = () => {
@@ -121,8 +126,7 @@ const Editempform = (props: Props) => {
   const getDepartment = () => {
     const collectData = {
       departmentId: -1,
-      "departmentName": ""
-    };
+      "departmentName": ""};
     api
       .post(`Department/GetDepartmentmaster`, collectData)
       .then((res) => {
@@ -188,14 +192,11 @@ const Editempform = (props: Props) => {
     setCity(arr);
   };
 
-
-
-
-
   const [panOpens, setPanOpen] = React.useState(false);
   const [modalImg, setModalImg] = useState("");
   const [Opens, setOpen] = React.useState(false);
   const [Img, setImg] = useState("");
+
   const handlePanClose = () => {
     setPanOpen(false);
   };
@@ -209,12 +210,14 @@ const Editempform = (props: Props) => {
   const handlePanClose1 = () => {
     setOpen(false);
   };
+
   const modalOpenHandle1 = (event: any) => {
     setOpen(true);
     if (event === "signatureFile") {
       setImg(formik.values.signatureFile);
     }
   };
+  
   const ConvertBase64 = (file: File): Promise<string> => {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -302,6 +305,7 @@ const Editempform = (props: Props) => {
   ]);
 
   const validationSchema = Yup.object({
+    // EmpName
     empName: Yup.string().test(
       "required",
       t("text.EmpNameRequired"),
@@ -309,7 +313,7 @@ const Editempform = (props: Props) => {
         return value && value.trim() !== "";
       }
     ),
-
+   // EmpCode
     empCode: Yup.string().test(
       "required",
       t("text.EmpCodeRequired"),
@@ -317,7 +321,7 @@ const Editempform = (props: Props) => {
         return value && value.trim() !== "";
       }
     ),
-
+    // empFatherName
     empFatherName: Yup.string().test(
       "required",
       t("text.FatherNameRequired"),
@@ -325,7 +329,7 @@ const Editempform = (props: Props) => {
         return value && value.trim() !== "";
       }
     ),
-
+    // EmpMobileNo
     empMobileNo: Yup.string().test(
       "required",
       t("text.MobNoRequired"),
@@ -355,6 +359,8 @@ const Editempform = (props: Props) => {
     //     return value && value.trim() !== "";
     //   }
     // ),
+
+    // empJoiningDate
     empJoiningDate: Yup.date()
       .typeError(t("text.ValidDateRequired")) // Ensures a valid date format
       .required(t("text.JoiningDateRequired")),

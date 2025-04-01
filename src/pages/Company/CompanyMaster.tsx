@@ -44,7 +44,7 @@ export default function CompanyMaster() {
   const { defaultValues } = getISTDate();
   let navigate = useNavigate();
   const dispatch = useDispatch();
- 
+
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -135,18 +135,18 @@ export default function CompanyMaster() {
 
       if (company.length > 0) {
         const columns: GridColDef[] = [
-        
+
 
           {
             field: "serialNo",
             headerName: t("text.SrNo"),
-            width:70,
+            width: 70,
             headerClassName: "MuiDataGrid-colCell",
           },
           {
             field: "companyName",
             headerName: t("text.companyName"),
-            width:190,
+            width: 190,
             headerClassName: "MuiDataGrid-colCell",
           },
           // {
@@ -164,13 +164,13 @@ export default function CompanyMaster() {
           {
             field: "industryType",
             headerName: t("text.industryType"),
-            width:150,
+            width: 150,
             headerClassName: "MuiDataGrid-colCell",
           },
           {
             field: "companyPhone",
             headerName: t("text.companyPhone"),
-            width:150,
+            width: 150,
             headerClassName: "MuiDataGrid-colCell",
           },
           {
@@ -215,9 +215,9 @@ export default function CompanyMaster() {
                     className="cursor-pointer"
                     onClick={() => routeChangeEdit(params.row._id)}
                   />
-                 
-                 {/* Only for viewing company */}
-                  <VisibilityIcon 
+
+                  {/* Only for viewing company */}
+                  <VisibilityIcon
 
                     sx={{
                       fontSize: "20px",
@@ -291,7 +291,7 @@ export default function CompanyMaster() {
                 gutterBottom
                 variant="h5"
                 component="div"
-                sx={{  marginLeft: "10px", paddingY: "20px" }}
+                sx={{ marginLeft: "10px", paddingY: "20px" }}
                 align="left"
               >
                 {t("text.companyList")}
@@ -316,16 +316,16 @@ export default function CompanyMaster() {
 
           <Box height={10} />
 
-          <Stack direction="row"  classes="my-2 mb-2" sx={{
+          <Stack direction="row" classes="my-2 mb-2" sx={{
             marginLeft: "10px",
-            }}>
+          }}>
             {/* {permissionData?.isAdd == true && ( */}
             <Button
               onClick={routeChangeAdd}
               variant="contained"
               endIcon={<AddCircleIcon />}
               size="large"
-              // style={{ backgroundColor: `var(--header-background)` }}
+            // style={{ backgroundColor: `var(--header-background)` }}
             >
               {t("text.addCompany")}
               {/* Add Company */}

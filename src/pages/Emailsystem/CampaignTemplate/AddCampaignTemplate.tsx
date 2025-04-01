@@ -65,7 +65,7 @@ const AddCampagianTemplate = (props: Props) => {
   const [TypeOption, setTypeOption] = useState([{ value: "-1", label: t("text.Type") }]);
   const [editorContent, setEditorContent] = useState<string>("");
 
-  const { EmpName } = useSelector((state:any)=> state?.authSlice?.loggedInUser)
+  const { EmpName } = useSelector((state: any) => state?.authSlice?.loggedInUser)
 
   const handleEditorChange = (content: any) => {
     setEditorContent(content.trim());
@@ -98,8 +98,8 @@ const AddCampagianTemplate = (props: Props) => {
         values.updatedBy = EmpName;
         values.templateType = "Email"
         values.template = editorContent;
-        console.log("Submitting values:", values); 
-        
+        console.log("Submitting values:", values);
+
         const response = await api.post("Comm/UpsertCampaignTemplate", values);
         if (response.data.status === 1) {
 
@@ -112,15 +112,15 @@ const AddCampagianTemplate = (props: Props) => {
 
           // setTimeout(()=>{
           // }, 500)
-          
+
         } else {
           // setToaster(true);
           toast.error(response.data.message);
         }
-      } catch (error:any) {
+      } catch (error: any) {
         console.log(error)
         // setToaster(true);
-        toast.error(error.response.data.ErrorMessage || error.response.data.message, 
+        toast.error(error.response.data.ErrorMessage || error.response.data.message,
           {
             position: "top-center",
             autoClose: 4000,
@@ -131,14 +131,14 @@ const AddCampagianTemplate = (props: Props) => {
             // progress: undefined,
             theme: "colored",
             transition: Flip,
-        });
+          });
       }
     },
   });
 
-  async function handleSubmitWrapper () {
+  async function handleSubmitWrapper() {
     console.log("I am clicked");
-    await formik.submitForm(); 
+    await formik.submitForm();
     console.log("click 2");
   };
 
@@ -147,8 +147,8 @@ const AddCampagianTemplate = (props: Props) => {
 
   return (
     <Box>
-    {/* <ToastContainer /> */}
-    
+      {/* <ToastContainer /> */}
+
       <Box
         sx={{
           padding: "-5px 5px",
@@ -213,13 +213,13 @@ const AddCampagianTemplate = (props: Props) => {
             <Grid container spacing={2}>
               <Grid item xs={12} container spacing={2}>
 
-               
+
 
               </Grid>
 
 
-                  {/* Message React Quill */}
-              <Grid item lg={12} md={12} xs={12}  marginTop={2}>
+              {/* Message React Quill */}
+              <Grid item lg={12} md={12} xs={12} marginTop={2}>
 
                 <ReactQuill
                   id="template"
@@ -229,7 +229,7 @@ const AddCampagianTemplate = (props: Props) => {
                   modules={modules}
                   formats={formats}
                   placeholder="Write something..."
-                  
+
                 />
               </Grid>
 
