@@ -468,24 +468,26 @@ const CreateCompany = (props: Props) => {
       setCity([]); // State badalne par city reset karni hai
     }
   };
-// ChangeState
-const handleStateChange = async (event: any, newValue: any) => {
-  if (newValue) {
-    formik.setFieldValue("state", newValue?.label);
-    // console.log('newValue',newValue?.value)
-    
-    // City fetch karne ka function call karein
-    const response = await api.post(`M10_District/Cities/${newValue.value}`);
-    const data = response.data.data;
-    console.log("cityData:",data)
-    const stateArr = data?.map((item: any) => ({
-      label: item?.CityName,
-      value: item?.StateId,
-    }));
-    console.log('stateArr:',stateArr)
-    setCity(stateArr);
-  }
-};
+
+  // ChangeState
+  const handleStateChange = async (event: any, newValue: any) => {
+    if (newValue) {
+      formik.setFieldValue("state", newValue?.label);
+      // console.log('newValue',newValue?.value)
+      
+      // City fetch karne ka function call karein
+      const response = await api.post(`M10_District/Cities/${newValue.value}`);
+      const data = response.data.data;
+      console.log("cityData:",data)
+      const stateArr = data?.map((item: any) => ({
+        label: item?.CityName,
+        value: item?.StateId,
+      }));
+      console.log('stateArr:',stateArr)
+      setCity(stateArr);
+    }
+  };
+
   function handleSaveClick(e: any) {
     formik.values.database.dbName = formik.values.companyName.split(" ")[0] + "_db";
     console.log("I am clicked")

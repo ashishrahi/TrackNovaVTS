@@ -155,16 +155,16 @@ const MainLayout = () => {
     return () => window.removeEventListener("permissionsUpdated", updateMenu);
   }, [permissions]);
 
-  useEffect(() => {
-    if (loginSuccessStatus) {
-      // User is logged in, stay on current page
-      const currentPath: string = sessionStorage.getItem("currentPath")
-      // console.log("curentPath", currentPath)
-      // navigate(currentPath ? currentPath : "/home");
-    } else {
-      navigate("/");
-    }
-  }, [loginSuccessStatus]);
+  // useEffect(() => {
+  //   if (loginSuccessStatus) {
+  //     // User is logged in, stay on current page
+  //     const currentPath: string = sessionStorage.getItem("currentPath")
+  //     // console.log("curentPath", currentPath)
+  //     // navigate(currentPath ? currentPath : "/home");
+  //   } else {
+  //     navigate("/");
+  //   }
+  // }, [loginSuccessStatus]);
 
   // Fetch logged-in user data
   const getLoggedInUser = async () => {
@@ -191,11 +191,11 @@ const MainLayout = () => {
 
   }, [loginSuccessStatus, location]);
 
-  useEffect(() => {
-    if (loginSuccessStatus) {
-      sessionStorage.setItem("currentPath", location.pathname)
-    }
-  }, [navigate])
+  // useEffect(() => {
+  //   if (loginSuccessStatus) {
+  //     sessionStorage.setItem("currentPath", location.pathname)
+  //   }
+  // }, [navigate])
 
   // Do not remove this
   useEffect(() => {
@@ -203,9 +203,9 @@ const MainLayout = () => {
   }, [menuItems])
 
 
-  if (loginSuccessStatus === false) {
-      navigate("/login")
-  }
+  // if (loginSuccessStatus === false) {
+  //     navigate("/login")
+  // }
 
 
 

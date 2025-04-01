@@ -28,6 +28,7 @@ import DataGrids from "../../utils/Datagrids";
 import { getISTDate } from "../../utils/Constant";
 import { useDispatch } from "react-redux";
 import { addCompanies } from "../../redux/features/companySlice";
+import { addAuthData } from "../../redux/features/authSlice";
 
 interface MenuPermission {
   isAdd: boolean;
@@ -44,16 +45,15 @@ export default function CompanyMaster() {
   const { defaultValues } = getISTDate();
   let navigate = useNavigate();
   const dispatch = useDispatch();
- 
+
   const { t } = useTranslation();
 
   useEffect(() => {
     fetchCompanyData();
-  }, [isLoading]);
+  }, []);
 
 
   const routeChangeEdit = (row: any) => {
-    console.log("row " + row);
 
     let path = `/company/edit`;
     navigate(path, {
@@ -76,7 +76,6 @@ export default function CompanyMaster() {
       "userId": ""
 
     };
-    // console.log("collectData " + JSON.stringify(collectData));
     api
       .post(`Employee/DeleteEmployee`, collectData)
       .then((response) => {
@@ -96,7 +95,6 @@ export default function CompanyMaster() {
   };
 
   const handledeleteClick = (del_id: any) => {
-    // console.log(del_id + " del_id ");
     delete_id = del_id;
     confirmDialog({
       message: "Do you want to delete this record ?",
@@ -110,6 +108,7 @@ export default function CompanyMaster() {
 
   const fetchCompanyData = async () => {
     try {
+      setIsLoading(true);;
       const response = await api.get(
         "/v2/company",
       );
@@ -122,46 +121,42 @@ export default function CompanyMaster() {
       setItem(IndentWithIds);
 
       dispatch(addCompanies(IndentWithIds));
-      setIsLoading(false);
-
       if (company.length > 0) {
         const columns: GridColDef[] = [
-        
+
 
           {
             field: "serialNo",
             headerName: t("text.SrNo"),
-            width:70,
+            width: 70,
             headerClassName: "MuiDataGrid-colCell",
           },
           {
             field: "companyName",
             headerName: t("text.companyName"),
-            width:190,
+            width: 190,
             headerClassName: "MuiDataGrid-colCell",
+            renderCell: (params) => (
+              <span
+                style={{ cursor: "pointer", color: "blue", fontWeight: "500", textDecoration: "underline" }} // Indicates clickability
+                onClick={() => {
+                  handleCompanyNameClick(params.row.database?.dbName);
+                }}
+              >
+                {params.value}
+              </span>
+            ),
           },
-          // {
-          //   field: "departmentName",
-          //   headerName: t("text.Department"),
-          //   flex: 1,
-          //   headerClassName: "MuiDataGrid-colCell",
-          // },
-          // {
-          //   field: "designationName",
-          //   headerName: t("text.Designation"),
-          //   flex: 1,
-          //   headerClassName: "MuiDataGrid-colCell",
-          // },
           {
             field: "industryType",
             headerName: t("text.industryType"),
-            width:150,
+            width: 150,
             headerClassName: "MuiDataGrid-colCell",
           },
           {
             field: "companyPhone",
             headerName: t("text.companyPhone"),
-            width:150,
+            width: 150,
             headerClassName: "MuiDataGrid-colCell",
           },
           {
@@ -194,9 +189,9 @@ export default function CompanyMaster() {
                     className="cursor-pointer"
                     onClick={() => routeChangeEdit(params.row._id)}
                   />
-                 
-                 {/* Only for viewing company */}
-                  <VisibilityIcon 
+
+                  {/* Only for viewing company */}
+                  <VisibilityIcon
 
                     sx={{
                       fontSize: "20px",
@@ -226,12 +221,45 @@ export default function CompanyMaster() {
         ];
         setColumns(columns as any);
       }
+      setIsLoading(false);
+
 
     } catch (error) {
+      setIsLoading(false);
+
       console.error("Error fetching data:", error);
       // setLoading(false);
     }
   };
+
+  async function handleCompanyNameClick(dbName: string) {
+    const values = {
+      dbName: dbName
+    }
+    const response = await api.post("/v2/company/switchCompany", values);
+    console.log("response is: ", response)
+    if (response.status === 200) {
+      const userData = {
+        username: "Saurabh",
+        password: "hj"
+      }
+      const response = await api.post("/auth/login", userData);
+
+      localStorage.setItem("loginSuccessStatus", "true");
+      localStorage.setItem("isLoggedIn", "true");
+      dispatch(addAuthData(response?.data?.data));
+
+      // Handle "Remember Me"
+      // if (values.rememberMe) {
+      //   localStorage.setItem("rememberedUsername", values.username);
+      // } else {
+      //   localStorage.removeItem("rememberedUsername");
+      // }
+
+      // Navigate and reset
+      navigate("/home");
+    }
+  }
 
   const adjustedColumns = columns.map((column: any) => ({
     ...column,
@@ -270,7 +298,7 @@ export default function CompanyMaster() {
                 gutterBottom
                 variant="h5"
                 component="div"
-                sx={{  marginLeft: "10px", paddingY: "20px" }}
+                sx={{ marginLeft: "10px", paddingY: "20px" }}
                 align="left"
               >
                 {t("text.companyList")}
@@ -295,16 +323,16 @@ export default function CompanyMaster() {
 
           <Box height={10} />
 
-          <Stack direction="row"  classes="my-2 mb-2" sx={{
+          <Stack direction="row" classes="my-2 mb-2" sx={{
             marginLeft: "10px",
-            }}>
+          }}>
             {/* {permissionData?.isAdd == true && ( */}
             <Button
               onClick={routeChangeAdd}
               variant="contained"
               endIcon={<AddCircleIcon />}
               size="large"
-              // style={{ backgroundColor: `var(--header-background)` }}
+            // style={{ backgroundColor: `var(--header-background)` }}
             >
               {t("text.addCompany")}
               {/* Add Company */}
