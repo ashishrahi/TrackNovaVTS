@@ -644,7 +644,7 @@ const CreateCompany = (props: Props) => {
                 id="companyPhone"
                 name="companyPhone"
                 inputProps={{ maxLength: 10 }}
-                value={formik.values.industryType ? formik.values.companyPhone : " "}
+                value={formik.values.industryType ? formik.values.companyPhone : ""}
                 disabled={!formik.values.industryType}
                 // placeholder={t("text.phone")}
                 size="small"
@@ -775,7 +775,7 @@ const CreateCompany = (props: Props) => {
                     )}
                   </span>
                 }
-                value={formik.values.companyEmail ? formik.values.aadhaar : " "}
+                value={formik.values.companyEmail ? formik.values.aadhaar : ""}
                 disabled={!formik.values.companyEmail}
                 // placeholder={t("text.EnterAdharNumber")}
                 size="small"
@@ -1679,8 +1679,7 @@ const CreateCompany = (props: Props) => {
                           // name={"data"}
                           size="small"
                           // name="database.backupEnabled"
-                          options={formik.values.database.dbName ? statusBackup : ""}
-                          disabled={!formik.values.database.dbName}
+                          options={statusBackup}
                           onChange={(event, newValue) => formik.setFieldValue("database.backupEnabled", newValue)}
                           onBlur={formik.handleBlur}
                           renderInput={(params) => (
