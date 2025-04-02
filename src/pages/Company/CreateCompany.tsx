@@ -110,15 +110,15 @@ const CreateCompany = (props: Props) => {
   //     });
   //   }
   //   setStateOption(arr);
-  // };
+  // };a
 
 
   const getCountry = async () => {
     const collectData = {
       countryId: -1,
     };
-    const response = await api.post(`Country/GetCountryMaster`, collectData);
-    const data = response.data.data;
+    const response = await api.post("/v2/country/getCountry", collectData);
+    const data = response?.data?.data;
     const arr = [];
     for (let index = 0; index < data.length; index++) {
       arr.push({
@@ -457,7 +457,7 @@ const CreateCompany = (props: Props) => {
       setCity([]);
 
       // State fetch karne ka function call karein
-      const response = await api.post(`State/States/${newValue.value}`);
+      const response = await api.post(`/v2/state/getStateByCountry/${newValue.value}`);
       const data = response?.data?.data;
       // console.log("data:",data)
       const stateArr = data.map((item: any) => ({
@@ -1380,8 +1380,7 @@ const CreateCompany = (props: Props) => {
                           // name={"data"}
                           size="small"
                           // name="database.backupEnabled"
-                          options={formik.values.database.dbName ? statusBackup : ""}
-                          disabled={!formik.values.database.dbName}
+                          options={statusBackup }
                           onChange={(event, newValue) => formik.setFieldValue("database.backupEnabled", newValue)}
                           onBlur={formik.handleBlur}
                           renderInput={(params) => (
