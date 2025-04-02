@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import useRefreshToken from "../hooks/useRefreshToken.js";
 import { useEffect } from "react";
 import { addAuthData } from "../redux/features/authSlice.js";
+import { RootState } from "../redux/store.js";
 // import { store } from "../redux/store.ts"
 export const HOST_URL = "http://localhost:5000/api/";
 export const Bot_URL = "http://103.12.1.132:8171/";
@@ -34,24 +35,26 @@ const api = axios.create({
 // (Runs Only Once in `App.js`)
 export function useAxiosPrivate() {
 
-  const accessToken = useSelector((state: any) => state?.authSlice?.authUserData?.token);
+  // const accessToken = useSelector((state: any) => state?.authSlice?.authUserData?.token);
+  // const accessToken = useSelector((state: RootState) => state?.authSlice.authUserData.token);
+  const accessToken = useSelector((state: RootState) => state?.authSlice.saasLoginToken.accessToken);
   const refresh = useRefreshToken();
   const dispatch = useDispatch()
 
   useEffect(() => {
     console.log("🚀 useAxiosPrivate Hook Mounted");
-    if(!accessToken) return;
+    if (!accessToken) return;
     const requestIntercept = api.interceptors.request.use(
       (config) => {
-        if(!config.headers["Authorization"] && accessToken){
+        if (!config.headers["Authorization"] && accessToken) {
           config.headers["Authorization"] = `Bearer ${accessToken}`;
         }
         // console.log("🔍 Before Setting Headers:", config.headers); // Debugging before setting
-       
+
         // console.log("✅ After Setting Headers:", config.headers); // Debugging after setting
         // } else {
-    //   console.warn("⚠️ No Access Token Found!");
-    // }
+        //   console.warn("⚠️ No Access Token Found!");
+        // }
         return config;
       },
       (error) => Promise.reject(error)
@@ -65,17 +68,17 @@ export function useAxiosPrivate() {
           console.log("🔄 Access Token Expired, Fetching New rgdfgg Token...");
           prevRequest.sent = true;
 
-          
+
 
           const data = await refresh();
-          console.log("data is",data)
-          if(!data?.data?.token){
+          console.log("data is", data)
+          if (!data?.data?.token) {
             return Promise.reject(error);
           }
           console.log("token when intercerter", data?.data?.token)
           dispatch(addAuthData(data?.data || null));
-          console.log("user data in interceptor",newAccessToken)
-          console.log("🔄 New Access Token:", newAccessToken);
+          // console.log("user data in interceptor",newAccessToken)
+          // console.log("🔄 New Access Token:", newAccessToken);
           prevRequest.headers["Authorization"] = `Bearer ${data?.data?.token}`;
           return api(prevRequest);
         }

@@ -28,6 +28,7 @@ import DataGrids from "../../utils/Datagrids";
 import { getISTDate } from "../../utils/Constant";
 import { useDispatch } from "react-redux";
 import { addCompanies } from "../../redux/features/companySlice";
+import { addAuthData } from "../../redux/features/authSlice";
 
 interface MenuPermission {
   isAdd: boolean;
@@ -49,11 +50,10 @@ export default function CompanyMaster() {
 
   useEffect(() => {
     fetchCompanyData();
-  }, [isLoading]);
+  }, []);
 
 
   const routeChangeEdit = (row: any) => {
-    console.log("row " + row);
 
     let path = `/company/edit`;
     navigate(path, {
@@ -85,7 +85,6 @@ export default function CompanyMaster() {
       "userId": ""
 
     };
-    // console.log("collectData " + JSON.stringify(collectData));
     api
       .post(`Employee/DeleteEmployee`, collectData)
       .then((response) => {
@@ -105,7 +104,6 @@ export default function CompanyMaster() {
   };
 
   const handledeleteClick = (del_id: any) => {
-    // console.log(del_id + " del_id ");
     delete_id = del_id;
     confirmDialog({
       message: "Do you want to delete this record ?",
@@ -119,6 +117,7 @@ export default function CompanyMaster() {
 
   const fetchCompanyData = async () => {
     try {
+      setIsLoading(true);;
       const response = await api.get(
         "/v2/company",
       );
@@ -131,8 +130,6 @@ export default function CompanyMaster() {
       setItem(IndentWithIds);
 
       dispatch(addCompanies(IndentWithIds));
-      setIsLoading(false);
-
       if (company.length > 0) {
         const columns: GridColDef[] = [
 
@@ -148,19 +145,17 @@ export default function CompanyMaster() {
             headerName: t("text.companyName"),
             width: 190,
             headerClassName: "MuiDataGrid-colCell",
+            renderCell: (params) => (
+              <span
+                style={{ cursor: "pointer", color: "blue", fontWeight: "500", textDecoration: "underline" }} // Indicates clickability
+                onClick={() => {
+                  handleCompanyNameClick(params.row.database?.dbName);
+                }}
+              >
+                {params.value}
+              </span>
+            ),
           },
-          // {
-          //   field: "departmentName",
-          //   headerName: t("text.Department"),
-          //   flex: 1,
-          //   headerClassName: "MuiDataGrid-colCell",
-          // },
-          // {
-          //   field: "designationName",
-          //   headerName: t("text.Designation"),
-          //   flex: 1,
-          //   headerClassName: "MuiDataGrid-colCell",
-          // },
           {
             field: "industryType",
             headerName: t("text.industryType"),
@@ -247,12 +242,45 @@ export default function CompanyMaster() {
         ];
         setColumns(columns as any);
       }
+      setIsLoading(false);
+
 
     } catch (error) {
+      setIsLoading(false);
+
       console.error("Error fetching data:", error);
       // setLoading(false);
     }
   };
+
+  async function handleCompanyNameClick(dbName: string) {
+    const values = {
+      dbName: dbName
+    }
+    const response = await api.post("/v2/company/switchCompany", values);
+    console.log("response is: ", response)
+    if (response.status === 200) {
+      const userData = {
+        username: "Saurabh",
+        password: "hj"
+      }
+      const response = await api.post("/auth/login", userData);
+
+      localStorage.setItem("loginSuccessStatus", "true");
+      localStorage.setItem("isLoggedIn", "true");
+      dispatch(addAuthData(response?.data?.data));
+
+      // Handle "Remember Me"
+      // if (values.rememberMe) {
+      //   localStorage.setItem("rememberedUsername", values.username);
+      // } else {
+      //   localStorage.removeItem("rememberedUsername");
+      // }
+
+      // Navigate and reset
+      navigate("/home");
+    }
+  }
 
   const adjustedColumns = columns.map((column: any) => ({
     ...column,
