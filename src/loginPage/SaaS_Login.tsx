@@ -49,52 +49,35 @@ const SaaS_Login = () => {
       try {
         const response = await api.post("/v2/auth/signin", values);
         let data;
-        if(response.status === 200){
+
+        if (response.status === 200) {
           data = response?.data
+        }else {
+          return toast.error(response.data?.ErrorMessage || "Login Failed");
         }
-        console.log("Response is:", response);
 
         if (data.isSuccess) {
-          // Store data in localStorage and sessionStorage
-          // const permissions = JSON.stringify(response.data.data?.permissions);
-          // const userName = JSON.stringify(response.data.data?.responseData?.userName);
-          // const token = JSON.stringify(response.data.data?.token);
-
-          // localStorage.setItem("userdata", permissions);
-          // localStorage.setItem("userName", userName);
-          // sessionStorage.setItem("token", token);
-
-          // Combined user data for localStorage
-          // localStorage.setItem(
-          //   "userDataa",
-          //   JSON.stringify({
-          //     permissions: response.data.data?.permissions,
-          //     userName: response.data.data?.responseData?.userName,
-          //     loginSuccess: true,
-          //   })
-          // );
-
-          // Dispatch to Redux
-          localStorage.setItem("loginSuccessStatus", "true");
-          localStorage.setItem("isLoggedIn", "true");
-          // stroing accessToken 
-          console.log("data.data", data.data)
+          // localStorage.setItem("loginSuccessStatus", "true");
+          // localStorage.setItem("isLoggedIn", "true");
+          // console.log("data.data", data.data);
           dispatch(addSaaSLoginToken(data.data));
-          // dispatch(addAuthData(response?.data?.data));
 
-          // Handle "Remember Me"
-          // if (values.rememberMe) {
-          //   localStorage.setItem("rememberedUsername", values.username);
-          // } else {
-          //   localStorage.removeItem("rememberedUsername");
-          // }
 
-          // Navigate and reset
-          // navigate("/home");
-          if(data?.data?.role === "SuperAdmin"){
-            navigate("/company")
+          if(data?.data?.navigateTo === "/home") {
+            const loginDetails = {
+              username: data?.data?.username,
+              password: "dummy"
+            }
+            const response = await api.post("/auth/login", loginDetails);
+            if (response.status === 200) {
+              // const data = response?.data?.data;
+              dispatch(addAuthData(response?.data?.data));
+              // navigate("/home")
+            }
+            navigate(data?.data?.navigateTo);
+
           }else{
-            "/home"
+            navigate(data?.data?.navigateTo);
           }
           resetForm();
           // toast.success(response.data?.message || "Login Successful");
@@ -130,19 +113,19 @@ const SaaS_Login = () => {
 
   return (
     <>
-        <h1>SAAS Login</h1>
-        <Grid
+      <h1>SAAS Login</h1>
+      <Grid
         container
         sx={{
-            justifyContent: "center",
-            backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(${BgImg1})`,
-            alignItems: "center",
-            height: "100vh",
+          justifyContent: "center",
+          backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(${BgImg1})`,
+          alignItems: "center",
+          height: "100vh",
         }}
-        >
+      >
         <Box
-            sx={{
-            justifyContent:'center',
+          sx={{
+            justifyContent: 'center',
             borderRadius: "1.5rem",
             padding: "2rem",
             width: "100%",
@@ -150,92 +133,92 @@ const SaaS_Login = () => {
             textAlign: "center",
             backgroundColor: "#ffffff",
             boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.1)",
-            }}
+          }}
         >
-            <img
+          <img
             src={logo}
             alt="Logo"
-            style={{ width: "80px", height: "80px", marginBottom: "1rem",marginLeft:'35%' }}
-            />
-            <Typography
+            style={{ width: "80px", height: "80px", marginBottom: "1rem", marginLeft: '35%' }}
+          />
+          <Typography
             variant="h5"
             sx={{ color: "#000", fontWeight: "bold", marginBottom: "1rem" }}
-            >
+          >
             Vehicle Tracking System
-            </Typography>
+          </Typography>
 
-            <form onSubmit={formik.handleSubmit}>
+          <form onSubmit={formik.handleSubmit}>
             <TextField
-                id="username"
-                name="username"
-                type="text"
-                variant="outlined"
-                placeholder="Username"
-                value={formik.values.username}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                fullWidth
-                sx={{
+              id="username"
+              name="username"
+              type="text"
+              variant="outlined"
+              placeholder="Username"
+              value={formik.values.username}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              fullWidth
+              sx={{
                 marginBottom: "0.5rem",
                 "& .MuiOutlinedInput-root": {
-                    borderRadius: "8px",
-                    backgroundColor: "#fff",
+                  borderRadius: "8px",
+                  backgroundColor: "#fff",
                 },
                 input: { color: "#000", padding: ".8rem" },
-                }}
+              }}
             />
             {formik.touched.username && formik.errors.username && (
-                <Typography
+              <Typography
                 sx={{
-                    color: "red",
-                    fontSize: "0.875rem",
-                    textAlign: "left",
-                    marginBottom: "1rem",
+                  color: "red",
+                  fontSize: "0.875rem",
+                  textAlign: "left",
+                  marginBottom: "1rem",
                 }}
-                >
+              >
                 {formik.errors.username}
-                </Typography>
+              </Typography>
             )}
 
             <TextField
-                id="password"
-                name="password"
-                type={showPassword ? "text" : "password"}
-                variant="outlined"
-                placeholder="Password"
-                value={formik.values.password}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                fullWidth
-                sx={{
+              id="password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              variant="outlined"
+              placeholder="Password"
+              value={formik.values.password}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              fullWidth
+              sx={{
                 marginBottom: "0.5rem",
                 "& .MuiOutlinedInput-root": {
-                    borderRadius: "8px",
-                    backgroundColor: "#fff",
+                  borderRadius: "8px",
+                  backgroundColor: "#fff",
                 },
                 input: { color: "#000", padding: ".8rem" },
-                }}
-                InputProps={{
+              }}
+              InputProps={{
                 endAdornment: (
-                    <InputAdornment position="end">
+                  <InputAdornment position="end">
                     <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
-                        {showPassword ? <VisibilityOff /> : <Visibility />}
+                      {showPassword ? <VisibilityOff /> : <Visibility />}
                     </IconButton>
-                    </InputAdornment>
+                  </InputAdornment>
                 ),
-                }}
+              }}
             />
             {formik.touched.password && formik.errors.password && (
-                <Typography
+              <Typography
                 sx={{
-                    color: "red",
-                    fontSize: "0.875rem",
-                    textAlign: "left",
-                    marginBottom: "1rem",
+                  color: "red",
+                  fontSize: "0.875rem",
+                  textAlign: "left",
+                  marginBottom: "1rem",
                 }}
-                >
+              >
                 {formik.errors.password}
-                </Typography>
+              </Typography>
             )}
 
             {/* <FormControlLabel
@@ -256,31 +239,31 @@ const SaaS_Login = () => {
             /> */}
 
             {loading ? (
-                <CircularProgress size={24} sx={{ color: "green", marginBottom: "1rem" }} />
+              <CircularProgress size={24} sx={{ color: "green", marginBottom: "1rem" }} />
             ) : (
-                <Button
+              <Button
                 type="submit"
                 variant="contained"
                 onClick={handleButtonClick}
                 fullWidth
                 sx={{
-                    borderRadius: "8px",
-                    backgroundColor: "#003380",
-                    color: "#fff",
-                    fontWeight: "bold",
-                    padding: "0.8rem",
-                    marginBottom: "1rem",
-                    "&:hover": {
+                  borderRadius: "8px",
+                  backgroundColor: "#003380",
+                  color: "#fff",
+                  fontWeight: "bold",
+                  padding: "0.8rem",
+                  marginBottom: "1rem",
+                  "&:hover": {
                     backgroundColor: "#002766",
-                    },
+                  },
                 }}
-                >
+              >
                 Login
-                </Button>
+              </Button>
             )}
-            </form>
+          </form>
         </Box>
-        </Grid>
+      </Grid>
     </>
   );
 };

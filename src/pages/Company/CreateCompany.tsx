@@ -457,10 +457,10 @@ const CreateCompany = (props: Props) => {
       setCity([]);
 
       // State fetch karne ka function call karein
-      const response = await api.post(`/v2/state/getStateByCountry/${newValue.value}`);
+      const response = await api.get(`/v2/state/getStateByCountry?countryId=${newValue.value}`);
       const data = response?.data?.data;
       // console.log("data:",data)
-      const stateArr = data.map((item: any) => ({
+      const stateArr = data?.map((item: any) => ({
         label: item.StateName,
         value: item.StateId,
       }));
@@ -478,8 +478,8 @@ const CreateCompany = (props: Props) => {
       // console.log('newValue',newValue?.value)
 
       // City fetch karne ka function call karein
-      const response = await api.post(`M10_District/Cities/${newValue.value}`);
-      const data = response.data.data;
+      const response = await api.get(`v2/city/getCityByState?stateId=${newValue.value}`);
+      const data = response?.data?.data;
       // console.log("cityData:",data)
       const stateArr = data?.map((item: any) => ({
         label: item?.CityName,
@@ -489,12 +489,11 @@ const CreateCompany = (props: Props) => {
       setCity(stateArr);
     }
   };
+
   function handleSaveClick(e: any) {
     formik.values.database.dbName = formik.values.companyName.split(" ")[0] + "_db";
-    console.log("I am clicked")
     e.preventDefault();
     formik.handleSubmit();
-    console.log("I am after clicked")
   }
 
   return (
