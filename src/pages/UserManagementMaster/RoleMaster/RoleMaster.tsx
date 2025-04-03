@@ -352,65 +352,23 @@ export default function RoleMaster() {
     });
   };
 
-  // const getRolebyID = (id: any) => {
-  //   const collectData = {
-  //     roleId: id,
-  //   };
-  //   api.post("Auth/GetRoleMaster", collectData).then((res) => {
-  //     const arr = [];
-  //     // console.log("result get rolemaster" + JSON.stringify(res.data.data[0]["rolePermission"]));
-  //     for (
-  //       let index = 0;
-  //       index < res.data.data[0]["rolePermission"].length;
-  //       index++
-  //     ) {
-  //       arr.push(
-  //         childMenuCreateData(
-  //           "0",
-  //           res.data.data[0]["rolePermission"][index]["roleId"],
-  //           res.data.data[0]["rolePermission"][index]["menuId"],
-  //           res.data.data[0]["rolePermission"][index]["menuName"],
-  //          // res.data.data[0]["rolePermission"][index]["parentId"],
-  //           // res.data.data[0]["rolePermission"][index]["pageUrl"],
-  //           // res.data.data[0]["rolePermission"][index]["icon"],
-  //           // res.data.data[0]["rolePermission"][index]["displayNo"],
-  //           //res.data.data[0]["rolePermission"][index]["isMenu"],
-  //           res.data.data[0]["rolePermission"][index]["isAdd"],
-  //           res.data.data[0]["rolePermission"][index]["isEdit"],
-  //           res.data.data[0]["rolePermission"][index]["isDel"],
-  //           res.data.data[0]["rolePermission"][index]["isView"],
-  //           res.data.data[0]["rolePermission"][index]["isPrint"],
-  //           res.data.data[0]["rolePermission"][index]["isExport"],
-  //           res.data.data[0]["rolePermission"][index]["isRelease"],
-  //           res.data.data[0]["rolePermission"][index]["isPost"]
-  //         )
-  //       );
-  //     }
-  //     // console.log(arr);
-  //     //setRows(arr);
-  //     setChildMenuRecords(null);
-  //     setChildMenuRecords(arr);
-  //     // console.log("records");
-  //     // console.log(arr);
-  //   });
-  // };
-
-
-
   let delete_id = "";
   const accept = () => {
     const collectData = {
       RoleId: delete_id,
     };
     // console.log(collectData);
-    api.delete("Auth/DeleteRoleMaster", { params: collectData }).then((response) => {
-      if (response.data.status === 1) {
+    api.delete("Auth/DeleteRoleMaster", { params: collectData })
+    .then((response) => {
+      if (response.data.status === true) {
         toast.success(response.data.message);
         getList();
-      } else {
-        toast.error(response.data.message);
       }
-    });
+    })
+    .catch((error)=>{
+      toast.success(error.response.data.message);
+    })
+    
   };
 
   const reject = () => {
