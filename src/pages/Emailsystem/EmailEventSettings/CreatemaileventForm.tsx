@@ -9,7 +9,8 @@ import {
     Typography,
     FormControlLabel,
     Box,
-    Checkbox
+    Checkbox,
+    Container
 } from "@mui/material";
 import React, { useState } from "react";
 import ReactQuill from 'react-quill';
@@ -106,7 +107,7 @@ const CreatemaileventForm = () => {
     };
 
     return (
-        <div>
+        <Container>
             <div
                 style={{
                     padding: "-5px 5px",
@@ -219,7 +220,7 @@ const CreatemaileventForm = () => {
                     </form>
                 </CardContent>
             </div>
-        </div>
+        </Container>
     );
 };
 

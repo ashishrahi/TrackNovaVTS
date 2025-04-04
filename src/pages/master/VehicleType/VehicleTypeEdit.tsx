@@ -10,6 +10,7 @@ import {
   Typography,
   TextareaAutosize,
   Table,
+  Container,
 } from "@mui/material";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -112,7 +113,7 @@ const VehicleTypeEdit = (props: Props) => {
   const back = useNavigate();
 
   return (
-    <div>
+    <Container>
       <div
         style={{
           padding: "-5px 5px",
@@ -349,7 +350,7 @@ const VehicleTypeEdit = (props: Props) => {
           </form>
         </CardContent>
       </div>
-    </div>
+    </Container>
   );
 };
 

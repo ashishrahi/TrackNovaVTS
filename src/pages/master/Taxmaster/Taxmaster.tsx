@@ -10,6 +10,7 @@ import {
     Typography,
     Input,
     TextField,
+    Container,
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import Switch from "@mui/material/Switch";
@@ -221,18 +222,6 @@ export default function Taxmaster() {
                                     {/* ) : (
                     ""
                   )} */}
-                                    {/* <Switch
-                                        checked={Boolean(params.row.isActive)}
-                                        style={{
-                                            color: params.row.isActive ? "green" : "#FE0000",
-                                        }}
-                                        onChange={(value: any) =>
-                                            handleSwitchChange(value, params.row)
-                                        }
-                                        inputProps={{
-                                            "aria-label": "Toggle Switch",
-                                        }}
-                                    /> */}
                                 </Stack>,
                             ];
                         },
@@ -266,29 +255,7 @@ export default function Taxmaster() {
                         },
                         // headerClassName: "MuiDataGrid-colCell",
                     },
-                    // {
-                    //     field: "isActive",
-                    //     headerName: t("text.Status"),
-                    //     flex: 1,
-                    //     headerClassName: "MuiDataGrid-colCell",
-                    //     renderCell: (params) => [
-                    //         <Stack direction="row" spacing={1}>
-                    //             {params.row.isActive ? (
-                    //                 <Chip
-                    //                     label={t("text.Active")}
-                    //                     color="success"
-                    //                     style={{ fontSize: "14px" }}
-                    //                 />
-                    //             ) : (
-                    //                 <Chip
-                    //                     label={t("text.InActive")}
-                    //                     color="error"
-                    //                     style={{ fontSize: "14px" }}
-                    //                 />
-                    //             )}
-                    //         </Stack>,
-                    //     ],
-                    // },
+                   
                 ];
                 setColumns(columns as any);
             }
@@ -325,7 +292,6 @@ export default function Taxmaster() {
         onSubmit: async (values) => {
             values.taxId = editId;
 
-            console.log("before submitting value check", values);
             const response = await api.post(`TaxMaster/AddUpdateTaxMaster`, values);
             if (response.data.isSuccess) {
                 formik.setFieldValue("taxName", "");
@@ -344,7 +310,7 @@ export default function Taxmaster() {
     };
 
     return (
-        <>
+        <Container>
             <Card
                 style={{
                     width: "100%",
@@ -494,6 +460,6 @@ export default function Taxmaster() {
                 </Paper>
             </Card>
             <ToastApp />
-        </>
+        </Container>
     );
 };

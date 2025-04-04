@@ -15,7 +15,8 @@ import {
     Radio,
     Select,
     RadioGroup,
-    Checkbox
+    Checkbox,
+    Container
 } from "@mui/material";
 // import React, { useState } from "react";
 import React, { useEffect, useState } from "react";
@@ -117,7 +118,7 @@ const EditemaileventForm = (props: Props) => {
 
     
     return (
-        <div>
+        <Container>
             <div
                 style={{
                     padding: "-5px 5px",
@@ -268,7 +269,7 @@ const EditemaileventForm = (props: Props) => {
                     </form>
                 </CardContent>
             </div>
-        </div>
+        </Container>
     );
 };
 

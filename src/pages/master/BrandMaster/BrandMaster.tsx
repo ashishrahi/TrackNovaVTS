@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import {
   Box,
   Button,
+  Container,
   Divider,
   Stack,
   Typography,
@@ -186,7 +187,7 @@ export default function BrandMaster() {
     ...column,
   }));
   return (
-    <>
+    <Container>
       <Card
         style={{
           width: "100%",
@@ -242,6 +243,6 @@ export default function BrandMaster() {
         </Paper>
       </Card>
       <ToastApp />
-    </>
+    </Container>
   );
 }

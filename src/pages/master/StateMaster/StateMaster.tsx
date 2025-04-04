@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";
+import { DataGrid, GridColDef, } from "@mui/x-data-grid";
 import Card from "@mui/material/Card";
 import {
   Box,
@@ -9,6 +9,7 @@ import {
   TextField,
   Grid,
   Typography,
+  Container,
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -136,7 +137,7 @@ export default function StateMaster() {
       values.stateId = editId;
 
       const response = await api.post(`State/AddUpdateStateMaster`, values);
-      if (response.data.isSuccess) {
+      if (response?.data?.isSuccess) {
         toast.success(response.data.mesg);
         fetchZonesData();
         formik.resetForm();
@@ -168,7 +169,7 @@ export default function StateMaster() {
       stateId: delete_id,
       countryId: 0,
     };
-    console.log("collectData " + JSON.stringify(collectData));
+    // console.log("collectData " + JSON.stringify(collectData));
     api.delete(`State/DeleteState`, { data: collectData }).then((response) => {
       if (response.data.isSuccess) {
         toast.success(response.data.mesg);
@@ -300,7 +301,7 @@ export default function StateMaster() {
   };
 
   return (
-    <>
+    <Container>
       <Card
         style={{
           width: "100%",
@@ -462,6 +463,6 @@ export default function StateMaster() {
         </Paper>
       </Card>
       <ToastApp />
-    </>
+    </Container>
   );
 }

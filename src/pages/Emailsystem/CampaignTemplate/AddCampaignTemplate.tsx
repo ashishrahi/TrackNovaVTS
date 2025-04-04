@@ -16,7 +16,8 @@ import {
   Select,
   RadioGroup,
   Checkbox,
-  FormControl
+  FormControl,
+  Container
 } from "@mui/material";
 import React, { useState } from "react";
 import ReactQuill from 'react-quill';
@@ -146,7 +147,7 @@ const AddCampagianTemplate = (props: Props) => {
 
 
   return (
-    <Box>
+    <Container>
       {/* <ToastContainer /> */}
 
       <Box
@@ -268,7 +269,7 @@ const AddCampagianTemplate = (props: Props) => {
           </form>
         </CardContent>
       </Box>
-    </Box>
+    </Container>
   );
 };
 

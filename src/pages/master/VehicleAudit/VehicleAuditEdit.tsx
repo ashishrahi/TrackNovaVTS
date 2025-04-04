@@ -16,6 +16,7 @@ import {
   RadioGroup,
   Radio,
   FormLabel,
+  Container,
 } from "@mui/material";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -317,7 +318,7 @@ const VehicleAuditEdit = (props: Props) => {
   const back = useNavigate();
 
   return (
-    <div>
+    <Container>
       <div
         style={{
           padding: "-5px 5px",
@@ -815,7 +816,7 @@ const VehicleAuditEdit = (props: Props) => {
           </form>
         </CardContent>
       </div>
-    </div>
+    </Container>
   );
 };
 

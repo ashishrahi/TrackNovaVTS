@@ -1,17 +1,12 @@
 import * as React from "react";
 import Paper from "@mui/material/Paper";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TablePagination from "@mui/material/TablePagination";
-import TableRow from "@mui/material/TableRow";
 import { motion } from "framer-motion";
 import { useEffect, useState,useRef } from "react";
 import {
   Box,
   Button,
+  Container,
   Divider,
   Modal,
   Stack,
@@ -19,17 +14,12 @@ import {
   Typography,
 } from "@mui/material";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
-import SearchIcon from "@mui/icons-material/Search";
-import Swal from "sweetalert2";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Card from "@mui/material/Card";
 import Grid from "@mui/material/Grid";
-import PrintIcon from "@mui/icons-material/Print";
 import { useNavigate, useLocation } from "react-router-dom";
-import axios from "axios";
 import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
-import HOST_URL from "../../../utils/Url";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -122,39 +112,31 @@ export default function RoleMaster() {
   const [isLoading, setIsLoading] = useState(true);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const [coords, setCoords] = useState({ x: 0, y: 0 });
-  
-  const [permissionData, setPermissionData] = useState<MenuPermission>({
-    isAdd: false,
-    isEdit: false,
-    isPrint: false,
-    isDel: false,
-  });
 
-  const location = useLocation();
-  const { i18n, t } = useTranslation();
+  const {  t } = useTranslation();
 
-  function handleFilter(event: any) {
-    const newRows = rows.filter((rowss: { roleName: string }) => {
-      return rowss.roleName
-        .toLowerCase()
-        .includes(event.target.value.toLowerCase());
-    });
-    setRecords(newRows);
-  }
+  // function handleFilter(event: any) {
+  //   const newRows = rows.filter((rowss: { roleName: string }) => {
+  //     return rowss.roleName
+  //       .toLowerCase()
+  //       .includes(event.target.value.toLowerCase());
+  //   });
+  //   setRecords(newRows);
+  // }
 
-  const handleChangePage = (event: unknown, newPage: number) => {
-    setPage(newPage);
-  };
-  const nameChangeHandler = (event: any) => {
-    setEnteredrolename(event.target.value);
-  };
+  // const handleChangePage = (event: unknown, newPage: number) => {
+  //   setPage(newPage);
+  // };
+  // const nameChangeHandler = (event: any) => {
+  //   setEnteredrolename(event.target.value);
+  // };
 
-  const handleChangeRowsPerPage = (
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    setRowsPerPage(+event.target.value);
-    setPage(0);
-  };
+  // const handleChangeRowsPerPage = (
+  //   event: React.ChangeEvent<HTMLInputElement>
+  // ) => {
+  //   setRowsPerPage(+event.target.value);
+  //   setPage(0);
+  // };
 
   const validationSchema = Yup.object({
     roleName: Yup.string().test(
@@ -576,7 +558,7 @@ export default function RoleMaster() {
   ];
 
   return (
-    <>
+    <Container>
       <Card
         style={{
           width: "100%",
@@ -1134,6 +1116,6 @@ export default function RoleMaster() {
       </Modal>
 
       <ToastApp />
-    </>
+    </Container>
   );
 }

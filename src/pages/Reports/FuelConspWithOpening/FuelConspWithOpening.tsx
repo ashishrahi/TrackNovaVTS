@@ -18,6 +18,7 @@ import {
   Radio,
   Autocomplete,
   ListItemText,
+  Container,
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import Switch from "@mui/material/Switch";
@@ -507,13 +508,13 @@ export default function FuelConspWithOpening() {
   });
 
   return (
-    <>
+    <Container>
       <Card
         style={{
           width: "100%",
           // height: "100%",
           backgroundColor: "#E9FDEE",
-          // border: ".5px solid #FF7722 ",
+          border: ".5px solid #FF7722 ",
           marginTop: "3vh",
         }}
       >
@@ -860,6 +861,6 @@ export default function FuelConspWithOpening() {
         </Paper>
       </Card>
       <ToastApp />
-    </>
+    </Container>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import {
   Box,
   Button,
+  Container,
   Divider,
   Stack,
   TextField,
@@ -265,7 +266,7 @@ export default function BinKudaghar() {
 
 
   return (
-    <>
+    <Container>
       <Card
         style={{
           width: "100%",
@@ -330,6 +331,6 @@ export default function BinKudaghar() {
       </Card>
       <ToastApp />
 
-    </>
+    </Container>
   );
 }

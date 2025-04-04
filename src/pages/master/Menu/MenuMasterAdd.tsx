@@ -1,6 +1,8 @@
 import {
+  Box,
   Button,
   CardContent,
+  Container,
   Grid,
   TextField,
   Typography,
@@ -8,8 +10,6 @@ import {
 import React, { useState } from "react";
 import ArrowBackSharpIcon from "@mui/icons-material/ArrowBackSharp";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
-import HOST_URL from "../../../utils/Url";
 import Autocomplete from "@mui/material/Autocomplete";
 import { Divider } from "@mui/material";
 import { useFormik } from "formik";
@@ -85,9 +85,9 @@ const MenuMasterAdd = (props: Props) => {
   const requiredFields = ["menuName"];
 
   return (
-    <div>
-      <div
-        style={{
+    <Container>
+      <Box
+        sx={{
           padding: "-5px 5px",
           backgroundColor: "#FFFFFF",
           borderRadius: "5px",
@@ -282,8 +282,8 @@ const MenuMasterAdd = (props: Props) => {
             </Grid>
           </form>
         </CardContent>
-      </div>
-    </div>
+      </Box>
+    </Container>
   );
 };
 

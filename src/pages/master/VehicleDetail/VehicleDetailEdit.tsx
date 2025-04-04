@@ -10,6 +10,7 @@ import {
   Typography,
   TextareaAutosize,
   Table,
+  Container,
 } from "@mui/material";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -497,7 +498,7 @@ console.log(location.state.serialNo);
   const back = useNavigate();
 
   return (
-    <div>
+    <Container>
       <div
         style={{
           padding: "-5px 5px",
@@ -1255,7 +1256,7 @@ console.log(location.state.serialNo);
           </form>
         </CardContent>
       </div>
-    </div>
+    </Container>
   );
 };
 

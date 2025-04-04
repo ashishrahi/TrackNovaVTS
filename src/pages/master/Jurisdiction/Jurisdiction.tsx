@@ -1,10 +1,9 @@
-import * as React from "react";
 import Paper from "@mui/material/Paper";
 import { useEffect, useState } from "react";
 import {
   Autocomplete,
   Box,
-  Button,
+  Container,
   Divider,
   Stack,
   TextField,
@@ -19,19 +18,16 @@ import CircularProgress from "@mui/material/CircularProgress";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useTranslation } from "react-i18next";
-import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";
+import { GridColDef} from "@mui/x-data-grid";
 import { toast } from "react-toastify";
 import ToastApp from "../../../ToastApp";
 import { getISTDate, getId } from "../../../utils/Constant";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
-import CustomDataGrid from "../../../utils/CustomDatagrid";
 import CustomLabel from "../../../CustomLable";
 import ButtonWithLoader from "../../../utils/ButtonWithLoader";
 import Languages from "../../../Languages";
-import { Language } from "react-transliterate";
 import "react-transliterate/dist/index.css";
-import TranslateTextField from "../../../TranslateTextField";
 import DataGrids from "../../../utils/Datagrids";
 
 interface MenuPermission {
@@ -42,25 +38,15 @@ interface MenuPermission {
 }
 
 export default function Jurisdiction() {
-  const { i18n, t } = useTranslation();
-  const { defaultValues, defaultValuestime } = getISTDate();
-  const userId = getId();
+  const { t } = useTranslation();
   const [columns, setColumns] = useState<any>([]);
   const [rows, setRows] = useState<any>([]);
   const [editId, setEditId] = useState<any>(-1);
-  const location = useLocation();
   const [isLoading, setIsLoading] = useState(true);
   // const [lang, setLang] = useState<Language>("en");
   const [NodeOption, setNodeOption] = useState([
     { value: "-1", label: t("text.SelectNode") },
   ]);
-
-  const [permissionData, setPermissionData] = useState<MenuPermission>({
-    isAdd: false,
-    isEdit: false,
-    isPrint: false,
-    isDel: false,
-  });
 
   const getNode = () => {
    
@@ -272,7 +258,7 @@ export default function Jurisdiction() {
   };
 
   return (
-    <>
+    <Container>
       <Grid item lg={6} sm={6} xs={12} sx={{ marginTop: "3vh" }}>
         <Card
           style={{
@@ -429,6 +415,6 @@ export default function Jurisdiction() {
         </Card>
       </Grid>
       <ToastApp />
-    </>
+    </Container>
   );
 }
