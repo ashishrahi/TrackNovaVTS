@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import {
   Box,
   Button,
+  Container,
   Divider,
   Stack,
   TextField,
@@ -273,7 +274,7 @@ export default function DesignationMaster() {
 
 
   return (
-    <>
+    <Container>
       <Grid item lg={6} sm={6} xs={12} sx={{ marginTop: "3vh" }}>
         <Card
           style={{
@@ -406,6 +407,6 @@ export default function DesignationMaster() {
         </Card>
       </Grid>
       <ToastApp />
-    </>
+    </Container>
   );
 }

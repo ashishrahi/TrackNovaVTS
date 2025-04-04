@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import {
   Box,
   Button,
+  Container,
   Divider,
   Stack,
   TextField,
@@ -265,7 +266,7 @@ export default function Empmaster() {
 
 
   return (
-    <>
+    <Container>
       <Card
         style={{
           width: "100%",
@@ -346,6 +347,6 @@ export default function Empmaster() {
       </Card>
       <ToastApp />
 
-    </>
+    </Container>
   );
 }

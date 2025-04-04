@@ -1,17 +1,15 @@
 import {
   Button,
-  Card,
   CardContent,
   Grid,
   TextField,
   Typography,
   Divider,
+  Container,
 } from "@mui/material";
 import ArrowBackSharpIcon from "@mui/icons-material/ArrowBackSharp";
-import React, { useState, useEffect, useTransition } from "react";
-import axios from "axios";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
-import HOST_URL from "../../../utils/Url";
+import  { useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import Autocomplete from "@mui/material/Autocomplete";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -24,7 +22,7 @@ const MenuMasterEdit = (props: Props) => {
   // console.log('location', location.state)
 
   const [option, setOption] = useState([{ value: "-1", label: "Select Menu" }]);
-  const { i18n, t } = useTranslation();
+  const { t } = useTranslation();
   let navigate = useNavigate();
 
   const getMenuName = () => {
@@ -98,7 +96,7 @@ const MenuMasterEdit = (props: Props) => {
   const requiredFields = ["menuName"];
 
   return (
-    <div>
+    <Container>
       <div
         style={{
           padding: "-5px 5px",
@@ -298,7 +296,7 @@ const MenuMasterEdit = (props: Props) => {
           </form>
         </CardContent>
       </div>
-    </div>
+    </Container>
   );
 };
 

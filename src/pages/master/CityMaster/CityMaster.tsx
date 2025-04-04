@@ -5,6 +5,7 @@ import {
   Autocomplete,
   Box,
   Button,
+  Container,
   Divider,
   Stack,
   TextField,
@@ -294,7 +295,7 @@ export default function FileMaster() {
   };
 
   return (
-    <>
+    <Container>
       <Grid item lg={6} sm={6} xs={12} sx={{ marginTop: "3vh" }}>
         <Card
           style={{
@@ -446,6 +447,7 @@ export default function FileMaster() {
         </Card>
       </Grid>
       <ToastApp />
-    </>
+      
+    </Container>
   );
 }

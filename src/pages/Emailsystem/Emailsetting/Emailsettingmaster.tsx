@@ -9,6 +9,7 @@ import {
   Stack,
   Grid,
   Typography,
+  Container,
   // Input,
   // TextField,
 } from "@mui/material";
@@ -332,7 +333,7 @@ export default function ZoneMaster() {
   };
 
   return (
-    <>
+    <Container>
       <Card
         style={{
           width: "100%",
@@ -406,6 +407,6 @@ export default function ZoneMaster() {
         </Paper>
       </Card>
       <ToastApp />
-    </>
+    </Container>
   );
 };

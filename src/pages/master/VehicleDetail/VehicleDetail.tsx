@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import {
   Box,
   Button,
+  Container,
   Divider,
   Stack,
   TextField,
@@ -273,7 +274,7 @@ export default function VehicleDetail() {
 
 
   return (
-    <>
+    <Container>
       <Card
         style={{
           width: "100%",
@@ -338,6 +339,6 @@ export default function VehicleDetail() {
       </Card>
       <ToastApp />
 
-    </>
+    </Container>
   );
 }

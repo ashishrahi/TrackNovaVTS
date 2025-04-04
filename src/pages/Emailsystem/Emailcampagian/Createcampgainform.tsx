@@ -15,7 +15,8 @@ import {
     Radio,
     Select,
     RadioGroup,
-    Checkbox
+    Checkbox,
+    Container
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 //import selecteddata from "../dpdata";
@@ -190,45 +191,56 @@ const CreatemailcampgiontForm = (props: Props) => {
 
 
     const getgroupData = async () => {
-        const collectData = {
-            "orderby": "",
-            "pageNo": 0,
-            "pageSize": 0,
-            "intnotnullvalue1": 0,
-            "userId": "",
-
-            "str1": "",
-            "str2": "",
-            "str3": "",
-            "str4": "",
-            "str5": "",
-            "intvalue1": 0,
-            "intvalue2": 0,
-            "intvalue3": 0,
-            "intvalue4": 0,
-            "intnotnullvalue2": 0,
-            "intnotnullvalue3": 0,
-            "dec1": 0,
-            "dec2": 0,
-            "dec3": 0,
-            "dec4": 0,
-            "flag": true,
-            "data": "",
-            "success": true,
-            "error": "",
-            "selectPerindex": 0,
-            "show": true
-        };
-        const response = await api.post(`Comm/GetCommGroup`, collectData);
-        const data = response?.data?.data;
-        const arr = [];
-        for (let index = 0; index < data.length; index++) {
-            arr.push({
-                label: data[index]["name"],
-                value: data[index]["groupId"],
-            });
+        try {
+            const collectData = {
+                "orderby": "",
+                "pageNo": 0,
+                "pageSize": 0,
+                "intnotnullvalue1": 0,
+                "userId": "",
+    
+                "str1": "",
+                "str2": "",
+                "str3": "",
+                "str4": "",
+                "str5": "",
+                "intvalue1": 0,
+                "intvalue2": 0,
+                "intvalue3": 0,
+                "intvalue4": 0,
+                "intnotnullvalue2": 0,
+                "intnotnullvalue3": 0,
+                "dec1": 0,
+                "dec2": 0,
+                "dec3": 0,
+                "dec4": 0,
+                "flag": true,
+                "data": "",
+                "success": true,
+                "error": "",
+                "selectPerindex": 0,
+                "show": true
+            };
+            const response = await api.post(`Comm/GetCommGroup`, collectData);
+            const data = response?.data?.data;
+            const arr = [];
+            for (let index = 0; index < data.length; index++) {
+                arr.push({
+                    label: data[index]["name"],
+                    value: data[index]["groupId"],
+                });
+            }
+            setgroupOption(arr);
+        } catch (error:any) {
+            if (error.response) {
+                toast.error(error.response.data?.message || "Failed to fetch employee data.");
+              } else if (error.request) {
+                toast.error("No response from server. Please check your internet connection.");
+              } else {
+                toast.error("An unexpected error occurred. Please try again.");
+              }
         }
-        setgroupOption(arr);
+      
     };
 
     const getTemplateDta = async () => {
@@ -338,7 +350,7 @@ const CreatemailcampgiontForm = (props: Props) => {
 
 
     return (
-        <div>
+        <Container>
             <div
                 style={{
                     padding: "-5px 5px",
@@ -751,7 +763,7 @@ const CreatemailcampgiontForm = (props: Props) => {
                     </form>
                 </CardContent>
             </div>
-        </div>
+        </Container>
     );
 };
 

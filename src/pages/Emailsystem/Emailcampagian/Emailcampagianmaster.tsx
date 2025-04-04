@@ -4,49 +4,50 @@ import { useEffect, useState } from "react";
 import {
   Box,
   Button,
+  Container,
   Divider,
   Stack,
-  TextField,
+  // TextField,
   Typography,
 } from "@mui/material";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
-import SearchIcon from "@mui/icons-material/Search";
-import Swal from "sweetalert2";
+// import SearchIcon from "@mui/icons-material/Search";
+// import Swal from "sweetalert2";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Card from "@mui/material/Card";
 import Grid from "@mui/material/Grid";
-import PrintIcon from "@mui/icons-material/Print";
-import axios from "axios";
+// import PrintIcon from "@mui/icons-material/Print";
+// import axios from "axios";
 import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
-import HOST_URL from '../../../utils/Url';
-import { useNavigate, useLocation } from "react-router-dom";
+// import HOST_URL from '../../../utils/Url';
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import ToastApp from "../../../ToastApp";
 import {
-  DataGrid,
+  // DataGrid,
   GridColDef,
-  GridToolbar,
+  // GridToolbar,
 } from "@mui/x-data-grid";
-import Switch from "@mui/material/Switch";
-import Chip from "@mui/material/Chip";
-import CircularProgress from "@mui/material/CircularProgress";
+// import Switch from "@mui/material/Switch";
+// import Chip from "@mui/material/Chip";
+// import CircularProgress from "@mui/material/CircularProgress";
 import api from "../../../utils/Url";
 import Languages from "../../../Languages";
 import { Language } from "react-transliterate";
 import DataGrids from "../../../utils/Datagrids";
-import dayjs from "dayjs";
+// import dayjs from "dayjs";
 import { getISTDate } from "../../../utils/Constant";
-import moment from "moment";
+// import moment from "moment";
 
 
-interface MenuPermission {
-  isAdd: boolean;
-  isEdit: boolean;
-  isPrint: boolean;
-  isDel: boolean;
-}
+// interface MenuPermission {
+//   isAdd: boolean;
+//   isEdit: boolean;
+//   isPrint: boolean;
+//   isDel: boolean;
+// }
 
 export default function EmailcampgianMaster() {
   const [item, setItem] = useState([]);
@@ -81,19 +82,30 @@ export default function EmailcampgianMaster() {
   let delete_id = "";
 
   const accept = () => {
-    const collectData = {
-      campaignId: delete_id
+    try {
+      const collectData = {
+        campaignId: delete_id
+      }
+      api
+        .post(`Comm/DeleteCampaign`, collectData)
+        .then((response) => {
+          if (response.data.status === 1) {
+            toast.success(response.data.message);
+          } else {
+            toast.error(response.data.message);
+          }
+          fetchZonesData();
+        });
+    } catch (error:any) {
+      if (error.response) {
+        toast.error(error.response.data?.message || "Failed to fetch employee data.");
+      } else if (error.request) {
+        toast.error("No response from server. Please check your internet connection.");
+      } else {
+        toast.error("An unexpected error occurred. Please try again.");
+      }
     }
-    api
-      .post(`Comm/DeleteCampaign`, collectData)
-      .then((response) => {
-        if (response.data.status === 1) {
-          toast.success(response.data.message);
-        } else {
-          toast.error(response.data.message);
-        }
-        fetchZonesData();
-      });
+    
   };
 
   const reject = () => {
@@ -269,7 +281,7 @@ export default function EmailcampgianMaster() {
 
 
   return (
-    <>
+    <Container>
       <Card
         style={{
           width: "100%",
@@ -350,6 +362,6 @@ export default function EmailcampgianMaster() {
       </Card>
       <ToastApp />
 
-    </>
+    </Container>
   );
 }

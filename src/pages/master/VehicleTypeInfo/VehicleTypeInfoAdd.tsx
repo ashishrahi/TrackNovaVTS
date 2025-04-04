@@ -12,6 +12,7 @@ import {
   Table,
   InputAdornment,
   IconButton,
+  Container,
 } from "@mui/material";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -267,7 +268,7 @@ const VehicleTypeInfoAdd = (props: Props) => {
   const back = useNavigate();
 
   return (
-    <div>
+    <Container>
       <div
         style={{
           padding: "-5px 5px",
@@ -621,7 +622,7 @@ const VehicleTypeInfoAdd = (props: Props) => {
           </form>
         </CardContent>
       </div>
-    </div>
+    </Container>
   );
 };
 

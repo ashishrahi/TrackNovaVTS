@@ -16,7 +16,8 @@ import {
     Select,
     RadioGroup,
     Checkbox,
-    FormControl
+    FormControl,
+    Container
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import ReactQuill from 'react-quill';
@@ -114,7 +115,7 @@ const EditCampagianTemplate = (props: Props) => {
 
 
     return (
-        <div>
+        <Container>
             <div
                 style={{
                     padding: "-5px 5px",
@@ -262,7 +263,7 @@ const EditCampagianTemplate = (props: Props) => {
                     </form>
                 </CardContent>
             </div>
-        </div>
+        </Container>
     );
 };
 

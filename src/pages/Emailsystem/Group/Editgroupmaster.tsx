@@ -13,6 +13,7 @@ import {
     FormControl,
     RadioGroup,
     Radio,
+    Container,
   } from "@mui/material";
   import { ToastContainer } from 'react-toastify';
   import 'react-toastify/dist/ReactToastify.css';
@@ -88,7 +89,7 @@ import {
     });
     const back = useNavigate();
     return (
-      <div>
+      <Container>
         <div
           style={{
             padding: "-5px 5px",
@@ -248,7 +249,7 @@ import {
             </form>
           </CardContent>
         </div>
-      </div>
+      </Container>
     );
   };
   export default Editgroupmaster;

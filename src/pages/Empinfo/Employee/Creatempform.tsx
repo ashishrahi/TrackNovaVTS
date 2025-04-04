@@ -12,13 +12,14 @@ import {
     Table,
     Modal,
     Box,
+    Container,
   } from "@mui/material";
   import { ToastContainer } from 'react-toastify';
   import 'react-toastify/dist/ReactToastify.css';
   import React, { useEffect, useState } from "react";
   import ArrowBackSharpIcon from "@mui/icons-material/ArrowBackSharp";
-  import DeleteIcon from "@mui/icons-material/Delete";
-  import axios from "axios";
+  // import DeleteIcon from "@mui/icons-material/Delete";
+  // import axios from "axios";
   import { Navigate, useNavigate, useLocation } from "react-router-dom";
   import HOST_URL from "../../../utils/Url";
   import { useFormik } from "formik";
@@ -26,18 +27,18 @@ import {
   import { useTranslation } from "react-i18next";
   import { toast } from "react-toastify";
   import ToastApp from "../../../ToastApp";
-  import CustomLabel from "../../../CustomLable";
-  import api2 from "../../../utils/Url";
-  import FormGroup from "@mui/material/FormGroup";
-  import FormControlLabel from "@mui/material/FormControlLabel";
-  import Checkbox from "@mui/material/Checkbox";
+  // import CustomLabel from "../../../CustomLable";
+  // import api2 from "../../../utils/Url";
+  // import FormGroup from "@mui/material/FormGroup";
+  // import FormControlLabel from "@mui/material/FormControlLabel";
+  // import Checkbox from "@mui/material/Checkbox";
   import { getISTDate } from "../../../utils/Constant";
-  import { url } from "inspector";
+  // import { url } from "inspector";
   import api from "../../../utils/Url";
-  import Languages from "../../../Languages";
-  import { Language } from "react-transliterate";
+  // import Languages from "../../../Languages";
+  // import { Language } from "react-transliterate";
   import "react-transliterate/dist/index.css";
-  import TranslateTextField from "../../../TranslateTextField";
+  // import TranslateTextField from "../../../TranslateTextField";
   
   const style = {
     position: "absolute" as "absolute",
@@ -516,7 +517,7 @@ const genderOptions = [
     const back = useNavigate();
   
     return (
-      <div>
+      <Container>
         <div
           style={{
             padding: "-5px 5px",
@@ -1785,7 +1786,7 @@ const genderOptions = [
             </form>
           </CardContent>
         </div>
-      </div>
+      </Container>
     );
   };
   

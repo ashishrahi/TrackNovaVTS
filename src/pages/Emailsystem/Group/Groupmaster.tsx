@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import {
   Box,
   Button,
+  Container,
   Divider,
   Stack,
   Typography,
@@ -225,7 +226,7 @@ export default function Groupmaster() {
     ...column,
   }));
   return (
-    <>
+    <Container>
       <Card
         style={{
           width: "100%",
@@ -281,6 +282,6 @@ export default function Groupmaster() {
         </Paper>
       </Card>
       <ToastApp />
-    </>
+    </Container>
   );
 }

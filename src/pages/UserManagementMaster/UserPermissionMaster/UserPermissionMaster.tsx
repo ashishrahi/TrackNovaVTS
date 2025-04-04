@@ -2,13 +2,13 @@
 
 import * as React from "react";
 import Paper from "@mui/material/Paper";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
+// import Table from "@mui/material/Table";
+// import TableBody from "@mui/material/TableBody";
+// import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TablePagination from "@mui/material/TablePagination";
-import TableRow from "@mui/material/TableRow";
+// import TableHead from "@mui/material/TableHead";
+// import TablePagination from "@mui/material/TablePagination";
+// import TableRow from "@mui/material/TableRow";
 import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 
@@ -16,6 +16,7 @@ import {
   Autocomplete,
   Box,
   Button,
+  Container,
   Divider,
   InputAdornment,
   Modal,
@@ -212,32 +213,32 @@ export default function UserPermissionMaster() {
   };
 
 
-  function handleFilter(event: any) {
-    const newRows = rows.filter((rowss: { roleName: string }) => {
-      return rowss.roleName
-        .toLowerCase()
-        .includes(event.target.value.toLowerCase());
-    });
-    setRecords(newRows);
-  }
+  // function handleFilter(event: any) {
+  //   const newRows = rows.filter((rowss: { roleName: string }) => {
+  //     return rowss.roleName
+  //       .toLowerCase()
+  //       .includes(event.target.value.toLowerCase());
+  //   });
+  //   setRecords(newRows);
+  // }
 
-  const handleChangePage = (event: unknown, newPage: number) => {
-    setPage(newPage);
-  };
-  const nameChangeHandler = (event: any) => {
-    setEnteredrolename(event.target.value);
-  };
+  // const handleChangePage = (event: unknown, newPage: number) => {
+  //   setPage(newPage);
+  // };
+  // const nameChangeHandler = (event: any) => {
+  //   setEnteredrolename(event.target.value);
+  // };
 
-  const handleChangeRowsPerPage = (
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    setRowsPerPage(+event.target.value);
-    setPage(0);
-  };
+  // const handleChangeRowsPerPage = (
+  //   event: React.ChangeEvent<HTMLInputElement>
+  // ) => {
+  //   setRowsPerPage(+event.target.value);
+  //   setPage(0);
+  // };
 
   const getroleData = () => {
-
-    api
+    try {
+       api
       .get(`Auth/GetRoleMaster`,
       )
       .then((res) => {
@@ -251,11 +252,20 @@ export default function UserPermissionMaster() {
         }
         setRoleOption(arr);
       });
-  };
+    } catch (error:any) {
+      if (error.response) {
+        toast.error(error.response.data?.message || "Failed to fetch role data.");
+      } else if (error.request) {
+        toast.error("No response from server. Please check your internet connection.");
+      } else {
+        toast.error("An unexpected error occurred. Please try again.");
+      }
+    }};
 
 
   const getempData = async () => {
-    const collectData = {
+    try {
+      const collectData = {
       "orderby": "",
       "pageNo": 0,
       "pageSize": 0,
@@ -299,7 +309,21 @@ export default function UserPermissionMaster() {
       });
     }
     setempOption(arr);
+    }
+     catch (error:any) {
+      if (error.response) {
+        toast.error(error.response.data?.message || "Failed to fetch employee data.");
+      } else if (error.request) {
+        toast.error("No response from server. Please check your internet connection.");
+      } else {
+        toast.error("An unexpected error occurred. Please try again.");
+      }
+    }
+    
   };
+
+
+  
   useEffect(() => {
     getroleData();
     getempData();
@@ -531,40 +555,51 @@ export default function UserPermissionMaster() {
 
 
   const getModalListByRole = (roleId: any) => {
-
-
-    const collectData = {
-      RoleId: roleId,
-    };
-
-    api.get("Auth/GetRolePermission", { params: collectData }).then((res) => {
-      const arr = [];
-
-      for (let index = 0; index < res.data.data.length; index++) {
-        arr.push(
-          childMenuCreateData(
-            "-1",
-
-            res.data.data[index]["menuId"],
-            res.data.data[index]["menuName"],
-            res.data.data[index]["parentId"],
-
-            res.data.data[index]["isAdd"],
-            res.data.data[index]["isEdit"],
-            res.data.data[index]["isDel"],
-            res.data.data[index]["isView"],
-            res.data.data[index]["isPrint"],
-            res.data.data[index]["isExport"],
-            res.data.data[index]["isRelease"],
-            res.data.data[index]["isPost"]
-          )
-        );
+    try {      
+      const collectData = {
+        RoleId: roleId,
+      };
+  
+      api.get("Auth/GetRolePermission", { params: collectData }).then((res) => {
+        const arr = [];
+  
+        for (let index = 0; index < res.data.data.length; index++) {
+          arr.push(
+            childMenuCreateData(
+              "-1",
+  
+              res.data.data[index]["menuId"],
+              res.data.data[index]["menuName"],
+              res.data.data[index]["parentId"],
+  
+              res.data.data[index]["isAdd"],
+              res.data.data[index]["isEdit"],
+              res.data.data[index]["isDel"],
+              res.data.data[index]["isView"],
+              res.data.data[index]["isPrint"],
+              res.data.data[index]["isExport"],
+              res.data.data[index]["isRelease"],
+              res.data.data[index]["isPost"]
+            )
+          );
+        }
+  
+        setRows(arr);
+        setChildMenuRecords(arr);
+  
+      });
+    } catch (error:any) {
+      if (error.response) {
+        toast.error(error.response.data?.message || "Failed to fetch employee data.");
+      } else if (error.request) {
+        toast.error("No response from server. Please check your internet connection.");
+      } else {
+        toast.error("An unexpected error occurred. Please try again.");
       }
+    }
 
-      setRows(arr);
-      setChildMenuRecords(arr);
 
-    });
+  
   };
 
   // const getModalListByUser = (UserId:any) => {
@@ -770,7 +805,7 @@ export default function UserPermissionMaster() {
   // ];
 
   return (
-    <>
+    <Container>
       <Card
         style={{
           width: "100%",
@@ -1449,6 +1484,6 @@ export default function UserPermissionMaster() {
       </Modal>
        {/* <ToastContainer autoClose={5000}/> */}
       <ToastApp />
-    </>
+    </Container>
   );
 }

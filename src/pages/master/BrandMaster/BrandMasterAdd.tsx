@@ -10,6 +10,7 @@ import {
   Typography,
   TextareaAutosize,
   Table,
+  Container,
 } from "@mui/material";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -114,7 +115,7 @@ const BrandMasterAdd = (props: Props) => {
   });
   const back = useNavigate();
   return (
-    <div>
+    <Container>
       <div
         style={{
           padding: "-5px 5px",
@@ -194,15 +195,13 @@ const BrandMasterAdd = (props: Props) => {
     name="brandname"
     id="brandname"
     value={formik.values.brandname}
-    placeholder={t("text.BrandName")}
+    // placeholder={t("text.BrandName")}
     onChange={formik.handleChange}
     onBlur={formik.handleBlur}
+    error={formik.touched.brandname && Boolean(formik.errors.brandname)}
+    helperText = {formik.touched.brandname && formik.errors.brandname}
+    
   />
-  {formik.touched.brandname && formik.errors.brandname ? (
-    <div style={{ color: "red", margin: "5px" }}>
-      {formik.errors.brandname}
-    </div>
-  ) : null}
 </Grid>
 
 
@@ -219,12 +218,9 @@ const BrandMasterAdd = (props: Props) => {
                   placeholder={t("text.BrandCode")}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
+                  error ={formik.touched.brandCode && Boolean(formik.errors.brandCode)}
+                  helperText = {formik.touched.brandCode && formik.errors.brandCode}
                 />
-                {formik.touched.brandCode && formik.errors.brandCode ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.brandCode}
-                  </div>
-                ) : null}
               </Grid>
 
               {/* <Grid item xs={12} sm={4} lg={4}>
@@ -253,12 +249,11 @@ const BrandMasterAdd = (props: Props) => {
     placeholder={t("text.ShortName")}
     onChange={formik.handleChange}
     onBlur={formik.handleBlur}
-  />
-  {formik.touched.brandshortname && formik.errors.brandshortname ? (
-    <div style={{ color: "red", margin: "5px" }}>
-      {formik.errors.brandshortname}
-    </div>
-  ) : null}
+    error = {formik.touched.brandshortname && Boolean(formik.errors.brandshortname)}
+    helperText = {formik.touched.brandshortname && formik.errors.brandshortname}
+
+ />
+ 
 </Grid>
 
 
@@ -293,7 +288,7 @@ const BrandMasterAdd = (props: Props) => {
           </form>
         </CardContent>
       </div>
-    </div>
+    </Container>
   );
 };
 export default BrandMasterAdd;

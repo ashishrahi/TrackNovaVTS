@@ -1,113 +1,48 @@
 import * as React from "react";
 import Paper from "@mui/material/Paper";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TablePagination from "@mui/material/TablePagination";
-import TableRow from "@mui/material/TableRow";
 import { useEffect, useState } from "react";
 import {
   Box,
   Button,
+  Container,
   Divider,
   Stack,
-  TextField,
   Typography,
 } from "@mui/material";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
-import SearchIcon from "@mui/icons-material/Search";
-import Swal from "sweetalert2";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Card from "@mui/material/Card";
 import Grid from "@mui/material/Grid";
-import PrintIcon from "@mui/icons-material/Print";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate,} from "react-router-dom";
 import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
-import axios from "axios";
 import api from "../../../utils/Url";
 import CircularProgress from "@mui/material/CircularProgress";
 import { useTranslation } from "react-i18next";
 import {
-  DataGrid,
   GridColDef,
-  GridToolbar,
 } from "@mui/x-data-grid";
-import CustomDataGrid from "../../../utils/CustomDatagrid";
 import DataGrids from "../../../utils/Datagrids";
 import { toast, ToastContainer } from "react-toastify";
 
-function createData(
-  srno: number,
-  id: string,
-  menuName: string,
-  parentId: number,
-  parentName: string,
-  pageUrl: string,
-  icon: string,
-  displayNo: number,
-  // isMenu: boolean,
-  isAdd: boolean,
-  isEdit: boolean,
-  isDel: boolean,
-  isView: boolean,
-  isPrint: boolean,
-  isExport: boolean,
-  isRelease: boolean,
-  isPost: boolean,
-
-): any {
-  return {
-    srno, id, menuName, pageUrl, icon,
-    displayNo,
-    // isMenu,
-    isAdd, isEdit, isDel, isView, isPrint, isExport, isRelease, isPost, parentId, parentName
-  };
-}
-
 export default function MenuMaster() {
-  const [page, setPage] = useState(0);
   const [zones, setZones] = useState([]);
   const [columns, setColumns] = useState<any>([]);
-  const [rowsPerPage, setRowsPerPage] = useState(5);
-  const [rows, setRows] = useState<any>([]);
-  const [records, setRecords] = useState(rows);
   const [isLoading, setIsLoading] = useState(true);
-  const [menupermisiondata, setMenupermisiondata] = useState<any>();
 
-  const { i18n, t } = useTranslation();
-  const location = useLocation();
+  const {  t } = useTranslation();
 
-
-
-  const deleteUser = () => {
-    Swal.fire({
-      title: "Are you sure ?",
-      text: "You won't be able to revert this !",
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonColor: "#3085d6",
-      cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, Delete it!",
-    }).then((result: any) => {
-      if (result.isConfirmed) {
-        // console.log("Use clicked ok");
-      } else {
-        // console.log("Use Clicked Cancel");
-      }
-    });
-  };
 
   let delete_id = "";
+  // Accept
   const accept = () => {
-    const collectData = {
+    try {
+        const collectData = {
       menuId: delete_id,
     };
-    console.log("collectData " + JSON.stringify(collectData));
     api
       .delete(`Menu/DeleteMenuMaster`, { data: collectData })
+
       .then((response) => {
         if (response.data.isSuccess) {
           toast.success(response.data.mesg);
@@ -116,6 +51,11 @@ export default function MenuMaster() {
         }
         getList();
       });
+    } catch (error) {
+      console.error("Error deleting menu:", error);
+      toast.error("Failed to delete menu. Please try again.");
+    }
+  
   };
   const reject = () => {
     toast.warn("Rejected: You have rejected", { autoClose: 3000 });
@@ -222,21 +162,6 @@ export default function MenuMaster() {
                       handledeleteClick(params.row.id);
                     }}
                   />
-                  {/* ) : (
-                    ""
-                  )} */}
-                  {/* <Switch
-                    checked={Boolean(params.row.isActive)}
-                    style={{
-                      color: params.row.isActive ? "green" : "#FE0000",
-                    }}
-                    onChange={(value: any) =>
-                      handleSwitchChange(value, params.row)
-                    }
-                    inputProps={{
-                      "aria-label": "Toggle Switch",
-                    }}
-                  /> */}
                 </Stack>,
               ];
             },
@@ -294,7 +219,7 @@ export default function MenuMaster() {
   }));
 
   return (
-    <div>
+    <Container>
       <Grid item lg={6} sm={6} xs={12}>
         <ToastContainer />
         <Card
@@ -361,6 +286,6 @@ export default function MenuMaster() {
           </Paper>
         </Card>
       </Grid>
-    </div>
+    </Container>
   );
 }

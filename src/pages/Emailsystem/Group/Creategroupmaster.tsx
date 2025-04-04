@@ -14,6 +14,7 @@ import {
   FormControl,
   RadioGroup,
   Box,
+  Container,
 } from "@mui/material";
 // import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -85,6 +86,8 @@ const Creategroupmaster = (props: Props) => {
       updatedOn: defaultValuestime
     },
 
+    // Validation Schema
+    
     validationSchema: Yup.object({
       name: Yup.string()
         .required("Group Name is required")
@@ -92,6 +95,9 @@ const Creategroupmaster = (props: Props) => {
         .max(50, "Group Name cannot exceed 50 characters"),
 
     }),
+
+    // OnSubmit
+
     onSubmit: async (values) => {
       try {
         values.createdBy= EmpName;
@@ -122,9 +128,9 @@ const Creategroupmaster = (props: Props) => {
   });
   const back = useNavigate();
   return (
-    <div>
-      <div
-        style={{
+    <Container>
+      <Box
+        sx={{
           padding: "-5px 5px",
           backgroundColor: "#ffffff",
           borderRadius: "5px",
@@ -184,12 +190,14 @@ const Creategroupmaster = (props: Props) => {
                   required={true}
                   fullWidth
                   size="small"
+                  error = {formik.touched.name && Boolean(formik.errors.name)}
+                  helperText = {formik.touched.name && formik.errors.name}
                 />
-                {formik.touched.name && formik.errors.name ? (
+                {/* {formik.touched.name && formik.errors.name ? (
                   <div style={{ color: "red", margin: "5px" }}>
                     {formik.errors.name}
                   </div>
-                ) : null}
+                ) : null} */}
               </Grid>
 
               <Grid item xs={12} sm={6} lg={8}>
@@ -278,8 +286,8 @@ const Creategroupmaster = (props: Props) => {
             </Grid>
           </form>
         </CardContent>
-      </div>
-    </div>
+      </Box>
+    </Container>
   );
 };
 export default Creategroupmaster;

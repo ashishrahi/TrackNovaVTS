@@ -10,6 +10,7 @@ import {
   Typography,
   Input,
   TextField,
+  Container,
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import Switch from "@mui/material/Switch";
@@ -307,7 +308,7 @@ export default function Unitmaster() {
   };
 
   return (
-    <>
+    <Container>
       <Card
         style={{
           width: "100%",
@@ -436,6 +437,6 @@ export default function Unitmaster() {
         </Paper>
       </Card>
       <ToastApp />
-    </>
+    </Container>
   );
 };
