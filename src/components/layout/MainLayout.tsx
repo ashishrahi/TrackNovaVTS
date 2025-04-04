@@ -155,16 +155,16 @@ const MainLayout = () => {
     return () => window.removeEventListener("permissionsUpdated", updateMenu);
   }, [permissions]);
 
-  // useEffect(() => {
-  //   if (loginSuccessStatus) {
-  //     // User is logged in, stay on current page
-  //     const currentPath: string = sessionStorage.getItem("currentPath")
-  //     // console.log("curentPath", currentPath)
-  //     // navigate(currentPath ? currentPath : "/home");
-  //   } else {
-  //     navigate("/");
-  //   }
-  // }, [loginSuccessStatus]);
+  useEffect(() => {
+    if (loginSuccessStatus) {
+      // User is logged in, stay on current page
+      // const currentPath: string = sessionStorage.getItem("currentPath")
+      // console.log("curentPath", currentPath)
+      // navigate(currentPath ? currentPath : "/home");
+    } else {
+      navigate("/login");
+    }
+  }, [loginSuccessStatus]);
 
   // Fetch logged-in user data
   const getLoggedInUser = async () => {
@@ -185,11 +185,11 @@ const MainLayout = () => {
   // },[navigate])
 
   useEffect(() => {
-    if (location.pathname !== "/" && loginSuccessStatus) {
+    // if (location.pathname !== "/" && loginSuccessStatus) {
       getLoggedInUser();
-    }
+    // }
 
-  }, [loginSuccessStatus, location]);
+  }, []);
 
   // useEffect(() => {
   //   if (loginSuccessStatus) {
