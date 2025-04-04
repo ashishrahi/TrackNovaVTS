@@ -18,6 +18,7 @@ import {
   Radio,
   Autocomplete,
   ListItemText,
+  Container,
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import Switch from "@mui/material/Switch";
@@ -499,7 +500,7 @@ export default function VehiclesDetailsSummery() {
   });
 
   return (
-    <>
+    <Container>
       <Card
         style={{
           width: "100%",
@@ -874,6 +875,6 @@ export default function VehiclesDetailsSummery() {
         </Paper>
       </Card>
       <ToastApp />
-    </>
+    </Container>
   );
 }

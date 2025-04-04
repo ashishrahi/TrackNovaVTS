@@ -18,6 +18,7 @@ import {
   Radio,
   Autocomplete,
   ListItemText,
+  Container,
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import Switch from "@mui/material/Switch";
@@ -614,7 +615,7 @@ export default function VehicleTrack() {
   });
 
   return (
-    <>
+    <Container>
       <Card
         style={{
           width: "100%",
@@ -1005,6 +1006,6 @@ export default function VehicleTrack() {
         </Paper>
       </Card>
       <ToastApp />
-    </>
+    </Container>
   );
 }
