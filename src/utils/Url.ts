@@ -37,7 +37,7 @@ export function useAxiosPrivate() {
 
   // const accessToken = useSelector((state: any) => state?.authSlice?.authUserData?.token);
   // const accessToken = useSelector((state: RootState) => state?.authSlice.authUserData.token);
-  const accessToken = useSelector((state: RootState) => state?.authSlice.saasLoginToken.accessToken);
+  const accessToken = useSelector((state: RootState) => state?.authSlice?.saasLoginToken?.accessToken);
   const refresh = useRefreshToken();
   const dispatch = useDispatch()
 
@@ -57,7 +57,7 @@ export function useAxiosPrivate() {
         // }
         return config;
       },
-      (error) => Promise.reject(error)
+      (error) => Promise.reject(error).catch((error)=>{console.log(error)})
     );
 
     const responseIntercept = api.interceptors.response.use(
@@ -90,7 +90,7 @@ export function useAxiosPrivate() {
       api.interceptors.request.eject(requestIntercept);
       api.interceptors.response.eject(responseIntercept);
     };
-  }, [accessToken, refresh]);
+  }, [accessToken, refresh, dispatch]);
 
   return null;
 }
