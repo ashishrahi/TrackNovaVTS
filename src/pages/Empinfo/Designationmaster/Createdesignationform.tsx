@@ -15,7 +15,8 @@ import {
     Radio,
     Select,
     RadioGroup,
-    Checkbox
+    Checkbox,
+    Container
 } from "@mui/material";
 import React, { useState } from "react";
 import ArrowBackSharpIcon from "@mui/icons-material/ArrowBackSharp";
@@ -51,11 +52,11 @@ const Createdesignationform = (props: Props) => {
     const [ZoneOption, setZoneOption] = useState([{ value: "-1", label: t("text.SelectZone") }]);
     const [toaster, setToaster] = useState(false);
 
- 
+
 
     const handleConversionChange = (params: any, text: string) => {
         formik.setFieldValue(params, text);
-      };
+    };
 
     const formik = useFormik({
         initialValues: {
@@ -67,22 +68,22 @@ const Createdesignationform = (props: Props) => {
             "createdOn": defaultValues,
             "updatedOn": defaultValues
 
-            
-          
+
+
         },
 
         validationSchema: Yup.object({
             designationName: Yup.string()
-              .required("Designation Name is required")
-              .min(2, "Designation Name must be at least 2 characters")
-              .max(50, "Designation Name cannot exceed 50 characters"),
-            
-          }),
+                .required("Designation Name is required")
+                .min(2, "Designation Name must be at least 2 characters")
+                .max(50, "Designation Name cannot exceed 50 characters"),
+
+        }),
         onSubmit: async (values) => {
 
             const response = await api.post(
                 `Designation/AddUpdateDesignationmaster`,
-                { ...values}
+                { ...values }
             );
             if (response.data.isSuccess) {
                 setToaster(false);
@@ -98,7 +99,7 @@ const Createdesignationform = (props: Props) => {
     const back = useNavigate();
 
     return (
-        <div>
+        <Container>
             <div
                 style={{
                     padding: "-5px 5px",
@@ -111,7 +112,7 @@ const Createdesignationform = (props: Props) => {
                 <CardContent>
 
                     <Grid item xs={12} container spacing={2} >
-                        
+
                         <Grid item lg={2} md={2} xs={2} marginTop={2}>
                             <Button
                                 type="submit"
@@ -156,41 +157,39 @@ const Createdesignationform = (props: Props) => {
                     <form onSubmit={formik.handleSubmit}>
                         {toaster === false ? "" : <ToastApp />}
                         <Grid item xs={12} container spacing={2}>
-                        <Grid item lg={4} md={6} xs={12}>
-  <TextField
-    label={<CustomLabel text={t("text.EnterDesignation")} required={true} />}
-    variant="outlined"
-    fullWidth
-    size="small"
-    name="designationName"
-    id="designationName"
-    value={formik.values.designationName}
-    onChange={(e) => handleConversionChange('designationName', e.target.value)}
-  />
-  {formik.touched.designationName && formik.errors.designationName ? (
-    <div style={{ color: "red", margin: "5px" }}>
-      {formik.errors.designationName}
-    </div>
-  ) : null}
-</Grid>
+                            <Grid item lg={4} md={6} xs={12}>
+                                <TextField
+                                    label={<CustomLabel text={t("text.EnterDesignation")} required={true} />}
+                                    variant="outlined"
+                                    fullWidth
+                                    size="small"
+                                    name="designationName"
+                                    id="designationName"
+                                    value={formik.values.designationName}
+                                    onChange={(e) => handleConversionChange('designationName', e.target.value)}
+                                />
+                                {formik.touched.designationName && formik.errors.designationName ? (
+                                    <div style={{ color: "red", margin: "5px" }}>
+                                        {formik.errors.designationName}
+                                    </div>
+                                ) : null}
+                            </Grid>
 
-<Grid item lg={4} md={6} xs={12}>
-  <TextField
-    label={<CustomLabel text={t("text.EnterDesignationCode")} required={false} />}
-    variant="outlined"
-    fullWidth
-    size="small"
-    name="designationCode"
-    id="designationCode"
-    value={formik.values.designationCode}
-    onChange={(e) => handleConversionChange('designationCode', e.target.value)}
-  />
-  {formik.touched.designationCode && formik.errors.designationCode ? (
-    <div style={{ color: "red", margin: "5px" }}>
-      {formik.errors.designationCode}
-    </div>
-  ) : null}
-</Grid>
+                            <Grid item lg={4} md={6} xs={12}>
+                                <TextField
+                                    label={<CustomLabel text={t("text.EnterDesignationCode")} required={false} />}
+                                    variant="outlined"
+                                    fullWidth
+                                    size="small"
+                                    name="designationCode"
+                                    id="designationCode"
+                                    value={formik.values.designationName ? formik.values.designationCode : ""}
+                                    disabled={!formik.values.designationName}
+                                    onChange={(e) => handleConversionChange('designationCode', e.target.value)}
+                                    error={formik.touched.designationCode && Boolean(formik.errors.designationCode)}
+                                    helperText={formik.touched.designationCode && formik.errors.designationCode}
+                                />
+                            </Grid>
 
 
                             <Grid item lg={6} sm={6} xs={12}>
@@ -228,7 +227,7 @@ const Createdesignationform = (props: Props) => {
                     </form>
                 </CardContent>
             </div>
-        </div>
+        </Container>
     );
 };
 

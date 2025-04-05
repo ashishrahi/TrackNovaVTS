@@ -121,7 +121,7 @@ export default function DesignationMaster() {
 
   const getList = () => {
     const collectData = {
-     "designationId": -1
+      "designationId": -1
     };
     try {
       api
@@ -152,7 +152,7 @@ export default function DesignationMaster() {
                       direction="row"
                       sx={{ alignItems: "center", marginTop: "5px" }}
                     >
-                       {/* {permissionData?.isEdit ? ( */}
+                      {/* {permissionData?.isEdit ? ( */}
                       <EditIcon
                         style={{
                           fontSize: "20px",
@@ -162,10 +162,10 @@ export default function DesignationMaster() {
                         className="cursor-pointer"
                         onClick={() => routeChangeEdit(params.row)}
                       />
-                        {/* ) : (
+                      {/* ) : (
                          "" 
                       )}  */}
-                       {/* {permissionData?.isDel ? ( */}
+                      {/* {permissionData?.isDel ? ( */}
                       <DeleteIcon
                         style={{
                           fontSize: "20px",
@@ -176,7 +176,7 @@ export default function DesignationMaster() {
                           handledeleteClick(params.row.id);
                         }}
                       />
-                       {/* ) : ( 
+                      {/* ) : ( 
                           "" 
                         )}  */}
                     </Stack>,
@@ -289,66 +289,67 @@ export default function DesignationMaster() {
             sx={{
               width: "100%",
               overflow: "hidden",
-            
+
             }}
             style={{ padding: "10px" }}
           >
             <ConfirmDialog />
 
             <Grid item xs={12} container spacing={2}>
-            <Grid item lg={10} md={10} xs={12}>
-            <Typography
-            gutterBottom
-            variant="h5"
-            component="div"
-            sx={{ padding: "20px" }}
-            align="left"
-          >
-            {t("text.DesignationMaster")}
-          </Typography>
-            </Grid>
+              <Grid item lg={10} md={10} xs={12}>
+                <Typography
+                  gutterBottom
+                  variant="h5"
+                  component="div"
+                  sx={{ padding: "20px" }}
+                  align="left"
+                >
+                  {t("text.DesignationMaster")}
+                </Typography>
+              </Grid>
 
-            <Grid item lg={2} md={2} xs={12} marginTop={2}>
-              <select
-                className="language-dropdown"
+              <Grid item lg={2} md={2} xs={12} marginTop={2}>
+                <select
+                  className="language-dropdown"
                 // value={lang}
                 // onChange={(e) => setLang(e.target.value as Language)}
-              >
-                {Languages.map((l) => (
-                  <option key={l.value} value={l.value}>
-                    {l.label}
-                  </option>
-                ))}
-              </select>
+                >
+                  {Languages.map((l) => (
+                    <option key={l.value} value={l.value}>
+                      {l.label}
+                    </option>
+                  ))}
+                </select>
+              </Grid>
             </Grid>
-          </Grid>
-           
+
             <Divider />
 
             <Box height={10} />
-           
+
             <form onSubmit={formik.handleSubmit}>
               <Grid item xs={12} container spacing={2}>
                 <Grid item xs={5}>
-                <TranslateTextField
-                  label={t("text.enterDesName")}
-                  value={formik.values.designationName}
-                  onChangeText={(text: string) => handleConversionChange('designationName', text)}
-                  required={true}
-                  lang={"lang"}
-                />
+                  <TranslateTextField
+                    label={t("text.enterDesName")}
+                    value={formik.values.designationName}
+                    onChangeText={(text: string) => handleConversionChange('designationName', text)}
+                    required={true}
+                    lang={"lang"}
+                  />
                   {formik.touched.designationName && formik.errors.designationName ? (
-                    <div style={{color:"red", margin:"5px"}}>{formik.errors.designationName}</div>
+                    <div style={{ color: "red", margin: "5px" }}>{formik.errors.designationName}</div>
                   ) : null}
                 </Grid>
 
 
                 <Grid item xs={5}>
-                <TextField
+                  <TextField
                     id="designationCode"
                     name="designationCode"
-                    label={<CustomLabel text={t("text.entershortCode")}  />}
-                    value={formik.values.designationCode}
+                    label={<CustomLabel text={t("text.entershortCode")} />}
+                    value={formik.values.designationName ? formik.values.designationCode : ""}
+                    disabled={!formik.values.designationName}
                     placeholder={t("text.entershortCode")}
                     size="small"
                     fullWidth
@@ -357,23 +358,29 @@ export default function DesignationMaster() {
                     onBlur={formik.handleBlur}
                   />
                 </Grid>
-                <Grid item xs={2} sx={{m:-1}}>
-                 {editId === -1 && (
-                 //{editId === -1 && permissionData?.isAdd && (
-  <ButtonWithLoader
-    buttonText={t("text.save")}
-    onClickHandler={handleSubmitWrapper}
-    fullWidth={true}
-  />
-)}
+                <Grid item xs={2} sx={{ m: -1 }}>
+                  {editId === -1 && formik.values.designationCode && (
+                    //{editId === -1 && permissionData?.isAdd && (
+                    <ButtonWithLoader
+                      buttonText={t("text.save")}
+                      onClickHandler={handleSubmitWrapper}
+                      fullWidth={true}
+                      disabled ={!formik.values.designationCode}
+                      sx={{
+                        opacity: !formik.values.designationCode ? 0.5 : 1,
+                      }}
+                   
+                    />
+                  )}
 
-{editId !== -1 && (
-  <ButtonWithLoader
-    buttonText={t("text.update")}
-    onClickHandler={handleSubmitWrapper}
-    fullWidth={true}
-  />
-)}
+                  {editId !== -1 &&  (
+                    <ButtonWithLoader
+                      buttonText={t("text.update")}
+                      onClickHandler={handleSubmitWrapper}
+                      fullWidth={true}
+                      
+                    />
+                  )}
                 </Grid>
               </Grid>
             </form>

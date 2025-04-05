@@ -15,7 +15,8 @@ import {
     Radio,
     RadioGroup,
     Select,
-    Checkbox
+    Checkbox,
+    Container
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import selecteddata from "../dpdata";
@@ -48,7 +49,6 @@ const Editdesignationform = (props: Props) => {
     const { t } = useTranslation();
     const [lang, setLang] = useState<Language>("en");
     const { defaultValues } = getISTDate();
-    const [toaster, setToaster] = useState(false);
     const formik = useFormik({
         initialValues: {
             "designationId": location.state.designationId,
@@ -59,23 +59,28 @@ const Editdesignationform = (props: Props) => {
             "createdOn": defaultValues,
             "updatedOn": defaultValues
         },
-        onSubmit: async (values) => {
-
-           
-
-            const response = await api.post(
-                `Designation/AddUpdateDesignationmaster`,
+        onSubmit: async (values, { setSubmitting }) => {
+            try {
+              const response = await api.post(
+                "Designation/AddUpdateDesignationmaster",
                 { ...values }
-            );
-            if (response.data.isSuccess) {
-                setToaster(false);
-                toast.success(response.data.mesg);
+              );
+          
+              if (response?.data?.isSuccess) {
+                toast.success(response?.data?.mesg);
                 navigate("/Employee/designation");
-            } else {
-                setToaster(true);
-                toast.error(response.data.mesg);
+              } else {
+                toast.error(response?.data?.mesg || "Something went wrong.");
+              }
+            } catch (error) {
+              console.error("Error submitting form:", error);
+              toast.error("Failed to submit the form. Please try again.");
+            } finally {
+              setSubmitting(false); // Stops Formik's submission state
             }
-        },
+          },
+          
+
     });
 
     const handleConversionChange = (params: any, text: string) => {
@@ -85,7 +90,7 @@ const Editdesignationform = (props: Props) => {
     const back = useNavigate();
 
     return (
-        <div>
+        <Container>
             <div
                 style={{
                     padding: "-5px 5px",
@@ -213,7 +218,7 @@ const Editdesignationform = (props: Props) => {
                     </form>
                 </CardContent>
             </div>
-        </div>
+        </Container>
     );
 };
 
