@@ -32,6 +32,7 @@ import { Language } from "react-transliterate";
 import "react-transliterate/dist/index.css";
 import TranslateTextField from "../../TranslateTextField";
 import { Password } from "@mui/icons-material";
+import Loading from "../../components/Loading/Loading";
 
 const style = {
   position: "absolute" as "absolute",
@@ -48,16 +49,7 @@ const style = {
 };
 
 type Props = {};
-// const unitOptions = [
-//   { value: 'Active', label: 'Active' },
-//   { value: 'Sleep', label: 'Sleep' },
 
-// ];
-// const genderOptions = [
-//   { value: 'male', label: 'Male' },
-//   { value: 'female', label: 'Female' },
-
-// ];
 
 const CreateCompany = (props: Props) => {
   const { defaultValues } = getISTDate();
@@ -65,52 +57,30 @@ const CreateCompany = (props: Props) => {
 
 
 
-  // Country
+ 
   const [Country, setCountry] = useState<any>([{ value: "-1", label: t("text.country") },]);
-  // State
   const [StateOption, setStateOption] = useState<any>([{ value: "", label: t("text.state") },]);
-  // City
   const [City, setCity] = useState<any>([{ value: "", label: t("text.city") }]);
-  // const [City, setCity] = useState<any>([]);
+  const [panOpens, setPanOpen] = React.useState(false);
+  const [modalImg, setModalImg] = useState("");
+  const [Opens, setOpen] = React.useState(false);
+  const [Img, setImg] = useState("");
+  const [toaster, setToaster] = useState(false);
+  const [option, setOption] = useState([
+    {
+      value: "-1",
+      label: t("text.SelectGender"),
+    },
+  ]);
+  
+  
+  const [isLoading, setIsLoading] = useState(false);
 
-  // console.log("City:",City)
-  // const [Gender, setGender] = useState<any>([
-  //   { value: "-1", label: t("text.SelectGender") },
-  // ]);
-  // const [Role, setRole] = useState<any>([{ value: "-1", label: t("text.SelectRole") }]);
+  let navigate = useNavigate();
 
   useEffect(() => {
-    // getEmpDesignation();
-    // getDepartment();
-    // getState();
     getCountry();
-    // getDistrict();
-    // setCity();
-    // getGender();
-    //   getRole();
   }, []);
-
-
-
-
-  // const getState = async () => {
-  //   // const collectData = {
-  //   //   "stateId": -1,
-  //   //   "countryId": -1
-  //   //   //"countryId": id
-  //   // };
-  //   formik.setFieldValue("state", newValue?.value)
-  //   const response = await api.post(`State/States/${newValue?.value}`);
-  //   const data = response.data.data;
-  //   const arr = [];
-  //   for (let index = 0; index < data.length; index++) {
-  //     arr.push({
-  //       label: data[index]["stateName"],
-  //       value: data[index]["stateId"],
-  //     });
-  //   }
-  //   setStateOption(arr);
-  // };a
 
 
   const getCountry = async () => {
@@ -129,141 +99,10 @@ const CreateCompany = (props: Props) => {
     setCountry(arr);
   };
 
-
-  // const getDistrict = async () => {
-  //   const collectData = {
-  //     cityId: -1,
-  //     stateId: -1,
-  //   };
-  //   const response = await api.post(`M10_District/GetDistrictMaster`, collectData);
-  //   const data = response.data.data;
-  //   console.log('response:', response)
-
-  //   const arr = [];
-  //   for (let index = 0; index < data.length; index++) {
-  //     arr.push({
-  //       label: data[index]["cityName"],
-  //       value: data[index]["cityId"],
-  //     });
-  //   }
-  //   setCity(arr);
-  // };
-
-
-  const [panOpens, setPanOpen] = React.useState(false);
-  const [modalImg, setModalImg] = useState("");
-  const [Opens, setOpen] = React.useState(false);
-  const [Img, setImg] = useState("");
   const handlePanClose = () => {
     setPanOpen(false);
   };
-  // const modalOpenHandle = (event: any) => {
-  //   setPanOpen(true);
-  //   if (event === "imageFile") {
-  //     setModalImg(formik.values.imageFile);
-  //   }
-  // };
-
-  // const handlePanClose1 = () => {
-  //   setOpen(false);
-  // };
-  // const modalOpenHandle1 = (event: any) => {
-  //   setOpen(true);
-  //   if (event === "signatureFile") {
-  //     setImg(formik.values.signatureFile);
-  //   }
-  // };
-
-  // const ConvertBase64 = (file: File): Promise<string> => {
-  //   return new Promise((resolve, reject) => {
-  //     const reader = new FileReader();
-  //     reader.readAsDataURL(file);
-  //     reader.onload = () => resolve(reader.result as string);
-  //     reader.onerror = (error) => reject(error);
-  //   });
-  // };
-
-  // const base64ToByteArray = (base64: string): Uint8Array => {
-  //   // Remove the data URL scheme if it exists
-  //   const base64String = base64.split(",")[1];
-
-  //   // Decode the Base64 string
-  //   const binaryString = window.atob(base64String);
-  //   const len = binaryString.length;
-  //   const bytes = new Uint8Array(len);
-
-  //   // Convert binary string to Uint8Array
-  //   for (let i = 0; i < len; i++) {
-  //     bytes[i] = binaryString.charCodeAt(i);
-  //   }
-
-  //   return bytes;
-  // };
-
-  // const uint8ArrayToBase64 = (uint8Array: Uint8Array): string => {
-  //   let binary = "";
-  //   const len = uint8Array.byteLength;
-  //   for (let i = 0; i < len; i++) {
-  //     binary += String.fromCharCode(uint8Array[i]);
-  //   }
-  //   return window.btoa(binary);
-  // };
-
-  // const otherDocChangeHandler = async (event: any, params: string) => {
-  //   console.log("Image file change detected");
-
-  //   if (event.target.files && event.target.files[0]) {
-  //     const file = event.target.files[0];
-  //     const fileNameParts = file.name.split(".");
-  //     const fileExtension =
-  //       fileNameParts[fileNameParts.length - 1].toLowerCase();
-
-  //     if (!fileExtension.match(/(jpg|jpeg|bmp|gif|png)$/)) {
-  //       alert(
-  //         "Only image files (.jpg, .jpeg, .bmp, .gif, .png) are allowed to be uploaded."
-  //       );
-  //       event.target.value = null;
-  //       return;
-  //     }
-
-  //     try {
-  //       const base64Data = (await ConvertBase64(file)) as string;
-  //       // console.log("Base64 image data:", base64Data);
-
-  //       // Convert Base64 to Uint8Array
-  //       const byteArray = base64ToByteArray(base64Data);
-  //       // console.log("🚀 ~ otherDocChangeHandler ~ byteArray:", byteArray);
-
-  //       // Convert Uint8Array to base64 string
-  //       const base64String = uint8ArrayToBase64(byteArray);
-  //       console.log("🚀 ~ otherDocChangeHandler ~ base64String:", base64String);
-
-  //       // Set value in Formik
-  //       formik.setFieldValue(params, base64String);
-
-  //       let outputCheck =
-  //         "data:image/png;base64," + formik.values.imageFile;
-  //       console.log(outputCheck);
-  //     } catch (error) {
-  //       console.error("Error converting image file to Base64:", error);
-  //     }
-  //   }
-  // };
-
-  let navigate = useNavigate();
-
-
-
-  // console.log("values is: ",Object.values(t("text.subscription.plan")))
-
-  const [toaster, setToaster] = useState(false);
-
-  const [option, setOption] = useState([
-    {
-      value: "-1",
-      label: t("text.SelectGender"),
-    },
-  ]);
+  
 
   // Values For Plans
   const planValues = ["Basic", "Pro", "Enterprise"];
@@ -393,22 +232,22 @@ const CreateCompany = (props: Props) => {
 
     onSubmit: async (values) => {
       // console.log("values:", values)
+      setIsLoading(true);
+      try {
       const dbName = values.companyName.split(" ")[0] + "_db";
       formik.setFieldValue("database.dbName", dbName);
-
-      try {
         const response = await api.post(
           "/v2/company/register", values
 
         );
         if (response?.data?.isSuccess) {
-          // setToaster(false);
           toast.success(response.data.message);
           navigate(-1);
         } else {
           toast.error(response.data.ErrorMessage || response.data.message);
         }
       } catch (error: any) {
+        setIsLoading(false);
         setToaster(true);
         console.error("Error:", error);
         toast.error(error.data.ErrorMessage || "Try Again");
@@ -497,8 +336,8 @@ const CreateCompany = (props: Props) => {
   }
 
   return (
-
-    <div className="wrapper"
+    <>
+    <div className="wrapper relative"
       style={{
         padding: "-5px 5px",
         backgroundColor: "#ffffff",
@@ -1458,8 +1297,10 @@ const CreateCompany = (props: Props) => {
           </Grid>
         </form>
       </CardContent>
+      {isLoading && <Loading text="Company is creating..." />}
     </div>
-
+      
+      </>
   );
 };
 

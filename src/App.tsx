@@ -12,7 +12,7 @@ import CompanyMaster from "./pages/Company/CompanyMaster";
 import CreateCompany from "./pages/Company/CreateCompany";
 import ViewCompany from "./pages/Company/ViewCompany";
 import SaaS_Login from "./loginPage/SaaS_Login";
-import Loading from './components/LoadingComponent/Loading'
+import Loading from './components/Loading/Loading.tsx'
 function App() {
 
   const dispatch = useDispatch();
@@ -48,8 +48,8 @@ function App() {
 
         {/* Login Route */}
         {/* <Route path="/login" element={<Login_Page1 />} /> */}
-        {/* <Route path="/login" element={<SaaS_Login />} /> */}
-        <Route path="/login" element={<Loading />} />
+        <Route path="/login" element={<SaaS_Login />} />
+        {/* <Route path="/login" element={<Loading />} /> */}
 
 
         {/* Company specific route */}

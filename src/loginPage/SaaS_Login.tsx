@@ -57,18 +57,19 @@ const SaaS_Login = () => {
         }
 
         if (data.isSuccess) {
-          // localStorage.setItem("loginSuccessStatus", "true");
-          // localStorage.setItem("isLoggedIn", "true");
-          // console.log("data.data", data.data);
           dispatch(addSaaSLoginToken(data.data));
-
-
           if(data?.data?.navigateTo === "/home") {
             const loginDetails = {
               username: data?.data?.username,
               password: "dummy"
             }
-            const response = await api.post("/auth/login", loginDetails);
+
+            console.log("data?.accessToken", data?.accessToken)
+            const response = await api.post("/auth/login", loginDetails, {
+              headers: {
+                Authorization: `Bearer ${data?.data?.accessToken}`
+              }
+            });
             if (response.status === 200) {
               // const data = response?.data?.data;
               dispatch(addAuthData(response?.data?.data));

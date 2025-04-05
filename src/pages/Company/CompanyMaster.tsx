@@ -149,7 +149,7 @@ export default function CompanyMaster() {
               <span
                 style={{ cursor: "pointer", color: "blue", fontWeight: "500", textDecoration: "underline" }} // Indicates clickability
                 onClick={() => {
-                  handleCompanyNameClick(params.row.database?.dbName);
+                  handleCompanyNameClick(params.row.database?.dbName, params.row?._id, params.row?.admin?.name);
                 }}
               >
                 {params.value}
@@ -253,22 +253,27 @@ export default function CompanyMaster() {
     }
   };
 
-  async function handleCompanyNameClick(dbName: string) {
+
+  async function handleCompanyNameClick(dbName: string, ownerId:string, adminName:string) {
     const values = {
-      dbName: dbName
+      dbName: dbName,
+      ownerId: ownerId,
+      adminName: adminName,
     }
-    const response = await api.post("/v2/company/switchCompany", values);
-    console.log("response is: ", response)
+    console.log(values);
+    
+    const response:any = await api.post("/v2/company/switchCompany", values);
+   
     if (response.status === 200) {
-      const userData = {
-        username: "Saurabh",
-        password: "hj"
+      const userData:any = {
+        username: response?.data?.data?.username,
+        password: "dummy"
       }
-      const response = await api.post("/auth/login", userData);
+      const loginResponse = await api.post("/auth/login", userData);
 
       localStorage.setItem("loginSuccessStatus", "true");
       localStorage.setItem("isLoggedIn", "true");
-      dispatch(addAuthData(response?.data?.data));
+      dispatch(addAuthData(loginResponse?.data?.data));
 
       // Handle "Remember Me"
       // if (values.rememberMe) {

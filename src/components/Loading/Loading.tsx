@@ -18,31 +18,50 @@ const itemVariants = {
   hidden: { y: 20, opacity: 0 },
   visible: { y: 0, opacity: 1 }
 };
-
-const AnimatedLoadingScreen = () => {
+type LoadingProps = {
+  text: string;
+};
+const Loading = ({ text }: LoadingProps) => {
   return (
     <motion.div
       variants={containerVariants}
       initial="hidden"
       animate="visible"
       style={{
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-        minHeight: '100vh',
-        background: '#f0f2f5'
+      
+        position: "absolute",
+        top: "50%",
+        left: "50%",
+        transform: "translate(-50%, -50%)",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        justifyItems: "center",
+        alignItems: "center",
+        // minHeight: '100vh',
+        background: "transparent",
+        backdropFilter: "blur (2px)",
+        // backgroundColor: "black",
+        // opacity: "1"
+        // backgroundColor: "transparent"
       }}
     >
       <motion.img
+        style={{
+          display: "flex",
+        justifyContent: "center",
+        justifyItems: "center",
+        alignItems: "center",
+        width: 100, marginBottom: 20
+        }}
         src={Logo1}
         alt="Vehicle Tracking"
-        style={{ width: 100, marginBottom: 20 }}
+      
         variants={itemVariants}
       />
       <motion.div variants={itemVariants}>
         <Typography variant="h5" gutterBottom>
-          Tracking in progress...
+          {text}
         </Typography>
       </motion.div>
       <motion.div variants={itemVariants}>
@@ -52,4 +71,4 @@ const AnimatedLoadingScreen = () => {
   );
 };
 
-export default AnimatedLoadingScreen;
+export default Loading;
