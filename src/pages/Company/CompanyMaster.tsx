@@ -267,7 +267,8 @@ export default function CompanyMaster() {
     if (response.status === 200) {
       const userData:any = {
         username: response?.data?.data?.username,
-        password: "dummy"
+        password: "dummy",
+        // dbName: response?.data?.data?.dbName,
       }
       const loginResponse = await api.post("/auth/login", userData);
 

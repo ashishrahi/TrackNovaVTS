@@ -1,17 +1,61 @@
-import { Outlet } from "react-router-dom";
-import Header from "./Header";
+import { Outlet, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Box, CssBaseline, Toolbar, useMediaQuery, Theme } from "@mui/material";
+import Sidebar from "./Sidebar.tsx";
+import Header from "./Appbar.tsx";
+import BreadcrumbsComponent from "./Breadcrumbs.tsx"; // Import Breadcrumbs
+import { useDispatch } from "react-redux";
+import { removeCompanies } from "../../redux/features/companySlice.ts";
 
+const drawerWidth = 240;
 
 const Company = () => {
-    return (
-        <>
-            <section className="w-full h-fit min-h-[100vh] pb-4 bg-blue-200">
+    const [mobileOpen, setMobileOpen] = useState(false);
+    const isSmallScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
 
-                <Header />
+    const handleDrawerToggle = () => {
+        setMobileOpen(!mobileOpen);
+    };
+
+    useEffect(()=>{
+
+        return ()=>{
+            dispatch(removeCompanies());
+        }
+    })
+
+    return (
+        <Box sx={{ height: "100vh", bgcolor: "background.default" }}>
+            <CssBaseline />
+
+            {/* Header (AppBar) */}
+            <Header handleDrawerToggle={handleDrawerToggle} />
+
+            {/* Sidebar */}
+            <Sidebar mobileOpen={mobileOpen} handleDrawerToggle={handleDrawerToggle} />
+
+            {/* Main Content */}
+            <Box
+                component="main"
+                sx={{
+                    flexGrow: 1,
+                    p: 3,
+                    ml: isSmallScreen ? 0 : `${drawerWidth}px`,
+                    transition: "margin 0.3s ease-in-out",
+                }}
+            >
+                <Toolbar />
+                
+                {/* Breadcrumbs Component */}
+                <BreadcrumbsComponent />
+
+                {/* Page Content */}
                 <Outlet />
-            </section>
-        </>
-    )
+            </Box>
+        </Box>
+    );
 };
 
 export default Company;

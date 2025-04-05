@@ -53,10 +53,13 @@ const companySlice = createSlice({
     reducers: {
         addCompanies: (state, action) =>{
             state.companies = action.payload;
+        },
+        removeCompanies: (state)=>{
+            state.companies = [];
         }
     }
 })
 
-export const { addCompanies } = companySlice.actions;
+export const { addCompanies, removeCompanies } = companySlice.actions;
 export default companySlice.reducer;
 

@@ -48,10 +48,13 @@ export const authSlice = createSlice({
         },
         addSaaSLoginToken: (state, action) => {
             state.saasLoginToken = action.payload;
+        },
+        removeSaasLoginToken : (state) => {
+            state.saasLoginToken = {};
         }
 
     }
 })
 
-export const { addAuthData, removeAuthData, updateAccessToken, loggedInUserData, removeLoggedInUser, addSaaSLoginToken } = authSlice.actions;
+export const { addAuthData, removeAuthData, updateAccessToken, loggedInUserData, removeLoggedInUser, addSaaSLoginToken, removeSaasLoginToken } = authSlice.actions;
 export default authSlice.reducer
