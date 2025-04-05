@@ -336,6 +336,7 @@ export default function CountryMaster() {
                   onChangeText={(text: string) => handleConversionChange('countryName', text)}
                   required={true}
                   lang={"lang"}
+                  
                 />
                   
                   {formik.touched.countryName && formik.errors.countryName ? (
@@ -345,7 +346,8 @@ export default function CountryMaster() {
                 <Grid item xs={5}>
                 <TextField
                   label={<CustomLabel text={t("text.EnterCountryCode")}   />}
-                  value={formik.values.countryCode}
+                  value={formik.values.countryName ? formik.values.countryCode :""}
+                  disabled = {!formik.values.countryName}
                   placeholder={t("text.EnterCountryCode")}
                   size="small"
                   fullWidth

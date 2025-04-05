@@ -355,6 +355,7 @@ const resources = {
         EmpStatus: "Employee Status",
         SelectState: "Select State",
         SelectCountry: "Select Country",
+        CountryRequired: "Country is required",
         SelectDistrict: "Select District",
         reqEmpName: "Employee name Is Require",
         reqEmpCode: "Employee Code is Require",
