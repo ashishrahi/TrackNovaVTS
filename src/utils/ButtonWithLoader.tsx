@@ -9,6 +9,11 @@ interface ButtonWithLoaderProps {
   successColor?: string;
   loadingColor?: string;
   fullWidth?: boolean;
+  disabled?: boolean;
+  sx?: object;
+ 
+  
+  
 }
 
 const ButtonWithLoader: React.FC<ButtonWithLoaderProps> = ({
@@ -16,7 +21,13 @@ const ButtonWithLoader: React.FC<ButtonWithLoaderProps> = ({
   onClickHandler,
   successColor = "green",
   loadingColor = "green",
-  fullWidth = false
+  fullWidth = false,
+  disabled = false,
+  sx = {},
+  
+ 
+
+  
 }) => {
 
   const [loading, setLoading] = useState(false);

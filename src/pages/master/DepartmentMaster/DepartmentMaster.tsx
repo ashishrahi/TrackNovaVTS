@@ -215,7 +215,7 @@ export default function DepartmentMaster() {
   const validationSchema = Yup.object({
     departmentName: Yup.string().test(
       "required",
-      t("text.reqdeptName"),
+      t("text.DepartMentRequired"),
       function (value: any) {
         return value && value.trim() !== "";
       }
@@ -331,6 +331,7 @@ export default function DepartmentMaster() {
                 <TranslateTextField
                   label={t("text.enterdeptName")}
                   value={formik.values.departmentName}
+                  
                   onChangeText={(text: string) => handleConversionChange('departmentName', text)}
                   required={true}
                   lang={lang}
@@ -346,13 +347,16 @@ export default function DepartmentMaster() {
                     id="departmentShortname"
                     name="departmentShortname"
                     label={<CustomLabel text={t("text.enterdeptCode")} />}
-                    value={formik.values.departmentShortname}
+                    value={formik.values.departmentName ? formik.values.departmentShortname : ""}
+                    disabled = {!formik.values.departmentName}
                     placeholder={t("text.enterdeptCode")}
                     size="small"
                     fullWidth
                     style={{ backgroundColor: "white" }}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
+                    error = {formik.touched.departmentShortname && Boolean(formik.errors.departmentName)}
+                    helperText ={formik.touched.departmentShortname &&   formik.errors.departmentName}
                   />
                 </Grid>
                 <Grid item xs={2}  sx={{m:-1}}>
@@ -361,6 +365,7 @@ export default function DepartmentMaster() {
   <ButtonWithLoader
     buttonText={t("text.save")}
     onClickHandler={handleSubmitWrapper}
+    
     fullWidth={true}
   />
 )}

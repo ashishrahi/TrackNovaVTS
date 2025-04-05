@@ -68,6 +68,7 @@ const resources = {
         SMS:"SMS",
         templateId:"Enter Template Id",
         DepartmentName1:"Enter Department Name",
+        DepartMentRequired: " Department Name Required",
         wiretemp:"Wire Temp",
         Empdeptmaster:"Department Master",
         Departmentshortname1:"Enter Department Shortname",

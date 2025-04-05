@@ -201,7 +201,7 @@ const TimeDateDisplay = React.memo(() => {
         // padding: { xs: "0.5rem", sm: "0.9375rem" },
         textAlign: "right",
         // width: "100%",
-        // flexWrap: "wrap",
+        flexWrap: "wrap",
         // backgroundColor:'yellow'
       }}
     >
@@ -212,14 +212,14 @@ const TimeDateDisplay = React.memo(() => {
             // fontStyle:"italic",
             display: 'flex',
             flexDirection: 'row',
-            fontSize: { xs: "12px", sm: "14px", md: "16px" },
+            fontSize: { xs: "12px",  md: "16px" },
             color: greeting.color,
             // minWidth: { xs: "10rem", sm: "11.25rem", md: "12.5rem" },
             textAlign: "right",
             // display: "flex",
             alignItems: "center",
             // gap: 0.5,
-            fontWeight: 500
+            fontWeight: 500,
 
           }}
         >
@@ -228,32 +228,33 @@ const TimeDateDisplay = React.memo(() => {
       </Box>
 
 
-      <Box>
+      <Stack>
         <Typography
             sx={{
             // fontStyle:'italic',
-            fontSize: { xs: "12px", sm: "14px", md: "16px" },
+            fontSize: { xs: "12px", lg: "16px" },
             color: "white",
             // minWidth: { xs: "8px", sm: "9px", md: "10px" },
             textAlign: "right",
-            // fontFamily: "monospace",
+            fontFamily: "monospace",
             fontWeight: 500,
-            // width:"130px"
+            width:"12 0px",
+            whiteSpace: "nowrap",
           }}
           >
           Time:  {date.toLocaleTimeString()}
         </Typography>
-      </Box>
+      </Stack>
 
 
       <Box>
         <Typography
           sx={{
-            fontSize: { xs: "0", sm: "14px", md: "16px" },
+            fontSize: { xs: "12px",  lg: "16px" },
             color: "white",
             // minWidth: { xs: "6.25rem", sm: "7.5rem", md: "8.75rem" },
             textAlign: "right",
-            // fontFamily: "monospace",
+            fontFamily: "monospace",
             fontWeight: 500
 
           }}
@@ -861,11 +862,11 @@ export default function MiniDrawer({ items }: any) {
               aria-label="breadcrumb"
               sx={{
                 color: "#fff",
-                pl: { xs: "0rem", sm: "1rem", md: "2rem" },
+                pl: { xs: "0rem", lg: "2rem" },
                 display: "flex",
                 alignItems: "center",
                 flexWrap: "nowrap",
-                fontSize: { xs: "0", sm: "0.875rem", md: "1rem" },
+                fontSize: { xs: "0",  lg: "1rem" },
               }}
             >
               {/* Home Link */}
@@ -881,8 +882,8 @@ export default function MiniDrawer({ items }: any) {
                 onClick={routeChangeHome}
               >
                 <Box sx={{ display: 'flex', flexDirection: 'row', gap: '10px' }}>
-                  <Box><HomeIcon sx={{ fontSize: { xs: "0", sm: "0", md: "15px" } }} /></Box>
-                  <Box> <Typography sx={{ fontSize: { xs: "0", sm: "0", md: "15px" } }} >Home</Typography></Box>
+                  <Box><HomeIcon sx={{ fontSize: { xs: "0",  lg: "15px" } }} /></Box>
+                  <Box> <Typography sx={{ fontSize: { xs: "0",  lg: "15px" } }} >Home</Typography></Box>
                 </Box>
               </Link>
 
@@ -948,7 +949,7 @@ export default function MiniDrawer({ items }: any) {
         <DrawerHeader>
           <Stack sx={{ width: "100%", height: "16vh", marginBottom: '2vh' }} direction="row" justifyContent="center">
             {openlogo ? (
-              <Box sx={{ mt: { xs: "0.5rem", sm: "1rem", md: "1.5rem", lg: "2rem" } }}>
+              <Box sx={{ mt: { xs: "0.5rem", lg: "2rem" } }}>
                 {!isLoading ? (<img src={loged} width={100} height={100} />) : <Skeleton
                   variant="circular"
                   width={100}
@@ -969,7 +970,7 @@ export default function MiniDrawer({ items }: any) {
           <Paper
             component="form"
             sx={{
-              m: { xs: "0.25rem", sm: "0.5rem", md: "0.75rem" },
+              m: { xs: "0.25rem", lg: "0.75rem" },
               // p: { xs: "0rem 1.125rem", sm: "1.225rem", md: "0rem 0.5rem" },
               display: "flex",
               alignItems: "center",

@@ -589,12 +589,9 @@ const genderOptions = [
                     }}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
+                    error={formik.touched.empName && Boolean(formik.errors.empName)}
+                    helperText ={formik.touched.empName && formik.errors.empName}
                   />
-                  {formik.touched.empName && formik.errors.empName ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.empName}
-                    </div>
-                  ) : null}
                 </Grid>
   
                 <Grid item lg={4} xs={12}>
@@ -615,7 +612,8 @@ const genderOptions = [
                         )}
                       </span>
                     }
-                    value={formik.values.empCode}
+                    value={formik.values.empName ? formik.values.empCode : ""}
+                    disabled ={!formik.values.empName}
                     placeholder={t("text.EnterEmployeeCode")}
                     size="small"
                     fullWidth
@@ -628,12 +626,10 @@ const genderOptions = [
                     }}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                  />
-                  {formik.touched.empCode && formik.errors.empCode ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.empCode}
-                    </div>
-                  ) : null}
+                    error={formik.touched.empCode && Boolean(formik.errors.empCode)}
+                    helperText = {formik.touched.empCode && formik.errors.empCode}
+                 />
+                 
                 </Grid>
   
                 <Grid item lg={4} xs={12}>
@@ -654,7 +650,8 @@ const genderOptions = [
                         )}
                       </span>
                     }
-                    value={formik.values.empFatherName}
+                    value={formik.values.empCode ? formik.values.empFatherName : ""}
+                    disabled ={!formik.values.empCode}
                     placeholder={t("text.EnterFatherName")}
                     size="small"
                     fullWidth
@@ -664,12 +661,10 @@ const genderOptions = [
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     inputProps={{ pattern: "[A-Za-z\\s'-]*" }}
-                  />
-                  {formik.touched.empFatherName && formik.errors.empFatherName ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.empFatherName}
-                    </div>
-                  ) : null}
+                    error = {formik.touched.empFatherName && Boolean(formik.errors.empFatherName)}
+                    helperText = {formik.touched.empFatherName && formik.errors.empFatherName}
+                />
+               
                 </Grid>
   
              
@@ -679,7 +674,8 @@ const genderOptions = [
                     id="empMotherName"
                     name="empMotherName"
                     label={t("text.EnterMotherName")}
-                    value={formik.values.empMotherName}
+                    value={formik.values.empFatherName ? formik.values.empMotherName : ""}
+                    disabled = {!formik.values.empFatherName}
                     placeholder={t("text.EnterMotherName")}
                     size="small"
                     fullWidth
@@ -708,7 +704,8 @@ const genderOptions = [
                         )}
                       </span>
                     }
-                    value={formik.values.empMobileNo}
+                    value={formik.values.empMotherName ? formik.values.empMobileNo :""}
+                    disabled = {!formik.values.empMotherName}
                     placeholder={t("text.EnterMobileNo")}
                     size="small"
                     fullWidth
@@ -721,12 +718,10 @@ const genderOptions = [
                     }}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                  />
-                  {formik.touched.empMobileNo && formik.errors.empMobileNo ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.empMobileNo}
-                    </div>
-                  ) : null}
+                    error ={formik.touched.empMobileNo && Boolean(formik.errors.empMobileNo)}
+                    helperText = {formik.touched.empMobileNo && formik.errors.empMobileNo}  
+           />
+          
                 </Grid>
   
                 
@@ -749,8 +744,9 @@ const genderOptions = [
                         )}
                       </span>
                     }
-                    value={formik.values.email}
-                    placeholder={t("text.EnterEmail")}
+                    value={formik.values.empMobileNo ? formik.values.email : ""}
+                    disabled = {!formik.values.empMobileNo}
+                    // placeholder={t("text.EnterEmail")}
                     inputProps={{}}
                     size="small"
                     type="email"
@@ -758,12 +754,10 @@ const genderOptions = [
                     style={{ backgroundColor: "white" }}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
+                    error = {formik.touched.email && Boolean(formik.errors.email)}
+                    helperText = {formik.touched.email && formik.errors.email}
                   />
-                   {formik.touched.email && formik.errors.email ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.email}
-                    </div>
-                  ) : null}
+                  
                 </Grid>
   
                 <Grid item lg={4} xs={12}>
@@ -784,8 +778,9 @@ const genderOptions = [
                         )}
                       </span>
                     }
-                    value={formik.values.empPanNumber}
-                    placeholder={t("text.EnterPanNo")}
+                    value={formik.values.email ? formik.values.empPanNumber : ""}
+                    disabled = {!formik.values.email}
+                    // placeholder={t("text.EnterPanNo")}
                     size="small"
                     fullWidth
                     style={{
@@ -797,12 +792,9 @@ const genderOptions = [
                     }}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
+                    error ={formik.touched.empPanNumber && Boolean(formik.errors.empPanNumber)}
+                    helperText = {formik.touched.empPanNumber && formik.errors.empPanNumber}
                   />
-                  {formik.touched.empPanNumber && formik.errors.empPanNumber ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.empPanNumber}
-                    </div>
-                  ) : null}
                 </Grid>
   
                 <Grid item lg={4} xs={12}>
@@ -823,7 +815,8 @@ const genderOptions = [
                         )}
                       </span>
                     }
-                    value={formik.values.empAddharNo}
+                    value={ formik.values.empPanNumber ? formik.values.empAddharNo : ""}
+                    disabled = {!formik.values.empPanNumber}
                     placeholder= {t("text.EnterAdharNumber")}
                     size="small"
                     fullWidth
@@ -831,12 +824,9 @@ const genderOptions = [
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     inputProps={{ maxLength: 12 }}
+                    error ={formik.touched.empAddharNo && Boolean(formik.errors.empAddharNo)}
+                    helperText = {formik.touched.empAddharNo && formik.errors.empAddharNo}
                   />
-                   {formik.touched.empAddharNo && formik.errors.empAddharNo ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.empAddharNo}
-                    </div>
-                  ) : null}
                 </Grid>
 
                 <Grid item lg={4} xs={12}>
@@ -844,13 +834,16 @@ const genderOptions = [
                     id="dlno"
                     name="dlno"
                     label={t("text.EnterDrivingLicense")}
-                    value={formik.values.dlno}
+                    value={formik.values.empAddharNo ? formik.values.dlno : ""}
+                    disabled ={!formik.values.empAddharNo}
                     placeholder={t("text.EnterDrivingLicense")}
                     size="small"
                     fullWidth
                     style={{ backgroundColor: "white" }}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
+                    error ={formik.touched.dlno && Boolean(formik.errors.dlno)}
+                    helperText = {formik.touched.dlno && formik.errors.dlno}
                   />
                 </Grid>
   
@@ -873,7 +866,8 @@ const genderOptions = [
                         )}
                       </span>
                     }
-                    value={formik.values.empDob}
+                    value={formik.values.dlno ? formik.values.empDob : ""}
+                    disabled = {!formik.values.dlno}
                     placeholder={t("text.EnterDOB")}
                     size="small"
                     fullWidth
@@ -887,12 +881,10 @@ const genderOptions = [
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     InputLabelProps={{ shrink: true }}
+                    error ={formik.touched.empDob && Boolean(formik.errors.empDob)}
+                    helperText = {formik.touched.empDob && formik.errors.empDob}
                   />
-                  {formik.touched.empDob && formik.errors.empDob ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.empDob}
-                    </div>
-                  ) : null}
+                
                 </Grid>
   
                 <Grid item lg={4} xs={12}>
@@ -917,7 +909,8 @@ const genderOptions = [
                         )}
                       </span>
                     }
-                    value={formik.values.empJoiningDate}
+                    value={formik.values.empDob ? formik.values.empJoiningDate : ""}
+                    disabled = {!formik.values.empDob}
                     placeholder={t("text.EnterJoiningDate")}
                     size="small"
                     fullWidth
@@ -931,13 +924,10 @@ const genderOptions = [
                     }}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
+                    error ={formik.touched.empJoiningDate && Boolean(formik.errors.empJoiningDate)}
+                    helperText = {formik.touched.empJoiningDate && formik.errors.empJoiningDate}
                   />
-                  {formik.touched.empJoiningDate &&
-                  formik.errors.empJoiningDate ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.empJoiningDate}
-                    </div>
-                  ) : null}
+                
                 </Grid>
   
                 <Grid item lg={4} xs={12}>
@@ -945,7 +935,8 @@ const genderOptions = [
                     id="empretirementDate"
                     name="empretirementDate"
                     label={t("text.EnterRetirementDate")}
-                    value={formik.values.empretirementDate}
+                    value={formik.values.empJoiningDate ? formik.values.empretirementDate : ""}
+                    disabled = {!formik.values.empJoiningDate}
                     placeholder={t("text.EnterRetirementDate")}
                     InputLabelProps={{ shrink: true }}
                     size="small"
@@ -954,6 +945,8 @@ const genderOptions = [
                     style={{ backgroundColor: "white" }}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
+                    error ={formik.touched.empretirementDate && Boolean(formik.errors.empretirementDate)}
+                    helperText = {formik.touched.empretirementDate && formik.errors.empretirementDate}
                   />
                 </Grid>
 
@@ -963,7 +956,8 @@ const genderOptions = [
                   <Autocomplete
                     disablePortal
                     id="combo-box-demo"
-                    options={EmpDesignation}
+                    options={formik.values.empretirementDate ? EmpDesignation : []}
+                    disabled = {!formik.values.empretirementDate}
                     fullWidth
                     style={{
                       backgroundColor: "white",
@@ -998,15 +992,13 @@ const genderOptions = [
                             )}
                           </span>
                         }
+                        error ={formik.touched.empDesignationId && Boolean(formik.errors.empDesignationId)}
+                    helperText = {formik.touched.empDesignationId && formik.errors.empDesignationId}
                       />
                     )}
+                    
                   />
-                  {formik.touched.empDesignationId &&
-                  formik.errors.empDesignationId ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.empDesignationId}
-                    </div>
-                  ) : null}
+                 
                 </Grid>
   
 
@@ -1017,11 +1009,12 @@ const genderOptions = [
                   options={Department}
                   fullWidth
                   size="small"
-                  value={
+                  value={formik.values.empDesignationId ? 
                     Department.find(
                       (option: any) => option.value === formik.values.empDeptId
-                    ) || null // Ensure it's either a matching option or null
+                    ) || null : []
                   }
+                  disabled = {!formik.values.empDesignationId}
                   onChange={(event, newValue: any) => {
                     if (newValue) {
                       formik.setFieldValue("empDeptId", newValue.value);
@@ -1047,14 +1040,11 @@ const genderOptions = [
                           )}
                         </span>
                       }
+                      error ={formik.touched.empDeptId && Boolean(formik.errors.empDeptId)}
+                    helperText = {formik.touched.empDeptId && formik.errors.empDeptId}
                     />
                   )}
                 />
-                {formik.touched.empDeptId && formik.errors.empDeptId ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {String(formik.errors.empDeptId)}
-                  </div>
-                ) : null}
               </Grid>
                 {/* <Grid item lg={4} xs={12}>
                   <Autocomplete
@@ -1110,11 +1100,12 @@ const genderOptions = [
                   fullWidth
                   size="small"
 
-                  value={
+                  value={formik.values.empDeptId ?
                     Country.find(
                       (option: any) => option.value === formik.values.empCountryID
-                    ) || null
+                    ) || null : []
                   }
+                  disabled = {!formik.values.empDeptId}
                   onChange={(event, newValue: any) => {
                     formik.setFieldValue("empCountryID", newValue?.value);
                     // if (newValue) {
@@ -1142,14 +1133,11 @@ const genderOptions = [
                           )}
                         </span>
                       }
+                      error ={formik.touched.empDeptId && Boolean(formik.errors.empDeptId)}
+                    helperText = {formik.touched.empDeptId && formik.errors.empDeptId}
                     />
                   )}
                 />
-                {formik.touched.empCountryID && formik.errors.empCountryID ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {String(formik.errors.empCountryID)}
-                  </div>
-                ) : null}
               </Grid>
 
               <Grid item lg={4} xs={12}>
@@ -1161,8 +1149,9 @@ const genderOptions = [
         size="small"
         value={
             // Match the selected value with the options
-            StateOption.find((option: any) => option.value === formik.values.empStateId) || null
+            formik.values.empCountryID ? StateOption.find((option: any) => option.value === formik.values.empStateId) || null : ""
         }
+        disabled = {!formik.values.empCountryID}
         onChange={(event, newValue: any) => {
             formik.setFieldValue("empStateId", newValue?.value || null); // Update formik state
             // if (newValue) {
@@ -1187,6 +1176,8 @@ const genderOptions = [
                         )}
                     </span>
                 }
+                error ={formik.touched.empStateId && Boolean(formik.errors.empStateId)}
+                helperText = {formik.touched.empStateId && formik.errors.empStateId}
             />
         )}
     />
@@ -1202,8 +1193,9 @@ const genderOptions = [
         size="small"
         value={
             // Match the selected value with the options
-            City.find((option: any) => option.value === formik.values.empCityId) || null
+     formik.values.empStateId ? City.find((option: any) => option.value === formik.values.empCityId) || null : []
         }
+        disabled = {!formik.values.empStateId}
         onChange={(event, newValue: any) => {
             formik.setFieldValue("empCityId", newValue?.value || null); // Update formik city value
             formik.setFieldTouched("empCityId", true); // Mark field as touched
@@ -1225,6 +1217,8 @@ const genderOptions = [
                         )}
                     </span>
                 }
+                error ={formik.touched.empCityId && Boolean(formik.errors.empCityId)}
+                helperText = {formik.touched.empCityId && formik.errors.empCityId}
             />
         )}
     />
@@ -1358,7 +1352,8 @@ const genderOptions = [
                   <Autocomplete
                     disablePortal
                     id="combo-box-demo"
-                    options={genderOptions}
+                    options={formik.values.empCityId ? genderOptions : []}
+                    disabled ={!formik.values.empCityId}
                     fullWidth
                     size="small"
                     // value={
@@ -1389,14 +1384,11 @@ const genderOptions = [
                             )}
                           </span>
                         }
+                        error ={formik.touched.gender && Boolean(formik.errors.gender)}
+                helperText = {formik.touched.gender && formik.errors.gender}
                       />
                     )}
                   />
-                  {formik.touched.gender && formik.errors.gender ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.gender}
-                    </div>
-                  ) : null}
                 </Grid>
   
                 <Grid item lg={4} xs={12}>
@@ -1404,7 +1396,8 @@ const genderOptions = [
                     id="empLocalAddress"
                     name="empLocalAddress"
                     label={t("text.EnterLocalAddress")}
-                    value={formik.values.empLocalAddress}
+                    value={formik.values.gender ? formik.values.empLocalAddress : ""}
+                    disabled = {!formik.values.gender}
                     placeholder={t("text.EnterLocalAddress")}
                     inputProps={{}}
                     size="small"
@@ -1413,6 +1406,8 @@ const genderOptions = [
                     style={{ backgroundColor: "white" }}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
+                    error ={formik.touched.empLocalAddress && Boolean(formik.errors.empLocalAddress)}
+                    helperText = {formik.touched.empLocalAddress && formik.errors.empLocalAddress}
                   />
                 </Grid>
   
@@ -1436,7 +1431,8 @@ const genderOptions = [
                         )}
                       </span>
                     }
-                    value={formik.values.empPerAddress}
+                    value={ formik.values.empLocalAddress ? formik.values.empPerAddress : ""}
+                    disabled = {!formik.values.empLocalAddress}
                     placeholder={t("text.EnterPermanentAddress")}
                     size="small"
                     fullWidth
@@ -1450,12 +1446,10 @@ const genderOptions = [
                     }}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
+                    error ={formik.touched.empPerAddress && Boolean(formik.errors.empPerAddress)}
+                    helperText = {formik.touched.empPerAddress && formik.errors.empPerAddress}
                   />
-                  {formik.touched.empPerAddress && formik.errors.empPerAddress ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.empPerAddress}
-                    </div>
-                  ) : null}
+                 
                 </Grid>
   
                 <Grid item lg={4} xs={12}>
@@ -1478,7 +1472,8 @@ const genderOptions = [
                         )}
                       </span>
                     }
-                    value={formik.values.empPincode}
+                    value={formik.values.empPerAddress ? formik.values.empPincode : ""}
+                    disabled = {!formik.values.empPerAddress}
                     placeholder={t("text.EnterPincode")}
                     inputProps={{maxLength:6}}
                     size="small"
@@ -1487,12 +1482,10 @@ const genderOptions = [
                     style={{ backgroundColor: "white" }}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
+                    error ={formik.touched.empPincode && Boolean(formik.errors.empPincode)}
+                    helperText = {formik.touched.empPincode && formik.errors.empPincode}
                   />
-                   {formik.touched.empPincode && formik.errors.empPincode ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.empPincode}
-                    </div>
-                  ) : null}
+                
                 </Grid>
                 {/* <Grid item xs={12} sm={4} lg={4}>
                                 <Autocomplete
@@ -1518,7 +1511,8 @@ const genderOptions = [
                   <Autocomplete
                     disablePortal
                     id="combo-box-demo"
-                    options={unitOptions}
+                    options={formik.values.empPincode ? unitOptions : []}
+                    disabled = {!formik.values.empPincode}
                     fullWidth
                     size="small"
                     // value={
@@ -1548,14 +1542,11 @@ const genderOptions = [
                             )}
                           </span>
                         }
+                        error ={formik.touched.empStatus && Boolean(formik.errors.empStatus)}
+                        helperText = {formik.touched.empStatus && formik.errors.empStatus}
                       />
                     )}
                   />
-                  {formik.touched.empStatus && formik.errors.empStatus ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.empStatus}
-                    </div>
-                  ) : null}
                 </Grid>
   
                 <Grid container spacing={1} item>
@@ -1570,6 +1561,7 @@ const genderOptions = [
                       type="file"
                       inputProps={{ accept: "image/*" }}
                       InputLabelProps={{ shrink: true }}
+                      disabled ={!formik.values.empStatus}
                       label={
                         <strong style={{ color: "#000" }}>
                           {t("text.AttachedImage")}
@@ -1673,6 +1665,7 @@ const genderOptions = [
                       }
                       size="small"
                       fullWidth
+                      disabled ={!formik.values.empStatus}
                       style={{ backgroundColor: "white" }}
                       onChange={(e) => otherDocChangeHandler(e, "signatureFile")}
                     />
@@ -1753,17 +1746,20 @@ const genderOptions = [
   
                 <Grid item lg={6} sm={6} xs={12}>
                   <Grid>
-                    <Button
-                      type="submit"
-                      fullWidth
-                      style={{
-                        backgroundColor: "#059669",
-                        color: "white",
-                        marginTop: "10px",
-                      }}
-                    >
-                      {t("text.save")}
-                    </Button>
+                  <Button
+  type="submit"
+  fullWidth
+  disabled={!formik.values.empStatus}
+  style={{
+    backgroundColor: "#059669",
+    color: "white",
+    marginTop: "10px",
+    opacity: !formik.values.empStatus ? 0.5 : 1, // Optional: visual feedback
+    cursor: !formik.values.empStatus ? "not-allowed" : "pointer", // Optional: UX
+  }}
+>
+  {t("text.save")}
+</Button>
                   </Grid>
                 </Grid>
   
