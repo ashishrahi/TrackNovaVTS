@@ -149,7 +149,7 @@ const VehicleAuditAdd = (props: Props) => {
 
     };
     const response = await api.post(`DeviceType/GetDeviceType`, collectData);
-    const data = response.data.data;
+    const data = response?.data?.data;
     const arr = [];
     for (let index = 0; index < data.length; index++) {
       arr.push({
@@ -392,7 +392,7 @@ const VehicleAuditAdd = (props: Props) => {
       // values.vendor = vendorDetail;
 
       const response = await api.post(`VehicleAuditInfo/AddUpdateVehicleAuditInfo`, values);
-      if (response.data.status === 1) {
+      if (response.data.status === true) {
         setToaster(false);
         toast.success(response.data.message);
         navigate("/vehiclemanagement/vehicleauditinformation");
@@ -682,8 +682,8 @@ const VehicleAuditAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={formik.values.problemType ?  deviceOption : []}
-                  disabled ={!formik.values.problemType}
+                  options={formik.values.deviceNo ?  deviceOption : []}
+                  disabled ={!formik.values.deviceNo}
                   fullWidth
                   size="small"
                   onChange={(event: any, newValue: any) => {
@@ -726,7 +726,7 @@ const VehicleAuditAdd = (props: Props) => {
                     row
                     aria-label="replacement-info"
                     name="replacement"
-                    value={formik.values.remark ? formik.values.replacement : ""}
+                    value={formik.values.deviceNo ? formik.values.replacement : ""}
                     onChange={(event) => formik.setFieldValue("replacement", event.target.value)}
                     style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}
                   >
@@ -772,7 +772,7 @@ const VehicleAuditAdd = (props: Props) => {
                   <TextField
                     type="file"
                     inputProps={{ accept: "image/*" }}
-                    disabled={!formik.values.deviceType}
+                    disabled={!formik.values.replacement}
                     InputLabelProps={{ shrink: true }}
                     label={
                       <strong style={{ color: "#000" }}>

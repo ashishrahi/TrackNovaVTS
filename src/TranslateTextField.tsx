@@ -11,9 +11,9 @@ interface ReusableTextFieldProps {
   required?: boolean;
   lang: string;
   error?: boolean;
-  helperText?: string;
+  helperText?: React.ReactNode;
   size?: "small" | "medium";
-  disabled?: boolean; // 🔹 Add disabled prop to control input accessibility
+  disabled?: boolean;
 }
 
 const TranslateTextField: React.FC<ReusableTextFieldProps> = ({
@@ -23,9 +23,9 @@ const TranslateTextField: React.FC<ReusableTextFieldProps> = ({
   required = false,
   lang,
   error = false,
-  helperText = "",
+  helperText = undefined,
   size = "small",
-  disabled = false, // 🔹 Default disabled to false
+  disabled = false,
 }) => {
   const { t } = useTranslation();
 
@@ -35,18 +35,18 @@ const TranslateTextField: React.FC<ReusableTextFieldProps> = ({
       variant="outlined"
       fullWidth
       size={size}
-      disabled={disabled} // 🔹 Apply disabled state to MUI TextField
+      disabled={disabled}
       error={error}
       helperText={helperText}
       InputProps={{
         inputComponent: ReactTransliterate as any,
         inputProps: {
-          value: value,
-          onChangeText: onChangeText,
+          value,
+          onChangeText,
           lang,
           placeholder: label,
           id: "react-transliterate-input",
-          disabled: disabled, // 🔹 Pass down disabled to inputProps as well
+          disabled,
         },
       }}
       sx={{

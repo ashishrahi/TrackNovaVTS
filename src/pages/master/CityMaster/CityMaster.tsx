@@ -377,23 +377,27 @@ export default function FileMaster() {
                             required={requiredFields.includes("stateId")}
                           />
                         }
+                        error={formik.touched.stateId && Boolean(formik.errors.stateId)}
+                        helperText = {formik.touched.stateId && formik.errors.stateId}
                       />
                     )}
+                    
                   />
-                  {formik.touched.stateId && formik.errors.stateId ? (
+                  {/* {formik.touched.stateId && formik.errors.stateId ? (
                     <div style={{ color: "red", margin: "5px" }}>
                       {formik.errors.stateId}
                     </div>
-                  ) : null}
+                  ) : null} */}
                 </Grid>
 
                 <Grid item xs={5} sm={5}>
                   <TranslateTextField
                     label={t("text.EnterDistrictName")}
-                    value={formik.values.cityName ? formik.values.cityName : ""}
-                    disabled = {!formik.values.cityName}
+                    value={formik.values.cityId ? formik.values.cityName : ""}
+                    disabled = {!formik.values.cityId}
                     onChangeText={(text: string) =>
-                      handleConversionChange("cityName", text)
+                      handleConversionChange("cityName", text.charAt(0).toUpperCase() + text.slice(1))
+
                     }
                     required={true}
                     lang={"lang"}

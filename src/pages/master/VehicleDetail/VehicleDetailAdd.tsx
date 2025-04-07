@@ -506,9 +506,9 @@ const VehicleDetailAdd = (props: Props) => {
       // values.vendor = vendorDetail;
 
       const response = await api.post(`ItemMaster/AddUpdateItemMaster`, values);
-      if (response.data.status === 1) {
+      if (response?.data?.status === true) {
         setToaster(false);
-        toast.success(response.data.message);
+        toast.success(response?.data?.message);
         navigate("/vehiclemanagement/vehicledetail");
       } else {
         setToaster(true);
@@ -683,8 +683,8 @@ const VehicleDetailAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={formik.values.itemCategoryId ? v1Option : []}
-                  disabled ={!formik.values.itemCategoryId}
+                  options={formik.values.hsnCode ? v1Option : []}
+                  disabled ={!formik.values.hsnCode}
                   fullWidth
                   size="small"
                   onChange={(event: any, newValue: any) => {
@@ -705,8 +705,8 @@ const VehicleDetailAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={formik.values.itemCategoryId ? unitOption : []}
-                  disabled ={!formik.values.itemCategoryId}
+                  options={formik.values.hsnCode ? unitOption : []}
+                  disabled ={!formik.values.hsnCode}
                   fullWidth
                   size="small"
                   onChange={(event, newValue) => {
@@ -751,9 +751,9 @@ const VehicleDetailAdd = (props: Props) => {
               <Grid item xs={12} sm={4} lg={4}>
                 <TranslateTextField
                   label={t("text.entermodelNo")}
-                  value={formik.values.taxId ? formik.values.modelNo : ""}
-                  disabled = {!formik.values.taxId}
-                  onChangeText={(text: string) => formik.setFieldValue("modelNo", text)}
+                  value={formik.values.hsnCode ? formik.values.modelNo : ""}
+                  disabled = {!formik.values.hsnCode}
+                  onChangeText={(text: string) => formik.setFieldValue("modelNo", text.toUpperCase())}
                   required={true}
                   lang={lang}
                   error ={formik.touched.modelNo && Boolean(formik.errors.modelNo)}
@@ -769,7 +769,7 @@ const VehicleDetailAdd = (props: Props) => {
                   label={t("text.entervehicleNo")}
                   value={formik.values.modelNo ? formik.values.vehicleNo : ""}
                   disabled = {!formik.values.modelNo}
-                  onChangeText={(text: string) => formik.setFieldValue("vehicleNo", text)}
+                  onChangeText={(text: string) => formik.setFieldValue("vehicleNo", text.toUpperCase())}
                   required={true}  // Set required to true
                   lang={lang}
                   error = {formik.touched.vehicleNo && Boolean(formik.errors.vehicleNo)}
@@ -813,9 +813,9 @@ const VehicleDetailAdd = (props: Props) => {
               <Grid item xs={12} sm={4} lg={4}>
                 <TranslateTextField
                   label={t("text.SimCompanyName")}
-                  value={formik.values.simCompany ? formik.values.simCompany : ""}
-                  disabled ={!formik.values.simCompany}
-                  onChangeText={(text: string) => formik.setFieldValue("simCompany", text)}
+                  value={formik.values.hsnCode ? formik.values.simCompany : ""}
+                  disabled ={!formik.values.hsnCode}
+                  onChangeText={(text: string) => formik.setFieldValue("simCompany", text.toUpperCase())}
                   required={false}
                   lang={lang}
                 // placeholder={t("text.SimCompanyName")}
@@ -852,7 +852,10 @@ const VehicleDetailAdd = (props: Props) => {
                   disabled = {!formik.values.serialNo}
                   id="chesisNo"
                   placeholder={t("text.ChasisNo")}
-                  onChange={formik.handleChange}
+                  onChange={(e)=>{
+                    const upperValue = e.target.value.toUpperCase()
+                    formik.setFieldValue('chesisNo',upperValue)
+                  }}
                 />
               </Grid>
 

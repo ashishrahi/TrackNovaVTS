@@ -76,12 +76,13 @@ const MainLayout = () => {
 
     // Define priority order for parent menus
     const parentMenuOrder = [
+      "Admin",
       "Vehicle Management",
       "Employee Info",
       "Email System",
       "Reports",
       "Help",
-      "Admin",
+      
     ];
 
     // Filter and sort root menus by predefined order

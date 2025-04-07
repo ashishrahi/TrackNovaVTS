@@ -275,7 +275,7 @@ export default function CountryMaster() {
 
 
   return (
-    <Container>
+    <Container maxWidth="lg" >
       <Grid item lg={6} sm={6} xs={12} sx={{ marginTop: "3vh" }}>
         <Card
           style={{
@@ -336,12 +336,11 @@ export default function CountryMaster() {
                     onChangeText={(text: string) => handleConversionChange('countryName', text)}
                     required={true}
                     lang={"lang"}
+                    error = {formik.touched.countryName && Boolean(formik.errors.countryName)}
+                    helperText = {formik.touched.countryName && formik.errors.countryName}
+
 
                   />
-
-                  {formik.touched.countryName && formik.errors.countryName ? (
-                    <div style={{ color: "red", margin: "5px" }}>{formik.errors.countryName}</div>
-                  ) : null}
                 </Grid>
                 <Grid item xs={5}>
                   <TextField

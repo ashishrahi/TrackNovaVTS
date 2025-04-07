@@ -72,10 +72,10 @@ export default function VehicleTypeInfo() {
      console.log("collectData " + JSON.stringify(collectData));
     api
     .delete(`Vtypeinfo/DeleteVtypeinfo`, {
-      headers: {
-        'Content-Type': 'application/json',
-        id: delete_id,
-      },
+      // headers: {
+      //   'Content-Type': 'application/json',
+      //   id: delete_id,
+      // },
       data: {
         id: delete_id,
       }
