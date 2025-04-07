@@ -152,7 +152,7 @@ export default function DepartmentMaster() {
                       direction="row"
                       sx={{ alignItems: "center", marginTop: "5px" }}
                     >
-                       {/* {permissionData?.isEdit ? ( */}
+                      {/* {permissionData?.isEdit ? ( */}
                       <EditIcon
                         style={{
                           fontSize: "20px",
@@ -162,10 +162,10 @@ export default function DepartmentMaster() {
                         className="cursor-pointer"
                         onClick={() => routeChangeEdit(params.row)}
                       />
-                       {/* ) : ( 
+                      {/* ) : ( 
                         "" 
                       )}  */}
-                       {/* {permissionData?.isDel ? (  */}
+                      {/* {permissionData?.isDel ? (  */}
                       <DeleteIcon
                         style={{
                           fontSize: "20px",
@@ -176,7 +176,7 @@ export default function DepartmentMaster() {
                           handledeleteClick(params.row.id);
                         }}
                       />
-                       {/* ) : ( 
+                      {/* ) : ( 
                          "" 
                        )}  */}
                     </Stack>,
@@ -295,19 +295,19 @@ export default function DepartmentMaster() {
             <ConfirmDialog />
 
             <Grid item xs={12} container spacing={2}>
-            <Grid item lg={8} md={8} xs={12}>
-            <Typography
-            gutterBottom
-            variant="h5"
-            component="div"
-            sx={{ padding: "20px" }}
-            align="left"
-          >
-            {t("text.deptMaster")}
-          </Typography>
-            </Grid>
+              <Grid item lg={8} md={8} xs={12}>
+                <Typography
+                  gutterBottom
+                  variant="h5"
+                  component="div"
+                  sx={{ padding: "20px" }}
+                  align="left"
+                >
+                  {t("text.deptMaster")}
+                </Typography>
+              </Grid>
 
-            {/* <Grid item lg={4} md={4} xs={12} marginTop={2}>
+              {/* <Grid item lg={4} md={4} xs={12} marginTop={2}>
               <select
                 className="language-dropdown"
                 value={lang}
@@ -320,22 +320,22 @@ export default function DepartmentMaster() {
                 ))}
               </select>
             </Grid> */}
-          </Grid>
+            </Grid>
             <Divider />
 
             <Box height={10} />
-           
+
             <form onSubmit={formik.handleSubmit}>
               <Grid item xs={12} container spacing={2}>
                 <Grid item xs={5}>
-                <TranslateTextField
-                  label={t("text.enterdeptName")}
-                  value={formik.values.departmentName}
-                  
-                  onChangeText={(text: string) => handleConversionChange('departmentName', text)}
-                  required={true}
-                  lang={lang}
-                />
+                  <TranslateTextField
+                    label={t("text.enterdeptName")}
+                    value={formik.values.departmentName}
+                    size="small"
+                    onChangeText={(text: string) => handleConversionChange('departmentName', text)}
+                    required={true}
+                    lang={lang}
+                  />
                   {formik.touched.departmentName && formik.errors.departmentName ? (
                     <div style={{ color: "red", margin: "5px" }}>{formik.errors.departmentName}</div>
                   ) : null}
@@ -348,35 +348,36 @@ export default function DepartmentMaster() {
                     name="departmentShortname"
                     label={<CustomLabel text={t("text.enterdeptCode")} />}
                     value={formik.values.departmentName ? formik.values.departmentShortname : ""}
-                    disabled = {!formik.values.departmentName}
+                    disabled={!formik.values.departmentName}
                     placeholder={t("text.enterdeptCode")}
                     size="small"
                     fullWidth
                     style={{ backgroundColor: "white" }}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    error = {formik.touched.departmentShortname && Boolean(formik.errors.departmentName)}
-                    helperText ={formik.touched.departmentShortname &&   formik.errors.departmentName}
+                    error={formik.touched.departmentShortname && Boolean(formik.errors.departmentName)}
+                    helperText={formik.touched.departmentShortname && formik.errors.departmentName}
                   />
                 </Grid>
-                <Grid item xs={2}  sx={{m:-1}}>
+                <Grid item xs={2} sx={{ m: -1 }}>
                   {editId === -1 && (
-                  //{editId === -1 && permissionData?.isAdd && (
-  <ButtonWithLoader
-    buttonText={t("text.save")}
-    onClickHandler={handleSubmitWrapper}
-    
-    fullWidth={true}
-  />
-)}
+                    //{editId === -1 && permissionData?.isAdd && (
+                    <ButtonWithLoader
+                      buttonText={t("text.save")}
+                      onClickHandler={handleSubmitWrapper}
+                      disabled = {!formik.values.departmentShortname}
 
-{editId !== -1 && (
-  <ButtonWithLoader
-    buttonText={t("text.update")}
-    onClickHandler={handleSubmitWrapper}
-    fullWidth={true}
-  />
-)}
+                      fullWidth={true}
+                    />
+                  )}
+
+                  {editId !== -1 && (
+                    <ButtonWithLoader
+                      buttonText={t("text.update")}
+                      onClickHandler={handleSubmitWrapper}
+                      fullWidth={true}
+                    />
+                  )}
                 </Grid>
               </Grid>
             </form>

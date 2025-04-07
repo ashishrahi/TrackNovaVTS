@@ -108,8 +108,8 @@ const CreatemaileventForm = () => {
 
     return (
         <Container>
-            <div
-                style={{
+            <Box
+                sx={{
                     padding: "-5px 5px",
                     backgroundColor: "#ffffff",
                     borderRadius: "5px",
@@ -156,7 +156,8 @@ const CreatemaileventForm = () => {
                             <Grid item lg={4} xs={12}>
                                 <Autocomplete
                                     disablePortal
-                                    options={unitOptions}
+                                    options={formik.values.eventName ? unitOptions : []}
+                                    disabled = {!formik.values.eventName}
                                     fullWidth
                                     size="small"
                                     onChange={(_, newValue: any) => {
@@ -202,6 +203,8 @@ const CreatemaileventForm = () => {
                                         buttonText="Save"
                                         onClickHandler={handleSubmitWrapper}
                                         fullWidth
+                                        disabled = {!formik.values.eventType}
+                                        sx={{Opacity : !formik.values.eventType ? 0.5 : 1}}
                                     />
                                 </Grid>
                             </Grid>
@@ -219,7 +222,7 @@ const CreatemaileventForm = () => {
                         </Grid>
                     </form>
                 </CardContent>
-            </div>
+            </Box>
         </Container>
     );
 };

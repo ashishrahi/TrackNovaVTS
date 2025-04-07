@@ -296,6 +296,7 @@ export default function FileMaster() {
 
   return (
     <Container>
+      <Box>
       <Grid item lg={6} sm={6} xs={12} sx={{ marginTop: "3vh" }}>
         <Card
           style={{
@@ -389,7 +390,8 @@ export default function FileMaster() {
                 <Grid item xs={5} sm={5}>
                   <TranslateTextField
                     label={t("text.EnterDistrictName")}
-                    value={formik.values.cityName}
+                    value={formik.values.cityName ? formik.values.cityName : ""}
+                    disabled = {!formik.values.cityName}
                     onChangeText={(text: string) =>
                       handleConversionChange("cityName", text)
                     }
@@ -410,6 +412,7 @@ export default function FileMaster() {
                       buttonText={t("text.save")}
                       onClickHandler={handleSubmitWrapper}
                       fullWidth={true}
+                      disabled = {!formik.values.cityName}
                     />
                   )}
 
@@ -448,6 +451,7 @@ export default function FileMaster() {
       </Grid>
       <ToastApp />
       
-    </Container>
+      </Box>
+      </Container>
   );
 }

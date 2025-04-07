@@ -203,17 +203,15 @@ const Creategroupmaster = (props: Props) => {
               <Grid item xs={12} sm={6} lg={8}>
                 <TextField
                   label={t("text.description1")}
-                  value={formik.values.description}
+                  value={formik.values.name ? formik.values.description : ""}
+                  disabled = {!formik.values.name}
                   onChange={(e) => formik.setFieldValue("description", e.target.value)}
                   required={false}
                   fullWidth
                   size="small"
+                  error = {formik.touched.description && Boolean(formik.errors.description)}
+                  helperText = {formik.touched.description && formik.errors.description}
                 />
-                {formik.touched.description && formik.errors.description ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.description}
-                  </div>
-                ) : null}
               </Grid>
 
 
@@ -257,10 +255,12 @@ const Creategroupmaster = (props: Props) => {
                   <Button
                     type="submit"
                     fullWidth
+                    disabled={!formik.values.description}
                     style={{
                       backgroundColor: `var(--header-background)`,
                       color: "white",
                       marginTop: "10px",
+                      opacity:!formik.values.description ? 0.5 : 1
                     }}
                   >
                     {t("text.save")}

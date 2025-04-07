@@ -11,6 +11,7 @@ import {
   TextareaAutosize,
   Table,
   Container,
+  Box,
 } from "@mui/material";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -90,16 +91,16 @@ const BrandMasterAdd = (props: Props) => {
     validationSchema: Yup.object({
       brandname: Yup.string()
         .required(t("text.reqBrandName")),
-        // .min(2, "Brand Name must be at least 2 characters")
-        // .max(50, "Brand Name cannot exceed 50 characters"),
+      // .min(2, "Brand Name must be at least 2 characters")
+      // .max(50, "Brand Name cannot exceed 50 characters"),
       brandCode: Yup.string()
         .required(t("text.reqBrandCode")),
-        // .min(1, "Brand Code must be at least 1 character")
-        // .max(10, "Brand Code cannot exceed 10 characters"),
+      // .min(1, "Brand Code must be at least 1 character")
+      // .max(10, "Brand Code cannot exceed 10 characters"),
       brandshortname: Yup.string()
         .required(t("text.requiredShortName"))
-        // .min(2, "Short Name must be at least 2 characters")
-        // .max(20, "Short Name cannot exceed 20 characters"),
+      // .min(2, "Short Name must be at least 2 characters")
+      // .max(20, "Short Name cannot exceed 20 characters"),
     }),
     onSubmit: async (values) => {
       const response = await api.post(`Brand/AddUpdateBrandmaster`, values);
@@ -116,8 +117,8 @@ const BrandMasterAdd = (props: Props) => {
   const back = useNavigate();
   return (
     <Container>
-      <div
-        style={{
+      <Box
+        sx={{
           padding: "-5px 5px",
           backgroundColor: "#ffffff",
           borderRadius: "5px",
@@ -187,22 +188,22 @@ const BrandMasterAdd = (props: Props) => {
               </Grid> */}
 
               <Grid item xs={12} sm={4} lg={4}>
-  <TextField
-    label={<CustomLabel text={t("text.BrandName")} required={true} />}
-    variant="outlined"
-    fullWidth
-    size="small"
-    name="brandname"
-    id="brandname"
-    value={formik.values.brandname}
-    // placeholder={t("text.BrandName")}
-    onChange={formik.handleChange}
-    onBlur={formik.handleBlur}
-    error={formik.touched.brandname && Boolean(formik.errors.brandname)}
-    helperText = {formik.touched.brandname && formik.errors.brandname}
-    
-  />
-</Grid>
+                <TextField
+                  label={<CustomLabel text={t("text.BrandName")} required={true} />}
+                  variant="outlined"
+                  fullWidth
+                  size="small"
+                  name="brandname"
+                  id="brandname"
+                  value={formik.values.brandname}
+                  // placeholder={t("text.BrandName")}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={formik.touched.brandname && Boolean(formik.errors.brandname)}
+                  helperText={formik.touched.brandname && formik.errors.brandname}
+
+                />
+              </Grid>
 
 
 
@@ -214,12 +215,13 @@ const BrandMasterAdd = (props: Props) => {
                   size="small"
                   name="brandCode"
                   id="brandCode"
-                  value={formik.values.brandCode}
+                  value={formik.values.brandname ? formik.values.brandCode : ""}
+                  disabled ={!formik.values.brandname}
                   placeholder={t("text.BrandCode")}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
-                  error ={formik.touched.brandCode && Boolean(formik.errors.brandCode)}
-                  helperText = {formik.touched.brandCode && formik.errors.brandCode}
+                  error={formik.touched.brandCode && Boolean(formik.errors.brandCode)}
+                  helperText={formik.touched.brandCode && formik.errors.brandCode}
                 />
               </Grid>
 
@@ -238,33 +240,36 @@ const BrandMasterAdd = (props: Props) => {
                 ) : null}
               </Grid> */}
               <Grid item xs={12} sm={4} lg={4}>
-  <TextField
-    label={<CustomLabel text={t("text.ShortName")} required={true} />}
-    variant="outlined"
-    fullWidth
-    size="small"
-    name="brandshortname"
-    id="brandshortname"
-    value={formik.values.brandshortname}
-    placeholder={t("text.ShortName")}
-    onChange={formik.handleChange}
-    onBlur={formik.handleBlur}
-    error = {formik.touched.brandshortname && Boolean(formik.errors.brandshortname)}
-    helperText = {formik.touched.brandshortname && formik.errors.brandshortname}
+                <TextField
+                  label={<CustomLabel text={t("text.ShortName")} required={true} />}
+                  variant="outlined"
+                  fullWidth
+                  size="small"
+                  name="brandshortname"
+                  id="brandshortname"
+                  value={formik.values.brandCode ? formik.values.brandshortname : ""}
+                  disabled = {!formik.values.brandCode}
+                  placeholder={t("text.ShortName")}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={formik.touched.brandshortname && Boolean(formik.errors.brandshortname)}
+                  helperText={formik.touched.brandshortname && formik.errors.brandshortname}
 
- />
- 
-</Grid>
+                />
+
+              </Grid>
 
 
               <Grid item lg={6} sm={6} xs={12}>
                 <Button
                   type="submit"
                   fullWidth
+                  disabled={!formik.values.brandshortname}
                   style={{
                     backgroundColor: `var(--header-background)`,
                     color: "white",
                     marginTop: "10px",
+                    opacity:!formik.values.brandshortname ? 0.5 : 1
                   }}
                 >
                   {t("text.save")}
@@ -287,7 +292,7 @@ const BrandMasterAdd = (props: Props) => {
             </Grid>
           </form>
         </CardContent>
-      </div>
+      </Box>
     </Container>
   );
 };

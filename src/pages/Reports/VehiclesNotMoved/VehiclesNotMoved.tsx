@@ -17,6 +17,7 @@ import {
   RadioGroup,
   Radio,
   Autocomplete,
+  Container,
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import Switch from "@mui/material/Switch";
@@ -288,7 +289,7 @@ export default function VehiclesNotMoved() {
   });
 
   return (
-    <>
+    <Container>
       <Card
         style={{
           width: "100%",
@@ -508,6 +509,6 @@ export default function VehiclesNotMoved() {
         </Paper>
       </Card>
       <ToastApp />
-    </>
+    </Container>
   );
 }

@@ -13,6 +13,7 @@ import {
   InputAdornment,
   IconButton,
   Container,
+  Box,
 } from "@mui/material";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -269,8 +270,8 @@ const VehicleTypeInfoAdd = (props: Props) => {
 
   return (
     <Container>
-      <div
-        style={{
+      <Box
+        sx={{
           padding: "-5px 5px",
           backgroundColor: "#ffffff",
           borderRadius: "5px",
@@ -358,7 +359,8 @@ const VehicleTypeInfoAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="vehicle-autocomplete"
-                  options={vehicleOption}
+                  options={formik.values.effectiveDate ? vehicleOption : []}
+                  disabled = {!formik.values.effectiveDate}
                   fullWidth
                   size="small"
                   onChange={(event, newValue) => {
@@ -621,7 +623,7 @@ const VehicleTypeInfoAdd = (props: Props) => {
             </Grid>
           </form>
         </CardContent>
-      </div>
+      </Box>
     </Container>
   );
 };

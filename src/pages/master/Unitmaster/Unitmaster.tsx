@@ -34,6 +34,7 @@ import "react-transliterate/dist/index.css";
 import TranslateTextField from "../../../TranslateTextField";
 // import CustomDataGrids from "../../../utils/CustomDataGrids";
 import CustomDataGrid from "../../../utils/CustomDatagrid";
+import { Opacity } from "@mui/icons-material";
 
 interface MenuPermission {
   isAdd: boolean;
@@ -388,7 +389,8 @@ export default function Unitmaster() {
                   size="small"
                   name="unitShortname"
                   id="unitShortname"
-                  value={formik.values.unitShortname}
+                  value={formik.values.unitName ? formik.values.unitShortname : ""}
+                  disabled ={!formik.values.unitName}
                   placeholder={t("text.enterunitShortname")}
                   onChange={formik.handleChange}
                 />
@@ -400,7 +402,9 @@ export default function Unitmaster() {
                   <ButtonWithLoader
                     buttonText={t("text.save")}
                     onClickHandler={handleSubmitWrapper}
+                    disabled = {!formik.values.unitShortname}
                     fullWidth={true}
+                    // sx={{Opacity : !formik.values.unitShortname ? 0.5 : 1}}
                   />
                 )}
 

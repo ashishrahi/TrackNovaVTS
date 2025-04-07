@@ -477,6 +477,7 @@ export default function FuelBalCorrection() {
                 <Grid item xs={12} sm={6}>
                   <Button
                     type="submit"
+                    
                     fullWidth
                     style={{
                       backgroundColor: `var(--header-background)`,

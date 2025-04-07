@@ -36,6 +36,7 @@ import TranslateTextField from "../../../TranslateTextField";
 import CustomDataGrid from "../../../utils/CustomDatagrid";
 import dayjs from "dayjs";
 import DataGrids from "../../../utils/Datagrids";
+import { Opacity } from "@mui/icons-material";
 
 interface MenuPermission {
     isAdd: boolean;
@@ -249,13 +250,13 @@ export default function Taxmaster() {
                         field: "effectiveDate",
                         headerName: t("text.effectiveDate"),
                         flex: 1,
-                        renderCell(params:any) {
+                        renderCell(params: any) {
                             // {console.log(params)}
                             return dayjs(params.row.effectiveDate).format("DD-MM-YYYY");
                         },
                         // headerClassName: "MuiDataGrid-colCell",
                     },
-                   
+
                 ];
                 setColumns(columns as any);
             }
@@ -279,7 +280,7 @@ export default function Taxmaster() {
             taxId: -1,
             taxName: "",
             taxPercentage: "",
-            effectiveDate:"",
+            effectiveDate: "",
             sortOrder: 0,
             isActive: true,
             user_ID: Userid,
@@ -345,8 +346,8 @@ export default function Taxmaster() {
                         <Grid item lg={2} md={2} xs={12} marginTop={2}>
                             <select
                                 className="language-dropdown"
-                                // value={lang}
-                                // onChange={(e) => setLang(e.target.value as Language)}
+                            // value={lang}
+                            // onChange={(e) => setLang(e.target.value as Language)}
                             >
                                 {Languages.map((l) => (
                                     <option key={l.value} value={l.value}>
@@ -388,9 +389,10 @@ export default function Taxmaster() {
                                     variant="outlined"
                                     fullWidth
                                     size="small"
-                                    name="taxPercentage"  
-                                    id="taxPercentage"   
-                                    value={formik.values.taxPercentage}
+                                    name="taxPercentage"
+                                    id="taxPercentage"
+                                    value={formik.values.taxName ? formik.values.taxPercentage : ""}
+                                    disabled = {!formik.values.taxName}
                                     placeholder={t("text.entertaxPercentage")}
                                     onChange={formik.handleChange}
                                 />
@@ -406,16 +408,17 @@ export default function Taxmaster() {
                                     variant="outlined"
                                     fullWidth
                                     size="small"
-                                    name="effectiveDate"  
-                                    id="effectiveDate"   
+                                    name="effectiveDate"
+                                    id="effectiveDate"
                                     type="date"
-                                    value={formik.values.effectiveDate}
+                                    value={formik.values.taxPercentage ? formik.values.effectiveDate :""}
+                                    disabled = {!formik.values.taxPercentage}
                                     placeholder={t("text.entereffectiveDate")}
                                     onChange={formik.handleChange}
-                                    InputLabelProps={{shrink:true}}
+                                    InputLabelProps={{ shrink: true }}
                                 />
                             </Grid>
-                            
+
 
                             <Grid item xs={3} sx={{ m: -1 }}>
                                 {editId === -1 && (
@@ -424,6 +427,8 @@ export default function Taxmaster() {
                                         buttonText={t("text.save")}
                                         onClickHandler={handleSubmitWrapper}
                                         fullWidth={true}
+                                        disabled ={!formik.values.effectiveDate}
+                                        sx={{Opacity:!formik.values.effectiveDate ? 0.5 : 1}}
                                     />
                                 )}
 

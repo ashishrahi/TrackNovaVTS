@@ -255,7 +255,8 @@ const TimeDateDisplay = React.memo(() => {
             // minWidth: { xs: "6.25rem", sm: "7.5rem", md: "8.75rem" },
             textAlign: "right",
             fontFamily: "monospace",
-            fontWeight: 500
+            fontWeight: 500,
+            marginRight:'20px'
 
           }}
         >
@@ -684,8 +685,8 @@ export default function MiniDrawer({ items }: any) {
               display: "flex",
               justifyContent: "flex-start",
               alignItems: "center",
-              pt: { xs: "0.625rem", sm: "0.75rem", md: "1rem" },
-              pb: { xs: "0.625rem", sm: "0.75rem", md: "1rem" },
+              // pt: { xs: "0.625rem", sm: "0.75rem", md: "1rem" },
+              // pb: { xs: "0.625rem", sm: "0.75rem", md: "1rem" },
             }}
           >
             <IconButton
@@ -852,8 +853,8 @@ export default function MiniDrawer({ items }: any) {
             alignItems: "center",
             backgroundColor: headerColor1,
             borderBottomRightRadius: "1rem",
-            height: { xs: "5vh", sm: "4.5vh", md: "3.5vh" }, // Responsive height
-            padding: { xs: "0.3rem 0.5rem", sm: "0.5rem 0.625rem" }, // Responsive padding
+            // height: { xs: "5vh", sm: "4.5vh", md: "3.5vh" }, // Responsive height
+            // padding: { xs: "0.3rem 0.5rem", sm: "0.5rem 0.625rem" }, // Responsive padding
           }}
         >
           {/* Breadcrumbs */}
@@ -943,6 +944,7 @@ export default function MiniDrawer({ items }: any) {
             "&::-webkit-scrollbar": { display: "none" },
             scrollbarWidth: "none",
             msOverflowStyle: "none",
+            
           },
         }}
       >

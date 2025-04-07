@@ -170,7 +170,8 @@ const MenuMasterAdd = (props: Props) => {
                   name="pageUrl"
                   id="pageUrl"
                   label={<span>{t("text.EnterPageURL")}</span>}
-                  value={formik.values.pageUrl}
+                  value={formik.values.menuName ? formik.values.pageUrl : ""}
+                  disabled = {!formik.values.menuName}
                   placeholder={t("text.EnterPageURL")}
                   size="small"
                   fullWidth
@@ -192,7 +193,8 @@ const MenuMasterAdd = (props: Props) => {
                   name="icon"
                   id="icon"
                   label={<span>{t("text.EnterIcon")}</span>}
-                  value={formik.values.icon}
+                  value={formik.values.pageUrl ? formik.values.icon :""}
+                  disabled = {!formik.values.pageUrl}
                   placeholder={t("text.EnterIcon")}
                   size="small"
                   fullWidth
@@ -211,7 +213,8 @@ const MenuMasterAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={option}
+                  options={formik.values.icon ? option : []}
+                  disabled ={!formik.values.icon}
                   fullWidth
                   onOpen={() => {
                     getMenuName();
@@ -236,7 +239,8 @@ const MenuMasterAdd = (props: Props) => {
                   name="displayNo"
                   id="displayNo"
                   label={<span>{t("text.EnterdisplayNo")}</span>}
-                  value={formik.values.displayNo}
+                  value={formik.values.icon ? formik.values.displayNo : ""}
+                  disabled ={!formik.values.icon}
                   placeholder={t("text.EnterdisplayNo")}
                   size="small"
                   fullWidth
@@ -257,10 +261,12 @@ const MenuMasterAdd = (props: Props) => {
                   <Button
                     type="submit"
                     variant="contained"
+                    disabled ={!formik.values.icon}
                     style={{
                       width: "48%",
                       backgroundColor: "#059669",
                       margin: "1%",
+                      opacity:!formik.values.displayNo ? 0.5 : 1
                     }}
                   >
                     {t("text.save")}
