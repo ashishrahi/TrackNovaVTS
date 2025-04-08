@@ -11,6 +11,7 @@ import {
   TextareaAutosize,
   Table,
   Container,
+  Box,
 } from "@mui/material";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -300,8 +301,8 @@ const BinKudagharAdd = (props: Props) => {
 
   return (
     <Container>
-      <div
-        style={{
+      <Box
+        sx={{
           padding: "-5px 5px",
           backgroundColor: "#ffffff",
           borderRadius: "5px",
@@ -403,13 +404,14 @@ const BinKudagharAdd = (props: Props) => {
                       text={t("text.EnterBinWardNumber")}
                     />
                   }
-                  disabled={true}
                   variant="outlined"
                   fullWidth
                   size="small"
                   name="areaWardMaster.wardNumber"
                   id="areaWardMaster.wardNumber"
-                  value={formik.values.areaWardMaster.wardNumber}
+                  value={formik.values.areaWardMaster.areaName ? formik.values.areaWardMaster.wardNumber : ""}
+                  disabled={!formik.values.areaWardMaster.areaName}
+                  
                   placeholder={t("text.EnterBinWardNumber")}
                   onChange={formik.handleChange}
                 />
@@ -424,7 +426,9 @@ const BinKudagharAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={zoneOption}
+                  options={formik.values.areaWardMaster.areaName ? zoneOption : []}
+                  disabled = {!formik.values.areaWardMaster.areaName}
+                  
                   fullWidth
                   size="small"
                   onChange={(event: any, newValue: any) => {
@@ -451,7 +455,8 @@ const BinKudagharAdd = (props: Props) => {
               <Grid item xs={12} sm={4} lg={4}>
                 <TranslateTextField
                   label={t("text.EnterBinName")}
-                  value={formik.values.binLocName}
+                  value={formik.values.zoneMaster.zoneName ? formik.values.binLocName: ""}
+                  disabled = {!formik.values.zoneMaster.zoneName}
                   onChangeText={(text: string) => formik.setFieldValue("binLocName", text)}
                   required={true}
                   lang={lang}
@@ -471,21 +476,21 @@ const BinKudagharAdd = (props: Props) => {
                   size="small"
                   name="binLocCode"
                   id="binLocCode"
-                  value={formik.values.binLocCode}
+                  value={formik.values.binLocName? formik.values.binLocCode : ""}
+                  disabled = {!formik.values.binLocName}
                   placeholder={t("text.EnterBinCode")}
                   onChange={formik.handleChange}
+                  error = {formik.touched.binLocCode && Boolean(formik.errors.binLocCode)}
+                  helperText = {formik.touched.binLocCode && formik.errors.binLocCode}
+
                 />
-                {formik.touched.binLocCode && formik.errors.binLocCode ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.binLocCode}
-                  </div>
-                ) : null}
               </Grid>
 
               <Grid item xs={12} sm={4} lg={4}>
                 <TranslateTextField
                   label={t("text.EnterBinRFID")}
-                  value={formik.values.rfid}
+                  value={formik.values.binLocCode ? formik.values.rfid : ""}
+                  disabled = {!formik.values.binLocCode}
                   onChangeText={(text: string) => formik.setFieldValue("rfid", text)}
                   required={true}
                   lang={lang}
@@ -500,7 +505,8 @@ const BinKudagharAdd = (props: Props) => {
               <Grid item xs={12} sm={12} lg={12}>
                 <TranslateTextField
                   label={t("text.EnterBinDesc")}
-                  value={formik.values.description}
+                  value={formik.values.rfid ? formik.values.description : ""}
+                  disabled = {!formik.values.rfid}
                   onChangeText={(text: string) => formik.setFieldValue("description", text)}
                   required={true}
                   lang={lang}
@@ -517,10 +523,12 @@ const BinKudagharAdd = (props: Props) => {
                 <Button
                   type="submit"
                   fullWidth
+                  disabled ={!formik.values.description}
                   style={{
                     backgroundColor: `var(--header-background)`,
                     color: "white",
                     marginTop: "10px",
+                    opacity : !formik.values.description ? 0.5 : 1
                   }}
                 >
                   {t("text.save")}
@@ -544,7 +552,7 @@ const BinKudagharAdd = (props: Props) => {
             </Grid>
           </form>
         </CardContent>
-      </div>
+      </Box>
     </Container>
   );
 };

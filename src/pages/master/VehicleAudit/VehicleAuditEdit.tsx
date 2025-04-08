@@ -158,7 +158,7 @@ const VehicleAuditEdit = (props: Props) => {
       "itemmasterid": -1
     };
     const response = await api.post(`ItemMaster/GetItemMaster`, collectData);
-    const data = response.data.data;
+    const data = response?.data?.data;
     const arr = [];
     for (let index = 0; index < data.length; index++) {
       arr.push({
@@ -304,9 +304,9 @@ const VehicleAuditEdit = (props: Props) => {
       // values.vendor = vendorDetail;
 
       const response = await api.post(`VehicleAuditInfo/AddUpdateVehicleAuditInfo`, values);
-      if (response.data.status === 1) {
+      if (response?.data?.status === true) {
         setToaster(false);
-        toast.success(response.data.message);
+        toast.success(response?.data?.message);
         navigate("/vehiclemanagement/vehicleauditinformation");
       } else {
         setToaster(true);
@@ -319,8 +319,8 @@ const VehicleAuditEdit = (props: Props) => {
 
   return (
     <Container>
-      <div
-        style={{
+      <Box
+        sx={{
           padding: "-5px 5px",
           backgroundColor: "#ffffff",
           borderRadius: "5px",
@@ -815,7 +815,7 @@ const VehicleAuditEdit = (props: Props) => {
             </Grid>
           </form>
         </CardContent>
-      </div>
+      </Box>
     </Container>
   );
 };

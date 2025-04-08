@@ -10,6 +10,10 @@ interface ReusableTextFieldProps {
   onChangeText: (text: string) => void;
   required?: boolean;
   lang: string;
+  error?: boolean;
+  helperText?: React.ReactNode;
+  size?: "small" | "medium";
+  disabled?: boolean;
 }
 
 const TranslateTextField: React.FC<ReusableTextFieldProps> = ({
@@ -18,6 +22,10 @@ const TranslateTextField: React.FC<ReusableTextFieldProps> = ({
   onChangeText,
   required = false,
   lang,
+  error = false,
+  helperText = undefined,
+  size = "small",
+  disabled = false,
 }) => {
   const { t } = useTranslation();
 
@@ -26,15 +34,19 @@ const TranslateTextField: React.FC<ReusableTextFieldProps> = ({
       label={<CustomLabel text={label} required={required} />}
       variant="outlined"
       fullWidth
-      size="small"
+      size={size}
+      disabled={disabled}
+      error={error}
+      helperText={helperText}
       InputProps={{
         inputComponent: ReactTransliterate as any,
         inputProps: {
-          value: value,
-          onChangeText: onChangeText,
+          value,
+          onChangeText,
           lang,
           placeholder: label,
           id: "react-transliterate-input",
+          disabled,
         },
       }}
       sx={{
@@ -58,17 +70,11 @@ const TranslateTextField: React.FC<ReusableTextFieldProps> = ({
           padding: "8.5px 14px",
           border: 0,
           boxSizing: "content-box",
-          //height: "1.5em",
           margin: 0,
           width: "93%",
           minWidth: 0,
         },
         "& .MuiOutlinedInput-notchedOutline": {
-          // position: "absolute",
-          // top: 0,
-          // left: 0,
-          // right: 0,
-          // bottom: 0,
           border: "1px solid rgba(0, 0, 0, 0.23)",
           borderRadius: "inherit",
         },

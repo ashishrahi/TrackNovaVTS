@@ -710,7 +710,7 @@ export default function FuelConspWithOpening() {
                 multiple
                 disablePortal
                 id="combo-box-demo"
-                options={VnoOption}
+                options={ VnoOption}
                 fullWidth
                 size="small"
                 onChange={(event: any, newValue: any) => {

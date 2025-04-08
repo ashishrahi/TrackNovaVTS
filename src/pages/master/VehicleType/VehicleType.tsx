@@ -72,16 +72,16 @@ export default function VehicleType() {
     console.log("collectData " + JSON.stringify(collectData));
     api
       .delete(`VehicleType/DeleteEscrapVehicleType`, {
-        headers: {
-          'Content-Type': 'application/json',
-          vehicleTypeId: delete_id,
-        },
+        // headers: {
+        //   'Content-Type': 'application/json',
+        //   vehicleTypeId: delete_id,
+        // },
         data: {
           vehicleTypeId: delete_id,
         }
       })
       .then((response) => {
-        if (response.data.status===1) {
+        if (response.data.isSuccess===true) {
           toast.success(response.data.message);
         } else {
           toast.error(response.data.message);

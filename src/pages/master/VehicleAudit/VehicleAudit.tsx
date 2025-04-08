@@ -106,8 +106,8 @@ export default function VehicleAudit() {
     };
     console.log("collectData " + JSON.stringify(collectData));
     api.delete(`VehicleAuditInfo/DeleteVehicleAuditInfo`, { data: collectData }).then((response) => {
-      if (response.data.status === 1) {
-        toast.success(response.data.message);
+      if (response?.data?.isSuccess === true) {
+        toast.success(response?.data?.message);
 
       } else {
         toast.error(response.data.message);

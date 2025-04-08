@@ -40,7 +40,7 @@ import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import CircularProgress from "@mui/material/CircularProgress";
 import { useTranslation } from "react-i18next";
-import { useFormik } from "formik";
+import { Formik, useFormik } from "formik";
 import * as Yup from "yup";
 import { Flip, toast, ToastContainer } from "react-toastify";
 import ToastApp from "../../../ToastApp";
@@ -1034,7 +1034,8 @@ export default function UserPermissionMaster() {
                   size="small"
                   name="registerModel.password"
                   id="registerModel.password"
-                  value={formik.values.registerModel.password}
+                  value={formik.values.registerModel.username ? formik.values.registerModel.password : ""}
+                  disabled = {!formik.values.registerModel.username}
                   placeholder="Password"
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
@@ -1095,7 +1096,8 @@ export default function UserPermissionMaster() {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={roleOption}
+                  options={formik.values.registerModel.password ? roleOption : []}
+                  disabled = {!formik.values.registerModel.password}
                   fullWidth
                   size="small"
                   onChange={(event, newValue) => {

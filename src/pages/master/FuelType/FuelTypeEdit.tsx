@@ -10,6 +10,8 @@ import {
   Typography,
   TextareaAutosize,
   Table,
+  Container,
+  Box,
 } from "@mui/material";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -103,9 +105,9 @@ const FuelTypeEdit = (props: Props) => {
   const back = useNavigate();
 
   return (
-    <div>
-      <div
-        style={{
+    <Container>
+      <Box
+        sx={{
           padding: "-5px 5px",
           backgroundColor: "#ffffff",
           borderRadius: "5px",
@@ -253,8 +255,8 @@ const FuelTypeEdit = (props: Props) => {
             </Grid>
           </form>
         </CardContent>
-      </div>
-    </div>
+      </Box>
+    </Container>
   );
 };
 

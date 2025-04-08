@@ -30,6 +30,7 @@ import { toast } from "react-toastify";
 import ToastApp from "../../../ToastApp";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import api from "../../../utils/Url";
+import { useSelector, UseSelector } from "react-redux/es/hooks/useSelector";
 
 const style = {
   position: "absolute" as "absolute",
@@ -112,6 +113,7 @@ export default function RoleMaster() {
   const [isLoading, setIsLoading] = useState(true);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const [coords, setCoords] = useState({ x: 0, y: 0 });
+  
 
   const {  t } = useTranslation();
 
@@ -745,11 +747,13 @@ export default function RoleMaster() {
                   <Button
                     type="submit"
                     fullWidth
+                    disabled={!formik.values.roleName}
                     style={{
                       backgroundColor: `var(--header-background)`,
                       color: `var(--header-color)`,
                       marginBottom: "10px",
                       marginTop: "3px",
+                      opacity: !formik.values.roleName ? 0.5 : 1
                     }}
                   >
                     {editID == "-1" ? t("text.save") : t("text.update")}
@@ -797,7 +801,8 @@ export default function RoleMaster() {
                       >
                         <td>{t("text.MenuName")}</td>
                         <td>
-                          {t("text.add")} <br />
+                          {t("text.add")}
+                           <br />
                           <input
                             type="checkbox"
                             style={{

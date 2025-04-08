@@ -149,7 +149,7 @@ const VehicleAuditAdd = (props: Props) => {
 
     };
     const response = await api.post(`DeviceType/GetDeviceType`, collectData);
-    const data = response.data.data;
+    const data = response?.data?.data;
     const arr = [];
     for (let index = 0; index < data.length; index++) {
       arr.push({
@@ -392,7 +392,7 @@ const VehicleAuditAdd = (props: Props) => {
       // values.vendor = vendorDetail;
 
       const response = await api.post(`VehicleAuditInfo/AddUpdateVehicleAuditInfo`, values);
-      if (response.data.status === 1) {
+      if (response.data.status === true) {
         setToaster(false);
         toast.success(response.data.message);
         navigate("/vehiclemanagement/vehicleauditinformation");
@@ -407,8 +407,8 @@ const VehicleAuditAdd = (props: Props) => {
 
   return (
     <Container>
-      <div
-        style={{
+      <Box
+        sx={{
           padding: "-5px 5px",
           backgroundColor: "#ffffff",
           borderRadius: "5px",
@@ -559,7 +559,8 @@ const VehicleAuditAdd = (props: Props) => {
                   name="empName"
                   id="empName"
                   placeholder={t("text.DriverName")}
-                  value={formik.values.empName}
+                  value={formik.values.vehicleNo ? formik.values.empName : ""}
+                  disabled ={!formik.values.vehicleNo}
                   onChange={formik.handleChange}
                 />
               </Grid>
@@ -573,7 +574,8 @@ const VehicleAuditAdd = (props: Props) => {
                   name="empMobileNo"
                   id="empMobileNo"
                   placeholder={t("text.DriverMobileNo")}
-                  value={formik.values.empMobileNo}
+                  value={ formik.values.empName ? formik.values.empMobileNo : ""}
+                  disabled = {!formik.values.empName}
                   onChange={formik.handleChange}
                 />
               </Grid>
@@ -587,7 +589,8 @@ const VehicleAuditAdd = (props: Props) => {
                   name="serviceEngg"
                   id="serviceEngg"
                   placeholder={t("text.ServiceEngg")}
-                  value={formik.values.serviceEngg}
+                  value={formik.values.empMobileNo ? formik.values.serviceEngg : ""}
+                  disabled = {!formik.values.empMobileNo}
                   onChange={formik.handleChange}
                 />
               </Grid>
@@ -601,7 +604,8 @@ const VehicleAuditAdd = (props: Props) => {
                   name="simNo"
                   id="simNo"
                   placeholder={t("text.SimNo")}
-                  value={formik.values.simNo}
+                  value={formik.values.serviceEngg ? formik.values.simNo : ""}
+                  disabled = {!formik.values.serviceEngg}
                   onChange={formik.handleChange}
                 />
               </Grid>
@@ -615,7 +619,8 @@ const VehicleAuditAdd = (props: Props) => {
                   name="oldSimNo"
                   id="oldSimNo"
                   placeholder={t("text.OldSimNo")}
-                  value={formik.values.oldSimNo}
+                  value={formik.values.simNo ? formik.values.oldSimNo : ""}
+                  disabled = {!formik.values.simNo}
                   onChange={formik.handleChange}
                 />
               </Grid>
@@ -629,7 +634,8 @@ const VehicleAuditAdd = (props: Props) => {
                   name="deviceNo"
                   id="deviceNo"
                   placeholder={t("text.DeviceNo")}
-                  value={formik.values.deviceNo}
+                  value={formik.values.oldSimNo ? formik.values.deviceNo : ""}
+                  disabled = {!formik.values.oldSimNo}
                   onChange={formik.handleChange}
                 />
               </Grid>
@@ -643,7 +649,8 @@ const VehicleAuditAdd = (props: Props) => {
                   name="olddeviceNo"
                   id="olddeviceNo"
                   placeholder={t("text.OldDeviceNo")}
-                  value={formik.values.olddeviceNo}
+                  value={formik.values.deviceNo ? formik.values.olddeviceNo : ""}
+                  disabled ={!formik.values.deviceNo}
                   onChange={formik.handleChange}
                 />
               </Grid>
@@ -653,7 +660,8 @@ const VehicleAuditAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={mrnTypeOption}
+                  options={formik.values.olddeviceNo ? mrnTypeOption :[]}
+                  disabled = {!formik.values.olddeviceNo}
                   fullWidth
                   size="small"
                   onChange={(event: any, newValue: any) => {
@@ -674,7 +682,8 @@ const VehicleAuditAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={deviceOption}
+                  options={formik.values.deviceNo ?  deviceOption : []}
+                  disabled ={!formik.values.deviceNo}
                   fullWidth
                   size="small"
                   onChange={(event: any, newValue: any) => {
@@ -698,7 +707,8 @@ const VehicleAuditAdd = (props: Props) => {
                   name="remark"
                   id="remark"
                   placeholder={t("text.Remark1")}
-                  value={formik.values.remark}
+                  value={formik.values.deviceType ? formik.values.remark : ""}
+                  disabled ={!formik.values.deviceType}
                   onChange={formik.handleChange}
                 />
               </Grid>
@@ -716,7 +726,7 @@ const VehicleAuditAdd = (props: Props) => {
                     row
                     aria-label="replacement-info"
                     name="replacement"
-                    value={formik.values.replacement}
+                    value={formik.values.deviceNo ? formik.values.replacement : ""}
                     onChange={(event) => formik.setFieldValue("replacement", event.target.value)}
                     style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}
                   >
@@ -762,6 +772,7 @@ const VehicleAuditAdd = (props: Props) => {
                   <TextField
                     type="file"
                     inputProps={{ accept: "image/*" }}
+                    disabled={!formik.values.replacement}
                     InputLabelProps={{ shrink: true }}
                     label={
                       <strong style={{ color: "#000" }}>
@@ -851,10 +862,12 @@ const VehicleAuditAdd = (props: Props) => {
                 <Button
                   type="submit"
                   fullWidth
+                  disabled ={!formik.values.imageFile}
                   style={{
                     backgroundColor: `var(--header-background)`,
                     color: "white",
                     marginTop: "10px",
+                    opacity:!formik.values.imageFile ? 0.5 : 1
                   }}
                 >
                   {t("text.save")}
@@ -878,7 +891,7 @@ const VehicleAuditAdd = (props: Props) => {
             </Grid>
           </form>
         </CardContent>
-      </div>
+      </Box>
     </Container>
   );
 };

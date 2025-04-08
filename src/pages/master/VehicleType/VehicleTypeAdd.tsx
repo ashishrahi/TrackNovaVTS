@@ -12,6 +12,7 @@ import {
 
   Table,
   Container,
+  Box,
 } from "@mui/material";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -43,7 +44,6 @@ const VehicleTypeAdd = (props: Props) => {
   const { defaultValues } = getISTDate();
   const [lang, setLang] = useState<Language>("en");
   const location = useLocation();
-  const [toaster, setToaster] = useState(false);
   const initialRowData = {
     activeClass: "",
     all: true,
@@ -51,7 +51,7 @@ const VehicleTypeAdd = (props: Props) => {
     isSuccess: true,
     message: "",
     srno: 0,
-    eScarp: true||false,
+    eScarp: true || false,
     eScarpPrevValue: "",
     css: "",
     vehicleTypeId: 0,
@@ -80,9 +80,9 @@ const VehicleTypeAdd = (props: Props) => {
       "showExisting": true,
       "isSuccess": true,
       "message": "",
-      
+
       "srno": 0,
-      "eScarp": true||false,
+      "eScarp": true || false,
       "eScarpPrevValue": "",
       "css": "",
       "vehicleTypeId": 0,
@@ -100,28 +100,26 @@ const VehicleTypeAdd = (props: Props) => {
     validationSchema: Yup.object({
       vehicleTypename: Yup.string()
         .required(t("text.reqVehicleType")),
-        // .min(2, "Vehicle Type Name must be at least 2 characters")
-        // .max(50, "Vehicle Type Name cannot exceed 50 characters"),
-        vehicleCode: Yup.string()
+      // .min(2, "Vehicle Type Name must be at least 2 characters")
+      // .max(50, "Vehicle Type Name cannot exceed 50 characters"),
+      vehicleCode: Yup.string()
         .required(t("text.reqVehicleCode")),
-        // .min(1, "Vehicle Code must be at least 1 character")
-        // .max(10, "Vehicle Code cannot exceed 10 characters"),
-        shortName: Yup.string()
+      // .min(1, "Vehicle Code must be at least 1 character")
+      // .max(10, "Vehicle Code cannot exceed 10 characters"),
+      shortName: Yup.string()
         .required(t("text.reqShortName")),
-        // .min(2, "Short Name must be at least 2 characters")
-        // .max(20, "Short Name cannot exceed 20 characters"),
+      // .min(2, "Short Name must be at least 2 characters")
+      // .max(20, "Short Name cannot exceed 20 characters"),
     }),
 
     onSubmit: async (values) => {
       // values.vendor = vendorDetail;
 
       const response = await api.post(`VehicleType/AddUpdateEscrapVehicleType`, values);
-      if (response.data.status===1) {
-        setToaster(false);
-        toast.success(response.data.message);
+      if (response?.data?.status === true) {
+        toast.success(response?.data?.message);
         navigate("/vehiclemanagement/vehicletype");
       } else {
-        setToaster(true);
         toast.error(response.data.message);
       }
     },
@@ -129,8 +127,8 @@ const VehicleTypeAdd = (props: Props) => {
   const back = useNavigate();
   return (
     <Container>
-      <div
-        style={{
+      <Box
+        sx={{
           padding: "-5px 5px",
           backgroundColor: "#ffffff",
           borderRadius: "5px",
@@ -182,7 +180,6 @@ const VehicleTypeAdd = (props: Props) => {
           <Divider />
           <br />
           <form onSubmit={formik.handleSubmit}>
-            {toaster === false ? "" : <ToastApp />}
             <Grid item xs={12} container spacing={2}>
               {/* <Grid item xs={12} sm={4} lg={4}>
                 <TranslateTextField
@@ -239,66 +236,62 @@ const VehicleTypeAdd = (props: Props) => {
               </Grid> */}
 
               <Grid item xs={12} sm={4} lg={4}>
-  <TextField
-    label={<CustomLabel text={t("text.VehicleTypeName1")} required={true} />}
-    variant="outlined"
-    fullWidth
-    size="small"
-    name="vehicleTypename"
-    id="vehicleTypename"
-    placeholder={t("text.VehicleTypeName1")}
-    value={formik.values.vehicleTypename}
-    onChange={formik.handleChange}
-    onBlur={formik.handleBlur}
-   // required={true}
-  />
-  {formik.touched.vehicleTypename && formik.errors.vehicleTypename ? (
-    <div style={{ color: "red", margin: "5px" }}>
-      {t(formik.errors.vehicleTypename)}
-    </div>
-  ) : null}
-</Grid>
+                <TextField
+                  label={<CustomLabel text={t("text.VehicleTypeName1")} required={true} />}
+                  variant="outlined"
+                  fullWidth
+                  size="small"
+                  name="vehicleTypename"
+                  id="vehicleTypename"
+                  placeholder={t("text.VehicleTypeName1")}
+                  value={formik.values.vehicleTypename}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                // required={true}
+                error = {formik.touched.vehicleTypename && Boolean(formik.errors.vehicleTypename)}
+                helperText = {formik.touched.vehicleTypename && formik.errors.vehicleTypename}
+                />
+                
+              </Grid>
 
-<Grid item xs={12} sm={4} lg={4}>
-  <TextField
-    label={<CustomLabel text={t("text.VehicleCode")} required={true} />}
-    variant="outlined"
-    fullWidth
-    size="small"
-    name="vehicleCode"
-    id="vehicleCode"
-    placeholder={t("text.VehicleCode")}
-    value={formik.values.vehicleCode}
-    onChange={formik.handleChange}
-    onBlur={formik.handleBlur}
-  />
-  {formik.touched.vehicleCode && formik.errors.vehicleCode ? (
-    <div style={{ color: "red", margin: "5px" }}>
-      {t(formik.errors.vehicleCode)}
-    </div>
-  ) : null}
-</Grid>
+              <Grid item xs={12} sm={4} lg={4}>
+                <TextField
+                  label={<CustomLabel text={t("text.VehicleCode")} required={true} />}
+                  variant="outlined"
+                  fullWidth
+                  size="small"
+                  name="vehicleCode"
+                  id="vehicleCode"
+                  placeholder={t("text.VehicleCode")}
+                  value={formik.values.vehicleTypename ? formik.values.vehicleCode : ""}
+                  disabled = {!formik.values.vehicleTypename}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error ={formik.touched.vehicleCode && Boolean(formik.errors.vehicleCode)}
+                  helperText ={formik.touched.vehicleCode && formik.errors.vehicleCode}
 
-<Grid item xs={12} sm={4} lg={4}>
-  <TextField
-    label={<CustomLabel text={t("text.VehicleShortName")} required={true} />}
-    variant="outlined"
-    fullWidth
-    size="small"
-    name="shortName"
-    id="shortName"
-    placeholder={t("text.VehicleShortName")}
-    value={formik.values.shortName}
-    onChange={formik.handleChange}
-    onBlur={formik.handleBlur}
-    //required={true}
-  />
-  {formik.touched.shortName && formik.errors.shortName ? (
-    <div style={{ color: "red", margin: "5px" }}>
-      {t(formik.errors.shortName)}
-    </div>
-  ) : null}
-</Grid>
+                />
+                
+              </Grid>
+
+              <Grid item xs={12} sm={4} lg={4}>
+                <TextField
+                  label={<CustomLabel text={t("text.VehicleShortName")} required={true} />}
+                  variant="outlined"
+                  fullWidth
+                  size="small"
+                  name="shortName"
+                  id="shortName"
+                  placeholder={t("text.VehicleShortName")}
+                  value={formik.values.vehicleCode ? formik.values.shortName : ""}
+                  disabled ={!formik.values.vehicleCode}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                //required={true}
+                 error ={formik.touched.shortName && Boolean(formik.errors.shortName)}
+                  helperText ={formik.touched.shortName && formik.errors.shortName}
+                />
+              </Grid>
 
               {/* <Grid item lg={12} xs={12}>
                 <FormGroup>
@@ -315,21 +308,24 @@ const VehicleTypeAdd = (props: Props) => {
                 </FormGroup>
               </Grid> */}
 
-<Grid item lg={12} xs={12}>
-                                <FormControlLabel
-                                    id="eScarp"
-                                    name="eScarp"
-                                    value={formik.values.eScarp}
-                                    control={<Checkbox />} label={t("text.eScarp1")} />
-                            </Grid>
+              <Grid item lg={12} xs={12}>
+                <FormControlLabel
+                  id="eScarp"
+                  name="eScarp"
+                  value={formik.values.shortName ? formik.values.eScarp : ""}
+                  disabled = {!formik.values.shortName}
+                  control={<Checkbox />} label={t("text.eScarp1")} />
+              </Grid>
               <Grid item lg={6} sm={6} xs={12}>
                 <Button
                   type="submit"
+                  disabled = {!formik.values.shortName}
                   fullWidth
                   style={{
                     backgroundColor: `var(--header-background)`,
                     color: "white",
                     marginTop: "10px",
+                    opacity:!formik.values.shortName ? 0.5 :1
                   }}
                 >
                   {t("text.save")}
@@ -353,7 +349,7 @@ const VehicleTypeAdd = (props: Props) => {
             </Grid>
           </form>
         </CardContent>
-      </div>
+      </Box>
     </Container>
   );
 };

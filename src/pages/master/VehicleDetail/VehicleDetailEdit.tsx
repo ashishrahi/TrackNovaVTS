@@ -11,6 +11,7 @@ import {
   TextareaAutosize,
   Table,
   Container,
+  Box,
 } from "@mui/material";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -484,9 +485,9 @@ console.log(location.state.serialNo);
       // values.vendor = vendorDetail;
 
       const response = await api.post(`ItemMaster/AddUpdateItemMaster`, values);
-      if (response.data.status === 1) {
+      if (response?.data?.status === 1) {
         setToaster(false);
-        toast.success(response.data.message);
+        toast.success(response?.data?.message);
         navigate("/vehiclemanagement/vehicledetail");
       } else {
         setToaster(true);
@@ -499,8 +500,8 @@ console.log(location.state.serialNo);
 
   return (
     <Container>
-      <div
-        style={{
+      <Box
+        sx={{
           padding: "-5px 5px",
           backgroundColor: "#ffffff",
           borderRadius: "5px",
@@ -1255,7 +1256,7 @@ console.log(location.state.serialNo);
             </Grid>
           </form>
         </CardContent>
-      </div>
+      </Box>
     </Container>
   );
 };

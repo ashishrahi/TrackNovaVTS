@@ -10,6 +10,8 @@ import {
   Typography,
   TextareaAutosize,
   Table,
+  Container,
+  Box,
 } from "@mui/material";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -125,9 +127,9 @@ const FuelTypeAdd = (props: Props) => {
   const back = useNavigate();
 
   return (
-    <div>
-      <div
-        style={{
+    <Container>
+      <Box
+        sx={{
           padding: "-5px 5px",
           backgroundColor: "#ffffff",
           borderRadius: "5px",
@@ -196,12 +198,14 @@ const FuelTypeAdd = (props: Props) => {
     onChange={formik.handleChange}
     onBlur={formik.handleBlur}
    // required={true}
+   error = {formik.touched.fuelTypename && Boolean(formik.errors.fuelTypename)}
+   helperText = {formik.touched.fuelTypename && formik.errors.fuelTypename}
   />
-  {formik.touched.fuelTypename && formik.errors.fuelTypename ? (
+  {/* {formik.touched.fuelTypename && formik.errors.fuelTypename ? (
     <div style={{ color: "red", margin: "5px" }}>
       {formik.errors.fuelTypename}
     </div>
-  ) : null}
+  ) : null} */}
 </Grid>
 
 <Grid item xs={12} sm={4} lg={4}>
@@ -212,16 +216,19 @@ const FuelTypeAdd = (props: Props) => {
     size="small"
     name="fuelCode"
     id="fuelCode"
-    value={formik.values.fuelCode}
+    value={formik.values.fuelTypename ? formik.values.fuelCode : ""}
+    disabled = {!formik.values.fuelTypename}
     placeholder={t("text.FuelCode")}
     onChange={formik.handleChange}
     onBlur={formik.handleBlur}
+    error = {formik.touched.fuelCode && Boolean(formik.errors.fuelCode)}
+    helperText = {formik.touched.fuelCode && formik.errors.fuelCode}
   />
-  {formik.touched.fuelCode && formik.errors.fuelCode ? (
+  {/* {formik.touched.fuelCode && formik.errors.fuelCode ? (
     <div style={{ color: "red", margin: "5px" }}>
       {formik.errors.fuelCode}
     </div>
-  ) : null}
+  ) : null} */}
 </Grid>
 
 <Grid item xs={12} sm={4} lg={4}>
@@ -232,17 +239,15 @@ const FuelTypeAdd = (props: Props) => {
     size="small"
     name="shortName"
     id="shortName"
-    value={formik.values.shortName}
+    value={formik.values.fuelCode ? formik.values.shortName : ""}
+    disabled = {!formik.values.fuelCode}  
     placeholder={t("text.FuelShortName")}
     onChange={formik.handleChange}
     onBlur={formik.handleBlur}
     //required={true}
-  />
-  {formik.touched.shortName && formik.errors.shortName ? (
-    <div style={{ color: "red", margin: "5px" }}>
-      {formik.errors.shortName}
-    </div>
-  ) : null}
+ 
+ />
+ 
 </Grid>
 
 
@@ -251,10 +256,12 @@ const FuelTypeAdd = (props: Props) => {
                 <Button
                   type="submit"
                   fullWidth
+                  disabled = {!formik.values.shortName}
                   style={{
                     backgroundColor: `var(--header-background)`,
                     color: "white",
                     marginTop: "10px",
+                    opacity:!formik.values.shortName ? 0.5 : 1
                   }}
                 >
                   {t("text.save")}
@@ -278,8 +285,8 @@ const FuelTypeAdd = (props: Props) => {
             </Grid>
           </form>
         </CardContent>
-      </div>
-    </div>
+      </Box>
+    </Container>
   );
 };
 

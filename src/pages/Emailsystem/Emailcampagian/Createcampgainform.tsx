@@ -351,8 +351,8 @@ const CreatemailcampgiontForm = (props: Props) => {
 
     return (
         <Container>
-            <div
-                style={{
+            <Box
+                sx={{
                     padding: "-5px 5px",
                     backgroundColor: "#ffffff",
                     borderRadius: "5px",
@@ -449,12 +449,10 @@ const CreatemailcampgiontForm = (props: Props) => {
                                     required={true}
                                     fullWidth
                                     size="small"
+                                    error={formik.touched.campaignName && Boolean(formik.errors.campaignName)}
+                                    helperText={formik.touched.campaignName && formik.errors.campaignName}
                                 />
-                                {formik.touched.campaignName && formik.errors.campaignName ? (
-                                    <div style={{ color: "red", margin: "5px" }}>
-                                        {formik.errors.campaignName}
-                                    </div>
-                                ) : null}
+                               
                             </Grid>
 
                             <Grid item xs={12} sm={4} lg={4}>
@@ -469,6 +467,7 @@ const CreatemailcampgiontForm = (props: Props) => {
                                     fullWidth
                                     size="small"
                                     name="campaignDate"
+                                    disabled ={!formik.values.campaignName}
                                     id="campaignDate"
                                     type="date"
                                     placeholder={t("text.Emailcampgiandate")}
@@ -481,7 +480,8 @@ const CreatemailcampgiontForm = (props: Props) => {
                                 <Autocomplete
                                     disablePortal
                                     id="combo-box-demo"
-                                    options={unitOptions}
+                                    options={formik.values.campaignName ? unitOptions : []}
+                                    disabled ={!formik.values.campaignName}
                                     fullWidth
                                     size="small"
                                     onChange={(event: any, newValue: any) => {
@@ -609,6 +609,7 @@ const CreatemailcampgiontForm = (props: Props) => {
                                         value: option.value.toString(),
                                         label: option.label,
                                     }))}
+                                    disabled ={!formik.values.campaignName}
                                     fullWidth
                                     size="small"
                                     onChange={(event: any, newValue: { value: string; label: string } | null) => {
@@ -639,6 +640,7 @@ const CreatemailcampgiontForm = (props: Props) => {
                                     //getOptionLabel={(option: any) => option.label}
                                     fullWidth
                                     size="small"
+                                    disabled = {!formik.values.tamplateId}
                                     onChange={(event, newValue: any) => {
 
                                         if (newValue) {
@@ -692,6 +694,7 @@ const CreatemailcampgiontForm = (props: Props) => {
                                     size="small"
                                     //  value={formik.values.listMembers || []}
                                     onChange={handleChange}
+                                    disabled={!formik.values.tamplateId}
                                     renderOption={(props, option, { selected }) => (
                                         <li {...props} style={{ display: "flex", alignItems: "center" }}>
                                             <Checkbox
@@ -723,22 +726,21 @@ const CreatemailcampgiontForm = (props: Props) => {
                                     required={false}
                                     fullWidth
                                     size="small"
+                                    error ={formik.touched.message && Boolean(formik.errors.message)}
+                                    helperText ={formik.touched.message && formik.errors.message}
                                 />
-                                {formik.touched.message && formik.errors.message ? (
-                                    <div style={{ color: "red", margin: "5px" }}>
-                                        {formik.errors.message}
-                                    </div>
-                                ) : null}
                             </Grid>
 
                             <Grid item lg={6} sm={6} xs={12}>
                                 <Button
                                     type="submit"
                                     fullWidth
+                                    disabled={!formik.values.message}
                                     style={{
                                         backgroundColor: `var(--header-background)`,
                                         color: "white",
                                         marginTop: "10px",
+                                        opacity: !formik.values.message ? 0.5 : 1
                                     }}
                                 >
                                     {t("text.save")}
@@ -762,7 +764,7 @@ const CreatemailcampgiontForm = (props: Props) => {
                         </Grid>
                     </form>
                 </CardContent>
-            </div>
+            </Box>
         </Container>
     );
 };

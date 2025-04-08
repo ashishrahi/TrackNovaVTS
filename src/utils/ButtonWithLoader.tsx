@@ -54,7 +54,7 @@ const ButtonWithLoader: React.FC<ButtonWithLoaderProps> = ({
         bgcolor: successColor,
       },
     }),
-    
+    ...sx,
    
   };
 
@@ -64,10 +64,11 @@ const ButtonWithLoader: React.FC<ButtonWithLoaderProps> = ({
         <Button
           variant="contained"
           sx={buttonSx} 
-          disabled={loading}
+          disabled={loading || disabled}
           onClick={handleClick}
           fullWidth={fullWidth}
           style={{backgroundColor:`var(--header-background)`}}
+          
         >
           {buttonText}
         </Button>

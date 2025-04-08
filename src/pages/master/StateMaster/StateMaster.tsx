@@ -396,7 +396,8 @@ export default function StateMaster() {
               <Grid item xs={3.5} sm={3.5}>
                 <TranslateTextField
                   label={t("text.EnterStateName")}
-                  value={formik.values.stateName}
+                  value={formik.values.countryName ? formik.values.stateName : ""}
+                  disabled= {!formik.values.countryName}
                   onChangeText={(text: string) =>
                     handleConversionChange("stateName", text)
                   }
@@ -413,7 +414,8 @@ export default function StateMaster() {
               <Grid xs={3.5} sm={3.5} item>
                 <TextField
                   label={<CustomLabel text={t("text.EnterStateCode")} />}
-                  value={formik.values.stateCode}
+                  value={formik.values.stateName ? formik.values.stateCode : ""}
+                  disabled= {!formik.values.stateName}
                   name="stateCode"
                   id="stateCode"
                   placeholder={t("text.EnterStateCode")}
@@ -439,6 +441,7 @@ export default function StateMaster() {
                     buttonText={t("text.save")}
                     onClickHandler={handleSubmitWrapper}
                     fullWidth={true}
+                    disabled={!formik.values.stateCode}
                   />
                 )}
 

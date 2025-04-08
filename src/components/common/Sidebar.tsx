@@ -30,6 +30,7 @@ import {
   Fade,
   Skeleton,
   Stack,
+  useMediaQuery,
 } from "@mui/material";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
@@ -68,6 +69,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { removeAuthData, removeLoggedInUser } from "../../redux/features/authSlice";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "react-toastify";
+import MenuOpenIcon from '@mui/icons-material/MenuOpen';
 
 const drawerWidth = 280;
 
@@ -205,14 +207,14 @@ const TimeDateDisplay = React.memo(() => {
         // backgroundColor:'yellow'
       }}
     >
-      
+
       <Box sx={{ display: 'flex', flexDirection: 'row', gap: '10px' }}>
         <Typography
           sx={{
             // fontStyle:"italic",
             display: 'flex',
             flexDirection: 'row',
-            fontSize: { xs: "12px",  md: "16px" },
+            fontSize: { xs: "0", md: "16px" },
             color: greeting.color,
             // minWidth: { xs: "10rem", sm: "11.25rem", md: "12.5rem" },
             textAlign: "right",
@@ -230,18 +232,18 @@ const TimeDateDisplay = React.memo(() => {
 
       <Stack>
         <Typography
-            sx={{
+          sx={{
             // fontStyle:'italic',
-            fontSize: { xs: "12px", lg: "16px" },
+            fontSize: { xs: "0", lg: "16px" },
             color: "white",
             // minWidth: { xs: "8px", sm: "9px", md: "10px" },
             textAlign: "right",
             fontFamily: "monospace",
             fontWeight: 500,
-            width:"12 0px",
+            width: "12 0px",
             whiteSpace: "nowrap",
           }}
-          >
+        >
           Time:  {date.toLocaleTimeString()}
         </Typography>
       </Stack>
@@ -250,12 +252,13 @@ const TimeDateDisplay = React.memo(() => {
       <Box>
         <Typography
           sx={{
-            fontSize: { xs: "12px",  lg: "16px" },
+            fontSize: { xs: "12px", lg: "16px" },
             color: "white",
             // minWidth: { xs: "6.25rem", sm: "7.5rem", md: "8.75rem" },
             textAlign: "right",
             fontFamily: "monospace",
-            fontWeight: 500
+            fontWeight: 500,
+            marginRight: '20px'
 
           }}
         >
@@ -395,8 +398,9 @@ export default function MiniDrawer({ items }: any) {
     return openlogo ? (
 
       <Box
+
         sx={{
-          position: "relative",
+
           // overflowY: "hidden",
           overflowX: 'hidden',
           paddingBottom: "2vh",
@@ -583,17 +587,17 @@ export default function MiniDrawer({ items }: any) {
   const Logout = async () => {
     try {
       const response = await api.get("Auth/Logout");
-      if(response.status !== 200){
+      if (response.status !== 200) {
         toast.error(response.data.ErrorMessage || response.data.message)
       }
-      
+
       localStorage.setItem("loginSuccessStatus", "false");
       localStorage.setItem("isLoggedIn", "false");
       sessionStorage.clear();
       dispatch(removeAuthData());
       dispatch(removeLoggedInUser());
       navigate(response?.data?.data?.navigateTo)
-    } catch (error:any) {
+    } catch (error: any) {
       toast.error(error.response.data.ErrorMessage || error.response.data.message)
     }
   };
@@ -634,6 +638,7 @@ export default function MiniDrawer({ items }: any) {
   const segments = currentPathname.split("/").filter(Boolean);
 
   const [showThemeMenu, setShowThemeMenu] = React.useState(false);
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const [selectedTheme, setSelectedTheme] = React.useState(() => {
     const storedTheme = localStorage.getItem("theme");
     return storedTheme ? storedTheme : themes[0]["name"];
@@ -668,8 +673,15 @@ export default function MiniDrawer({ items }: any) {
   const drawerStyles = `var(--drawer-background)`;
 
   return (
-    <Box sx={{ display: "flex" }}>
-      <AppBar position="fixed" open={open}>
+    <Box >
+      <AppBar
+        position="fixed"
+        open={open}
+        sx={{
+          width: open ? `calc(100% - 280px)` : '100%',
+          ml: open ? `240px` : 0,
+        }}
+      >
         <Toolbar
           style={{
             display: "flex",
@@ -684,19 +696,27 @@ export default function MiniDrawer({ items }: any) {
               display: "flex",
               justifyContent: "flex-start",
               alignItems: "center",
-              pt: { xs: "0.625rem", sm: "0.75rem", md: "1rem" },
-              pb: { xs: "0.625rem", sm: "0.75rem", md: "1rem" },
+              // pt: { xs: "0.625rem", sm: "0.75rem", md: "1rem" },
+              // pb: { xs: "0.625rem", sm: "0.75rem", md: "1rem" },
             }}
           >
             <IconButton
               color="inherit"
               aria-label="open drawer"
-              onClick={handleDrawerOpen}
+              onClick={!isMobile ? handleDrawerOpen : undefined} // Disable onClick on mobile
               edge="start"
-              sx={{ ...(open && { display: "none" }) }}
+              sx={{
+                ml: 1,
+                ...(open && { display: 'none' }),
+              }}
             >
-              <MenuIcon fontSize="large" />
+              {isMobile ? (
+                <MenuIcon fontSize="large" />
+              ) : (
+                <ChevronRightIcon fontSize="large" />
+              )}
             </IconButton>
+
             {!openlogo && <img src={logo} width={60} height={60}
               style={{
                 transition: "transform 0.3s ease-in-out",
@@ -852,12 +872,12 @@ export default function MiniDrawer({ items }: any) {
             alignItems: "center",
             backgroundColor: headerColor1,
             borderBottomRightRadius: "1rem",
-            height: { xs: "5vh", sm: "4.5vh", md: "3.5vh" }, // Responsive height
-            padding: { xs: "0.3rem 0.5rem", sm: "0.5rem 0.625rem" }, // Responsive padding
+            // height: { xs: "5vh", sm: "4.5vh", md: "3.5vh" }, // Responsive height
+            // padding: { xs: "0.3rem 0.5rem", sm: "0.5rem 0.625rem" }, // Responsive padding
           }}
         >
           {/* Breadcrumbs */}
-          <Box sx={{ flexShrink: 1,whiteSpace: "nowrap" }}>
+          <Box sx={{ flexShrink: 1, whiteSpace: "nowrap" }}>
             <Breadcrumbs
               aria-label="breadcrumb"
               sx={{
@@ -866,7 +886,7 @@ export default function MiniDrawer({ items }: any) {
                 display: "flex",
                 alignItems: "center",
                 flexWrap: "nowrap",
-                fontSize: { xs: "0",  lg: "1rem" },
+                fontSize: { xs: "0", lg: "1rem" },
               }}
             >
               {/* Home Link */}
@@ -882,8 +902,8 @@ export default function MiniDrawer({ items }: any) {
                 onClick={routeChangeHome}
               >
                 <Box sx={{ display: 'flex', flexDirection: 'row', gap: '10px' }}>
-                  <Box><HomeIcon sx={{ fontSize: { xs: "0",  lg: "15px" } }} /></Box>
-                  <Box> <Typography sx={{ fontSize: { xs: "0",  lg: "15px" } }} >Home</Typography></Box>
+                  <Box><HomeIcon sx={{ fontSize: { xs: "0", lg: "15px" } }} /></Box>
+                  <Box> <Typography sx={{ fontSize: { xs: "0", lg: "15px" } }} >Home</Typography></Box>
                 </Box>
               </Link>
 
@@ -933,16 +953,28 @@ export default function MiniDrawer({ items }: any) {
 
       </AppBar>
       <Drawer
-        variant="permanent"
+        variant={isMobile ? 'temporary' : 'permanent'}
         open={open}
         PaperProps={{
           sx: {
+            // display: { xs: 'none', lg: 'none' },
+            width: isMobile ? 0 : 240,
+            flexShrink: 1,
+            '& .MuiDrawer-paper': {
+              width: 240,
+              boxSizing: 'border-box',
+              display: isMobile ? 'none' : 'none',
+
+            },
+            display: { xs: 'none', sm: 'block' }, // Hide on xs (mobile), show on sm+
+
             backgroundColor: drawerStyles,
             color: `var(--drawer-color)`,
             overflowY: "auto",
             "&::-webkit-scrollbar": { display: "none" },
             scrollbarWidth: "none",
             msOverflowStyle: "none",
+
           },
         }}
       >
@@ -969,6 +1001,7 @@ export default function MiniDrawer({ items }: any) {
         {openlogo && (
           <Paper
             component="form"
+
             sx={{
               m: { xs: "0.25rem", lg: "0.75rem" },
               // p: { xs: "0rem 1.125rem", sm: "1.225rem", md: "0rem 0.5rem" },

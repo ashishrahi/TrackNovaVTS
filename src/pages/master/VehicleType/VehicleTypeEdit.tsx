@@ -99,7 +99,7 @@ const VehicleTypeEdit = (props: Props) => {
       // values.vendor = vendorDetail;
 
       const response = await api.post(`VehicleType/AddUpdateEscrapVehicleType`, values);
-      if (response.data.status===1) {
+      if (response.data.status===true) {
         setToaster(false);
         toast.success(response.data.message);
         navigate("/vehiclemanagement/vehicletype");

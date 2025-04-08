@@ -67,6 +67,7 @@ export default function FuelType() {
 
   let delete_id = "";
   const accept = () => {
+    console.log('heelo')
     const collectData = {
       fuelTypeId: delete_id
     };

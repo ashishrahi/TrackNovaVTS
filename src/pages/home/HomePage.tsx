@@ -292,13 +292,38 @@ export default function HomePage() {
   };
 
   const items = [
-    { id: 0, text: <strong>{t("text.Dashboard")}</strong>, icon: <DashboardIcon /> },
-    { id: 1, text: <strong>{t("text.Tracking")}</strong>, icon: <GpsFixedIcon /> },
-    { id: 2, text: <strong>{t("text.GeofacingCreate")}</strong>, icon: <PlaceIcon /> },
-    { id: 3, text: <strong>{t("text.KudagharLocation")}</strong>, icon: <DeleteForeverIcon /> },
-    { id: 4, text: <strong>{t("text.VehicleHistory")}</strong>, icon: <CarCrashIcon /> },
-    { id: 5, text: <strong>{t("text.VehicleTravelled")}</strong>, icon: <EmojiTransportationIcon /> },
+    {
+      id: 0,
+      text: <strong>{t("text.Dashboard")}</strong>,
+      icon: <DashboardIcon sx={{ color: "#1976d2" }} />, // Blue
+    },
+    {
+      id: 1,
+      text: <strong>{t("text.Tracking")}</strong>,
+      icon: <GpsFixedIcon sx={{ color: "#388e3c" }} />, // Green
+    },
+    {
+      id: 2,
+      text: <strong>{t("text.GeofacingCreate")}</strong>,
+      icon: <PlaceIcon sx={{ color: "#f57c00" }} />, // Orange
+    },
+    {
+      id: 3,
+      text: <strong>{t("text.KudagharLocation")}</strong>,
+      icon: <DeleteForeverIcon sx={{ color: "#d32f2f" }} />, // Red
+    },
+    {
+      id: 4,
+      text: <strong>{t("text.VehicleHistory")}</strong>,
+      icon: <CarCrashIcon sx={{ color: "#7b1fa2" }} />, // Purple
+    },
+    {
+      id: 5,
+      text: <strong>{t("text.VehicleTravelled")}</strong>,
+      icon: <EmojiTransportationIcon sx={{ color: "#0288d1" }} />, // Light Blue
+    },
   ];
+  
 
 
 

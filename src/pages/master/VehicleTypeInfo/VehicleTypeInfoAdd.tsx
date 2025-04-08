@@ -13,6 +13,7 @@ import {
   InputAdornment,
   IconButton,
   Container,
+  Box,
 } from "@mui/material";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -126,13 +127,13 @@ const VehicleTypeInfoAdd = (props: Props) => {
       "cityId": 0,
       "stateId": 0
     };
-    console.log("741841659", collectData);
+    // console.log("741841659", collectData);
 
     formik.setFieldValue("petroName", "");
     const response = await api.post(`PetrolPump/AddUpdatePetrolPumpmaster`, collectData);
     if (response?.data) {
-      toast.success(response?.data.message);
-      console.log('message', response?.data.message)
+      toast.success(response?.data?.message);
+      // console.log('message', response?.data.message)
 
     }
   };
@@ -144,7 +145,7 @@ const VehicleTypeInfoAdd = (props: Props) => {
       "stateId": 0
     };
     const response = await api.post(`PetrolPump/GetPetrolPump`, collectData);
-    const data = response.data.data;
+    const data = response?.data?.data;
     const arr = [];
     for (let index = 0; index < data.length; index++) {
       arr.push({
@@ -254,7 +255,7 @@ const VehicleTypeInfoAdd = (props: Props) => {
 
     onSubmit: async (values) => {
       const response = await api.post(`Vtypeinfo/AddUpdateVtypeinfo`, values);
-      if (response.data.status === 1) {
+      if (response.data.isSuccess === true) {
         setToaster(false);
         toast.success(response.data.message);
         navigate("/vehiclemanagement/vehicletypeinfo");
@@ -269,8 +270,8 @@ const VehicleTypeInfoAdd = (props: Props) => {
 
   return (
     <Container>
-      <div
-        style={{
+      <Box
+        sx={{
           padding: "-5px 5px",
           backgroundColor: "#ffffff",
           borderRadius: "5px",
@@ -358,7 +359,8 @@ const VehicleTypeInfoAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="vehicle-autocomplete"
-                  options={vehicleOption}
+                  options={formik.values.effectiveDate ? vehicleOption : []}
+                  disabled={!formik.values.effectiveDate}
                   fullWidth
                   size="small"
                   onChange={(event, newValue) => {
@@ -621,7 +623,7 @@ const VehicleTypeInfoAdd = (props: Props) => {
             </Grid>
           </form>
         </CardContent>
-      </div>
+      </Box>
     </Container>
   );
 };

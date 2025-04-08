@@ -275,7 +275,7 @@ export default function CountryMaster() {
 
 
   return (
-    <Container>
+    <Container maxWidth="lg" >
       <Grid item lg={6} sm={6} xs={12} sx={{ marginTop: "3vh" }}>
         <Card
           style={{
@@ -290,91 +290,92 @@ export default function CountryMaster() {
             sx={{
               width: "100%",
               overflow: "hidden",
-             
+
             }}
             style={{ padding: "10px" }}
           >
             <ConfirmDialog />
 
             <Grid item xs={12} container spacing={2}>
-            <Grid item lg={10} md={10} xs={12}>
-            <Typography
-            gutterBottom
-            variant="h5"
-            component="div"
-            sx={{ padding: "20px" }}
-            align="left"
-          >
-            {t("text.CountryMaster")}
-          </Typography>
-            </Grid>
+              <Grid item lg={10} md={10} xs={12}>
+                <Typography
+                  gutterBottom
+                  variant="h5"
+                  component="div"
+                  sx={{ padding: "20px" }}
+                  align="left"
+                >
+                  {t("text.CountryMaster")}
+                </Typography>
+              </Grid>
 
-            <Grid item lg={2} md={2} xs={12} marginTop={2}>
-              <select
-                className="language-dropdown"
+              <Grid item lg={2} md={2} xs={12} marginTop={2}>
+                <select
+                  className="language-dropdown"
                 // value={lang}
                 // onChange={(e) => setLang(e.target.value as Language)}
-              >
-                {Languages.map((l) => (
-                  <option key={l.value} value={l.value}>
-                    {l.label}
-                  </option>
-                ))}
-              </select>
+                >
+                  {Languages.map((l) => (
+                    <option key={l.value} value={l.value}>
+                      {l.label}
+                    </option>
+                  ))}
+                </select>
+              </Grid>
             </Grid>
-          </Grid>
-           
+
             <Divider />
 
             <Box height={10} />
             <form onSubmit={formik.handleSubmit}>
               <Grid item xs={12} container spacing={2}>
                 <Grid item xs={5}>
-                <TranslateTextField
-                  label={t("text.EnterCountryName")}
-                  value={formik.values.countryName}
-                  onChangeText={(text: string) => handleConversionChange('countryName', text)}
-                  required={true}
-                  lang={"lang"}
-                  
-                />
-                  
-                  {formik.touched.countryName && formik.errors.countryName ? (
-                    <div style={{ color: "red", margin: "5px" }}>{formik.errors.countryName}</div>
-                  ) : null}
+                  <TranslateTextField
+                    label={t("text.EnterCountryName")}
+                    value={formik.values.countryName}
+                    onChangeText={(text: string) => handleConversionChange('countryName', text)}
+                    required={true}
+                    lang={"lang"}
+                    error = {formik.touched.countryName && Boolean(formik.errors.countryName)}
+                    helperText = {formik.touched.countryName && formik.errors.countryName}
+
+
+                  />
                 </Grid>
                 <Grid item xs={5}>
-                <TextField
-                  label={<CustomLabel text={t("text.EnterCountryCode")}   />}
-                  value={formik.values.countryName ? formik.values.countryCode :""}
-                  disabled = {!formik.values.countryName}
-                  placeholder={t("text.EnterCountryCode")}
-                  size="small"
-                  fullWidth
-                  name="countryCode"
-                  id="countryCode"
-                  style={{ backgroundColor: "white" }}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                />
+                  <TextField
+                    label={<CustomLabel text={t("text.EnterCountryCode")} />}
+                    value={formik.values.countryName ? formik.values.countryCode : ""}
+                    disabled={!formik.values.countryName}
+                    placeholder={t("text.EnterCountryCode")}
+                    size="small"
+                    fullWidth
+                    name="countryCode"
+                    id="countryCode"
+                    style={{ backgroundColor: "white" }}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                  />
                 </Grid>
-                <Grid item xs={2}  sx={{m:-1}}>
-                {editId === -1 && (
-                // {editId === -1 && permissionData?.isAdd && (
-  <ButtonWithLoader
-    buttonText={t("text.save")}
-    onClickHandler={handleSubmitWrapper}
-    fullWidth={true}
-  />
-)}
+                <Grid item xs={2} sx={{ m: -1 }}>
+                  {editId === -1 && (
+                    // {editId === -1 && permissionData?.isAdd && (
+                    <ButtonWithLoader
+                      buttonText={t("text.save")}
+                      onClickHandler={handleSubmitWrapper}
+                      fullWidth={true}
+                      disabled={!formik.values.countryCode}
 
-{editId !== -1 && (
-  <ButtonWithLoader
-    buttonText={t("text.update")}
-    onClickHandler={handleSubmitWrapper}
-    fullWidth={true}
-  />
-)}
+                    />
+                  )}
+
+                  {editId !== -1 && (
+                    <ButtonWithLoader
+                      buttonText={t("text.update")}
+                      onClickHandler={handleSubmitWrapper}
+                      fullWidth={true}
+                    />
+                  )}
                 </Grid>
               </Grid>
             </form>

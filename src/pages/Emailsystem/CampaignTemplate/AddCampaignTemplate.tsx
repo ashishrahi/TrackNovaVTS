@@ -66,7 +66,7 @@ const AddCampagianTemplate = (props: Props) => {
   const [TypeOption, setTypeOption] = useState([{ value: "-1", label: t("text.Type") }]);
   const [editorContent, setEditorContent] = useState<string>("");
 
-  const { EmpName } = useSelector((state: any) => state?.authSlice?.loggedInUser)
+  // const { EmpName } = useSelector((state: any) => state?.authSlice?.loggedInUser)
 
   const handleEditorChange = (content: any) => {
     setEditorContent(content.trim());
@@ -95,8 +95,8 @@ const AddCampagianTemplate = (props: Props) => {
 
     onSubmit: async (values) => {
       try {
-        values.createdBy = EmpName;
-        values.updatedBy = EmpName;
+        // values.createdBy = EmpName;
+        // values.updatedBy = EmpName;
         values.templateType = "Email"
         values.template = editorContent;
         console.log("Submitting values:", values);

@@ -331,6 +331,7 @@ export default function DesignationMaster() {
               <Grid item xs={12} container spacing={2}>
                 <Grid item xs={5}>
                   <TranslateTextField
+                    size="small"
                     label={t("text.enterDesName")}
                     value={formik.values.designationName}
                     onChangeText={(text: string) => handleConversionChange('designationName', text)}
@@ -359,16 +360,17 @@ export default function DesignationMaster() {
                   />
                 </Grid>
                 <Grid item xs={2} sx={{ m: -1 }}>
-                  {editId === -1 && formik.values.designationCode && (
+                  {editId === -1 &&   (
                     //{editId === -1 && permissionData?.isAdd && (
                     <ButtonWithLoader
                       buttonText={t("text.save")}
                       onClickHandler={handleSubmitWrapper}
                       fullWidth={true}
                       disabled ={!formik.values.designationCode}
-                      sx={{
-                        opacity: !formik.values.designationCode ? 0.5 : 1,
-                      }}
+                      // sx={{
+                      //   opacity: !formik.values.designationCode ? 0.5 : 1,
+                      //   cursor: !formik.values.designationCode ? "not-allowed" : "pointer",
+                      // }}
                    
                     />
                   )}

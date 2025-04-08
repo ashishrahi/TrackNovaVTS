@@ -11,6 +11,7 @@ import {
   TextareaAutosize,
   Table,
   Container,
+  Box,
 } from "@mui/material";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -505,9 +506,9 @@ const VehicleDetailAdd = (props: Props) => {
       // values.vendor = vendorDetail;
 
       const response = await api.post(`ItemMaster/AddUpdateItemMaster`, values);
-      if (response.data.status === 1) {
+      if (response?.data?.status === true) {
         setToaster(false);
-        toast.success(response.data.message);
+        toast.success(response?.data?.message);
         navigate("/vehiclemanagement/vehicledetail");
       } else {
         setToaster(true);
@@ -520,8 +521,8 @@ const VehicleDetailAdd = (props: Props) => {
 
   return (
     <Container>
-      <div
-        style={{
+      <Box
+        sx={{
           padding: "-5px 5px",
           backgroundColor: "#ffffff",
           borderRadius: "5px",
@@ -605,7 +606,8 @@ const VehicleDetailAdd = (props: Props) => {
               <Grid item xs={12} sm={4} lg={4}>
                 <TranslateTextField
                   label={t("text.VehicleName")}
-                  value={formik.values.itemName}
+                  value={formik.values.vZoneID ? formik.values.itemName : ""}
+                  disabled = {!formik.values.vZoneID}
                   onChangeText={(text: string) => formik.setFieldValue("itemName", text)}
                   required={false}
                   lang={lang}
@@ -627,40 +629,41 @@ const VehicleDetailAdd = (props: Props) => {
                   name="itemCode"
                   id="itemCode"
                   placeholder={t("text.EnterCode")}
-                  value={formik.values.itemCode}
+                  value={formik.values.itemName ? formik.values.itemCode : ""}
+                  disabled ={!formik.values.itemName}
                   onChange={formik.handleChange}
+                  error = {formik.touched.itemCode && Boolean(formik.errors.itemCode)}
+                  helperText = {formik.touched.itemCode && formik.errors.itemCode}
+
                 />
-                {formik.touched.itemCode && formik.errors.itemCode ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.itemCode}
-                  </div>
-                ) : null}
               </Grid>
 
               <Grid item lg={4} xs={12}>
                 <TextField
                   id="hsnCode"
                   name="hsnCode"
-                  label={<CustomLabel text={t("text.HsnCode")} required={true} />}
+                  label={<CustomLabel text={t("text.HsnCode")} />}
                   placeholder={t("text.HsnCode")}
                   size="small"
+                  value={formik.values.itemName ? formik.values.hsnCode : ""}
+                  disabled ={!formik.values.itemName }
                   fullWidth
                   style={{ backgroundColor: "white" }}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
+                  error ={formik.touched.hsnCode && Boolean(formik.errors.hsnCode) }
+                  helperText ={formik.touched.hsnCode && formik.errors.hsnCode }
+
                 />
-                {formik.touched.hsnCode && formik.errors.hsnCode ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.hsnCode}
-                  </div>
-                ) : null}
+
               </Grid>
 
               <Grid item lg={4} xs={12}>
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={categoryOption}
+                  options={formik.values.hsnCode ? categoryOption : []}
+                  disabled ={!formik.values.hsnCode}
                   fullWidth
                   size="small"
                   onChange={(event: any, newValue: any) => {
@@ -680,7 +683,8 @@ const VehicleDetailAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={v1Option}
+                  options={formik.values.hsnCode ? v1Option : []}
+                  disabled ={!formik.values.hsnCode}
                   fullWidth
                   size="small"
                   onChange={(event: any, newValue: any) => {
@@ -701,7 +705,8 @@ const VehicleDetailAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={unitOption}
+                  options={formik.values.hsnCode ? unitOption : []}
+                  disabled ={!formik.values.hsnCode}
                   fullWidth
                   size="small"
                   onChange={(event, newValue) => {
@@ -725,7 +730,8 @@ const VehicleDetailAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={taxOption}
+                  options={formik.values.unitId ? taxOption : []}
+                  disabled ={!formik.values.unitId}
                   fullWidth
                   size="small"
                   onChange={(event, newValue) => {
@@ -745,17 +751,14 @@ const VehicleDetailAdd = (props: Props) => {
               <Grid item xs={12} sm={4} lg={4}>
                 <TranslateTextField
                   label={t("text.entermodelNo")}
-                  value={formik.values.modelNo}
-                  onChangeText={(text: string) => formik.setFieldValue("modelNo", text)}
+                  value={formik.values.hsnCode ? formik.values.modelNo : ""}
+                  disabled = {!formik.values.hsnCode}
+                  onChangeText={(text: string) => formik.setFieldValue("modelNo", text.toUpperCase())}
                   required={true}
                   lang={lang}
+                  error ={formik.touched.modelNo && Boolean(formik.errors.modelNo)}
+                  helperText={formik.touched.modelNo && formik.errors.modelNo}
                 />
-
-                {formik.touched.modelNo && formik.errors.modelNo ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.modelNo}
-                  </div>
-                ) : null}
 
               </Grid>
 
@@ -764,38 +767,35 @@ const VehicleDetailAdd = (props: Props) => {
               <Grid item xs={12} sm={4} lg={4}>
                 <TranslateTextField
                   label={t("text.entervehicleNo")}
-                  value={formik.values.vehicleNo}
-                  onChangeText={(text: string) => formik.setFieldValue("vehicleNo", text)}
+                  value={formik.values.modelNo ? formik.values.vehicleNo : ""}
+                  disabled = {!formik.values.modelNo}
+                  onChangeText={(text: string) => formik.setFieldValue("vehicleNo", text.toUpperCase())}
                   required={true}  // Set required to true
                   lang={lang}
+                  error = {formik.touched.vehicleNo && Boolean(formik.errors.vehicleNo)}
+                  helperText={formik.touched.vehicleNo && formik.errors.vehicleNo}
                 />
-                {formik.touched.vehicleNo && formik.errors.vehicleNo ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.vehicleNo}
-                  </div>
-                ) : null}
               </Grid>
 
               <Grid item xs={12} sm={4} lg={4}>
                 <TranslateTextField
                   label={t("text.SimNo")}
-                  value={formik.values.simNo} // Ensure this is pointing to the correct state
+                  value={formik.values.vehicleNo ? formik.values.simNo : ""} // Ensure this is pointing to the correct state
+                  disabled = {!formik.values.vehicleNo}
                   onChangeText={(text: string) => formik.setFieldValue("simNo", text)} // This should correctly update Formik's state
                   required={true} // Ensure this is set to true if the field is required
                   lang={lang}
+                  error ={formik.touched.simNo && Boolean(formik.errors.simNo)}
+                  helperText={formik.touched.simNo && formik.errors.simNo}
                 />
-                {formik.touched.simNo && formik.errors.simNo ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.simNo}
-                  </div>
-                ) : null}
               </Grid>
 
               <Grid item lg={4} xs={12}>
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={mrnTypeOption}
+                  options={formik.values.simNo ? mrnTypeOption : []}
+                  disabled = {!formik.values.simNo}
                   fullWidth
                   size="small"
                   onChange={(event: any, newValue: any) => {
@@ -813,17 +813,16 @@ const VehicleDetailAdd = (props: Props) => {
               <Grid item xs={12} sm={4} lg={4}>
                 <TranslateTextField
                   label={t("text.SimCompanyName")}
-                  value={formik.values.simCompany}
-                  onChangeText={(text: string) => formik.setFieldValue("simCompany", text)}
+                  value={formik.values.hsnCode ? formik.values.simCompany : ""}
+                  disabled ={!formik.values.hsnCode}
+                  onChangeText={(text: string) => formik.setFieldValue("simCompany", text.toUpperCase())}
                   required={false}
                   lang={lang}
                 // placeholder={t("text.SimCompanyName")}
+                error={formik.touched.simCompany && Boolean(formik.errors.simCompany)}
+                helperText={formik.touched.simCompany && formik.errors.simCompany}
                 />
-                {formik.touched.simCompany && formik.errors.simCompany ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.simCompany}
-                  </div>
-                ) : null}
+                
               </Grid>
 
               <Grid item xs={12} sm={4} lg={4}>
@@ -831,6 +830,8 @@ const VehicleDetailAdd = (props: Props) => {
                   label={<CustomLabel text={t("text.SerialNo")} required={false} />}
                   variant="outlined"
                   fullWidth
+                  value={formik.values.simCompany ? formik.values.serialNo : ""}
+                  disabled = {!formik.values.simCompany}
                   size="small"
                   name="serialNo"
                   id="serialNo"
@@ -847,9 +848,14 @@ const VehicleDetailAdd = (props: Props) => {
                   fullWidth
                   size="small"
                   name="chesisNo"
+                  value={formik.values.serialNo ? formik.values.chesisNo : ""}
+                  disabled = {!formik.values.serialNo}
                   id="chesisNo"
                   placeholder={t("text.ChasisNo")}
-                  onChange={formik.handleChange}
+                  onChange={(e)=>{
+                    const upperValue = e.target.value.toUpperCase()
+                    formik.setFieldValue('chesisNo',upperValue)
+                  }}
                 />
               </Grid>
 
@@ -859,6 +865,8 @@ const VehicleDetailAdd = (props: Props) => {
                   variant="outlined"
                   fullWidth
                   size="small"
+                  value={formik.values.chesisNo ? formik.values.purchaseYear : ""}
+                  disabled ={!formik.values.chesisNo}
                   name="purchaseYear"
                   id="purchaseYear"
                   placeholder={t("text.enterpurchaseYear")}
@@ -872,7 +880,7 @@ const VehicleDetailAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={empOption}
+                  options={formik.values.purchaseYear ? empOption : []}
                   fullWidth
                   size="small"
                   onChange={(event, newValue) => {
@@ -917,7 +925,8 @@ const VehicleDetailAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={departmentOption}
+                  options={formik.values.empId ? departmentOption : []}
+                  disabled ={!formik.values.empId}
                   fullWidth
                   size="small"
                   onChange={(event, newValue) => {
@@ -955,7 +964,8 @@ const VehicleDetailAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={designationOption}
+                  options={formik.values.purchaseYear ? designationOption : []}
+                  disabled ={!formik.values.purchaseYear}
                   fullWidth
                   size="small"
                   onChange={(event, newValue) => {
@@ -976,7 +986,8 @@ const VehicleDetailAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={vehicleOption}
+                  options={formik.values.designationName ? vehicleOption : []}
+                  disabled = {!formik.values.designationName}
                   fullWidth
                   size="small"
                   onChange={(event, newValue) => {
@@ -1001,7 +1012,8 @@ const VehicleDetailAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={brandOption}
+                  options={formik.values.vehicleTypeId ? brandOption : []}
+                  disabled ={!formik.values.vehicleTypeId}
                   fullWidth
                   size="small"
                   onChange={(event, newValue) => {
@@ -1023,7 +1035,8 @@ const VehicleDetailAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={fuelTypeOption}
+                  options={formik.values.brandTypeId ? fuelTypeOption : []}
+                  disabled = {!formik.values.brandTypeId}
                   fullWidth
                   size="small"
                   onChange={(event, newValue) => {
@@ -1056,6 +1069,7 @@ const VehicleDetailAdd = (props: Props) => {
                 <TranslateTextField
                   label={t("text.Weight")}
                   value={formik.values.vehicleWeight !== undefined ? String(formik.values.vehicleWeight) : ''} // Convert number to string for input
+                  disabled ={!formik.values.fuelTypeId}
                   onChangeText={(text: string) => {
                     const parsedValue = Number(text);
                     if (!isNaN(parsedValue)) { // Check if the input is a valid number
@@ -1083,6 +1097,7 @@ const VehicleDetailAdd = (props: Props) => {
                 <TranslateTextField
                   label={t("text.LitrePerHour")}
                   value={formik.values.litrePerHr.toString()} // Keep this as a number
+                  disabled ={!formik.values.vehicleWeight}
                   onChangeText={(text: string) => {
                     const numberValue = parseFloat(text); // Convert text to a number
                     if (!isNaN(numberValue)) {
@@ -1113,7 +1128,8 @@ const VehicleDetailAdd = (props: Props) => {
               <Grid item xs={12} sm={4} lg={4}>
                 <TranslateTextField
                   label={t("text.KMperLitre")}
-                  value={formik.values.kmPerLitre.toString()} // Keep this as string for display
+                  value={formik.values.litrePerHr ? formik.values.kmPerLitre.toString() : ""} // Keep this as string for display
+                  disabled={!formik.values.litrePerHr}
                   onChangeText={(text: string) => {
                     const value = parseFloat(text); // Convert the input text to a number
                     if (!isNaN(value)) { // Check if the conversion was successful
@@ -1131,7 +1147,8 @@ const VehicleDetailAdd = (props: Props) => {
               <Grid item xs={12} sm={4} lg={4}>
                 <TranslateTextField
                   label={t("text.DeviceNo")}
-                  value={formik.values.devid}
+                  value={formik.values.litrePerHr ? formik.values.devid : ""}
+                  disabled = {!formik.values.litrePerHr}
                   onChangeText={(text: string) => formik.setFieldValue("devid", text)}
                   required={false}
                   lang={lang}
@@ -1143,7 +1160,8 @@ const VehicleDetailAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={deviceOption}
+                  options={formik.values.devid ? deviceOption : []}
+                  disabled = {!formik.values.devid}
                   fullWidth
                   size="small"
                   onChange={(event: any, newValue: any) => {
@@ -1161,7 +1179,8 @@ const VehicleDetailAdd = (props: Props) => {
               <Grid item xs={12} sm={4} lg={4}>
                 <TranslateTextField
                   label={t("text.RFID1")}
-                  value={formik.values.rfid}
+                  value={formik.values.devid ? formik.values.rfid : ""}
+                  disabled = {!formik.values.devid}
                   onChangeText={(text: string) => formik.setFieldValue("rfid", text)}
                   required={false}
                   lang={lang}
@@ -1172,7 +1191,8 @@ const VehicleDetailAdd = (props: Props) => {
               <Grid item xs={12} sm={4} lg={4}>
                 <TranslateTextField
                   label={t("text.RFID2")}
-                  value={formik.values.rfid2}
+                  value={formik.values.rfid ? formik.values.rfid2 : ""}
+                  disabled ={!formik.values.rfid}
                   onChangeText={(text: string) => formik.setFieldValue("rfid2", text)}
                   required={false}
                   lang={lang}
@@ -1194,7 +1214,8 @@ const VehicleDetailAdd = (props: Props) => {
               <Grid item xs={12} sm={4} lg={4}>
                 <TranslateTextField
                   label={t("text.AllotedFuel")}
-                  value={formik.values.fuelAlloted?.toString() || ''} // Convert number to string for display
+                  value={formik.values.rfid2 ? formik.values.fuelAlloted?.toString() || '' : ""} // Convert number to string for display
+                  disabled = {!formik.values.rfid2}
                   onChangeText={(text: string) => {
                     const numberValue = parseFloat(text); // Convert string to number
                     if (!isNaN(numberValue)) {
@@ -1232,11 +1253,13 @@ const VehicleDetailAdd = (props: Props) => {
               <Grid item lg={6} sm={6} xs={12}>
                 <Button
                   type="submit"
+                  disabled ={!formik.values.fuelAlloted}
                   fullWidth
                   style={{
                     backgroundColor: `var(--header-background)`,
                     color: "white",
                     marginTop: "10px",
+                    opacity:!formik.values.fuelAlloted ? 0.5 : 1
                   }}
                 >
                   {t("text.save")}
@@ -1261,7 +1284,7 @@ const VehicleDetailAdd = (props: Props) => {
             </Grid>
           </form>
         </CardContent>
-      </div>
+      </Box>
     </Container>
   );
 };
