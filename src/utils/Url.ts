@@ -1,12 +1,9 @@
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
-// import { useNavigate } from "react-router-dom";
-// import { toast } from "react-toastify";
 import useRefreshToken from "../hooks/useRefreshToken.js";
 import { useEffect } from "react";
 import { addAuthData } from "../redux/features/authSlice.js";
 import { RootState } from "../redux/store.js";
-// import { store } from "../redux/store.ts"
 export const HOST_URL = "http://localhost:5000/api/";
 export const Bot_URL = "http://103.12.1.132:8171/";
 export const NodeApi_URL = "http://103.12.1.132:8204/api/";
@@ -42,7 +39,6 @@ export function useAxiosPrivate() {
   const dispatch = useDispatch()
 
   useEffect(() => {
-    console.log("🚀 useAxiosPrivate Hook Mounted");
     if (!accessToken) return;
     const requestIntercept = api.interceptors.request.use(
       (config) => {

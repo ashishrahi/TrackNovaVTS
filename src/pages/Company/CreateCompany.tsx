@@ -236,6 +236,7 @@ const CreateCompany = (props: Props) => {
       try {
       const dbName = values.companyName.split(" ")[0] + "_db";
       formik.setFieldValue("database.dbName", dbName);
+      formik.setFieldValue("pan", values.pan.toUpperCase());
         const response = await api.post(
           "/v2/company/register", values
 
@@ -917,6 +918,7 @@ const CreateCompany = (props: Props) => {
                           size="small" fullWidth
                           id="admin.phone"
                           name="admin.phone"
+                          inputProps={{ maxLength: 10 }}
                           label={
                             <span>
                               {t("text.admin.phone")} {" "}
@@ -1178,7 +1180,7 @@ const CreateCompany = (props: Props) => {
                           // }}
                           id="database.dbName"
                           name="database.dbName"
-                          value={formik.values.companyName.split(" ")[0] + "_db"}
+                          value={formik.values.companyName.split(" ")[0].toLowerCase() + "_db"}
                           // value={formik.values.database.dbName}
 
                           // label={

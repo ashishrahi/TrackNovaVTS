@@ -555,9 +555,14 @@ const EmployeeAdd = (props: Props) => {
           </Grid>
           <Divider />
           <br />
+
+          {/* Form Start */}
           <form onSubmit={formik.handleSubmit}>
+
             {toaster === false ? "" : <ToastApp />}
             <Grid item xs={12} container spacing={2}>
+
+              {/* EmpName */}
               <Grid item lg={4} xs={12}>
                 <TextField
                   id="empName"
@@ -594,6 +599,7 @@ const EmployeeAdd = (props: Props) => {
                 />
               </Grid>
 
+                
               <Grid item lg={4} xs={12}>
                 <TextField
                   id="empCode"
@@ -744,7 +750,7 @@ const EmployeeAdd = (props: Props) => {
                       )}
                     </span>
                   }
-                  value={formik.values.empMobileNo ? formik.values.email : ""}
+                  value={formik.values.empMobileNo ? formik.values.email.toLowerCase() : ""}
                   disabled={!formik.values.empMobileNo}
                   // placeholder={t("text.EnterEmail")}
                   inputProps={{}}
