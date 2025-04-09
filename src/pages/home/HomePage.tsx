@@ -1548,11 +1548,11 @@ export default function HomePage() {
                   >
                     <Box sx={{
                       width: "100%",
-                      height: "50vh",
+                      height: "40vh",
                       // justifyContent: "center",
                       alignItems: "center",
                       // backgroundColor: "green",
-                      backgroundColor: "#e9f4f7",
+                      // backgroundColor: "#e9f4f7",
                       display: "flex",
                       flexDirection: "column",
                     }}>
@@ -1566,46 +1566,66 @@ export default function HomePage() {
                           padding: "17px",
                           background: "#7fd1eb",
                           marginBottom: "6.5%",
-                          textAlign: 'center'
+                          textAlign: 'center',
                         }}
                       >
                         Zone
                       </Typography>
 
-                      {chartData && chartData.length > 0 ? (
+                      {/* <Box
+                      sx={{
+                        display: "flex",
+                        backgroundColor:'red',
+                        justifyContent: "center",
+                        alignItems: "center",
+                        flexGrow: 1,
+                        marginBottom: '8%',
+                      }}
+                    > */}
+
+                      {/* {chartData && chartData.length > 0 ? ( */}
                         <PieChart
 
                           series={[
                             {
-                              data: chartData.map((item: any) => ({
+                              data: chartData && chartData.length > 0 ?
+                              chartData.map((item: any) => ({
                                 id: item.id, // Ensure each item has a unique identifier
                                 value: item.value, // Assuming each data item has a value field
                                 label: item.label, // Label for the chart item
-                              })),
-                              highlightScope: {
-                                faded: "global",
-                                highlighted: "item",
-                              },
-                              faded: {
-                                innerRadius: 30,
-                                additionalRadius: -30,
-                                color: "gray",
-                              },
+                              })) : [
+                                {
+                                  id: "no-data",
+                                  value: 1,
+                                  label: "No Data",
+                                },
+                              ],
+                              // highlightScope: {
+                              //   faded: "global",
+                              //   highlighted: "item",
+                              // },
+                              // faded: {
+                              //   innerRadius: 30,
+                              //   additionalRadius: -30,
+                              //   color: "gray",
+                              // },
                             },
                           ]}
-                          height={220}
+                          height={225}
                           onItemClick={(e: any, d: any) => {
                             const clickedData = chartData[d.dataIndex]; // Get the clicked data item
                             zoneModal(clickedData);
                             setVisible(true);
                           }}
                         />
-                      ) : (
+                      {/* ) : (
                         <PieChartShimmer />
                         // <Typography variant="body2" color="textSecondary" >
                         //   No data found
                         // </Typography>
-                      )}
+                      )} */}
+                    {/* </Box> */}
+
                     </Box>
                   </Grid>
                 </Card>
@@ -1654,14 +1674,19 @@ export default function HomePage() {
                         justifyContent: "center",
                         alignItems: "center",
                         flexGrow: 1,
-                        marginBottom: '8%',
+                        marginBottom: '11%',
                       }}
                     >
-                      {labelsData && labelsData.length > 0 ? (
+                      {/* {labelsData && labelsData.length > 0 ? ( */}
                         <PieChart
-                          series={[{ data: labelsData }]}
-                          width={300}
-                          height={200}
+                          series={[{ data: chartData && chartData.length > 0 ? labelsData :[{
+                            id: "no-data",
+                            value: 1,
+                            label: "No Data",
+                          },] }]}
+                          // width={300}
+                          height={220}
+
                           onItemClick={(e: any, d: any) => {
                             const clickedData = labelsData[d.dataIndex];
                             if (clickedData.label === "On") {
@@ -1671,12 +1696,12 @@ export default function HomePage() {
                             }
                           }}
                         />
-                      ) : (
+                      {/* ) : (
                         <PieChartShimmer />
                         // <Typography variant="body2" color="textSecondary" >
                         //   No data found
                         // </Typography>
-                      )}
+                      )} */}
                     </Box>
                   </Box>
                 </Card>

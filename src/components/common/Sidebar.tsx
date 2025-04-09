@@ -682,9 +682,9 @@ export default function MiniDrawer({ items }: any) {
       <AppBar
         position="fixed"
         open={open}
-        sx={{
-          width: open ? `calc(100% - 280px)` : '100%',
-          ml: open ? `240px` : 0,
+       sx={{
+          width: isMobile ? '100%' : open ? `calc(100% - 280px)` : '100%',
+          ml: isMobile ? 0 : open ? `280px` : 0,
         }}
       >
         <Toolbar

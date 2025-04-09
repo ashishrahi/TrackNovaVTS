@@ -130,7 +130,7 @@ const CreateCompany = (props: Props) => {
       .test("len", ("Aadhaar number must be exactly 12 digits"), (val: any) =>
         val ? val.replace(/\D/g, "").length === 12 : true
       ),
-    pan: Yup.string().uppercase()
+    pan: Yup.string()
       .required(t("text.panRequired")),
     // .matches(/^[A-Z]{5}[0-9]{4}[A-Z]$/, t("text.invalidPAN")),
     pincode: Yup.string().test(
