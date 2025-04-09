@@ -71,6 +71,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "react-toastify";
 import MenuOpenIcon from '@mui/icons-material/MenuOpen';
 import { RootState } from "../../redux/store";
+import DrawerMenu from "../sidebarMenuItemDesktop/DrawerMenu";
 
 const drawerWidth = 280;
 
@@ -291,6 +292,16 @@ export default function MiniDrawer({ items }: any) {
   const userData = useSelector((state: any) => state?.authSlice?.loggedInUser);
   const userLoginDetails = useSelector((state: any) => state?.authSlice?.authUserData?.data?.userDetail);
   const role = useSelector((state:RootState) => state?.authSlice?.saasLoginToken?.role)
+
+  const [mobileDrawerOpen, setMobileDrawerOpen] = React.useState(false);
+
+const handleMobileDrawerOpen = () => {
+  setMobileDrawerOpen(true);
+};
+
+const handleMobileDrawerClose = () => {
+  setMobileDrawerOpen(false);
+};
   
   const themes = [
     { name: "light-theme", icon: <Brightness5 /> },
@@ -397,7 +408,8 @@ export default function MiniDrawer({ items }: any) {
   // const menus = useSelector((state: any)=> state?.authUserData?.data?.permissions)
 
   const renderMenu = (menus: any[], level = 0) => {
-    return openlogo ? (
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 600;
+    return (openlogo || isMobile) ? (
 
       <Box
 
@@ -708,7 +720,7 @@ export default function MiniDrawer({ items }: any) {
             <IconButton
               color="inherit"
               aria-label="open drawer"
-              onClick={!isMobile ? handleDrawerOpen : undefined} // Disable onClick on mobile
+              onClick={isMobile ? handleMobileDrawerOpen   : handleDrawerOpen} // Disable onClick on mobile
               edge="start"
               sx={{
                 ml: 1,
@@ -957,6 +969,24 @@ export default function MiniDrawer({ items }: any) {
         </Box>
 
       </AppBar>
+      <DrawerMenu 
+      open={mobileDrawerOpen}
+      onClose={handleMobileDrawerClose}
+      openlogo={openlogo}
+      isLoading={isLoading}
+      loged={loged}
+      allMenuNames={allMenuNames}
+      homeColor={homeColor}
+      handleDrawerClose={handleDrawerClose}
+      handleAutocompleteChange={handleAutocompleteChange}
+      handleSearchInputChange={handleSearchInputChange}
+      routeChangeHome={routeChangeHome}
+      setHomeColor={setHomeColor}
+      renderMenu={renderMenu}
+      filteredItems={filteredItems}
+      drawerStyles={drawerStyles} 
+      />
+
       <Drawer
         variant={isMobile ? 'temporary' : 'permanent'}
         open={open}
@@ -1002,7 +1032,7 @@ export default function MiniDrawer({ items }: any) {
             {theme.direction === "rtl" ? <ChevronRightIcon /> : <ChevronLeftIcon />}
           </IconButton>
         </DrawerHeader>
-        {/* <Divider /> */}
+        <Divider />
         {openlogo && (
           <Paper
             component="form"
