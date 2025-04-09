@@ -9,7 +9,7 @@ function useRefreshToken(){
 
     const refresh = async ()=>{
         try {
-            const response = await api.get("Auth/Refresh", {
+            const response = await api.get("/v2/auth/refresh", {
                 withCredentials: true // for sending httpOnly cookie
             })
             // in response with get refresh token and accessToken

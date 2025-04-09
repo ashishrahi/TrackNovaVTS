@@ -13,7 +13,7 @@ import theme from './components/Theme/theme';
 import './index.css';
 import api, { useAxiosPrivate } from './utils/Url';
 import { useEffect, useState } from 'react';
-import { addAuthData } from './redux/features/authSlice';
+import { addAuthData, addSaaSLoginToken } from './redux/features/authSlice';
 
 const AxiosInterceptor = () => {
   useAxiosPrivate(); // ✅ Runs once when app loads
@@ -28,12 +28,13 @@ const CallingRefreshRoute = () => {
     async function reloadVerifyUser() {
       try {
         console.log("🔄 Refreshing Token...");
-        const response: any = await api.get("Auth/Refresh"); // Step 1: Run refresh API
+        const response: any = await api.post("/v2/auth/refresh"); // Step 1: Run refresh API
         
 
         if (response?.data?.data?.token) {
           console.log("✅ Token Refreshed!", response.data.data.token);
           dispatch(addAuthData(response.data.data)); // Step 2: Save token
+          dispatch(addSaaSLoginToken({accessToken:response.data.data.token}))
           // 
           // window.dispatchEvent(new Event("permissionsUpdated"))
         }

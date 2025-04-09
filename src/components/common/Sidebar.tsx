@@ -598,7 +598,7 @@ export default function MiniDrawer({ items }: any) {
       sessionStorage.clear();
       dispatch(removeAuthData());
       dispatch(removeLoggedInUser());
-      if(role === "Admin"){
+      if(role === "Admin" || "User"){
         dispatch(removeSaasLoginToken());
       }
       navigate(response?.data?.data?.navigateTo)
