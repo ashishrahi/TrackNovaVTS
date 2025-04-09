@@ -46,7 +46,7 @@ const CallingRefreshRoute = () => {
     }
 
     reloadVerifyUser();
-  }, [dispatch]);
+  }, []);
 
   if (isRefreshing) return null; // 🚀 Step 4: Block rendering until refresh completes
 

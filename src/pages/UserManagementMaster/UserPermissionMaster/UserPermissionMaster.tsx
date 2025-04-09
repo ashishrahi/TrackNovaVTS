@@ -176,28 +176,28 @@ export default function UserPermissionMaster() {
 
 
   const generateRandomPassword = () => {
-    const length = 8; 
+    const length = 8;
     const lowercaseCharset = "abcdefghijklmnopqrstuvwxyz";
     const uppercaseCharset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     const numberCharset = "0123456789";
     const specialCharset = "!@#$%^&*()";
-    
-    
+
+
     let password = "";
-    password += lowercaseCharset.charAt(Math.floor(Math.random() * lowercaseCharset.length)); 
-    password += uppercaseCharset.charAt(Math.floor(Math.random() * uppercaseCharset.length));  
-    password += numberCharset.charAt(Math.floor(Math.random() * numberCharset.length));  
-    password += specialCharset.charAt(Math.floor(Math.random() * specialCharset.length));  
-  
+    password += lowercaseCharset.charAt(Math.floor(Math.random() * lowercaseCharset.length));
+    password += uppercaseCharset.charAt(Math.floor(Math.random() * uppercaseCharset.length));
+    password += numberCharset.charAt(Math.floor(Math.random() * numberCharset.length));
+    password += specialCharset.charAt(Math.floor(Math.random() * specialCharset.length));
+
     // Fill in the rest of the password randomly from the combined character sets
     const combinedCharset = lowercaseCharset + uppercaseCharset + numberCharset + specialCharset;
     for (let i = password.length; i < length; i++) {
       password += combinedCharset.charAt(Math.floor(Math.random() * combinedCharset.length));
     }
-  
+
     // Shuffle the password to make the order more random
     password = password.split("").sort(() => Math.random() - 0.5).join("");
-  
+
     return password;
   };
 
@@ -238,21 +238,21 @@ export default function UserPermissionMaster() {
 
   const getroleData = () => {
     try {
-       api
-      .get(`Auth/GetRoleMaster`,
-      )
-      .then((res) => {
-        const arr = [];
-        console.log("GetRoleMaster" + JSON.stringify(res.data.data));
-        for (let index = 0; index < res.data.data.length; index++) {
-          arr.push({
-            label: res.data.data[index]["name"],
-            value: res.data.data[index]["id"],
-          });
-        }
-        setRoleOption(arr);
-      });
-    } catch (error:any) {
+      api
+        .get(`Auth/GetRoleMaster`,
+        )
+        .then((res) => {
+          const arr = [];
+          console.log("GetRoleMaster" + JSON.stringify(res.data.data));
+          for (let index = 0; index < res.data.data.length; index++) {
+            arr.push({
+              label: res.data.data[index]["name"],
+              value: res.data.data[index]["id"],
+            });
+          }
+          setRoleOption(arr);
+        });
+    } catch (error: any) {
       if (error.response) {
         toast.error(error.response.data?.message || "Failed to fetch role data.");
       } else if (error.request) {
@@ -260,57 +260,58 @@ export default function UserPermissionMaster() {
       } else {
         toast.error("An unexpected error occurred. Please try again.");
       }
-    }};
+    }
+  };
 
 
   const getempData = async () => {
     try {
       const collectData = {
-      "orderby": "",
-      "pageNo": 0,
-      "pageSize": 0,
-      "intnotnullvalue1": 0,
-      "userId": "",
+        "orderby": "",
+        "pageNo": 0,
+        "pageSize": 0,
+        "intnotnullvalue1": 0,
+        "userId": "",
 
-      "str1": "",
-      "str2": "",
-      "str3": "",
-      "str4": "",
-      "str5": "",
-      "intvalue1": 0,
-      "intvalue2": 0,
-      "intvalue3": 0,
-      "intvalue4": 0,
-      "intnotnullvalue2": 0,
-      "intnotnullvalue3": 0,
-      "dec1": 0,
-      "dec2": 0,
-      "dec3": 0,
-      "dec4": 0,
-      "flag": true,
-      "data": "",
-      "success": true,
-      "error": "",
-      "selectPerindex": 0,
-      "show": true
-    };
-    const response = await api.post(`Employee/GetEmployee`, collectData);
-    const data = response?.data?.data;
-    // console.log("emp data is", data)
-    const arr = [];
-    for (let index = 0; index < data.length; index++) {
-      arr.push({
-        label: data[index]["empName"],
-        value: data[index]["empid"],
-        userId: data[index]["userId"],
-        email: data[index]["email"] || "user@example.com",
-        empid: data[index]["empid"],
-        // empid: data[index][""]
-      });
+        "str1": "",
+        "str2": "",
+        "str3": "",
+        "str4": "",
+        "str5": "",
+        "intvalue1": 0,
+        "intvalue2": 0,
+        "intvalue3": 0,
+        "intvalue4": 0,
+        "intnotnullvalue2": 0,
+        "intnotnullvalue3": 0,
+        "dec1": 0,
+        "dec2": 0,
+        "dec3": 0,
+        "dec4": 0,
+        "flag": true,
+        "data": "",
+        "success": true,
+        "error": "",
+        "selectPerindex": 0,
+        "show": true
+      };
+      const response = await api.post(`Employee/GetEmployee`, collectData);
+      const data = response?.data?.data;
+      // console.log("emp data is", data)
+      const arr = [];
+      for (let index = 0; index < data.length; index++) {
+        arr.push({
+          label: data[index]["empName"],
+          value: data[index]["empid"],
+          userId: data[index]["userId"],
+          email: data[index]["email"] || "user@example.com",
+          empid: data[index]["empid"],
+          // empid: data[index][""]
+        });
+      }
+      setempOption(arr);
     }
-    setempOption(arr);
-    }
-     catch (error:any) {
+    catch (error: any) {
       if (error.response) {
         toast.error(error.response.data?.message || "Failed to fetch employee data.");
       } else if (error.request) {
@@ -319,11 +320,11 @@ export default function UserPermissionMaster() {
         toast.error("An unexpected error occurred. Please try again.");
       }
     }
-    
+
   };
 
 
-  
+
   useEffect(() => {
     getroleData();
     getempData();
@@ -338,7 +339,7 @@ export default function UserPermissionMaster() {
         .matches(/[A-Z]/, "Password must contain at least one uppercase letter")
         .matches(/[0-9]/, "Password must contain at least one number")
         .matches(/[@$!%*?&]/, "Password must contain at least one special character")
-        // .required("Password is required"),
+      // .required("Password is required"),
     }),
   });
 
@@ -400,7 +401,7 @@ export default function UserPermissionMaster() {
 
       //values.registerModel.username = formik.values.userId
       values.userPermission = childMenuRecords;
-      
+
       if (editID !== "-1") {
         values.roleId = editID; // Include the roleId for updating
       }
@@ -413,7 +414,7 @@ export default function UserPermissionMaster() {
           formik.resetForm();
           setOpen(false);
           getList();
-        } 
+        }
         else {
           toast.error(response.data.ErrorMessage || response.data.message, {
             position: "top-center",
@@ -427,8 +428,8 @@ export default function UserPermissionMaster() {
             transition: Flip,
           });
         }
-      } catch (error:any) {
-        toast.error(error.response.data.ErrorMessage || error.response.data.message, 
+      } catch (error: any) {
+        toast.error(error.response.data.ErrorMessage || error.response.data.message,
           {
             position: "top-center",
             autoClose: 5000,
@@ -488,7 +489,7 @@ export default function UserPermissionMaster() {
     }
     setTimeout(() => {
       // getModalList();
-    }, 1400); 
+    }, 1400);
     setOpen(true);
     //getModalList();
   };
@@ -515,63 +516,26 @@ export default function UserPermissionMaster() {
     });
   };
 
-  // const getModalList = () => {
-
-
-  // const collectData = {
-  //   RoleId: -1,
-  // };
-
-  //   api.get("Auth/GetRolePermission",{params:collectData}).then((res) => {
-  //     const arr = [];
-
-  //     for (let index = 0; index < res.data.data.length; index++) {
-  //       arr.push(
-  //         childMenuCreateData(
-  //           "-1",
-
-  //           res.data.data[index]["menuId"],
-  //           res.data.data[index]["menuName"],
-  //           res.data.data[index]["parentId"],
-
-  //           res.data.data[index]["isAdd"],
-  //           res.data.data[index]["isEdit"],
-  //           res.data.data[index]["isDel"],
-  //           res.data.data[index]["isView"],
-  //           res.data.data[index]["isPrint"],
-  //           res.data.data[index]["isExport"],
-  //           res.data.data[index]["isRelease"],
-  //           res.data.data[index]["isPost"]
-  //         )
-  //       );
-  //     }
-
-  //     setRows(arr);
-  //     setChildMenuRecords(arr);
-
-  //   });
-  // };
-
 
 
   const getModalListByRole = (roleId: any) => {
-    try {      
+    try {
       const collectData = {
         RoleId: roleId,
       };
-  
+
       api.get("Auth/GetRolePermission", { params: collectData }).then((res) => {
         const arr = [];
-  
+
         for (let index = 0; index < res.data.data.length; index++) {
           arr.push(
             childMenuCreateData(
               "-1",
-  
+
               res.data.data[index]["menuId"],
               res.data.data[index]["menuName"],
               res.data.data[index]["parentId"],
-  
+
               res.data.data[index]["isAdd"],
               res.data.data[index]["isEdit"],
               res.data.data[index]["isDel"],
@@ -583,12 +547,12 @@ export default function UserPermissionMaster() {
             )
           );
         }
-  
+
         setRows(arr);
         setChildMenuRecords(arr);
-  
+
       });
-    } catch (error:any) {
+    } catch (error: any) {
       if (error.response) {
         toast.error(error.response.data?.message || "Failed to fetch employee data.");
       } else if (error.request) {
@@ -599,43 +563,8 @@ export default function UserPermissionMaster() {
     }
 
 
-  
+
   };
-
-  // const getModalListByUser = (UserId:any) => {
-
-
-
-
-  //     api.get(`Auth/GetUserPermission?UserId=${UserId}&RoleId=-1`).then((res) => {
-  //       const arr = [];
-
-  //       for (let index = 0; index < res.data.data.length; index++) {
-  //         arr.push(
-  //           childMenuCreateData(
-  //             "-1",
-
-  //             res.data.data[index]["menuId"],
-  //             res.data.data[index]["menuName"],
-  //             res.data.data[index]["parentId"],
-
-  //             res.data.data[index]["isAdd"],
-  //             res.data.data[index]["isEdit"],
-  //             res.data.data[index]["isDel"],
-  //             res.data.data[index]["isView"],
-  //             res.data.data[index]["isPrint"],
-  //             res.data.data[index]["isExport"],
-  //             res.data.data[index]["isRelease"],
-  //             res.data.data[index]["isPost"]
-  //           )
-  //         );
-  //       }
-
-  //       setRows(arr);
-  //       setChildMenuRecords(arr);
-
-  //     });
-  //   };
 
   const findArrayElementByTitle = (array: any[], title: any) => {
     return array.find((element) => {
@@ -775,34 +704,7 @@ export default function UserPermissionMaster() {
     return num !== 0;
   };
 
-  // const columns = [
-  //   {
-  //     field: "action",
-  //     headerClassName: "MuiDataGrid-colCell",
-  //     headerName: t("text.Action"),
-  //     minWidth: 150,
-  //     renderCell: (params: any) => (
-  //       <Stack spacing={2} direction="row">
-  //         <EditIcon
-  //           style={{
-  //             fontSize: "20px",
-  //             color: "blue",
-  //             cursor: "pointer",
-  //           }}
-  //           onClick={() => routeChangeEdit(params.row)}
-  //         />
 
-  //       </Stack>
-  //     ),
-  //   },
-
-  //   {
-  //     field: "name",
-  //     headerName: t("text.RoleName"),
-  //     flex: 1,
-  //     headerClassName: "MuiDataGrid-colCell",
-  //   },
-  // ];
 
   return (
     <Container>
@@ -904,47 +806,48 @@ export default function UserPermissionMaster() {
         </Paper>
       </Card>
 
-      <Modal open={open} style={{ height: "600px",margin:'7vh' }}
-       BackdropProps={{
-        style: {
-        backdropFilter: "blur(10px)", // Adjust blur intensity
-        backgroundColor: "rgba(0, 0, 0, 0.5)", // Optional: Adds a semi-transparent dark overlay
-         },}}
+      <Modal open={open} style={{ height: "600px", margin: '7vh' }}
+        BackdropProps={{
+          style: {
+            backdropFilter: "blur(10px)", // Adjust blur intensity
+            backgroundColor: "rgba(0, 0, 0, 0.5)", // Optional: Adds a semi-transparent dark overlay
+          },
+        }}
+      >
+        <motion.div
+          initial={{ opacity: 0, scale: 0.5, x: coords.x - window.innerWidth / 2, y: coords.y - window.innerHeight / 2 }}
+          animate={{ opacity: 1, scale: 1, x: "-50%", y: "-50%" }}
+          exit={{ opacity: 0, scale: 0.5, x: coords.x - window.innerWidth / 2, y: coords.y - window.innerHeight / 2 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
+          style={{
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            background: "#fff",
+            padding: "20px",
+            borderRadius: "8px",
+            width: "400px",
+            boxShadow: "0px 4px 10px rgba(0,0,0,0.2)",
+          }}
         >
-          <motion.div
-                   initial={{ opacity: 0, scale: 0.5, x: coords.x - window.innerWidth / 2, y: coords.y - window.innerHeight / 2 }}
-                   animate={{ opacity: 1, scale: 1, x: "-50%", y: "-50%" }}
-                   exit={{ opacity: 0, scale: 0.5, x: coords.x - window.innerWidth / 2, y: coords.y - window.innerHeight / 2 }}
-                   transition={{ duration: 0.3, ease: "easeOut" }}
-                   style={{
-                     position: "absolute",
-                     top: "50%",
-                     left: "50%",
-                     transform: "translate(-50%, -50%)",
-                     background: "#fff",
-                     padding: "20px",
-                     borderRadius: "8px",
-                     width: "400px",
-                     boxShadow: "0px 4px 10px rgba(0,0,0,0.2)",
-                  }}
-                >
-        <Box sx={style}>
-          <IconButton
-            aria-label="close"
-            onClick={handleClose}
-            sx={{
-              position: "absolute",
-              right: 1,
-              top: 1,
-              // backgroundColor:'grey',
-              color: (theme) => theme.palette.grey[900],
-            }}
-          >
-            <CloseIcon />
-          </IconButton>
-          <form onSubmit={formik.handleSubmit}>
-            <Grid container spacing={3}>
-              {/* <Grid md={5} item>
+          <Box sx={style}>
+            <IconButton
+              aria-label="close"
+              onClick={handleClose}
+              sx={{
+                position: "absolute",
+                right: 1,
+                top: 1,
+                // backgroundColor:'grey',
+                color: (theme) => theme.palette.grey[900],
+              }}
+            >
+              <CloseIcon />
+            </IconButton>
+            <form onSubmit={formik.handleSubmit}>
+              <Grid container spacing={3}>
+                {/* <Grid md={5} item>
                 <TextField
                   type="text"
                   value={formik.values.roleName}
@@ -978,513 +881,513 @@ export default function UserPermissionMaster() {
                 ) : null}
               </Grid> */}
 
-              {/*------------ for employee selection selection------------------ */}
+                {/*------------ for employee selection selection------------------ */}
 
-              <Grid item xs={12} sm={4} lg={4}>
-                <Autocomplete
-                  disablePortal
-                  id="combo-box-demo"
-                  options={empOption}
-                  fullWidth
-                  size="small"
-                  onChange={(event, newValue: any) => {
-                    formik.setFieldValue("empName", newValue?.label);
-                    console.log("new values",newValue)
-                    formik.setFieldValue("empid", newValue?.empid);
-                    formik.setFieldValue("userId", newValue?.userId);
-                    formik.setFieldValue("registerModel.email", newValue?.email);
-                    // getModalListByUser(newValue?.userId)
-
-                  }}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      label={<CustomLabel text={t("text.selectempname")} />}
-                    />
-                  )}
-                />
-              </Grid>
+                <Grid item xs={12} sm={4} lg={4}>
+                  <Autocomplete
+                    disablePortal
+                    id="combo-box-demo"
+                    options={empOption}
+                    fullWidth
+                    size="small"
+                    onChange={(event, newValue: any) => {
+                      formik.setFieldValue("empName", newValue?.label);
+                      console.log("new values", newValue)
+                      formik.setFieldValue("empid", newValue?.empid);
+                      formik.setFieldValue("userId", newValue?.userId);
+                      formik.setFieldValue("registerModel.email", newValue?.email);
+                      formik.setFieldValue("registerModel.username", newValue?.label.split(" ")[0].toLowerCase() + "0" + newValue?.empid);
+                      
+                    }}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label={<CustomLabel text={t("text.selectempname")} />}
+                      />
+                    )}
+                  />
+                </Grid>
 
 
                 {/* userName section */}
-              <Grid item xs={12} sm={4} lg={4}>
-                <TextField
-                  label={<CustomLabel text={t("text.userid")} required={true} />}
-                  variant="outlined"
-                  fullWidth
-                  size="small"
-                  name="registerModel.username"
-                  id="registerModel.username"
-                  value={formik.values.registerModel.username}
-                  placeholder={t("text.userid")}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                />
+                <Grid item xs={12} sm={4} lg={4}>
+                  <TextField
+                    label={<CustomLabel text={t("text.userid")} required={true} />}
+                    variant="outlined"
+                    fullWidth
+                    size="small"
+                    name="registerModel.username"
+                    id="registerModel.username"
+                    value={formik.values.registerModel.username}
+                    placeholder={t("text.userid")}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                  />
 
-              </Grid>
+                </Grid>
 
-                  {/* Password section */}
-              <Grid item xs={12} sm={4} lg={4}>
-                <TextField
-                  label={<CustomLabel text="Password" 
+                {/* Password section */}
+                <Grid item xs={12} sm={4} lg={4}>
+                  <TextField
+                    label={<CustomLabel text="Password"
                     // required={true} 
                     />}
-                  variant="outlined"
-                  fullWidth
-                  size="small"
-                  name="registerModel.password"
-                  id="registerModel.password"
-                  value={formik.values.registerModel.username ? formik.values.registerModel.password : ""}
-                  disabled = {!formik.values.registerModel.username}
-                  placeholder="Password"
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  error={formik.touched.registerModel?.password && !!formik.errors.registerModel?.password}
-                  helperText={
-                    formik.touched.registerModel?.password && formik.errors.registerModel?.password ? (
-                      <div>
-                        <div style={{ color: "red", margin: "5px" }}>
-                          {formik.errors.registerModel.password}
+                    variant="outlined"
+                    fullWidth
+                    size="small"
+                    name="registerModel.password"
+                    id="registerModel.password"
+                    value={formik.values.registerModel.username ? formik.values.registerModel.password : ""}
+                    disabled={!formik.values.registerModel.username}
+                    placeholder="Password"
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    error={formik.touched.registerModel?.password && !!formik.errors.registerModel?.password}
+                    helperText={
+                      formik.touched.registerModel?.password && formik.errors.registerModel?.password ? (
+                        <div>
+                          <div style={{ color: "red", margin: "5px" }}>
+                            {formik.errors.registerModel.password}
+                          </div>
+                          <small>
+                            <ul style={{ margin: 0, padding: 0, listStyleType: "none" }}>
+                              {passwordSuggestions.map((suggestion, index) => (
+                                <li key={index}>- {suggestion}</li>
+                              ))}
+                            </ul>
+                          </small>
                         </div>
+                      ) : (
                         <small>
                           <ul style={{ margin: 0, padding: 0, listStyleType: "none" }}>
+                            {passwordSuggestions.length > 0 && (
+                              <li style={{ color: "#777" }}>Password should contain:</li>
+                            )}
                             {passwordSuggestions.map((suggestion, index) => (
                               <li key={index}>- {suggestion}</li>
                             ))}
                           </ul>
                         </small>
-                      </div>
-                    ) : (
-                      <small>
-                        <ul style={{ margin: 0, padding: 0, listStyleType: "none" }}>
-                          {passwordSuggestions.length > 0 && (
-                            <li style={{ color: "#777" }}>Password should contain:</li>
-                          )}
-                          {passwordSuggestions.map((suggestion, index) => (
-                            <li key={index}>- {suggestion}</li>
-                          ))}
-                        </ul>
-                      </small>
-                    )
-                  }
-                  type={showPassword ? "text" : "password"}
-                  InputProps={{
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <IconButton
-                          aria-label="toggle password visibility"
-                          onClick={handleClickShowPassword}
-                          edge="end"
-                        >
-                          {showPassword ? <VisibilityOff /> : <Visibility />}
-                        </IconButton>
-                        <IconButton
-                          aria-label="generate password"
-                          onClick={handleGeneratePassword}
-                          edge="end"
-                        >
-                          <span role="img" aria-label="generate">🔑</span>
-                        </IconButton>
-                      </InputAdornment>
-                    ),
-                  }}
-                />
-              </Grid>
+                      )
+                    }
+                    type={showPassword ? "text" : "password"}
+                    InputProps={{
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton
+                            aria-label="toggle password visibility"
+                            onClick={handleClickShowPassword}
+                            edge="end"
+                          >
+                            {showPassword ? <VisibilityOff /> : <Visibility />}
+                          </IconButton>
+                          <IconButton
+                            aria-label="generate password"
+                            onClick={handleGeneratePassword}
+                            edge="end"
+                          >
+                            <span role="img" aria-label="generate">🔑</span>
+                          </IconButton>
+                        </InputAdornment>
+                      ),
+                    }}
+                  />
+                </Grid>
 
 
-              <Grid item xs={12} sm={4} lg={4}>
-                <Autocomplete
-                  disablePortal
-                  id="combo-box-demo"
-                  options={formik.values.registerModel.password ? roleOption : []}
-                  disabled = {!formik.values.registerModel.password}
-                  fullWidth
-                  size="small"
-                  onChange={(event, newValue) => {
-                    console.log(newValue?.value);
-                    formik.setFieldValue("registerModel.role", newValue?.label);
-                    formik.setFieldValue("roleId", newValue?.value);
-                    getModalListByRole(newValue?.value)
-                  }}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      label={<CustomLabel text={t("text.role")} />}
-                    />
-                  )}
-                />
-              </Grid>
+                <Grid item xs={12} sm={4} lg={4}>
+                  <Autocomplete
+                    disablePortal
+                    id="combo-box-demo"
+                    options={formik.values.registerModel.password ? roleOption : []}
+                    disabled={!formik.values.registerModel.password}
+                    fullWidth
+                    size="small"
+                    onChange={(event, newValue) => {
+                      console.log(newValue?.value);
+                      formik.setFieldValue("registerModel.role", newValue?.label);
+                      formik.setFieldValue("roleId", newValue?.value);
+                      getModalListByRole(newValue?.value)
+                    }}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label={<CustomLabel text={t("text.role")} />}
+                      />
+                    )}
+                  />
+                </Grid>
 
 
 
-              <Grid item lg={3} sm={3}>
-                <Grid>
+                <Grid item lg={3} sm={3}>
+                  <Grid>
+                    <Button
+                      type="submit"
+                      fullWidth
+                      style={{
+                        backgroundColor: `var(--header-background)`,
+                        color: `var(--header-color)`,
+                        marginBottom: "10px",
+                        marginTop: "3px",
+                      }}
+                    >
+                      {editID == "-1" ? t("text.save") : t("text.update")}
+                    </Button>
+                  </Grid>
+                </Grid>
+                <Grid item lg={3} sm={3}>
                   <Button
-                    type="submit"
+                    type="reset"
                     fullWidth
                     style={{
-                      backgroundColor: `var(--header-background)`,
-                      color: `var(--header-color)`,
+                      backgroundColor: "#F43F5E",
+                      color: "white",
                       marginBottom: "10px",
                       marginTop: "3px",
                     }}
+                    onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
+                      formik.resetForm();
+                    }}
                   >
-                    {editID == "-1" ? t("text.save") : t("text.update")}
+                    {t("text.reset")}
                   </Button>
                 </Grid>
               </Grid>
-              <Grid item lg={3} sm={3}>
-                <Button
-                  type="reset"
-                  fullWidth
-                  style={{
-                    backgroundColor: "#F43F5E",
-                    color: "white",
-                    marginBottom: "10px",
-                    marginTop: "3px",
-                  }}
-                  onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
-                    formik.resetForm();
-                  }}
-                >
-                  {t("text.reset")}
-                </Button>
-              </Grid>
-            </Grid>
-            <Grid container spacing={2}>
-              <Grid md={12} item>
-                <TableContainer sx={{ maxHeight: "65vh" }}>
-                  <table
-                    style={{
-                      width: "100%",
-                      border: "1px solid black",
-                      borderCollapse: "collapse",
-                    }}
-                  >
-                    <thead style={{ position: "sticky" }}>
-                      <tr
-                        style={{
-                          border: "1px solid black",
-                          fontSize: "2.7vh",
-                          fontWeight: "500",
-                          backgroundColor: `var(--header-background)`,
-                          color: `var(--header-color)`,
-                          textAlign: "center",
-                        }}
-                      >
-                        <td>{t("text.MenuName")}</td>
-                        <td>
-                          {t("text.add")} <br />
-                          <input
-                            type="checkbox"
-                            style={{
-                              marginLeft: "10px",
-                              marginRight: "10px",
-                            }}
-                            checked={childMenuRecords.every(
-                              (item: any) => item.isAdd
-                            )}
-                            onChange={(e) =>
-                              handleSelectAll("isAdd", e.target.checked)
-                            }
-                          />
-                        </td>
-                        <td>
-                          {t("text.Edit")} <br />
-                          <input
-                            type="checkbox"
-                            style={{
-                              marginLeft: "10px",
-                              marginRight: "10px",
-                            }}
-                            checked={childMenuRecords.every(
-                              (item: any) => item.isEdit
-                            )}
-                            onChange={(e) =>
-                              handleSelectAll("isEdit", e.target.checked)
-                            }
-                          />
-                        </td>
-                        <td>
-                          {t("text.delete")} <br />
-                          <input
-                            type="checkbox"
-                            style={{
-                              marginLeft: "10px",
-                              marginRight: "10px",
-                            }}
-                            checked={childMenuRecords.every(
-                              (item: any) => item.isDel
-                            )}
-                            onChange={(e) =>
-                              handleSelectAll("isDel", e.target.checked)
-                            }
-                          />
-                        </td>
-                        <td>
-                          {t("text.View")} <br />
-                          <input
-                            type="checkbox"
-                            style={{
-                              marginLeft: "10px",
-                              marginRight: "10px",
-                            }}
-                            checked={childMenuRecords.every(
-                              (item: any) => item.isView
-                            )}
-                            onChange={(e) =>
-                              handleSelectAll("isView", e.target.checked)
-                            }
-                          />
-                        </td>
-                        <td>
-                          {t("text.Print")} <br />
-                          <input
-                            type="checkbox"
-                            style={{
-                              marginLeft: "10px",
-                              marginRight: "10px",
-                            }}
-                            checked={childMenuRecords.every(
-                              (item: any) => item.isPrint
-                            )}
-                            onChange={(e) =>
-                              handleSelectAll("isPrint", e.target.checked)
-                            }
-                          />
-                        </td>
-                        <td>
-                          {t("text.Export")} <br />
-                          <input
-                            type="checkbox"
-                            style={{
-                              marginLeft: "10px",
-                              marginRight: "10px",
-                            }}
-                            checked={childMenuRecords.every(
-                              (item: any) => item.isExport
-                            )}
-                            onChange={(e) =>
-                              handleSelectAll("isExport", e.target.checked)
-                            }
-                          />
-                        </td>
-                        <td>
-                          {t("text.Release")} <br />
-                          <input
-                            type="checkbox"
-                            style={{
-                              marginLeft: "10px",
-                              marginRight: "10px",
-                            }}
-                            checked={childMenuRecords.every(
-                              (item: any) => item.isRelease
-                            )}
-                            onChange={(e) =>
-                              handleSelectAll("isRelease", e.target.checked)
-                            }
-                          />
-                        </td>
-                        <td>
-                          {t("text.Post")} <br />
-                          <input
-                            type="checkbox"
-                            style={{
-                              marginLeft: "10px",
-                              marginRight: "10px",
-                            }}
-                            checked={childMenuRecords.every(
-                              (item: any) => item.isPost
-                            )}
-                            onChange={(e) =>
-                              handleSelectAll("isPost", e.target.checked)
-                            }
-                          />
-                        </td>
-                      </tr>
-                    </thead>
-                    <tbody style={{ color: "#000000" }}>
-                      {childMenuRecords.map(
-                        (rows: any, key: string | number) => {
-                          // console.log(childMenuRecords);
-                          return (
-                            <>
-                              {
-                                <tr
-                                  style={{
-                                    border: "1px solid black",
-                                    fontSize: "2.7vh",
-
-                                  }}
-                                >
-
-                                  <td style={{ padding: "10px" }}>
-                                    {rows.menuName}
-                                  </td>
-                                  <td style={{ textAlign: "center" }}>
-                                    <input
-                                      type="checkbox"
-                                      onChange={() =>
-                                        handleCheckboxChange(
-                                          rows.menuId,
-                                          "isAdd"
-                                        )
-                                      }
-
-                                      checked={
-                                        childMenuRecords[key]["isAdd"]
-                                          ? true
-                                          : false
-                                      }
-                                      name="isAdd"
-                                      className="isAdd"
-                                    />
-                                  </td>
-
-                                  <td style={{ textAlign: "center" }}>
-                                    <input
-                                      type="checkbox"
-                                      onChange={() =>
-                                        handleCheckboxChange(
-                                          rows.menuId,
-                                          "isEdit"
-                                        )
-                                      }
-                                      checked={
-                                        childMenuRecords[key]["isEdit"]
-                                          ? true
-                                          : false
-                                      }
-                                      name="isEdit"
-                                      className="isEdit"
-                                    />
-                                  </td>
-                                  <td style={{ textAlign: "center" }}>
-                                    <input
-                                      type="checkbox"
-                                      onChange={() =>
-                                        handleCheckboxChange(
-                                          rows.menuId,
-                                          "isDel"
-                                        )
-                                      }
-                                      checked={
-                                        childMenuRecords[key]["isDel"]
-                                          ? true
-                                          : false
-                                      }
-                                      name="isDel"
-                                      className="isDel"
-                                    />
-                                  </td>
-                                  <td style={{ textAlign: "center" }}>
-                                    <input
-                                      type="checkbox"
-                                      onChange={() =>
-                                        handleCheckboxChange(
-                                          rows.menuId,
-                                          "isView"
-                                        )
-                                      }
-                                      checked={
-                                        childMenuRecords[key]["isView"]
-                                          ? true
-                                          : false
-                                      }
-                                      name="isView"
-                                      className="isView"
-                                    />
-                                  </td>
-
-                                  <td style={{ textAlign: "center" }}>
-                                    <input
-                                      type="checkbox"
-                                      onChange={() =>
-                                        handleCheckboxChange(
-                                          rows.menuId,
-                                          "isPrint"
-                                        )
-                                      }
-                                      checked={
-                                        childMenuRecords[key]["isPrint"]
-                                          ? true
-                                          : false
-                                      }
-                                      name="isPrint"
-                                      className="isPrint"
-                                    />
-                                  </td>
-                                  <td style={{ textAlign: "center" }}>
-                                    <input
-                                      type="checkbox"
-                                      onChange={() =>
-                                        handleCheckboxChange(
-                                          rows.menuId,
-                                          "isExport"
-                                        )
-                                      }
-                                      checked={
-                                        childMenuRecords[key]["isExport"]
-                                          ? true
-                                          : false
-                                      }
-                                      name="isExport"
-                                      className="isExport"
-                                    />
-                                  </td>
-                                  <td style={{ textAlign: "center" }}>
-                                    <input
-                                      type="checkbox"
-                                      onChange={() =>
-                                        handleCheckboxChange(
-                                          rows.menuId,
-                                          "isRelease"
-                                        )
-                                      }
-                                      checked={
-                                        childMenuRecords[key]["isRelease"]
-                                          ? true
-                                          : false
-                                      }
-                                      name="isRelease"
-                                      className="isRelease"
-                                    />
-                                  </td>
-                                  <td style={{ textAlign: "center" }}>
-                                    <input
-                                      type="checkbox"
-                                      onChange={() =>
-                                        handleCheckboxChange(
-                                          rows.menuId,
-                                          "isPost"
-                                        )
-                                      }
-                                      checked={
-                                        childMenuRecords[key]["isPost"]
-                                          ? true
-                                          : false
-                                      }
-                                      name="isPost"
-                                      className="isPost"
-                                    />
-                                  </td>
-                                </tr>
+              <Grid container spacing={2}>
+                <Grid md={12} item>
+                  <TableContainer sx={{ maxHeight: "65vh" }}>
+                    <table
+                      style={{
+                        width: "100%",
+                        border: "1px solid black",
+                        borderCollapse: "collapse",
+                      }}
+                    >
+                      <thead style={{ position: "sticky" }}>
+                        <tr
+                          style={{
+                            border: "1px solid black",
+                            fontSize: "2.7vh",
+                            fontWeight: "500",
+                            backgroundColor: `var(--header-background)`,
+                            color: `var(--header-color)`,
+                            textAlign: "center",
+                          }}
+                        >
+                          <td>{t("text.MenuName")}</td>
+                          <td>
+                            {t("text.add")} <br />
+                            <input
+                              type="checkbox"
+                              style={{
+                                marginLeft: "10px",
+                                marginRight: "10px",
+                              }}
+                              checked={childMenuRecords.every(
+                                (item: any) => item.isAdd
+                              )}
+                              onChange={(e) =>
+                                handleSelectAll("isAdd", e.target.checked)
                               }
-                            </>
-                          );
-                        }
-                      )}
-                    </tbody>
-                  </table>
-                </TableContainer>
+                            />
+                          </td>
+                          <td>
+                            {t("text.Edit")} <br />
+                            <input
+                              type="checkbox"
+                              style={{
+                                marginLeft: "10px",
+                                marginRight: "10px",
+                              }}
+                              checked={childMenuRecords.every(
+                                (item: any) => item.isEdit
+                              )}
+                              onChange={(e) =>
+                                handleSelectAll("isEdit", e.target.checked)
+                              }
+                            />
+                          </td>
+                          <td>
+                            {t("text.delete")} <br />
+                            <input
+                              type="checkbox"
+                              style={{
+                                marginLeft: "10px",
+                                marginRight: "10px",
+                              }}
+                              checked={childMenuRecords.every(
+                                (item: any) => item.isDel
+                              )}
+                              onChange={(e) =>
+                                handleSelectAll("isDel", e.target.checked)
+                              }
+                            />
+                          </td>
+                          <td>
+                            {t("text.View")} <br />
+                            <input
+                              type="checkbox"
+                              style={{
+                                marginLeft: "10px",
+                                marginRight: "10px",
+                              }}
+                              checked={childMenuRecords.every(
+                                (item: any) => item.isView
+                              )}
+                              onChange={(e) =>
+                                handleSelectAll("isView", e.target.checked)
+                              }
+                            />
+                          </td>
+                          <td>
+                            {t("text.Print")} <br />
+                            <input
+                              type="checkbox"
+                              style={{
+                                marginLeft: "10px",
+                                marginRight: "10px",
+                              }}
+                              checked={childMenuRecords.every(
+                                (item: any) => item.isPrint
+                              )}
+                              onChange={(e) =>
+                                handleSelectAll("isPrint", e.target.checked)
+                              }
+                            />
+                          </td>
+                          <td>
+                            {t("text.Export")} <br />
+                            <input
+                              type="checkbox"
+                              style={{
+                                marginLeft: "10px",
+                                marginRight: "10px",
+                              }}
+                              checked={childMenuRecords.every(
+                                (item: any) => item.isExport
+                              )}
+                              onChange={(e) =>
+                                handleSelectAll("isExport", e.target.checked)
+                              }
+                            />
+                          </td>
+                          <td>
+                            {t("text.Release")} <br />
+                            <input
+                              type="checkbox"
+                              style={{
+                                marginLeft: "10px",
+                                marginRight: "10px",
+                              }}
+                              checked={childMenuRecords.every(
+                                (item: any) => item.isRelease
+                              )}
+                              onChange={(e) =>
+                                handleSelectAll("isRelease", e.target.checked)
+                              }
+                            />
+                          </td>
+                          <td>
+                            {t("text.Post")} <br />
+                            <input
+                              type="checkbox"
+                              style={{
+                                marginLeft: "10px",
+                                marginRight: "10px",
+                              }}
+                              checked={childMenuRecords.every(
+                                (item: any) => item.isPost
+                              )}
+                              onChange={(e) =>
+                                handleSelectAll("isPost", e.target.checked)
+                              }
+                            />
+                          </td>
+                        </tr>
+                      </thead>
+                      <tbody style={{ color: "#000000" }}>
+                        {childMenuRecords.map(
+                          (rows: any, key: string | number) => {
+                            // console.log(childMenuRecords);
+                            return (
+                              <>
+                                {
+                                  <tr
+                                    style={{
+                                      border: "1px solid black",
+                                      fontSize: "2.7vh",
+
+                                    }}
+                                  >
+
+                                    <td style={{ padding: "10px" }}>
+                                      {rows.menuName}
+                                    </td>
+                                    <td style={{ textAlign: "center" }}>
+                                      <input
+                                        type="checkbox"
+                                        onChange={() =>
+                                          handleCheckboxChange(
+                                            rows.menuId,
+                                            "isAdd"
+                                          )
+                                        }
+
+                                        checked={
+                                          childMenuRecords[key]["isAdd"]
+                                            ? true
+                                            : false
+                                        }
+                                        name="isAdd"
+                                        className="isAdd"
+                                      />
+                                    </td>
+
+                                    <td style={{ textAlign: "center" }}>
+                                      <input
+                                        type="checkbox"
+                                        onChange={() =>
+                                          handleCheckboxChange(
+                                            rows.menuId,
+                                            "isEdit"
+                                          )
+                                        }
+                                        checked={
+                                          childMenuRecords[key]["isEdit"]
+                                            ? true
+                                            : false
+                                        }
+                                        name="isEdit"
+                                        className="isEdit"
+                                      />
+                                    </td>
+                                    <td style={{ textAlign: "center" }}>
+                                      <input
+                                        type="checkbox"
+                                        onChange={() =>
+                                          handleCheckboxChange(
+                                            rows.menuId,
+                                            "isDel"
+                                          )
+                                        }
+                                        checked={
+                                          childMenuRecords[key]["isDel"]
+                                            ? true
+                                            : false
+                                        }
+                                        name="isDel"
+                                        className="isDel"
+                                      />
+                                    </td>
+                                    <td style={{ textAlign: "center" }}>
+                                      <input
+                                        type="checkbox"
+                                        onChange={() =>
+                                          handleCheckboxChange(
+                                            rows.menuId,
+                                            "isView"
+                                          )
+                                        }
+                                        checked={
+                                          childMenuRecords[key]["isView"]
+                                            ? true
+                                            : false
+                                        }
+                                        name="isView"
+                                        className="isView"
+                                      />
+                                    </td>
+
+                                    <td style={{ textAlign: "center" }}>
+                                      <input
+                                        type="checkbox"
+                                        onChange={() =>
+                                          handleCheckboxChange(
+                                            rows.menuId,
+                                            "isPrint"
+                                          )
+                                        }
+                                        checked={
+                                          childMenuRecords[key]["isPrint"]
+                                            ? true
+                                            : false
+                                        }
+                                        name="isPrint"
+                                        className="isPrint"
+                                      />
+                                    </td>
+                                    <td style={{ textAlign: "center" }}>
+                                      <input
+                                        type="checkbox"
+                                        onChange={() =>
+                                          handleCheckboxChange(
+                                            rows.menuId,
+                                            "isExport"
+                                          )
+                                        }
+                                        checked={
+                                          childMenuRecords[key]["isExport"]
+                                            ? true
+                                            : false
+                                        }
+                                        name="isExport"
+                                        className="isExport"
+                                      />
+                                    </td>
+                                    <td style={{ textAlign: "center" }}>
+                                      <input
+                                        type="checkbox"
+                                        onChange={() =>
+                                          handleCheckboxChange(
+                                            rows.menuId,
+                                            "isRelease"
+                                          )
+                                        }
+                                        checked={
+                                          childMenuRecords[key]["isRelease"]
+                                            ? true
+                                            : false
+                                        }
+                                        name="isRelease"
+                                        className="isRelease"
+                                      />
+                                    </td>
+                                    <td style={{ textAlign: "center" }}>
+                                      <input
+                                        type="checkbox"
+                                        onChange={() =>
+                                          handleCheckboxChange(
+                                            rows.menuId,
+                                            "isPost"
+                                          )
+                                        }
+                                        checked={
+                                          childMenuRecords[key]["isPost"]
+                                            ? true
+                                            : false
+                                        }
+                                        name="isPost"
+                                        className="isPost"
+                                      />
+                                    </td>
+                                  </tr>
+                                }
+                              </>
+                            );
+                          }
+                        )}
+                      </tbody>
+                    </table>
+                  </TableContainer>
+                </Grid>
               </Grid>
-            </Grid>
-          </form>
-        </Box>
-      </motion.div>
+            </form>
+          </Box>
+        </motion.div>
 
       </Modal>
-       {/* <ToastContainer autoClose={5000}/> */}
+      {/* <ToastContainer autoClose={5000}/> */}
       <ToastApp />
     </Container>
   );

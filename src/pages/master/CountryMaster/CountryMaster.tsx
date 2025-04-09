@@ -33,6 +33,8 @@ import { Language } from "react-transliterate";
 import "react-transliterate/dist/index.css";
 import TranslateTextField from "../../../TranslateTextField";
 import DataGrids from "../../../utils/Datagrids";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
 
 
 interface MenuPermission {
@@ -51,12 +53,15 @@ export default function CountryMaster() {
   const [editId, setEditId] = useState<any>(-1);
   const location = useLocation();
   const [isLoading, setIsLoading] = useState(true);
-  const [permissionData, setPermissionData] = useState<MenuPermission>({
-    isAdd: false,
-    isEdit: false,
-    isPrint: false,
-    isDel: false,
-  });
+  // const [permissionData, setPermissionData] = useState<MenuPermission>({
+  //   isAdd: false,
+  //   isEdit: false,
+  //   isPrint: false,
+  //   isDel: false,
+  // });
+
+  const permissionData = useSelector((state:RootState) => state?.authSlice?.authUserData?.data?.permissions);
+
   // const [lang, setLang] = useState<Language>("en");
 
   useEffect(() => {
@@ -152,7 +157,7 @@ export default function CountryMaster() {
                       direction="row"
                       sx={{ alignItems: "center", marginTop: "5px" }}
                     >
-                      {/* {permissionData?.isEdit ? (  */}
+                      {permissionData?.isEdit ? ( 
                       <EditIcon
                         style={{
                           fontSize: "20px",
@@ -162,10 +167,10 @@ export default function CountryMaster() {
                         className="cursor-pointer"
                         onClick={() => routeChangeEdit(params.row)}
                       />
-                      {/* ) : ( 
+                      ) : ( 
                        "" 
-                     )}  */}
-                      {/* {permissionData?.isDel ? (  */}
+                     )}  
+                     {permissionData?.isDel ? (  
                       <DeleteIcon
                         style={{
                           fontSize: "20px",
@@ -176,9 +181,9 @@ export default function CountryMaster() {
                           handledeleteClick(params.row.id);
                         }}
                       />
-                      {/* ) : ( 
+                     ) : ( 
                         "" 
-                      )}  */}
+                      )}  
                     </Stack>,
                   ];
                 },

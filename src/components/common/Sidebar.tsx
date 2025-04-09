@@ -66,10 +66,11 @@ import { FaRegFolderOpen } from "react-icons/fa6";
 import DescriptionIcon from '@mui/icons-material/Description';
 import { Tooltip } from '@mui/material';
 import { useDispatch, useSelector } from "react-redux";
-import { removeAuthData, removeLoggedInUser } from "../../redux/features/authSlice";
+import { removeAuthData, removeLoggedInUser, removeSaasLoginToken } from "../../redux/features/authSlice";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "react-toastify";
 import MenuOpenIcon from '@mui/icons-material/MenuOpen';
+import { RootState } from "../../redux/store";
 
 const drawerWidth = 280;
 
@@ -289,7 +290,8 @@ export default function MiniDrawer({ items }: any) {
 
   const userData = useSelector((state: any) => state?.authSlice?.loggedInUser);
   const userLoginDetails = useSelector((state: any) => state?.authSlice?.authUserData?.data?.userDetail);
-
+  const role = useSelector((state:RootState) => state?.authSlice?.saasLoginToken?.role)
+  
   const themes = [
     { name: "light-theme", icon: <Brightness5 /> },
     { name: "dark-theme", icon: <Brightness4 /> },
@@ -596,6 +598,9 @@ export default function MiniDrawer({ items }: any) {
       sessionStorage.clear();
       dispatch(removeAuthData());
       dispatch(removeLoggedInUser());
+      if(role === "Admin"){
+        dispatch(removeSaasLoginToken());
+      }
       navigate(response?.data?.data?.navigateTo)
     } catch (error: any) {
       toast.error(error.response.data.ErrorMessage || error.response.data.message)

@@ -6,6 +6,8 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { removeSaasLoginToken } from "../../redux/features/authSlice";
+import api from "../../utils/Url";
+import { toast } from "react-toastify";
 
 
 interface HeaderProps {
@@ -24,11 +26,15 @@ const Header: React.FC<HeaderProps> = ({ handleDrawerToggle }) => {
         setAnchorEl(event.currentTarget);
     };
 
-    const handleMenuClose = () => {
+    const handleMenuClose = async() => {
+        const response = await api.post("/v2/auth/logout")
+        if(response.status !== 200){
+            toast.error(response?.data?.ErrorResponse || response?.data?.message)
+        }
+
         setAnchorEl(null);
-        console.log("clicled")
         dispatch(removeSaasLoginToken());
-        navigate("/login")
+        navigate(response?.data?.data?.navigateTo);
     };
 
     const handleNotificationClick = (event: React.MouseEvent<HTMLElement>) => {
