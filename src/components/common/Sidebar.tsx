@@ -291,18 +291,18 @@ export default function MiniDrawer({ items }: any) {
 
   const userData = useSelector((state: any) => state?.authSlice?.loggedInUser);
   const userLoginDetails = useSelector((state: any) => state?.authSlice?.authUserData?.data?.userDetail);
-  const role = useSelector((state:RootState) => state?.authSlice?.saasLoginToken?.role)
+  const role = useSelector((state: RootState) => state?.authSlice?.saasLoginToken?.role)
 
   const [mobileDrawerOpen, setMobileDrawerOpen] = React.useState(false);
 
-const handleMobileDrawerOpen = () => {
-  setMobileDrawerOpen(true);
-};
+  const handleMobileDrawerOpen = () => {
+    setMobileDrawerOpen(true);
+  };
 
-const handleMobileDrawerClose = () => {
-  setMobileDrawerOpen(false);
-};
-  
+  const handleMobileDrawerClose = () => {
+    setMobileDrawerOpen(false);
+  };
+
   const themes = [
     { name: "light-theme", icon: <Brightness5 /> },
     { name: "dark-theme", icon: <Brightness4 /> },
@@ -695,7 +695,7 @@ const handleMobileDrawerClose = () => {
       <AppBar
         position="fixed"
         open={open}
-       sx={{
+        sx={{
           width: isMobile ? '100%' : open ? `calc(100% - 280px)` : '100%',
           ml: isMobile ? 0 : open ? `280px` : 0,
         }}
@@ -718,18 +718,19 @@ const handleMobileDrawerClose = () => {
               // pb: { xs: "0.625rem", sm: "0.75rem", md: "1rem" },
             }}
           >
+
             <IconButton
               color="inherit"
               aria-label="open drawer"
-              onClick={isMobile ? handleMobileDrawerOpen   : handleDrawerOpen} // Disable onClick on mobile
+              onClick={isMobile ? handleMobileDrawerOpen : handleDrawerOpen}
               edge="start"
               sx={{
                 ml: 1,
-                ...(open && { display: 'none' }),
+                ...(open && !isMobile && { display:'none' }),
               }}
             >
-              {isMobile ? (
-                <MenuIcon fontSize="large" />
+              {isMobile  ? (
+                <MenuIcon  fontSize="large" />
               ) : (
                 <ChevronRightIcon fontSize="large" />
               )}
@@ -970,22 +971,22 @@ const handleMobileDrawerClose = () => {
         </Box>
 
       </AppBar>
-      <DrawerMenu 
-      open={mobileDrawerOpen}
-      onClose={handleMobileDrawerClose}
-      openlogo={openlogo}
-      isLoading={isLoading}
-      loged={loged}
-      allMenuNames={allMenuNames}
-      homeColor={homeColor}
-      handleDrawerClose={handleDrawerClose}
-      handleAutocompleteChange={handleAutocompleteChange}
-      handleSearchInputChange={handleSearchInputChange}
-      routeChangeHome={routeChangeHome}
-      setHomeColor={setHomeColor}
-      renderMenu={renderMenu}
-      filteredItems={filteredItems}
-      drawerStyles={drawerStyles} 
+      <DrawerMenu
+        open={mobileDrawerOpen}
+        onClose={handleMobileDrawerClose}
+        openlogo={openlogo}
+        isLoading={isLoading}
+        loged={loged}
+        allMenuNames={allMenuNames}
+        homeColor={homeColor}
+        handleDrawerClose={handleDrawerClose}
+        handleAutocompleteChange={handleAutocompleteChange}
+        handleSearchInputChange={handleSearchInputChange}
+        routeChangeHome={routeChangeHome}
+        setHomeColor={setHomeColor}
+        renderMenu={renderMenu}
+        filteredItems={filteredItems}
+        drawerStyles={drawerStyles}
       />
 
       <Drawer

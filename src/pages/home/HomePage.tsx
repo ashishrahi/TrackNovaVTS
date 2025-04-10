@@ -191,9 +191,27 @@ export default function HomePage() {
     setStopProgress(100);
 
     const timeout = setTimeout(() => {
-      setRunningProgress(Math.round((isRunn / totalVeh) * 100));
-      setIdleProgress(Math.round((isIdle / totalVeh) * 100));
-      setStopProgress(Math.round((isStop / totalVeh) * 100));
+      // setRunningProgress(Math.round((isRunn / totalVeh) * 100));
+      // setIdleProgress(Math.round((isIdle / totalVeh) * 100));
+      // setStopProgress(Math.round((isStop / totalVeh) * 100));
+      setRunningProgress(
+        typeof isRunn === 'number' && typeof totalVeh === 'number' && totalVeh > 0
+          ? Math.round((isRunn / totalVeh) * 100)
+          : 0
+      );
+      
+      setIdleProgress(
+        typeof isIdle === 'number' && typeof totalVeh === 'number' && totalVeh > 0
+          ? Math.round((isIdle / totalVeh) * 100)
+          : 0
+      );
+      
+      setStopProgress(
+        typeof isStop === 'number' && typeof totalVeh === 'number' && totalVeh > 0
+          ? Math.round((isStop / totalVeh) * 100)
+          : 0
+      );
+      
     }, 1000); // Animation delay
 
     return () => clearTimeout(timeout);
@@ -323,7 +341,7 @@ export default function HomePage() {
       icon: <EmojiTransportationIcon sx={{ color: "#0288d1" }} />, // Light Blue
     },
   ];
-  
+
 
 
 
@@ -1099,7 +1117,7 @@ export default function HomePage() {
         `NTRead/GetTopFuelCons/nos=${recordsCount}`
       );
       const data = response.data.data;
-      
+
 
       setPrint(data);
 
@@ -1114,7 +1132,7 @@ export default function HomePage() {
       // setSelectedRows(zonesWithIds.map((zone: any) => zone.id));
       setIsLoading1(false)
       // const timer = setTimeout(() =>  setIsLoading1(false), 1000);
-    // return () => clearTimeout(timer);
+      // return () => clearTimeout(timer);
 
       if (data.length > 0) {
         const columns1: GridColDef[] = [
@@ -1387,110 +1405,110 @@ export default function HomePage() {
   return (
     <div style={{ maxWidth: '100%' }}>
 
-<Box maxWidth="100%" marginTop={10}>
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        style={{ width: "100%" }}
-      >
-        {isLoading1 ? (
-          <Skeleton
-            variant="rectangular"
-            height={70}
-            sx={{
-              bgcolor: "rgba(235, 242, 245, 0.5)",
-              borderRadius: "5px",
-              backdropFilter: "blur(10px)",
-              WebkitBackdropFilter: "blur(10px)",
-              boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
-              width: "100%",
-            }}
-          />
-        ) : (
-          <Card
-            sx={{
-              backgroundColor: "rgba(235, 242, 245, 0.8)",
-              overflowX: "auto",
-              backdropFilter: "blur(10px)",
-              WebkitBackdropFilter: "blur(10px)",
-              borderRadius: "5px",
-              boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
-              position: "relative",
-              top: 0,
-            }}
-          >
-            <CardContent
+      <Box maxWidth="100%" marginTop={10}>
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          style={{ width: "100%" }}
+        >
+          {isLoading1 ? (
+            <Skeleton
+              variant="rectangular"
+              height={70}
               sx={{
+                bgcolor: "rgba(235, 242, 245, 0.5)",
+                borderRadius: "5px",
+                backdropFilter: "blur(10px)",
+                WebkitBackdropFilter: "blur(10px)",
+                boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
                 width: "100%",
+              }}
+            />
+          ) : (
+            <Card
+              sx={{
+                backgroundColor: "rgba(235, 242, 245, 0.8)",
                 overflowX: "auto",
-                display: "flex",
-                flexWrap: "nowrap",
+                backdropFilter: "blur(10px)",
+                WebkitBackdropFilter: "blur(10px)",
+                borderRadius: "5px",
+                boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
+                position: "relative",
+                top: 0,
               }}
             >
-              <motion.div
-                initial={{ opacity: 0.8, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3 }}
-                style={{ width: "100%" }}
+              <CardContent
+                sx={{
+                  width: "100%",
+                  overflowX: "auto",
+                  display: "flex",
+                  flexWrap: "nowrap",
+                }}
               >
-                <Box
-                  sx={{
-                    overflowX: "auto",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    width: "100%",
-                    flexWrap: "nowrap",
-                  }}
+                <motion.div
+                  initial={{ opacity: 0.8, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.3 }}
+                  style={{ width: "100%" }}
                 >
-                  {isLoading1 ? (
-                    <Skeleton variant="rectangular" width="100%" height={40} />
-                  ) : (
-                    <Tabs
-                      value={value}
-                      onChange={handleTab}
-                      indicatorColor="primary"
-                      textColor="primary"
-                      variant="scrollable"
-                      sx={{
-                        display: "flex",
-                        flexDirection: "row",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        gap: "20px",
-                        maxWidth: "max-content",
-                      }}
-                    >
-                      {items.map((item) => (
-                        <Tab
-                          key={item.id}
-                          icon={item.icon}
-                          label={
-                            isLoading2 ? (
-                              <Skeleton variant="text" width={60} />
-                            ) : (
-                              <span style={{ fontWeight: 200 }}>{item.text}</span>
-                            )
-                          }
-                          iconPosition="start"
-                          sx={{
-                            fontWeight: 500,
-                            fontSize: "15px",
-                            whiteSpace: "nowrap",
-                            flexShrink: 0,
-                          }}
-                        />
-                      ))}
-                    </Tabs>
-                  )}
-                </Box>
-              </motion.div>
-            </CardContent>
-          </Card>
-        )}
-      </motion.div>
-    </Box>
+                  <Box
+                    sx={{
+                      overflowX: "auto",
+                      display: "flex",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      width: "100%",
+                      flexWrap: "nowrap",
+                    }}
+                  >
+                    {isLoading1 ? (
+                      <Skeleton variant="rectangular" width="100%" height={40} />
+                    ) : (
+                      <Tabs
+                        value={value}
+                        onChange={handleTab}
+                        indicatorColor="primary"
+                        textColor="primary"
+                        variant="scrollable"
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          gap: "20px",
+                          maxWidth: "max-content",
+                        }}
+                      >
+                        {items.map((item) => (
+                          <Tab
+                            key={item.id}
+                            icon={item.icon}
+                            label={
+                              isLoading2 ? (
+                                <Skeleton variant="text" width={60} />
+                              ) : (
+                                <span style={{ fontWeight: 200 }}>{item.text}</span>
+                              )
+                            }
+                            iconPosition="start"
+                            sx={{
+                              fontWeight: 500,
+                              fontSize: "15px",
+                              whiteSpace: "nowrap",
+                              flexShrink: 0,
+                            }}
+                          />
+                        ))}
+                      </Tabs>
+                    )}
+                  </Box>
+                </motion.div>
+              </CardContent>
+            </Card>
+          )}
+        </motion.div>
+      </Box>
 
       <div
         style={{
@@ -1584,11 +1602,11 @@ export default function HomePage() {
                     > */}
 
                       {/* {chartData && chartData.length > 0 ? ( */}
-                        <PieChart
+                      <PieChart
 
-                          series={[
-                            {
-                              data: chartData && chartData.length > 0 ?
+                        series={[
+                          {
+                            data: chartData && chartData.length > 0 ?
                               chartData.map((item: any) => ({
                                 id: item.id, // Ensure each item has a unique identifier
                                 value: item.value, // Assuming each data item has a value field
@@ -1600,31 +1618,31 @@ export default function HomePage() {
                                   label: "No Data",
                                 },
                               ],
-                              // highlightScope: {
-                              //   faded: "global",
-                              //   highlighted: "item",
-                              // },
-                              // faded: {
-                              //   innerRadius: 30,
-                              //   additionalRadius: -30,
-                              //   color: "gray",
-                              // },
-                            },
-                          ]}
-                          height={225}
-                          onItemClick={(e: any, d: any) => {
-                            const clickedData = chartData[d.dataIndex]; // Get the clicked data item
-                            zoneModal(clickedData);
-                            setVisible(true);
-                          }}
-                        />
+                            // highlightScope: {
+                            //   faded: "global",
+                            //   highlighted: "item",
+                            // },
+                            // faded: {
+                            //   innerRadius: 30,
+                            //   additionalRadius: -30,
+                            //   color: "gray",
+                            // },
+                          },
+                        ]}
+                        height={225}
+                        onItemClick={(e: any, d: any) => {
+                          const clickedData = chartData[d.dataIndex]; // Get the clicked data item
+                          zoneModal(clickedData);
+                          setVisible(true);
+                        }}
+                      />
                       {/* ) : (
                         <PieChartShimmer />
                         // <Typography variant="body2" color="textSecondary" >
                         //   No data found
                         // </Typography>
                       )} */}
-                    {/* </Box> */}
+                      {/* </Box> */}
 
                     </Box>
                   </Grid>
@@ -1678,24 +1696,26 @@ export default function HomePage() {
                       }}
                     >
                       {/* {labelsData && labelsData.length > 0 ? ( */}
-                        <PieChart
-                          series={[{ data: chartData && chartData.length > 0 ? labelsData :[{
+                      <PieChart
+                        series={[{
+                          data: chartData && chartData.length > 0 ? labelsData : [{
                             id: "no-data",
                             value: 1,
                             label: "No Data",
-                          },] }]}
-                          // width={300}
-                          height={220}
+                          },]
+                        }]}
+                        // width={300}
+                        height={220}
 
-                          onItemClick={(e: any, d: any) => {
-                            const clickedData = labelsData[d.dataIndex];
-                            if (clickedData.label === "On") {
-                              IgnitionData(true);
-                            } else if (clickedData.label === "Off") {
-                              IgnitionData(false);
-                            }
-                          }}
-                        />
+                        onItemClick={(e: any, d: any) => {
+                          const clickedData = labelsData[d.dataIndex];
+                          if (clickedData.label === "On") {
+                            IgnitionData(true);
+                          } else if (clickedData.label === "Off") {
+                            IgnitionData(false);
+                          }
+                        }}
+                      />
                       {/* ) : (
                         <PieChartShimmer />
                         // <Typography variant="body2" color="textSecondary" >
@@ -1724,7 +1744,7 @@ export default function HomePage() {
                     marginLeft: "1%",
                     border: { xs: "0.03125rem solid transparent", sm: "0.0625rem solid transparent" },
                     borderRadius: { xs: "0.3125rem", sm: "0.5rem", md: "0.625rem", lg: "0.75rem" },
-                    
+
                   }}
                 >
                   <Grid
@@ -1777,7 +1797,12 @@ export default function HomePage() {
                             }}
                             onClick={() => runningData("running")}
                           >
-                            Running: {isRunn} ({Math.round((isRunn / totalVeh) * 100)}%)
+                            Running: {isRunn} (
+                            {isRunn && totalVeh
+                              ? Math.round((isRunn / totalVeh) * 100)
+                              : 0
+                            }%)
+
                           </Typography>
                           <ProgressBar
                             completed={runningProgress}
@@ -1798,7 +1823,12 @@ export default function HomePage() {
                             }}
                             onClick={() => runningData("idle")}
                           >
-                            Idle: {isIdle} ({Math.round((isIdle / totalVeh) * 100)}%)
+                            Idle: {isIdle} (
+                            {totalVeh > 0
+                              ? Math.round((isIdle / totalVeh) * 100)
+                              : 0
+                            }%)
+
                           </Typography>
                           <ProgressBar
                             completed={idleProgress}
@@ -1818,7 +1848,12 @@ export default function HomePage() {
                             }}
                             onClick={() => runningData("stop")}
                           >
-                            Stop: {isStop} ({Math.round((isStop / totalVeh) * 100)}%)
+                            Stop: {isStop} (
+                            {totalVeh > 0
+                              ? Math.round((isStop / totalVeh) * 100)
+                              : 0
+                            }%)
+
                           </Typography>
                           <ProgressBar
                             completed={stopProgress}
@@ -1929,7 +1964,7 @@ export default function HomePage() {
                       ) : (
                         <>
                           {zones1 && zones1.length > 0 ? (
-                            
+
                             <DataGrid
                               rows={zones1}
                               columns={adjustedColumns1}
@@ -2201,85 +2236,85 @@ export default function HomePage() {
                           }}
                         >
                           <LoadScript googleMapsApiKey="AIzaSyDxp8MamOh_0gBNHBq4m3bgCIgksc4YYgQ">
-                          <GoogleMap
-                            mapContainerStyle={containerStyle}
-                            center={center}
-                            zoom={70} // Default zoom, will be adjusted by `fitBounds`
-                            onLoad={(map: any) => (mapRef.current = map)}
-                          >
-                            {vehicles && Array.length > 0 && vehicles.map((vehicle: any, index: any) => (
-                              <Marker
-                                key={vehicle?.id}
-                                position={{
-                                  lat: vehicle?.lat,
-                                  lng: vehicle?.lng,
+                            <GoogleMap
+                              mapContainerStyle={containerStyle}
+                              center={center}
+                              zoom={70} // Default zoom, will be adjusted by `fitBounds`
+                              onLoad={(map: any) => (mapRef.current = map)}
+                            >
+                              {vehicles && Array.length > 0 && vehicles.map((vehicle: any, index: any) => (
+                                <Marker
+                                  key={vehicle?.id}
+                                  position={{
+                                    lat: vehicle?.lat,
+                                    lng: vehicle?.lng,
+                                  }}
+                                  icon={{
+                                    url: vehicle?.icon,
+                                    scaledSize: new window.google.maps.Size(
+                                      50,
+                                      50
+                                    ),
+                                    origin: new window.google.maps.Point(0, 0),
+                                    anchor: new window.google.maps.Point(25, 25),
+                                  }}
+
+                                  label={{
+                                    text: `${index + 1}`, // Or display vehicle number, like `${vehicle.vehicleNo}`
+                                    fontSize: "14px", // Customize font size
+                                    fontWeight: "bold", // Customize font weight
+                                    color: "#fff", // Customize text color
+
+                                  }}
+                                  onMouseOver={() =>
+                                    handleMarkerMouseOver(vehicle)
+                                  } // Show vehicle number on hover
+                                  onMouseOut={handleMarkerMouseOut} // Hide info window on hover out
+                                >
+                                  {activeVehicle &&
+                                    activeVehicle.id === vehicle.id && (
+                                      <InfoWindow>
+                                        <div>
+                                          <div>
+                                            <strong>Speed: </strong>
+                                            {vehicle.speed}
+                                          </div>
+
+                                          <div>
+                                            <strong>Near By: </strong>
+                                            {vehicle.nearme}
+                                          </div>
+
+                                          <div>
+                                            <strong>Vehicle No: </strong>
+                                            {vehicle.vehicleNo}
+                                          </div>
+
+                                          <div>
+                                            <strong>Distance: </strong>
+                                            {vehicle.distance}
+                                          </div>
+
+                                          <div>
+                                            <strong>Date & Time: </strong>
+                                            {vehicle.tracktime}
+                                          </div>
+                                        </div>
+                                      </InfoWindow>
+                                    )}
+                                </Marker>
+                              ))}
+
+                              <Polyline
+                                path={vehicles.map((vehicle: any) => ({ lat: vehicle.lat, lng: vehicle.lng }))}
+                                options={{
+                                  strokeColor: "#6190c9",
+                                  strokeOpacity: 1,
+                                  strokeWeight: 3,
+
                                 }}
-                                icon={{
-                                  url: vehicle?.icon,
-                                  scaledSize: new window.google.maps.Size(
-                                    50,
-                                    50
-                                  ),
-                                  origin: new window.google.maps.Point(0, 0),
-                                  anchor: new window.google.maps.Point(25, 25),
-                                }}
-
-                                label={{
-                                  text: `${index + 1}`, // Or display vehicle number, like `${vehicle.vehicleNo}`
-                                  fontSize: "14px", // Customize font size
-                                  fontWeight: "bold", // Customize font weight
-                                  color: "#fff", // Customize text color
-
-                                }}
-                                onMouseOver={() =>
-                                  handleMarkerMouseOver(vehicle)
-                                } // Show vehicle number on hover
-                                onMouseOut={handleMarkerMouseOut} // Hide info window on hover out
-                              >
-                                {activeVehicle &&
-                                  activeVehicle.id === vehicle.id && (
-                                    <InfoWindow>
-                                      <div>
-                                        <div>
-                                          <strong>Speed: </strong>
-                                          {vehicle.speed}
-                                        </div>
-
-                                        <div>
-                                          <strong>Near By: </strong>
-                                          {vehicle.nearme}
-                                        </div>
-
-                                        <div>
-                                          <strong>Vehicle No: </strong>
-                                          {vehicle.vehicleNo}
-                                        </div>
-
-                                        <div>
-                                          <strong>Distance: </strong>
-                                          {vehicle.distance}
-                                        </div>
-
-                                        <div>
-                                          <strong>Date & Time: </strong>
-                                          {vehicle.tracktime}
-                                        </div>
-                                      </div>
-                                    </InfoWindow>
-                                  )}
-                              </Marker>
-                            ))}
-
-                            <Polyline
-                              path={vehicles.map((vehicle: any) => ({ lat: vehicle.lat, lng: vehicle.lng }))}
-                              options={{
-                                strokeColor: "#6190c9",
-                                strokeOpacity: 1,
-                                strokeWeight: 3,
-
-                              }}
-                            />
-                          </GoogleMap>
+                              />
+                            </GoogleMap>
                           </LoadScript>
                         </div>
                       </Grid>
@@ -2384,7 +2419,7 @@ export default function HomePage() {
             {/* /////////////////////////////////////   Vehicle Status   ////////////////////////////////////////////// */}
 
             <Grid xs={12} lg={12} sm={12} item>
-              
+
               <Dialog
                 open={isModal}
                 onClose={handleClose}
@@ -2394,7 +2429,7 @@ export default function HomePage() {
                   "& .MuiDialogContent-root": {
                     padding: "20px",
                     height: "400px",
-                    overflow:"hidden",
+                    overflow: "hidden",
                   },
                 }}
               >
@@ -2485,7 +2520,7 @@ export default function HomePage() {
                                 },
 
                                 height: 400,
-                                
+
                               }}
                             />
                           ) : (
@@ -2511,8 +2546,8 @@ export default function HomePage() {
                 sx={{
                   "& .MuiDialogContent-root": {
                     // padding: "20px",
-                   
-                    
+
+
                     overflow: "hidden",
                     // marginBottom: "2vh"
                   },
@@ -2520,7 +2555,7 @@ export default function HomePage() {
                   // backgroundColor: "red"
                   // maxHeight: "500px",
                 }}
-                
+
               >
                 <DialogTitle
                   sx={{
@@ -2531,7 +2566,7 @@ export default function HomePage() {
                     // backgroundColor: "yellow",
                     color: `var(--grid-headerColor)`,
                     overflow: "hidden",
-                    
+
 
 
                   }}
@@ -2539,8 +2574,8 @@ export default function HomePage() {
                   <Typography variant="h6" style={{ color: "#ffff", display: "flex", alignItems: "center", fontWeight: 400 }}>
                     Vehicle Ignition :{" "}
                     &nbsp;
-                    <span style={isStatus === "On" ? {color: "green", fontWeight: 600} : {color: "red", fontWeight: 600}}>
-                      { isStatus  }
+                    <span style={isStatus === "On" ? { color: "green", fontWeight: 600 } : { color: "red", fontWeight: 600 }}>
+                      {isStatus}
                     </span>
                   </Typography>
                   <IconButton
@@ -2641,8 +2676,8 @@ export default function HomePage() {
                 sx={{
                   "& .MuiDialogContent-root": {
                     // padding: "20px",
-                   
-                    
+
+
                     overflow: "hidden",
                     // marginBottom: "2vh"
                   },
@@ -2657,7 +2692,7 @@ export default function HomePage() {
                     justifyContent: "space-between",
                     padding: "10px",
                     backgroundColor: `var(--grid-headerBackground)`,
-                
+
                     color: `var(--grid-headerColor)`,
                   }}
                 >

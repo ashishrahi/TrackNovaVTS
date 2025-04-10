@@ -30,6 +30,10 @@ const SaaS_Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
+  const handleForgotPassword = () => {
+    navigate('/forgot-password');
+  };
+
   // Validation Schema
   const validationSchema = Yup.object({
     username: Yup.string().required("Username Required"),
@@ -149,120 +153,138 @@ const SaaS_Login = () => {
           </Typography>
 
           <form onSubmit={formik.handleSubmit}>
-            <TextField
-              id="username"
-              name="username"
-              type="text"
-              variant="outlined"
-              placeholder="Username"
-              value={formik.values.username}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              fullWidth
-              sx={{
-                marginBottom: "0.5rem",
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: "8px",
-                  backgroundColor: "#fff",
-                },
-                input: { color: "#000", padding: ".8rem" },
-              }}
-            />
-            {formik.touched.username && formik.errors.username && (
-              <Typography
-                sx={{
-                  color: "red",
-                  fontSize: "0.875rem",
-                  textAlign: "left",
-                  marginBottom: "1rem",
-                }}
-              >
-                {formik.errors.username}
-              </Typography>
-            )}
+      <TextField
+        id="username"
+        name="username"
+        type="text"
+        variant="outlined"
+        placeholder="Username"
+        value={formik.values.username}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        fullWidth
+        sx={{
+          marginBottom: "0.5rem",
+          "& .MuiOutlinedInput-root": {
+            borderRadius: "8px",
+            backgroundColor: "#fff",
+          },
+          input: { color: "#000", padding: ".8rem" },
+        }}
+      />
+      {formik.touched.username && formik.errors.username && (
+        <Typography
+          sx={{
+            color: "red",
+            fontSize: "0.875rem",
+            textAlign: "left",
+            marginBottom: "1rem",
+          }}
+        >
+          {formik.errors.username}
+        </Typography>
+      )}
 
-            <TextField
-              id="password"
-              name="password"
-              type={showPassword ? "text" : "password"}
-              variant="outlined"
-              placeholder="Password"
-              value={formik.values.password}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              fullWidth
-              sx={{
-                marginBottom: "0.5rem",
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: "8px",
-                  backgroundColor: "#fff",
-                },
-                input: { color: "#000", padding: ".8rem" },
-              }}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
-                      {showPassword ? <VisibilityOff /> : <Visibility />}
-                    </IconButton>
-                  </InputAdornment>
-                ),
-              }}
-            />
-            {formik.touched.password && formik.errors.password && (
-              <Typography
-                sx={{
-                  color: "red",
-                  fontSize: "0.875rem",
-                  textAlign: "left",
-                  marginBottom: "1rem",
-                }}
-              >
-                {formik.errors.password}
-              </Typography>
-            )}
+      <TextField
+        id="password"
+        name="password"
+        type={showPassword ? "text" : "password"}
+        variant="outlined"
+        placeholder="Password"
+        value={formik.values.password}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        fullWidth
+        sx={{
+          marginBottom: "0.5rem",
+          "& .MuiOutlinedInput-root": {
+            borderRadius: "8px",
+            backgroundColor: "#fff",
+          },
+          input: { color: "#000", padding: ".8rem" },
+        }}
+        InputProps={{
+          endAdornment: (
+            <InputAdornment position="end">
+              <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
+                {showPassword ? <VisibilityOff /> : <Visibility />}
+              </IconButton>
+            </InputAdornment>
+          ),
+        }}
+      />
+      {formik.touched.password && formik.errors.password && (
+        <Typography
+          sx={{
+            color: "red",
+            fontSize: "0.875rem",
+            textAlign: "left",
+            marginBottom: "1rem",
+          }}
+        >
+          {formik.errors.password}
+        </Typography>
+      )}
 
-            {/* <FormControlLabel
-                control={
-                <Checkbox
-                    name="rememberMe"
-                    checked={formik.values.rememberMe}
-                    onChange={formik.handleChange}
-                    color="primary"
-                />
-                }
-                label={<Typography sx={{ color: "#000" }}>Remember Me</Typography>}
-                sx={{
-                width: "100%",
-                textAlign: "left",
-                marginBottom: "1rem",
-                }}
-            /> */}
+      {/* <FormControlLabel
+        control={
+          <Checkbox
+            name="rememberMe"
+            // checked={formik.values.rememberMe}
+            onChange={formik.handleChange}
+            color="primary"
+          />
+        }
+        label={<Typography sx={{ color: "#000" }}>Remember Me</Typography>}
+        sx={{
+          width: "100%",
+          textAlign: "left",
+          marginBottom: "0.5rem",
+        }}
+      /> */}
 
-            {loading ? (
-              <CircularProgress size={24} sx={{ color: "green", marginBottom: "1rem" }} />
-            ) : (
-              <Button
-                type="submit"
-                variant="contained"
-                onClick={handleButtonClick}
-                fullWidth
-                sx={{
-                  borderRadius: "8px",
-                  backgroundColor: "#003380",
-                  color: "#fff",
-                  fontWeight: "bold",
-                  padding: "0.8rem",
-                  marginBottom: "1rem",
-                  "&:hover": {
-                    backgroundColor: "#002766",
-                  },
-                }}
-              >
-                Login
-              </Button>
-            )}
-          </form>
+      {/* Forgot Password link */}
+      <Typography
+        variant="body2"
+        sx={{
+          textAlign: "right",
+          color: "#003380",
+          textDecoration: "underline",
+          cursor: "pointer",
+          marginBottom: "1rem",
+          "&:hover": {
+            color: "#002766",
+          },
+        }}
+        onClick={handleForgotPassword}
+      >
+        Forgot Password?
+      </Typography>
+
+      {loading ? (
+        <CircularProgress size={24} sx={{ color: "green", marginBottom: "1rem" }} />
+      ) : (
+        <Button
+          type="submit"
+          variant="contained"
+          onClick={handleButtonClick}
+          fullWidth
+          sx={{
+            borderRadius: "8px",
+            backgroundColor: "#003380",
+            color: "#fff",
+            fontWeight: "bold",
+            padding: "0.8rem",
+            marginBottom: "1rem",
+            "&:hover": {
+              backgroundColor: "#002766",
+            },
+          }}
+        >
+          Login
+        </Button>
+      )}
+    </form>
         </Box>
       </Grid>
     </>

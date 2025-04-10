@@ -13,6 +13,8 @@ import CreateCompany from "./pages/Company/CreateCompany";
 import ViewCompany from "./pages/Company/ViewCompany";
 import SaaS_Login from "./loginPage/SaaS_Login";
 import Loading from './components/Loading/Loading.tsx'
+import ForgotPassword from "./loginPage/Forgot-Password.tsx";
+import ResetPassword from "./loginPage/ResetPassword.tsx";
 
 function App() {
 
@@ -52,6 +54,10 @@ function App() {
         {/* Login Route */}
         {/* <Route path="/login" element={<Login_Page1 />} /> */}
         <Route path="/login" element={<SaaS_Login />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+
+
 
         {/* <Route path="/login" element={<Loading />} /> */}
 
