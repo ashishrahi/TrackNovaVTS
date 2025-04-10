@@ -610,7 +610,8 @@ const handleMobileDrawerClose = () => {
       sessionStorage.clear();
       dispatch(removeAuthData());
       dispatch(removeLoggedInUser());
-      if(role === "Admin" || "User"){
+      console.log("role is:", role)
+      if(["Admin", "User"].includes(role)){
         dispatch(removeSaasLoginToken());
       }
       navigate(response?.data?.data?.navigateTo)

@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import MainLayout from "./components/layout/MainLayout";
 import { routes } from "./routes";
 import { toast, ToastContainer } from "react-toastify";
@@ -31,6 +31,8 @@ function App() {
       localStorage.setItem("loginSuccessStatus", "false"); // Reset after showing toast
     }
   }, [loginMessage]);
+
+  
 
 
 

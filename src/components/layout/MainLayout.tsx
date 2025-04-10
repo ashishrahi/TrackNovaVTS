@@ -168,6 +168,7 @@ const MainLayout = () => {
   // }, [loginSuccessStatus]);
 
   // Fetch logged-in user data
+
   const getLoggedInUser = async () => {
     try {
       const response = await api.post("Auth/GetUser");
@@ -186,17 +187,16 @@ const MainLayout = () => {
   // },[navigate])
 
   useEffect(() => {
-    // if (location.pathname !== "/" && loginSuccessStatus) {
+    if (location.pathname !== "/" && loginSuccessStatus) {
       getLoggedInUser();
-    // }
-
+    }
   }, []);
 
-  // useEffect(() => {
-  //   if (loginSuccessStatus) {
-  //     sessionStorage.setItem("currentPath", location.pathname)
-  //   }
-  // }, [navigate])
+  useEffect(() => {
+    // if (loginSuccessStatus) {
+      sessionStorage.setItem("currentPath", location.pathname)
+    // }
+  }, [navigate])
 
   // Do not remove this
   useEffect(() => {

@@ -34,7 +34,9 @@ const CallingRefreshRoute = () => {
         if (response?.data?.data?.token) {
           console.log("✅ Token Refreshed!", response.data.data.token);
           dispatch(addAuthData(response.data.data)); // Step 2: Save token
-          dispatch(addSaaSLoginToken({accessToken:response.data.data.token}))
+          dispatch(addSaaSLoginToken({accessToken:response.data.data.token}));
+          const path = sessionStorage.getItem("currentPath");
+          
           // 
           // window.dispatchEvent(new Event("permissionsUpdated"))
         }
