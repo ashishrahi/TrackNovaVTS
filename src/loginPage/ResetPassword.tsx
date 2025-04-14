@@ -138,7 +138,7 @@ const ResetPassword = () => {
                 padding: "0.8rem",
                 borderRadius: "8px",
                 backgroundColor: "#003380",
-                fontWeight: "bold",
+                // fontWeight: "bold",
                 "&:hover": {
                   backgroundColor: "#002766",
                 },

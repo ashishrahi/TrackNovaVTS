@@ -78,7 +78,7 @@ const ForgotPassword = () => {
         />
         <Typography
           variant="h5"
-          sx={{ color: "#000", fontWeight: "bold", marginBottom: "1rem" }}
+          sx={{ color: "#000", marginBottom: "1rem" }}
         >
           Forgot Password
         </Typography>
@@ -118,7 +118,6 @@ const ForgotPassword = () => {
                 borderRadius: "8px",
                 backgroundColor: "#003380",
                 color: "#fff",
-                fontWeight: "bold",
                 padding: "0.8rem",
                 marginBottom: "1rem",
                 "&:hover": {
@@ -135,7 +134,7 @@ const ForgotPassword = () => {
           variant="text"
           fullWidth
           onClick={() => navigate("/login")}
-          sx={{ textTransform: "none", color: "#003380", fontWeight: "bold" }}
+          sx={{ textTransform: "none", color: "#003380" }}
         >
           Back to Login
         </Button>

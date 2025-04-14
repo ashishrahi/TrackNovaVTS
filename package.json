@@ -36,6 +36,7 @@
     "jspdf": "^2.5.2",
     "jspdf-autotable": "^3.8.4",
     "moment": "^2.30.1",
+    "papaparse": "^5.5.2",
     "primereact": "^9.6.0",
     "react": "^18.2.0",
     "react-animated-modal": "^1.1.1",

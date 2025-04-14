@@ -6,6 +6,7 @@ import {
   Button,
   Container,
   Divider,
+  Skeleton,
   Stack,
   TextField,
   Typography,
@@ -35,6 +36,8 @@ import TranslateTextField from "../../../TranslateTextField";
 import DataGrids from "../../../utils/Datagrids";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";
+import Papa from 'papaparse'
+import UploadFileIcon from '@mui/icons-material/UploadFile';
 
 
 interface MenuPermission {
@@ -59,10 +62,51 @@ export default function CountryMaster() {
   //   isPrint: false,
   //   isDel: false,
   // });
-
-  const permissionData = useSelector((state:RootState) => state?.authSlice?.authUserData?.data?.permissions);
+  const permissionData = useSelector((state: RootState) => state?.authSlice?.authUserData?.data?.permissions);
 
   // const [lang, setLang] = useState<Language>("en");
+
+  const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    Papa.parse(file, {
+      header: true,
+      skipEmptyLines: true,
+      complete: function (results: Papa.ParseResult<any>) {
+        uploadCSVData(results.data);
+      },
+    });
+  };
+
+  // upload csv file
+  const uploadCSVData = async (data: any[]) => {
+    try {
+      console.log('data:',data)
+      const formattedData = data.map(row => ({
+        countryName: row['Country Name'],
+        countryCode: row['Country Code'],
+        createdBy: "", // or logged-in user
+        updatedBy: "",
+        createdOn: defaultValuestime,
+        updatedOn: defaultValuestime,
+      }));
+       console.log('formattedData:',formattedData)
+      const response = await api.post("Country/ImportCountries", formattedData);
+      if (response.data.isSuccess) {
+        toast.success(response.data.mesg);
+        getList();
+      } else {
+        toast.error(response.data.mesg);
+      }
+    } catch (err) {
+      console.error("Upload failed", err);
+      toast.error("Something went wrong while uploading CSV.");
+    }
+  };
+
+
+
 
   useEffect(() => {
     // const dataString = localStorage.getItem("userdata");
@@ -86,6 +130,28 @@ export default function CountryMaster() {
     //     }
     //   }
     // }
+
+    const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      Papa.parse(file, {
+        header: true,
+        skipEmptyLines: true,
+        complete: function (results: Papa.ParseResult<any>) {
+          console.log("Parsed CSV:", results.data);
+          uploadCSVData(results.data);
+        },
+      });
+    };
+
+
+
+
+
+
+
+
     getList();
   }, [isLoading]);
 
@@ -107,6 +173,8 @@ export default function CountryMaster() {
       });
   };
 
+  // List of rejected Country
+
   const reject = () => {
     // toast.warn({summary: 'Rejected', detail: 'You have rejected', life: 3000 });
     toast.warn("Rejected: You have rejected", { autoClose: 3000 });
@@ -123,6 +191,8 @@ export default function CountryMaster() {
       reject,
     });
   };
+
+  // Get List of Countries
 
   const getList = () => {
     const collectData = {
@@ -157,33 +227,33 @@ export default function CountryMaster() {
                       direction="row"
                       sx={{ alignItems: "center", marginTop: "5px" }}
                     >
-                      {permissionData?.isEdit ? ( 
-                      <EditIcon
-                        style={{
-                          fontSize: "20px",
-                          color: "blue",
-                          cursor: "pointer",
-                        }}
-                        className="cursor-pointer"
-                        onClick={() => routeChangeEdit(params.row)}
-                      />
-                      ) : ( 
-                       "" 
-                     )}  
-                     {permissionData?.isDel ? (  
-                      <DeleteIcon
-                        style={{
-                          fontSize: "20px",
-                          color: "red",
-                          cursor: "pointer",
-                        }}
-                        onClick={() => {
-                          handledeleteClick(params.row.id);
-                        }}
-                      />
-                     ) : ( 
-                        "" 
-                      )}  
+                      {permissionData?.isEdit ? (
+                        <EditIcon
+                          style={{
+                            fontSize: "20px",
+                            color: "blue",
+                            cursor: "pointer",
+                          }}
+                          className="cursor-pointer"
+                          onClick={() => routeChangeEdit(params.row)}
+                        />
+                      ) : (
+                        ""
+                      )}
+                      {permissionData?.isDel ? (
+                        <DeleteIcon
+                          style={{
+                            fontSize: "20px",
+                            color: "red",
+                            cursor: "pointer",
+                          }}
+                          onClick={() => {
+                            handledeleteClick(params.row.id);
+                          }}
+                        />
+                      ) : (
+                        ""
+                      )}
                     </Stack>,
                   ];
                 },
@@ -194,6 +264,8 @@ export default function CountryMaster() {
                 headerName: t("text.SrNo"),
                 flex: 1,
                 headerClassName: "MuiDataGrid-colCell",
+                renderCell: (params) =>
+                  isLoading ? <Skeleton width="50%" /> : params.value,
               },
               {
                 field: "countryName",
@@ -217,6 +289,8 @@ export default function CountryMaster() {
       // setIsLoading(false);
     }
   };
+
+  //validation of Object
 
   const validationSchema = Yup.object({
     countryName: Yup.string().test(
@@ -341,8 +415,8 @@ export default function CountryMaster() {
                     onChangeText={(text: string) => handleConversionChange('countryName', text)}
                     required={true}
                     lang={"lang"}
-                    error = {formik.touched.countryName && Boolean(formik.errors.countryName)}
-                    helperText = {formik.touched.countryName && formik.errors.countryName}
+                    error={formik.touched.countryName && Boolean(formik.errors.countryName)}
+                    helperText={formik.touched.countryName && formik.errors.countryName}
 
 
                   />
@@ -384,6 +458,23 @@ export default function CountryMaster() {
                 </Grid>
               </Grid>
             </form>
+
+            <Grid item xs={12} md={4}>
+              <Button
+                variant="outlined"
+                component="label"
+                startIcon={<UploadFileIcon />}
+                sx={{ marginTop: '20px', color: 'green', borderColor: 'green' }}
+              >
+                Upload CSV
+                <input
+                  type="file"
+                  accept=".csv"
+                  hidden
+                  onChange={handleCSVUpload}
+                />
+              </Button>
+            </Grid>
             {/* </Grid> */}
             <Typography
               variant="h6"
@@ -391,25 +482,15 @@ export default function CountryMaster() {
               sx={{ flexGrow: 1 }}
             ></Typography>
             {/* </Stack> */}
-            {isLoading ? (
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <CircularProgress />
-              </div>
-            ) : (
-              <DataGrids
-                isLoading={isLoading}
-                rows={rows}
-                columns={columns}
-                pageSizeOptions={[5, 10, 25, 50, 100]}
-                initialPageSize={5}
-              />
-            )}
+            {/* Upload CSV file */}
+
+            <DataGrids
+              isLoading={isLoading}
+              rows={rows}
+              columns={columns}
+              pageSizeOptions={[5, 10, 25, 50, 100]}
+              initialPageSize={5}
+            />
           </Paper>
         </Card>
       </Grid>
