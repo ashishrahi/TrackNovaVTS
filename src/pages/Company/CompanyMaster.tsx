@@ -193,7 +193,6 @@ export default function CompanyMaster() {
             width: 150,
 
             renderCell: (params) => {
-              console.log("params", params)
               return [
                 <Stack
                   spacing={1}
@@ -260,7 +259,6 @@ export default function CompanyMaster() {
       ownerId: ownerId,
       adminName: adminName,
     }
-    console.log(values);
     
     const response:any = await api.post("/v2/company/switchCompany", values);
    

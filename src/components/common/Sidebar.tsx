@@ -602,7 +602,7 @@ export default function MiniDrawer({ items }: any) {
     try {
       const response = await api.get("Auth/Logout");
       if (response.status !== 200) {
-        toast.error(response.data.ErrorMessage || response.data.message)
+        return toast.error(response.data.ErrorMessage || response.data.message)
       }
 
       localStorage.setItem("loginSuccessStatus", "false");
@@ -610,7 +610,8 @@ export default function MiniDrawer({ items }: any) {
       sessionStorage.clear();
       dispatch(removeAuthData());
       dispatch(removeLoggedInUser());
-      if (role === "Admin") {
+      console.log("role is:", role)
+      if(["Admin", "User"].includes(role)){
         dispatch(removeSaasLoginToken());
       }
       navigate(response?.data?.data?.navigateTo)

@@ -21,6 +21,8 @@ import ChatBotIcon from "../../assets/images/chatBot1.png";
 import "../common/ThemeStyle.css";
 // import { MainShimmerUi } from "../shimmerUi";
 import Login_Page1 from "../../loginPage/Login_Page1";
+import { RootState } from "../../redux/store";
+import SaaS_Login from "../../loginPage/SaaS_Login";
 
 const MainLayout = () => {
   const location = useLocation();
@@ -40,6 +42,9 @@ const MainLayout = () => {
   const loginSuccessStatus = useSelector((state: any) =>
     state?.authSlice?.authUserData?.isSuccess
   );
+
+  // const navigateToWhenRefresh = useSelector((state: any) => state.authSlice.authUserData?.navigateTo);
+  // const navigateToWhenFirstLogin = useSelector((state:RootState) => state.authSlice.saasLoginToken.navigateTo);
 
   const storedPermissions = permissions?.filter((perm: any) => perm.isView === true);
 
@@ -168,6 +173,7 @@ const MainLayout = () => {
   // }, [loginSuccessStatus]);
 
   // Fetch logged-in user data
+
   const getLoggedInUser = async () => {
     try {
       const response = await api.post("Auth/GetUser");
@@ -175,7 +181,8 @@ const MainLayout = () => {
         dispatch(loggedInUserData(response.data.data));
       }
     } catch (error: any) {
-      toast.error(error.ErrorMessage || "Failed to fetch user data");
+      // toast.error(error.ErrorMessage || "Failed to fetch user data");
+
     }
   };
 
@@ -185,17 +192,18 @@ const MainLayout = () => {
   //   } 
   // },[navigate])
 
-  useEffect(() => {
-    // if (location.pathname !== "/" && loginSuccessStatus) {
-      getLoggedInUser();
-    // }
-
-  }, []);
+  // useEffect(() => {
+  //   if (navigateToWhenFirstLogin || navigateToWhenRefresh) {
+  //     getLoggedInUser();
+  //   }
+  //   sessionStorage.setItem("currentPath", location.pathname)
+    
+  // }, [navigate]);
 
   // useEffect(() => {
-  //   if (loginSuccessStatus) {
+  //   // if (loginSuccessStatus) {
   //     sessionStorage.setItem("currentPath", location.pathname)
-  //   }
+  //   // }
   // }, [navigate])
 
   // Do not remove this
@@ -203,18 +211,11 @@ const MainLayout = () => {
     // it is for refresing the side bar menu name
   }, [menuItems])
 
-
-  // if (loginSuccessStatus === false) {
-  //     navigate("/login")
-  // }
+  
 
 
 
   return (
-
-
-
-
     <Box>
       <Box sx={{ display: "flex" }}>
         {/* <h1 className="text-5xl">i am box</h1> */}

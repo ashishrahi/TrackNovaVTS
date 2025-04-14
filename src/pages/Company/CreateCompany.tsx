@@ -237,10 +237,7 @@ const CreateCompany = (props: Props) => {
       const dbName = values.companyName.split(" ")[0] + "_db";
       formik.setFieldValue("database.dbName", dbName);
       formik.setFieldValue("pan", values.pan.toUpperCase());
-        const response = await api.post(
-          "/v2/company/register", values
-
-        );
+        const response = await api.post("/v2/company/register", values);
         if (response?.data?.isSuccess) {
           toast.success(response.data.message);
           navigate(-1);
@@ -251,7 +248,7 @@ const CreateCompany = (props: Props) => {
         setIsLoading(false);
         setToaster(true);
         console.error("Error:", error);
-        toast.error(error.data.ErrorMessage || "Try Again");
+        toast.error(error.response.data.ErrorMessage || "Try Again");
       }
     },
   });
@@ -557,6 +554,7 @@ const CreateCompany = (props: Props) => {
               <TextField
                 id="pan"
                 name="pan"
+                inputProps={{ maxLength: 10 }}
                 label={
                   <span>
                     {t("text.pan")} {" "}

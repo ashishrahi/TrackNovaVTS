@@ -34,7 +34,7 @@ const Header: React.FC<HeaderProps> = ({ handleDrawerToggle }) => {
 
         setAnchorEl(null);
         dispatch(removeSaasLoginToken());
-        navigate(response?.data?.data?.navigateTo);
+        navigate(response?.data?.data?.navigateTo, {replace: true});
     };
 
     const handleNotificationClick = (event: React.MouseEvent<HTMLElement>) => {

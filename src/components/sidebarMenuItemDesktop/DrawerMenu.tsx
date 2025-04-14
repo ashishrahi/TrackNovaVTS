@@ -47,9 +47,6 @@ const DrawerMenu: React.FC<DrawerMenuProps> = ({
 
 }) => {
 
-console.log('filteredItemsList:',filteredItems)
-console.log("window.innerWidth:",window.innerWidth)
-console.log("renderMenu output:", renderMenu(filteredItems));
 
 
 

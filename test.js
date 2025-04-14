@@ -11,9 +11,9 @@
 //       transition: Flip,
 //   });
 
+let role = "Admin"; 
 
-
-
+console.log(role.includes(["Admin", "User" ]))
 
 
 

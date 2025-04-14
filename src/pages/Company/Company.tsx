@@ -1,4 +1,4 @@
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Box, CssBaseline, Toolbar, useMediaQuery, Theme } from "@mui/material";
 import Sidebar from "./Sidebar.tsx";
@@ -14,10 +14,17 @@ const Company = () => {
     const isSmallScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const location = useLocation();
 
     const handleDrawerToggle = () => {
         setMobileOpen(!mobileOpen);
     };
+
+    useEffect(() => {
+        // if (loginSuccessStatus) {
+          sessionStorage.setItem("currentPath", location.pathname)
+        // }
+      }, [location])
 
     useEffect(()=>{
 

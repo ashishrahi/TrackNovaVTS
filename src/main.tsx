@@ -13,7 +13,7 @@ import theme from './components/Theme/theme';
 import './index.css';
 import api, { useAxiosPrivate } from './utils/Url';
 import { useEffect, useState } from 'react';
-import { addAuthData } from './redux/features/authSlice';
+import { addAuthData, addSaaSLoginToken } from './redux/features/authSlice';
 
 const AxiosInterceptor = () => {
   useAxiosPrivate(); // ✅ Runs once when app loads
@@ -22,20 +22,20 @@ const AxiosInterceptor = () => {
 
 const CallingRefreshRoute = () => {
   const dispatch = useDispatch();
+ 
   const [isRefreshing, setIsRefreshing] = useState(true); // Track refresh status
 
   useEffect(() => {
     async function reloadVerifyUser() {
       try {
         console.log("🔄 Refreshing Token...");
-        const response: any = await api.get("Auth/Refresh"); // Step 1: Run refresh API
-        
-
+        const response: any = await api.post("/v2/auth/refresh"); // Step 1: Run refresh API
+                    
         if (response?.data?.data?.token) {
-          console.log("✅ Token Refreshed!", response.data.data.token);
-          dispatch(addAuthData(response.data.data)); // Step 2: Save token
-          // 
-          // window.dispatchEvent(new Event("permissionsUpdated"))
+          const { token, navigateTo, role}  = response?.data?.data
+          console.log("✅ Token Refreshed!", response?.data?.data?.token);
+          dispatch(addAuthData(response?.data?.data)); // Step 2: Save token
+          dispatch(addSaaSLoginToken({accessToken: token, navigateTo: navigateTo, role: role}));
         }
       } catch (error) {
         localStorage.setItem("loginSuccessStatus", "false");
