@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import MainLayout from "./components/layout/MainLayout";
 import { routes } from "./routes";
 import { toast, ToastContainer } from "react-toastify";
@@ -15,6 +15,8 @@ import SaaS_Login from "./loginPage/SaaS_Login";
 import Loading from './components/Loading/Loading.tsx'
 import ForgotPassword from "./loginPage/Forgot-Password.tsx";
 import ResetPassword from "./loginPage/ResetPassword.tsx";
+import ProtectedRoute from "./components/protected-routes/ProtectedRoute.tsx";
+// import ProtectedRoute from "./components/protected-routes/ProtectedRoutes.tsx";
 
 function App() {
 
@@ -34,8 +36,10 @@ function App() {
     }
   }, [loginMessage]);
 
-  
 
+  // if (!loginSuccessStatus) {
+  //   return <Navigate to="/login" replace/>;
+  // }
 
 
   // console.log("routes", routes)
@@ -44,7 +48,12 @@ function App() {
       <ToastContainer />
       <Routes>
         {/* For SuperAdmin Route Only  */}
-        <Route path="/company" element={<Company />}>
+
+        <Route path="/company" element={
+          <ProtectedRoute> 
+            <Company /> 
+          </ProtectedRoute>
+        }>
           <Route index element={<CompanyMaster />} /> {/* Default component for /company */}
           <Route path="edit" element={<EditCompany />} />
           <Route path="view" element={<ViewCompany />} />
@@ -57,14 +66,13 @@ function App() {
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
 
-
-
-        {/* <Route path="/login" element={<Loading />} /> */}
-
-
-
         {/* Company specific route */}
-        <Route path="/" element={<MainLayout />}>{routes}</Route>
+
+        <Route path="/" element={
+          <ProtectedRoute>
+            <MainLayout /> 
+          </ProtectedRoute>
+        }>{routes}</Route>
 
       </Routes>
     </BrowserRouter>

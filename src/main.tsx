@@ -22,6 +22,7 @@ const AxiosInterceptor = () => {
 
 const CallingRefreshRoute = () => {
   const dispatch = useDispatch();
+ 
   const [isRefreshing, setIsRefreshing] = useState(true); // Track refresh status
 
   useEffect(() => {
@@ -29,16 +30,12 @@ const CallingRefreshRoute = () => {
       try {
         console.log("🔄 Refreshing Token...");
         const response: any = await api.post("/v2/auth/refresh"); // Step 1: Run refresh API
-        
-
+                    
         if (response?.data?.data?.token) {
-          console.log("✅ Token Refreshed!", response.data.data.token);
-          dispatch(addAuthData(response.data.data)); // Step 2: Save token
-          dispatch(addSaaSLoginToken({accessToken:response.data.data.token}));
-          const path = sessionStorage.getItem("currentPath");
-          
-          // 
-          // window.dispatchEvent(new Event("permissionsUpdated"))
+          const { token, navigateTo, role}  = response?.data?.data
+          console.log("✅ Token Refreshed!", response?.data?.data?.token);
+          dispatch(addAuthData(response?.data?.data)); // Step 2: Save token
+          dispatch(addSaaSLoginToken({accessToken: token, navigateTo: navigateTo, role: role}));
         }
       } catch (error) {
         localStorage.setItem("loginSuccessStatus", "false");

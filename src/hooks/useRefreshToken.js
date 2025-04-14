@@ -6,19 +6,17 @@ import api from "../utils/Url"
 // it will return refresh fb which return accessToken and backend send refresh token in httpOnly cookie
 function useRefreshToken(){
     // const dispatch = useDispatch();
+    
 
     const refresh = async ()=>{
         try {
-            const response = await api.get("/v2/auth/refresh", {
+            const response = await api.post("/v2/auth/refresh", {
                 withCredentials: true // for sending httpOnly cookie
             })
             // in response with get refresh token and accessToken
             // now we update new access token to redux store
             
-            if(!response){
-                console.log("refresh route called but no data.")
-                return;
-            }
+            
             console.log("for generating new data", response?.data);
             // console.log("token only",response.data.data.token)
             // dispatch(addAuthData(response?.data))

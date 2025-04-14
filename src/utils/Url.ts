@@ -2,7 +2,7 @@ import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import useRefreshToken from "../hooks/useRefreshToken.js";
 import { useEffect } from "react";
-import { addAuthData } from "../redux/features/authSlice.js";
+import { addAuthData, addSaaSLoginToken, removeAuthData, removeLoggedInUser, removeSaasLoginToken } from "../redux/features/authSlice.js";
 import { RootState } from "../redux/store.js";
 export const HOST_URL = "http://localhost:5000/api/";
 export const Bot_URL = "http://103.12.1.132:8171/";
@@ -36,7 +36,7 @@ export function useAxiosPrivate() {
   // const accessToken = useSelector((state: RootState) => state?.authSlice.authUserData.token);
   const accessToken = useSelector((state: RootState) => state?.authSlice?.saasLoginToken?.accessToken);
   const refresh = useRefreshToken();
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
 
   useEffect(() => {
     if (!accessToken) return;
@@ -61,24 +61,38 @@ export function useAxiosPrivate() {
       async (error) => {
         const prevRequest = error?.config;
         if (error?.response?.status === 401 && !prevRequest?.sent) {
-          console.log("🔄 Access Token Expired, Fetching New rgdfgg Token...");
-          prevRequest.sent = true;
+          try {
+            console.log("🔄 Access Token Expired, Fetching New rgdfgg Token...");
+            prevRequest.sent = true;
+            const data = await refresh(); // for getting new pair of tokens
+            const { token, navigateTo, role} = data?.data;
+            console.table({accessToken: token, navigateTo});
+            if (!token) throw new Error("Refresh failed");
+  
+            console.log("token when intercerter", data?.data?.token)
+            dispatch(addAuthData(data?.data || null));
+            dispatch(addSaaSLoginToken({accessToken: token, navigateTo, role}));
+            prevRequest.headers["Authorization"] = `Bearer ${data?.data?.token}`;
+            return api(prevRequest);
+          } catch (error) {
+            console.error("🔴 Refresh token expired or failed:", error);
 
-
-
-          const data = await refresh();
-          console.log("data is", data)
-          if (!data?.data?.token) {
-            return Promise.reject(error);
+            // Clear all auth-related Redux state
+            dispatch(removeAuthData()); // <-- Create this action in your authSlice
+            dispatch(removeLoggedInUser()); // <-- Create this action in your authSlice
+            dispatch(removeSaasLoginToken()); // <-- Create this action in your authSlice
+    
+            // Clear localStorage/sessionStorage if needed
+            localStorage.clear();
+            sessionStorage.clear();
+    
+            // Redirect user to login page
+            window.location.href = "/login"; // 
           }
-          console.log("token when intercerter", data?.data?.token)
-          dispatch(addAuthData(data?.data || null));
-          // console.log("user data in interceptor",newAccessToken)
-          // console.log("🔄 New Access Token:", newAccessToken);
-          prevRequest.headers["Authorization"] = `Bearer ${data?.data?.token}`;
-          return api(prevRequest);
+
+
         }
-        return Promise.reject(error);
+        
       }
     );
 

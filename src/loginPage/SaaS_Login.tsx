@@ -54,14 +54,15 @@ const SaaS_Login = () => {
         const response = await api.post("/v2/auth/signin", values);
         let data;
 
-        if (response.status === 200) {
+        // if (response.status === 200) {
           data = response?.data
-        }else {
-          return toast.error(response.data?.ErrorMessage || "Login Failed");
-        }
+        // }else {
+        //   return toast.error(response.data?.ErrorMessage || "Login Failed");
+        // }
 
         if (data.isSuccess) {
           dispatch(addSaaSLoginToken(data.data));
+          // if user redirects to "/home" page
           if(data?.data?.navigateTo === "/home") {
             const loginDetails = {
               username: data?.data?.username,
@@ -74,17 +75,17 @@ const SaaS_Login = () => {
                 Authorization: `Bearer ${data?.data?.accessToken}`
               }
             });
-            if (response.status === 200) {
+           
               // const data = response?.data?.data;
-              dispatch(addAuthData(response?.data?.data));
+            dispatch(addAuthData(response?.data?.data));
               // navigate("/home")
-            }
-            navigate(data?.data?.navigateTo);
+           
+            navigate(data?.data?.navigateTo, {replace: true});
 
-          }else{
-            navigate(data?.data?.navigateTo);
+          }else{  //           // if user redirects to "/company" page
+            navigate(data?.data?.navigateTo, {replace: true});
           }
-          resetForm();
+          // resetForm();
           // toast.success(response.data?.message || "Login Successful");
         } else {
           toast.error(response.data?.ErrorMessage || "Login Failed");
@@ -118,7 +119,6 @@ const SaaS_Login = () => {
 
   return (
     <>
-      <h1>SAAS Login</h1>
       <Grid
         container
         sx={{

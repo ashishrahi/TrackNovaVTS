@@ -602,7 +602,7 @@ export default function MiniDrawer({ items }: any) {
     try {
       const response = await api.get("Auth/Logout");
       if (response.status !== 200) {
-        toast.error(response.data.ErrorMessage || response.data.message)
+        return toast.error(response.data.ErrorMessage || response.data.message)
       }
 
       localStorage.setItem("loginSuccessStatus", "false");
