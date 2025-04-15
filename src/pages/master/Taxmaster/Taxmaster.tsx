@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { GridColDef } from "@mui/x-data-grid";
 import api from "../../../utils/Url";
 import Card from "@mui/material/Card";
+import { getISTDate } from "../../../utils/Constant";
+
 import {
     Box,
     Divider,
@@ -37,6 +39,9 @@ import CustomDataGrid from "../../../utils/CustomDatagrid";
 import dayjs from "dayjs";
 import DataGrids from "../../../utils/Datagrids";
 import { Opacity } from "@mui/icons-material";
+import Papa from 'papaparse'
+import UploadCSVButton from "../../../components/UI/UploadCSVButton";
+
 
 interface MenuPermission {
     isAdd: boolean;
@@ -52,6 +57,7 @@ export default function Taxmaster() {
     const [columns, setColumns] = useState<any>([]);
     const [isLoading, setIsLoading] = useState(true);
     const location = useLocation();
+    const { defaultValuestime } = getISTDate();
     // const [lang, setLang] = useState<Language>;
     const [permissionData, setPermissionData] = useState<MenuPermission>({
         isAdd: false,
@@ -88,6 +94,58 @@ export default function Taxmaster() {
         fetchZonesData();
     }, []);
     // }, [isLoading]);
+
+
+    const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+        // initialization of files
+  
+        const file = event.target.files?.[0];
+        
+        // If files is not found
+        if (!file) return;
+        
+        //file pass as parameter in Papa parse library
+        Papa.parse(file, {
+          header: true,
+          skipEmptyLines: true,
+          complete: function (results: Papa.ParseResult<any>) {
+            uploadCSVData(results.data);
+          },
+        });
+      };
+    
+      // upload csv file
+      const uploadCSVData = async (data: any[]) => {
+        try {
+          // updated values of Data
+          const formattedData = data.map(row => ({
+            taxName: row['Tax Name'],
+            taxPercentage: row['Tax Percentage'],
+            effectiveDate : row['Effective Date'],
+            createdBy: "", // or logged-in user
+            updatedBy: "",
+            createdOn: defaultValuestime,
+            updatedOn: defaultValuestime,
+          }));
+          console.log('formattedData:',formattedData)
+          // Post updated Data to 
+          const response = await api.post("TaxMaster/ImportTaxMasters", formattedData);
+          // Data posted successfully
+          if (response?.data?.isSuccess) {
+          // response message
+            toast.success(response.data.mesg);
+            fetchZonesData();
+          } else {
+            toast.error(response.data.mesg);
+          }
+        } catch (err) {
+          console.error("Upload failed", err);
+          toast.error("Something went wrong while uploading CSV.");
+        }
+      };
+
+
+
 
     const handleConversionChange = (params: any, text: string) => {
         formik.setFieldValue(params, text);
@@ -370,12 +428,9 @@ export default function Taxmaster() {
                                     onChangeText={(text: string) => handleConversionChange('taxName', text)}
                                     required={true}
                                     lang={""}
+                                    error ={formik.touched.taxName && Boolean(formik.errors.taxName)}
+                                    helperText={formik.touched.taxName && formik.errors.taxName}
                                 />
-                                {formik.touched.taxName && formik.errors.taxName ? (
-                                    <div style={{ color: "red", margin: "5px" }}>
-                                        {formik.errors.taxName}
-                                    </div>
-                                ) : null}
                             </Grid>
 
                             <Grid item xs={12} sm={3} lg={3}>
@@ -442,6 +497,9 @@ export default function Taxmaster() {
                             </Grid>
                         </Grid>
                     </form>
+                    <Grid item xs={12} md={4}>
+          <UploadCSVButton onUpload={handleCSVUpload} />
+          </Grid>
 
                     {isLoading ? (
                         <div

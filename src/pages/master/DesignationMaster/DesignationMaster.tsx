@@ -20,7 +20,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useTranslation } from "react-i18next";
-import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";
+import { DataGrid, GridColDef, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
 import { toast } from "react-toastify";
 import ToastApp from "../../../ToastApp";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -33,6 +33,8 @@ import { Language } from "react-transliterate";
 import "react-transliterate/dist/index.css";
 import TranslateTextField from "../../../TranslateTextField";
 import DataGrids from "../../../utils/Datagrids";
+import UploadCSVButton from "../../../components/UI/UploadCSVButton";
+import Papa from 'papaparse'
 
 interface MenuPermission {
   isAdd: boolean;
@@ -83,6 +85,56 @@ export default function DesignationMaster() {
     getList();
   }, []);
   // }, [isLoading]);
+
+  //Upload CSV File
+  const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    // initialization of files
+
+    const file = event.target.files?.[0];
+
+    // If files is not found
+    if (!file) return;
+
+    //file pass as parameter in Papa parse library
+    Papa.parse(file, {
+      header: true,
+      skipEmptyLines: true,
+      complete: function (results: Papa.ParseResult<any>) {
+        uploadCSVData(results.data);
+      },
+    });
+  };
+
+  // upload csv file
+  const uploadCSVData = async (data: any[]) => {
+    try {
+      // updated values of Data
+      const formattedData = data.map(row => ({
+        designationName: row['Designation Name'],
+        designationCode: row['Designation Code'],
+        createdBy: "", // or logged-in user
+        updatedBy: "",
+        createdOn: defaultValuestime,
+        updatedOn: defaultValuestime,
+      }));
+      // console.log('formattedData:',formattedData)
+      // Post updated Data to 
+      const response = await api.post("Designation/ImportDesignation", formattedData);
+      // Data posted successfully
+      if (response?.data?.isSuccess) {
+        // response message
+        toast.success(response.data.mesg);
+        getList();
+      } else {
+        toast.error(response.data.mesg);
+      }
+    } catch (err) {
+      console.error("Upload failed", err);
+      toast.error("Something went wrong while uploading CSV.");
+    }
+  };
+
+
 
   let delete_id = "";
   const accept = () => {
@@ -360,32 +412,38 @@ export default function DesignationMaster() {
                   />
                 </Grid>
                 <Grid item xs={2} sx={{ m: -1 }}>
-                  {editId === -1 &&   (
+                  {editId === -1 && (
                     //{editId === -1 && permissionData?.isAdd && (
                     <ButtonWithLoader
                       buttonText={t("text.save")}
                       onClickHandler={handleSubmitWrapper}
                       fullWidth={true}
-                      disabled ={!formik.values.designationCode}
-                      // sx={{
-                      //   opacity: !formik.values.designationCode ? 0.5 : 1,
-                      //   cursor: !formik.values.designationCode ? "not-allowed" : "pointer",
-                      // }}
-                   
+                      disabled={!formik.values.designationCode}
+                    // sx={{
+                    //   opacity: !formik.values.designationCode ? 0.5 : 1,
+                    //   cursor: !formik.values.designationCode ? "not-allowed" : "pointer",
+                    // }}
+
                     />
                   )}
 
-                  {editId !== -1 &&  (
+                  {editId !== -1 && (
                     <ButtonWithLoader
                       buttonText={t("text.update")}
                       onClickHandler={handleSubmitWrapper}
                       fullWidth={true}
-                      
+
                     />
                   )}
                 </Grid>
               </Grid>
             </form>
+
+            <Grid item xs={12} md={4}>
+              <UploadCSVButton onUpload={handleCSVUpload} />
+            </Grid>
+
+
             {/* </Grid> */}
             <Typography
               variant="h6"

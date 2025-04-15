@@ -37,7 +37,7 @@ import DataGrids from "../../../utils/Datagrids";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";
 import Papa from 'papaparse'
-import UploadFileIcon from '@mui/icons-material/UploadFile';
+import UploadCSVButton from "../../../components/UI/UploadCSVButton";
 
 
 interface MenuPermission {
@@ -66,10 +66,13 @@ export default function CountryMaster() {
 
   // const [lang, setLang] = useState<Language>("en");
 
+  // Function of Upload CSV File
   const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    // initialization of files
     const file = event.target.files?.[0];
+    // If files is not found
     if (!file) return;
-
+    //file pass as parameter in Papa parse library
     Papa.parse(file, {
       header: true,
       skipEmptyLines: true,
@@ -82,7 +85,7 @@ export default function CountryMaster() {
   // upload csv file
   const uploadCSVData = async (data: any[]) => {
     try {
-      console.log('data:',data)
+      // updated values of Data
       const formattedData = data.map(row => ({
         countryName: row['Country Name'],
         countryCode: row['Country Code'],
@@ -91,9 +94,11 @@ export default function CountryMaster() {
         createdOn: defaultValuestime,
         updatedOn: defaultValuestime,
       }));
-       console.log('formattedData:',formattedData)
+      // Post updated Data to 
       const response = await api.post("Country/ImportCountries", formattedData);
-      if (response.data.isSuccess) {
+      // Data posted successfully
+      if (response?.data?.isSuccess) {
+      // response message
         toast.success(response.data.mesg);
         getList();
       } else {
@@ -295,7 +300,7 @@ export default function CountryMaster() {
   const validationSchema = Yup.object({
     countryName: Yup.string().test(
       "required",
-      t("text.reqCountryName"),
+      t("text.reqcountryName"),
       function (value: any) {
         return value && value.trim() !== "";
       }
@@ -460,20 +465,7 @@ export default function CountryMaster() {
             </form>
 
             <Grid item xs={12} md={4}>
-              <Button
-                variant="outlined"
-                component="label"
-                startIcon={<UploadFileIcon />}
-                sx={{ marginTop: '20px', color: 'green', borderColor: 'green' }}
-              >
-                Upload CSV
-                <input
-                  type="file"
-                  accept=".csv"
-                  hidden
-                  onChange={handleCSVUpload}
-                />
-              </Button>
+            <UploadCSVButton onUpload={handleCSVUpload} />
             </Grid>
             {/* </Grid> */}
             <Typography

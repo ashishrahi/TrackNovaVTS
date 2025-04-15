@@ -33,6 +33,11 @@ import { Language, ReactTransliterate } from "react-transliterate";
 import "react-transliterate/dist/index.css";
 import TranslateTextField from "../../../TranslateTextField";
 import DataGrids from "../../../utils/Datagrids";
+import Papa from 'papaparse'
+import UploadFileIcon from '@mui/icons-material/UploadFile';
+import UploadCSVButton from "../../../components/UI/UploadCSVButton";
+
+
 
 interface MenuPermission {
   isAdd: boolean;
@@ -86,6 +91,55 @@ export default function StateMaster() {
     getCountryName();
   }, [isLoading]);
 
+    // Function of Upload CSV File
+    const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+      // initialization of files
+
+      const file = event.target.files?.[0];
+      
+      // If files is not found
+      if (!file) return;
+      
+      //file pass as parameter in Papa parse library
+      Papa.parse(file, {
+        header: true,
+        skipEmptyLines: true,
+        complete: function (results: Papa.ParseResult<any>) {
+          uploadCSVData(results.data);
+        },
+      });
+    };
+  
+    // upload csv file
+    const uploadCSVData = async (data: any[]) => {
+      try {
+        // updated values of Data
+        const formattedData = data.map(row => ({
+          countryName: row['Country Name'],
+          stateName: row['State Name'],
+          stateCode: row['State Code'],
+          createdBy: "", // or logged-in user
+          updatedBy: "",
+          createdOn: defaultValuestime,
+          updatedOn: defaultValuestime,
+        }));
+        console.log('formattedData:',formattedData)
+        // Post updated Data to 
+        const response = await api.post("State/ImportStates", formattedData);
+        // Data posted successfully
+        if (response?.data?.isSuccess) {
+        // response message
+          toast.success(response.data.mesg);
+          getCountryName();
+        } else {
+          toast.error(response.data.mesg);
+        }
+      } catch (err) {
+        console.error("Upload failed", err);
+        toast.error("Something went wrong while uploading CSV.");
+      }
+    };
+// Fetched Country Name
   const getCountryName = () => {
     const collectData = {
       countryId: -1,
@@ -335,8 +389,8 @@ export default function StateMaster() {
             <Grid item lg={2} md={2} xs={12} marginTop={2}>
               <select
                 className="language-dropdown"
-                // value={lang}
-                // onChange={(e) => setLang(e.target.value as Language)}
+              // value={lang}
+              // onChange={(e) => setLang(e.target.value as Language)}
               >
                 {Languages.map((l) => (
                   <option key={l.value} value={l.value}>
@@ -397,7 +451,7 @@ export default function StateMaster() {
                 <TranslateTextField
                   label={t("text.EnterStateName")}
                   value={formik.values.countryName ? formik.values.stateName : ""}
-                  disabled= {!formik.values.countryName}
+                  disabled={!formik.values.countryName}
                   onChangeText={(text: string) =>
                     handleConversionChange("stateName", text)
                   }
@@ -415,7 +469,7 @@ export default function StateMaster() {
                 <TextField
                   label={<CustomLabel text={t("text.EnterStateCode")} />}
                   value={formik.values.stateName ? formik.values.stateCode : ""}
-                  disabled= {!formik.values.stateName}
+                  disabled={!formik.values.stateName}
                   name="stateCode"
                   id="stateCode"
                   placeholder={t("text.EnterStateCode")}
@@ -455,6 +509,10 @@ export default function StateMaster() {
               </Grid>
             </Grid>
           </form>
+          <Grid item xs={12} md={4}>
+          <UploadCSVButton onUpload={handleCSVUpload} />
+
+          </Grid>
 
           <DataGrids
             isLoading={isLoading}

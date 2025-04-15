@@ -34,6 +34,9 @@ import { Language } from "react-transliterate";
 import "react-transliterate/dist/index.css";
 import TranslateTextField from "../../../TranslateTextField";
 import DataGrids from "../../../utils/Datagrids";
+import Papa from 'papaparse'
+import UploadFileIcon from '@mui/icons-material/UploadFile';
+import UploadCSVButton from "../../../components/UI/UploadCSVButton";
 
 interface MenuPermission {
   isAdd: boolean;
@@ -129,6 +132,59 @@ export default function FileMaster() {
     toast.warn("Rejected: You have rejected", { autoClose: 3000 });
   };
 
+    // Function of Upload CSV File
+    const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+      // initialization of files
+
+      const file = event.target.files?.[0];
+      
+      // If files is not found
+      if (!file) return;
+      
+      //file pass as parameter in Papa parse library
+      Papa.parse(file, {
+        header: true,
+        skipEmptyLines: true,
+        complete: function (results: Papa.ParseResult<any>) {
+          uploadCSVData(results.data);
+        },
+      });
+    };
+  
+    // upload csv file
+    const uploadCSVData = async (data: any[]) => {
+      try {
+        // updated values of Data
+        const formattedData = data.map(row => ({
+          stateName: row['State Name'],
+          cityName: row['District Name'],
+          createdBy: "", // or logged-in user
+          updatedBy: "",
+          createdOn: defaultValuestime,
+          updatedOn: defaultValuestime,
+        }));
+        console.log('formattedData:',formattedData)
+        // Post updated Data to 
+        const response = await api.post("M10_District/ImportCities", formattedData);
+        // Data posted successfully
+        if (response?.data?.isSuccess) {
+        // response message
+          toast.success(response.data.mesg);
+          getList();
+        } else {
+          toast.error(response.data.mesg);
+        }
+      } catch (err) {
+        console.error("Upload failed", err);
+        toast.error("Something went wrong while uploading CSV.");
+      }
+    };
+
+
+
+
+
+
   const handledeleteClick = (del_id: any) => {
     delete_id = del_id;
     confirmDialog({
@@ -173,29 +229,29 @@ export default function FileMaster() {
                     sx={{ alignItems: "center", marginTop: "5px" }}
                   >
                     {/* {permissionData?.isEdit ? ( */}
-                      <EditIcon
-                        style={{
-                          fontSize: "20px",
-                          color: "blue",
-                          cursor: "pointer",
-                        }}
-                        className="cursor-pointer"
-                        onClick={() => routeChangeEdit(params.row)}
-                      />
+                    <EditIcon
+                      style={{
+                        fontSize: "20px",
+                        color: "blue",
+                        cursor: "pointer",
+                      }}
+                      className="cursor-pointer"
+                      onClick={() => routeChangeEdit(params.row)}
+                    />
                     {/* ) : (
                       ""
                     )} */}
                     {/* {permissionData?.isDel ? ( */}
-                      <DeleteIcon
-                        style={{
-                          fontSize: "20px",
-                          color: "red",
-                          cursor: "pointer",
-                        }}
-                        onClick={() => {
-                          handledeleteClick(params.row.id);
-                        }}
-                      />
+                    <DeleteIcon
+                      style={{
+                        fontSize: "20px",
+                        color: "red",
+                        cursor: "pointer",
+                      }}
+                      onClick={() => {
+                        handledeleteClick(params.row.id);
+                      }}
+                    />
                     {/* ) : (
                       ""
                     )} */}
@@ -297,165 +353,175 @@ export default function FileMaster() {
   return (
     <Container>
       <Box>
-      <Grid item lg={6} sm={6} xs={12} sx={{ marginTop: "3vh" }}>
-        <Card
-          style={{
-            width: "100%",
-            height: "50%",
-            backgroundColor: "#E9FDEE",
-            border: ".5px solid #2B4593 ",
-            marginTop: "5px",
-          }}
-        >
-          <Paper
-            sx={{
+        <Grid item lg={6} sm={6} xs={12} sx={{ marginTop: "3vh" }}>
+          <Card
+            style={{
               width: "100%",
-              overflow: "hidden",
+              height: "50%",
+              backgroundColor: "#E9FDEE",
+              border: ".5px solid #2B4593 ",
+              marginTop: "5px",
             }}
-            style={{ padding: "10px" }}
           >
-            <ConfirmDialog />
+            <Paper
+              sx={{
+                width: "100%",
+                overflow: "hidden",
+              }}
+              style={{ padding: "10px" }}
+            >
+              <ConfirmDialog />
 
-            <Grid item xs={12} container spacing={2}>
-              <Grid item lg={10} md={10} xs={12}>
-                <Typography
-                  gutterBottom
-                  variant="h5"
-                  component="div"
-                  sx={{ padding: "20px" }}
-                  align="left"
-                >
-                  {t("text.DistrictMaster")}
-                </Typography>
-              </Grid>
+              <Grid item xs={12} container spacing={2}>
+                <Grid item lg={10} md={10} xs={12}>
+                  <Typography
+                    gutterBottom
+                    variant="h5"
+                    component="div"
+                    sx={{ padding: "20px" }}
+                    align="left"
+                  >
+                    {t("text.DistrictMaster")}
+                  </Typography>
+                </Grid>
 
-              <Grid item lg={2} md={2} xs={12} marginTop={2}>
-                <select
-                  className="language-dropdown"
+                <Grid item lg={2} md={2} xs={12} marginTop={2}>
+                  <select
+                    className="language-dropdown"
                   // value={lang}
                   // onChange={(e) => setLang(e.target.value as Language)}
-                >
-                  {Languages.map((l) => (
-                    <option key={l.value} value={l.value}>
-                      {l.label}
-                    </option>
-                  ))}
-                </select>
+                  >
+                    {Languages.map((l) => (
+                      <option key={l.value} value={l.value}>
+                        {l.label}
+                      </option>
+                    ))}
+                  </select>
+                </Grid>
               </Grid>
-            </Grid>
-            <Divider />
+              <Divider />
 
-            <Box height={10} />
+              <Box height={10} />
 
-            <form onSubmit={formik.handleSubmit}>
-              <Grid item xs={12} container spacing={3}>
-                <Grid xs={5} sm={5} item>
-                  <Autocomplete
-                    disablePortal
-                    id="combo-box-demo"
-                    options={option}
-                    fullWidth
-                    size="small"
-                    onChange={(event, newValue) => {
-                      // console.log(newValue?.value);
-                      formik.setFieldValue("stateId", newValue?.value);
-                      formik.setFieldTouched("stateId", true);
-                      formik.setFieldTouched("stateId", false);
-                    }}
-                    value={
-                      option.find(
-                        (opt) => opt.value === formik.values.stateId
-                      ) || null
-                    }
-                    // value={}
-                    renderInput={(params) => (
-                      <TextField
-                        {...params}
-                        label={
-                          <CustomLabel
-                            text={t("text.SelectStateName")}
-                            required={requiredFields.includes("stateId")}
-                          />
-                        }
-                        error={formik.touched.stateId && Boolean(formik.errors.stateId)}
-                        helperText = {formik.touched.stateId && formik.errors.stateId}
-                      />
-                    )}
-                    
-                  />
-                  {/* {formik.touched.stateId && formik.errors.stateId ? (
+              <form onSubmit={formik.handleSubmit}>
+                <Grid item xs={12} container spacing={3}>
+                  <Grid xs={5} sm={5} item>
+                    <Autocomplete
+                      disablePortal
+                      id="combo-box-demo"
+                      options={option}
+                      fullWidth
+                      size="small"
+                      onChange={(event, newValue) => {
+                        // console.log(newValue?.value);
+                        formik.setFieldValue("stateId", newValue?.value);
+                        formik.setFieldTouched("stateId", true);
+                        formik.setFieldTouched("stateId", false);
+                      }}
+                      value={
+                        option.find(
+                          (opt) => opt.value === formik.values.stateId
+                        ) || null
+                      }
+                      // value={}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label={
+                            <CustomLabel
+                              text={t("text.SelectStateName")}
+                              required={requiredFields.includes("stateId")}
+                            />
+                          }
+                          error={formik.touched.stateId && Boolean(formik.errors.stateId)}
+                          helperText={formik.touched.stateId && formik.errors.stateId}
+                        />
+                      )}
+
+                    />
+                    {/* {formik.touched.stateId && formik.errors.stateId ? (
                     <div style={{ color: "red", margin: "5px" }}>
                       {formik.errors.stateId}
                     </div>
                   ) : null} */}
-                </Grid>
+                  </Grid>
 
-                <Grid item xs={5} sm={5}>
-                  <TranslateTextField
-                    label={t("text.EnterDistrictName")}
-                    value={formik.values.cityId ? formik.values.cityName : ""}
-                    disabled = {!formik.values.cityId}
-                    onChangeText={(text: string) =>
-                      handleConversionChange("cityName", text.charAt(0).toUpperCase() + text.slice(1))
+                  <Grid item xs={5} sm={5}>
+                    <TranslateTextField
+                      label={t("text.EnterDistrictName")}
+                      value={formik.values.cityId ? formik.values.cityName : ""}
+                      disabled={!formik.values.cityId}
+                      onChangeText={(text: string) =>
+                        handleConversionChange("cityName", text.charAt(0).toUpperCase() + text.slice(1))
 
-                    }
-                    required={true}
-                    lang={"lang"}
-                  />
-                  {formik.touched.cityName && formik.errors.cityName ? (
-                    <div style={{ color: "red", margin: "5px" }}>
-                      {formik.errors.cityName}
-                    </div>
-                  ) : null}
-                </Grid>
-
-                <Grid item xs={2} sx={{ m: -1 }}>
-                  {editId === -1 && (
-                  // {editId === -1 && permissionData?.isAdd && (
-                    <ButtonWithLoader
-                      buttonText={t("text.save")}
-                      onClickHandler={handleSubmitWrapper}
-                      fullWidth={true}
-                      disabled = {!formik.values.cityName}
+                      }
+                      required={true}
+                      lang={"lang"}
                     />
-                  )}
+                    {formik.touched.cityName && formik.errors.cityName ? (
+                      <div style={{ color: "red", margin: "5px" }}>
+                        {formik.errors.cityName}
+                      </div>
+                    ) : null}
+                  </Grid>
 
-                  {editId !== -1 && (
-                    <ButtonWithLoader
-                      buttonText={t("text.update")}
-                      onClickHandler={handleSubmitWrapper}
-                      fullWidth={true}
-                    />
-                  )}
+                  <Grid item xs={2} sx={{ m: -1 }}>
+                    {editId === -1 && (
+                      // {editId === -1 && permissionData?.isAdd && (
+                      <ButtonWithLoader
+                        buttonText={t("text.save")}
+                        onClickHandler={handleSubmitWrapper}
+                        fullWidth={true}
+                        disabled={!formik.values.cityName}
+                      />
+                    )}
+
+                    {editId !== -1 && (
+                      <ButtonWithLoader
+                        buttonText={t("text.update")}
+                        onClickHandler={handleSubmitWrapper}
+                        fullWidth={true}
+                      />
+                    )}
+                  </Grid>
                 </Grid>
+              </form>
+
+              <Grid item xs={12} md={4}>
+              <UploadCSVButton onUpload={handleCSVUpload} />
+
               </Grid>
-            </form>
 
-            {isLoading ? (
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <CircularProgress />
-              </div>
-            ) : (
-              <DataGrids
-                isLoading={isLoading}
-                rows={rows}
-                columns={columns}
-                pageSizeOptions={[5, 10, 25, 50, 100]}
-                initialPageSize={5}
-              />
-            )}
-          </Paper>
-        </Card>
-      </Grid>
-      <ToastApp />
-      
+
+
+
+
+
+              {isLoading ? (
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <CircularProgress />
+                </div>
+              ) : (
+                <DataGrids
+                  isLoading={isLoading}
+                  rows={rows}
+                  columns={columns}
+                  pageSizeOptions={[5, 10, 25, 50, 100]}
+                  initialPageSize={5}
+                />
+              )}
+            </Paper>
+          </Card>
+        </Grid>
+        <ToastApp />
+
       </Box>
-      </Container>
+    </Container>
   );
 }

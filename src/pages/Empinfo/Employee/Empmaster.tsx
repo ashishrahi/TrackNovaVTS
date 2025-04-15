@@ -39,6 +39,9 @@ import { Language } from "react-transliterate";
 import DataGrids from "../../../utils/Datagrids";
 import dayjs from "dayjs";
 import { getISTDate } from "../../../utils/Constant";
+import UploadCSVButton from "../../../components/UI/UploadCSVButton";
+import Papa from 'papaparse'
+
 
 interface MenuPermission {
   isAdd: boolean;
@@ -55,10 +58,98 @@ export default function Empmaster() {
   const { defaultValues } = getISTDate();
   let navigate = useNavigate();
   const { t } = useTranslation();
+      const { defaultValuestime } = getISTDate();
+  
 
   useEffect(() => {
     fetchZonesData();
   }, [isLoading]);
+
+
+  //Upload CSV File
+  const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    // initialization of files
+
+    const file = event.target.files?.[0];
+    
+    // If files is not found
+    if (!file) return;
+    
+    //file pass as parameter in Papa parse library
+    Papa.parse(file, {
+      header: true,
+      skipEmptyLines: true,
+      complete: function (results: Papa.ParseResult<any>) {
+        uploadCSVData(results.data);
+      },
+    });
+  };
+
+  // upload csv file
+  const uploadCSVData = async (data: any[]) => {
+    try {
+      // updated values of Data
+      const formattedData = data.map(row => ({
+        empName:row["Emp Name"],
+        empCode: row["Employee Name"],
+        empFatherName: row["Father Name"],
+        empMotherName: row["Mother Name"],
+        empMobileNo: row["Mobile No."],
+        empEmail:row["Emp Email"],
+        empPanNumber: row["Emp Pan Number"],
+        empPerAddress: "",
+        empLocalAddress: "",
+        empspauseName: "",
+        empStatus: "",
+        empAddharNo: "",
+        empDob: "",
+        empJoiningDate: "",
+        empretirementDate: "",
+        empDesignationId: 0,
+        empDeptId: 0,
+        empStateId: 0,
+        empCountryID: 0,
+        empCityId: 0,
+        empPincode: 0,
+        createdBy: "",
+        updatedBy: "",
+        createdOn: defaultValues,
+        updatedOn: defaultValues,
+        imageFile: "",
+        signatureFile: "",
+        email: "",
+        dlno: "",
+        gender: "",
+        departmentName: "",
+        designationName: "",
+        empStateName: "",
+        empCountryName: "",
+        empCityName: "",
+        srno: 0,
+        empDepName: "",
+        unitName: row['Unit Name'],
+        unitShortname: row['Unit Short Name'],
+      
+        
+      }));
+      console.log('formattedData:',formattedData)
+      // Post updated Data to 
+      const response = await api.post("Employee/ImportEmployee", formattedData);
+      // Data posted successfully
+      if (response?.data?.isSuccess) {
+      // response message
+        toast.success(response.data.mesg);
+        fetchZonesData();
+      } else {
+        toast.error(response.data.mesg);
+      }
+    } catch (err) {
+      console.error("Upload failed", err);
+      toast.error("Something went wrong while uploading CSV.");
+    }
+  };
+
+
 
 
   const routeChangeEdit = (row: any) => {
@@ -335,6 +426,12 @@ export default function Empmaster() {
             {/* ) } */}
 
           </Stack>
+
+          <Grid item xs={12} md={4}>
+                    <UploadCSVButton 
+                    onUpload={handleCSVUpload} 
+                    />
+                    </Grid>
 
           <DataGrids
             isLoading={isLoading}
