@@ -925,8 +925,8 @@ const VehicleDetailAdd = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
-                  options={formik.values.empId ? departmentOption : []}
-                  disabled ={!formik.values.empId}
+                  options={formik.values.purchaseYear ? departmentOption : []}
+                  disabled ={!formik.values.purchaseYear}
                   fullWidth
                   size="small"
                   onChange={(event, newValue) => {

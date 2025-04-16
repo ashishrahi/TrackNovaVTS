@@ -101,10 +101,10 @@ const VehicleDetailEdit = (props: Props) => {
     { value: -1, label: t("text.itemTypeMasterId") },
   ]);
 
-  const [departmentOption, setdepartmentOption ] = useState([
+  const [departmentOption, setdepartmentOption] = useState([
     { value: -1, label: t("text.departmentId") },
   ]);
-  const [designationOption, setdesignationOption ] = useState([
+  const [designationOption, setdesignationOption] = useState([
     { value: -1, label: t("text.designationId") },
   ]);
 
@@ -363,7 +363,7 @@ const VehicleDetailEdit = (props: Props) => {
     }
     setdeviceOption(arr);
   };
-console.log(location.state.serialNo);
+  console.log(location.state.serialNo);
   const getdepartmentData = async () => {
     const collectData = {
       "departmentId": -1,
@@ -384,7 +384,7 @@ console.log(location.state.serialNo);
   const getdesignationData = async () => {
     const collectData = {
       "designationId": -1,
-      
+
     };
     const response = await api.post(`Designation/GetDesignationmaster`, collectData);
     const data = response.data.data;
@@ -469,17 +469,17 @@ console.log(location.state.serialNo);
     },
 
     validationSchema: Yup.object({
-         hsnCode: Yup.string()
-           .required(t("text.reqHSNCode")),
-         vehicleNo: Yup.string()
-           .required(t("text.reqVehicleNum")),
-         simNo: Yup.string()
-           .required(t("text.reqSimNum")),
-           modelNo: Yup.string()
-           .required(t("text.reqModelNo")),
-       }),
-   
-    
+      hsnCode: Yup.string()
+        .required(t("text.reqHSNCode")),
+      vehicleNo: Yup.string()
+        .required(t("text.reqVehicleNum")),
+      simNo: Yup.string()
+        .required(t("text.reqSimNum")),
+      modelNo: Yup.string()
+        .required(t("text.reqModelNo")),
+    }),
+
+
 
     onSubmit: async (values) => {
       // values.vendor = vendorDetail;
@@ -663,7 +663,7 @@ console.log(location.state.serialNo);
                 />
               </Grid>
 
-            
+
 
               <Grid item lg={4} xs={12}>
                 <Autocomplete
@@ -847,20 +847,20 @@ console.log(location.state.serialNo);
                 {formik.touched.serialNo && formik.errors.serialNo ? (
                   <div style={{ color: "red", margin: "5px" }}>
                     {/* {formik.errors.itemCode} */}
-                  {/* </div>
+              {/* </div>
                 ) : null}
-              </Grid> */} 
+              </Grid> */}
 
 
 
               <Grid item xs={12} sm={4} lg={4}>
-              <TranslateTextField
-  label={t("text.SerialNo")}
-  value={formik.values.serialNo}
-  onChangeText={(text: string) => formik.setFieldValue("serialNo", text.toString())}
-  required={false}
-  lang={lang}
-/>
+                <TranslateTextField
+                  label={t("text.SerialNo")}
+                  value={formik.values.serialNo}
+                  onChangeText={(text: string) => formik.setFieldValue("serialNo", text.toString())}
+                  required={false}
+                  lang={lang}
+                />
 
                 {formik.touched.serialNo && formik.errors.serialNo ? (
                   <div style={{ color: "red", margin: "5px" }}>
@@ -934,15 +934,15 @@ console.log(location.state.serialNo);
                 />
               </Grid>
 
-             
 
-              
+
+
               <Grid item xs={12} sm={4} lg={4}>
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
                   options={departmentOption}
-                  
+
                   value={
                     departmentOption.find(
                       (option: any) =>
@@ -952,9 +952,9 @@ console.log(location.state.serialNo);
                   }
                   fullWidth
                   size="small"
-                  onChange={(event:any, newValue:any) => {
+                  onChange={(event: any, newValue: any) => {
                     console.log(newValue?.value);
-                     formik.setFieldValue("deptId", newValue?.value.toString());
+                    formik.setFieldValue("deptId", newValue?.value.toString());
                     formik.setFieldValue("departmentName", newValue?.label);
                   }}
                   renderInput={(params) => (
@@ -966,7 +966,7 @@ console.log(location.state.serialNo);
                 />
               </Grid>
 
-        
+
               <Grid item lg={4} xs={12}>
                 <Autocomplete
                   disablePortal

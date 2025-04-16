@@ -35,6 +35,10 @@ import api from "../../../utils/Url";
 import DataGrids from "../../../utils/Datagrids";
 import dayjs from "dayjs";
 import api2 from "../../../utils/Url2";
+import { getISTDate } from "../../../utils/Constant";
+import Papa from 'papaparse'
+import UploadCSVButton from "../../../components/UI/UploadCSVButton";
+
 
 interface MenuPermission {
   isAdd: boolean;
@@ -49,6 +53,8 @@ export default function VehicleType() {
   const [isLoading, setIsLoading] = useState(true);
   let navigate = useNavigate();
   const { t } = useTranslation();
+  const { defaultValuestime } = getISTDate();
+
   useEffect(() => {
     fetchvehicleData();
   }, [isLoading]);
@@ -60,6 +66,57 @@ export default function VehicleType() {
       state: row,
     });
   };
+
+  //Upload CSV File
+  const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    // initialization of files
+
+    const file = event.target.files?.[0];
+
+    // If files is not found
+    if (!file) return;
+
+    //file pass as parameter in Papa parse library
+    Papa.parse(file, {
+      header: true,
+      skipEmptyLines: true,
+      complete: function (results: Papa.ParseResult<any>) {
+        uploadCSVData(results.data);
+      },
+    });
+  };
+
+  // upload csv file
+  const uploadCSVData = async (data: any[]) => {
+    try {
+      // updated values of Data
+      const formattedData = data.map(row => ({
+        vehicletypeName: row['Vehicle Type Name'],
+        vehicleCode: row['Vehicle Code'],
+        vehicleShortname: row['Vehicle ShortName'],
+        createdBy: "", // or logged-in user
+        updatedBy: "",
+        createdOn: defaultValuestime,
+        updatedOn: defaultValuestime,
+      }));
+      console.log('formattedData:', formattedData)
+      // Post updated Data to 
+      const response = await api.post("VehicleType/ImportVehicleType", formattedData);
+      // Data posted successfully
+      if (response?.data?.isSuccess) {
+        // response message
+        toast.success(response.data.mesg);
+        fetchvehicleData();
+      } else {
+        toast.error(response.data.mesg);
+      }
+    } catch (err) {
+      console.error("Upload failed", err);
+      toast.error("Something went wrong while uploading CSV.");
+    }
+  };
+
+
   const routeChangeAdd = () => {
     let path = `/Admin/masters/VehicleTypeAdd`;
     navigate(path);
@@ -81,7 +138,7 @@ export default function VehicleType() {
         }
       })
       .then((response) => {
-        if (response.data.isSuccess===true) {
+        if (response.data.isSuccess === true) {
           toast.success(response.data.message);
         } else {
           toast.error(response.data.message);
@@ -120,7 +177,7 @@ export default function VehicleType() {
         "pageSize": 0,
         "intnotnullvalue1": 0,
         "userId": "",
-       
+
         "str1": "",
         "str2": "",
         "str3": "",
@@ -299,7 +356,9 @@ export default function VehicleType() {
             {/* ) } */}
 
           </Stack>
-
+          <Grid item xs={12} md={4}>
+            <UploadCSVButton onUpload={handleCSVUpload} />
+          </Grid>
 
           <DataGrids
             isLoading={isLoading}

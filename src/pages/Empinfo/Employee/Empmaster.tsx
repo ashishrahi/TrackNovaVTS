@@ -97,15 +97,15 @@ export default function Empmaster() {
         empMobileNo: row["Mobile No."],
         empEmail:row["Emp Email"],
         empPanNumber: row["Emp Pan Number"],
-        empPerAddress: "",
-        empLocalAddress: "",
+        empPerAddress: row["Emp Per Address"],
+        empLocalAddress: row["Emp Local Address"],
         empspauseName: "",
-        empStatus: "",
-        empAddharNo: "",
-        empDob: "",
-        empJoiningDate: "",
-        empretirementDate: "",
-        empDesignationId: 0,
+        empStatus: row["Emp Status"],
+        empAddharNo: row["Emp Addhar No."],
+        empDob: row["Emp Dob"],
+        empJoiningDate: row["Emp Joining Date"],
+        empretirementDate: row["Emp Retirement Date"],
+        empDesignation: row["Emp Designation Date"],
         empDeptId: 0,
         empStateId: 0,
         empCountryID: 0,
@@ -428,9 +428,9 @@ export default function Empmaster() {
           </Stack>
 
           <Grid item xs={12} md={4}>
-                    <UploadCSVButton 
+                    {/* <UploadCSVButton 
                     onUpload={handleCSVUpload} 
-                    />
+                    /> */}
                     </Grid>
 
           <DataGrids

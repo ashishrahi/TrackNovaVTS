@@ -14,6 +14,7 @@ interface ReusableTextFieldProps {
   helperText?: React.ReactNode;
   size?: "small" | "medium";
   disabled?: boolean;
+  InputLabelProps?: object; // 👈 Add this
 }
 
 const TranslateTextField: React.FC<ReusableTextFieldProps> = ({
@@ -26,6 +27,7 @@ const TranslateTextField: React.FC<ReusableTextFieldProps> = ({
   helperText = undefined,
   size = "small",
   disabled = false,
+  InputLabelProps = {}, // 👈 Use default
 }) => {
   const { t } = useTranslation();
 
@@ -38,13 +40,14 @@ const TranslateTextField: React.FC<ReusableTextFieldProps> = ({
       disabled={disabled}
       error={error}
       helperText={helperText}
+      InputLabelProps={{ shrink: true, ...InputLabelProps }} // 👈 Force label to float
       InputProps={{
         inputComponent: ReactTransliterate as any,
         inputProps: {
           value,
           onChangeText,
           lang,
-          placeholder: label,
+          placeholder: label, // Hinglish placeholder
           id: "react-transliterate-input",
           disabled,
         },

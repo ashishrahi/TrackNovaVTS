@@ -35,6 +35,9 @@ import CircularProgress from "@mui/material/CircularProgress";
 import api from "../../../utils/Url";
 import DataGrids from "../../../utils/Datagrids";
 import dayjs from "dayjs";
+import UploadCSVButton from "../../../components/UI/UploadCSVButton";
+import { getISTDate } from "../../../utils/Constant";
+import Papa from 'papaparse'
 
 interface MenuPermission {
   isAdd: boolean;
@@ -48,6 +51,7 @@ export default function FuelType() {
   const [columns, setColumns] = useState<any>([]);
   const [isLoading, setIsLoading] = useState(true);
   let navigate = useNavigate();
+  const { defaultValuestime } = getISTDate();
   const { t } = useTranslation();
   useEffect(() => {
     fetchfuelData();
@@ -74,10 +78,10 @@ export default function FuelType() {
     // console.log("collectData " + JSON.stringify(collectData));
     api
       .delete(`FuelType/DeleteFuelType`, {
-        headers: {
-          'Content-Type': 'application/json',
-          fuelTypeId: delete_id,
-        },
+        // headers: {
+        //   'Content-Type': 'application/json',
+        //   fuelTypeId: delete_id,
+        // },
         data: {
           fuelTypeId: delete_id,
         }
@@ -108,7 +112,52 @@ export default function FuelType() {
     });
   };
 
+//Upload CSV File
+const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+  // initialization of files
 
+  const file = event.target.files?.[0];
+  
+  // If files is not found
+  if (!file) return;
+  
+  //file pass as parameter in Papa parse library
+  Papa.parse(file, {
+    header: true,
+    skipEmptyLines: true,
+    complete: function (results: Papa.ParseResult<any>) {
+      uploadCSVData(results.data);
+    },
+  });
+};
+const uploadCSVData = async (data: any[]) => {
+  try {
+    // updated values of Data
+    const formattedData = data.map(row => ({
+      fueltypeName: row['Fuel Type Name'],
+      fuelCode: row['Fuel Code'],
+      fuelShortname: row['Fuel ShortName'],
+      createdBy: "", // or logged-in user
+      updatedBy: "",
+      createdOn: defaultValuestime,
+      updatedOn: defaultValuestime,
+    }));
+    console.log('formattedData:',formattedData)
+    // Post updated Data to 
+    const response = await api.post("FuelType/ImportFuelType", formattedData);
+    // Data posted successfully
+    if (response?.data?.isSuccess) {
+    // response message
+      toast.success(response.data.mesg);
+      fetchfuelData();
+    } else {
+      toast.error(response.data.mesg);
+    }
+  } catch (err) {
+    console.error("Upload failed", err);
+    toast.error("Something went wrong while uploading CSV.");
+  }
+};
 
 
   const fetchfuelData = async () => {
@@ -262,7 +311,9 @@ export default function FuelType() {
             {/* ) } */}
 
           </Stack>
-
+          <Grid item xs={12} md={4}>
+          <UploadCSVButton onUpload={handleCSVUpload} />
+          </Grid>
 
           <DataGrids
             isLoading={isLoading}

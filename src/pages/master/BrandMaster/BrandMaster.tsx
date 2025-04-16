@@ -32,6 +32,10 @@ import {
 } from "@mui/x-data-grid";
 import DataGrids from "../../../utils/Datagrids";
 import api from "../../../utils/Url";
+import UploadCSVButton from "../../../components/UI/UploadCSVButton";
+import { getISTDate } from "../../../utils/Constant";
+import Papa from 'papaparse'
+
 interface MenuPermission {
   isAdd: boolean;
   isEdit: boolean;
@@ -43,6 +47,7 @@ export default function BrandMaster() {
   const [columns, setColumns] = useState<any>([]);
   const [isLoading, setIsLoading] = useState(true);
   let navigate = useNavigate();
+  const { defaultValuestime } = getISTDate();
   const { t } = useTranslation();
   useEffect(() => {
     fetchbrandData();
@@ -88,6 +93,55 @@ export default function BrandMaster() {
   const reject = () => {
     toast.warn("Rejected: You have rejected", { autoClose: 3000 });
   };
+
+//Upload CSV File
+const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+  // initialization of files
+
+  const file = event.target.files?.[0];
+  
+  // If files is not found
+  if (!file) return;
+  
+  //file pass as parameter in Papa parse library
+  Papa.parse(file, {
+    header: true,
+    skipEmptyLines: true,
+    complete: function (results: Papa.ParseResult<any>) {
+      uploadCSVData(results.data);
+    },
+  });
+};
+
+// upload csv file
+const uploadCSVData = async (data: any[]) => {
+  try {
+    // updated values of Data
+    const formattedData = data.map(row => ({
+      brandName: row['Brand Name'],
+      brandCode: row['Brand Code'],
+      brandShortname: row['Short Name'],
+      createdBy: "", // or logged-in user
+      updatedBy: "",
+      createdOn: defaultValuestime,
+      updatedOn: defaultValuestime,
+    }));
+    console.log('formattedData:',formattedData)
+    // Post updated Data to 
+    const response = await api.post("Brand/ImportBrands", formattedData);
+    // Data posted successfully
+    if (response?.data?.isSuccess) {
+    // response message
+      toast.success(response.data.mesg);
+      fetchbrandData();
+    } else {
+      toast.error(response.data.mesg);
+    }
+  } catch (err) {
+    console.error("Upload failed", err);
+    toast.error("Something went wrong while uploading CSV.");
+  }
+};
 
   const handledeleteClick = (del_id: any) => {
     // console.log(del_id + " del_id ");
@@ -233,6 +287,11 @@ export default function BrandMaster() {
               {t("text.add")}
             </Button>
           </Stack>
+
+          <Grid item xs={12} md={4}>
+          <UploadCSVButton onUpload={handleCSVUpload} />
+          </Grid>
+
           <DataGrids
             isLoading={isLoading}
             rows={item}

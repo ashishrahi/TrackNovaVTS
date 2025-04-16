@@ -1064,7 +1064,12 @@ export default function UserPermissionMaster() {
                         borderCollapse: "collapse",
                       }}
                     >
-                      <thead style={{ position: "sticky" }}>
+                      <thead style={{ 
+                        position: "sticky",
+                        top: 0, // Keeps the header at the top while scrolling
+                        backgroundColor: "white", // To ensure the background color is solid
+                        zIndex: 1, // Keeps it above the table rows
+                        }}>
                         <tr
                           style={{
                             border: "1px solid black",

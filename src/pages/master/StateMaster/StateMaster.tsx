@@ -450,19 +450,17 @@ export default function StateMaster() {
               <Grid item xs={3.5} sm={3.5}>
                 <TranslateTextField
                   label={t("text.EnterStateName")}
-                  value={formik.values.countryName ? formik.values.stateName : ""}
-                  disabled={!formik.values.countryName}
+                  value={formik.values.stateName}
+                  // disabled={!formik.values.countryName}
                   onChangeText={(text: string) =>
                     handleConversionChange("stateName", text)
                   }
                   required={true}
                   lang={"lang"}
+                  error ={formik.touched.stateName && Boolean(formik.errors.stateName)}
+                  helperText ={formik.touched.stateName && formik.errors.stateName}
                 />
-                {formik.touched.stateName && formik.errors.stateName ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {formik.errors.stateName}
-                  </div>
-                ) : null}
+               
               </Grid>
 
               <Grid xs={3.5} sm={3.5} item>
@@ -472,7 +470,6 @@ export default function StateMaster() {
                   disabled={!formik.values.stateName}
                   name="stateCode"
                   id="stateCode"
-                  placeholder={t("text.EnterStateCode")}
                   size="small"
                   fullWidth
                   style={{ backgroundColor: "white" }}
