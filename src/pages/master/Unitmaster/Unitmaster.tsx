@@ -152,7 +152,7 @@ export default function Unitmaster() {
       };
 
   const routeChangeEdit = (row: any) => {
-    formik.setFieldValue(" unitId", row.unitId);
+    formik.setFieldValue("unitId", row.unitId);
     formik.setFieldValue("unitName", row.unitName);
     formik.setFieldValue("unitShortname", row.unitShortname);
     formik.setFieldValue("isActive", row.isActive);
@@ -346,10 +346,10 @@ export default function Unitmaster() {
     validationSchema: validationSchema,
     onSubmit: async (values) => {
       const response = await api.post("UnitMaster/AddUpdateUnitMaster", values);
-      if (response.data.isSuccess) {
+      if (response?.data?.isSuccess === true) {
         formik.resetForm();
         fetchZonesData();
-        toast.success(response.data.mesg);
+        toast.success(response?.data?.mesg);
         setEditId(-1);
       } else {
         toast.error(response.data.mesg);

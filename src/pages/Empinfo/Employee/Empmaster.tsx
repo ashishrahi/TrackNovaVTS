@@ -106,29 +106,27 @@ export default function Empmaster() {
         empJoiningDate: row["Emp Joining Date"],
         empretirementDate: row["Emp Retirement Date"],
         empDesignation: row["Emp Designation Date"],
-        empDeptId: 0,
-        empStateId: 0,
-        empCountryID: 0,
-        empCityId: 0,
-        empPincode: 0,
+        empDeptName: row["Emp Department Name"],
+        empStateId: row["Emp State Name"],
+        empCountryID: row["Emp Country Name"],
+        empCityId: row["Emp City Name"],
+        empPincode: row["Emp Pincode"],
         createdBy: "",
         updatedBy: "",
         createdOn: defaultValues,
         updatedOn: defaultValues,
         imageFile: "",
         signatureFile: "",
-        email: "",
-        dlno: "",
-        gender: "",
-        departmentName: "",
-        designationName: "",
-        empStateName: "",
-        empCountryName: "",
-        empCityName: "",
+        email: row["Emp Email"],
+        dlno: row["Emp DLNO"],
+        gender: row["Gender"],
+        departmentName: row["Department Name"],
+        designationName: row["Designation Name"],
+        empStateName: row["Emp State Name"],
+        empCountryName: row["Emp Country Name"],
+        empCityName: row["Emp City Name"],
         srno: 0,
-        empDepName: "",
-        unitName: row['Unit Name'],
-        unitShortname: row['Unit Short Name'],
+        
       
         
       }));
@@ -426,6 +424,10 @@ export default function Empmaster() {
             {/* ) } */}
 
           </Stack>
+
+          <Grid item xs={12} md={4}>
+          <UploadCSVButton onUpload={handleCSVUpload} />
+          </Grid>
 
           <Grid item xs={12} md={4}>
                     {/* <UploadCSVButton 

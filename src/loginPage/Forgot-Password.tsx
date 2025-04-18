@@ -33,7 +33,7 @@ const ForgotPassword = () => {
       setLoading(true);
       try {
         const response = await api.post("/v2/auth/forgot-password", values);
-        if (response.status === 200 && response.data?.isSuccess) {
+        if ( response.data?.status === 1) {
           toast.success(response.data?.message || "Reset link sent to your email.");
           resetForm();
         } else {

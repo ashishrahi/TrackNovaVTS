@@ -123,7 +123,7 @@ const VehicleTypeInfoEdit = (props: Props) => {
     },
     onSubmit: async (values) => {
       const response = await api.post(`Vtypeinfo/AddUpdateVtypeinfo`, values);
-      if (response.data.status===1) {
+      if (response.data.isSuccess===true) {
         setToaster(false);
         toast.success(response.data.message);
         navigate("/vehiclemanagement/vehicletypeinfo");

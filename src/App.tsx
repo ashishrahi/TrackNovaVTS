@@ -64,7 +64,7 @@ function App() {
         {/* <Route path="/login" element={<Login_Page1 />} /> */}
         <Route path="/login" element={<SaaS_Login />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/reset-password/" element={<ResetPassword />} />
 
         {/* Company specific route */}
 
