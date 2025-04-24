@@ -706,9 +706,9 @@ const VehicleAuditAdd = (props: Props) => {
                   size="small"
                   name="remark"
                   id="remark"
-                  placeholder={t("text.Remark1")}
-                  value={formik.values.deviceType ? formik.values.remark : ""}
-                  disabled ={!formik.values.deviceType}
+                  // placeholder={t("text.Remark1")}
+                  value={formik.values.deviceNo ? formik.values.remark : ""}
+                  disabled ={!formik.values.deviceNo}
                   onChange={formik.handleChange}
                 />
               </Grid>

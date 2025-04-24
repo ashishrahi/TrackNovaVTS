@@ -470,9 +470,9 @@ const Editempform = (props: Props) => {
     validationSchema: validationSchema,
 
     onSubmit: async (values) => {
-      console.log("initialValues", values)
+      // console.log("initialValues", values)
       try {
-        console.log("Values is............", values)
+        // console.log("Values is............", values)
         const response = await api.post(
           `Employee/AddUpdateEmployee`, values
           // filteredValues
@@ -485,9 +485,9 @@ const Editempform = (props: Props) => {
           toast.error(response.data.message);
         }
       } catch (error) {
-        console.log(error);
+        // console.log(error);
         setToaster(true);
-        console.error("Error:", error);
+        // console.error("Error:", error);
         toast.error("An error occurred. Please try again.");
       }
     },

@@ -490,10 +490,10 @@ const EmployeeAdd = (props: Props) => {
         } else {
           toast.error(response.data.message);
         }
-      } catch (error) {
+      } catch (error:any) {
         setToaster(true);
         console.error("Error:", error);
-        toast.error("An error occurred. Please try again.");
+        toast.error(error.response.data.ErrorMessage || "An error occurred. Please try again.");
       }
     },
   });

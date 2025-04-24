@@ -16,6 +16,7 @@ import Loading from './components/Loading/Loading.tsx'
 import ForgotPassword from "./loginPage/Forgot-Password.tsx";
 import ResetPassword from "./loginPage/ResetPassword.tsx";
 import ProtectedRoute from "./components/protected-routes/ProtectedRoute.tsx";
+
 // import ProtectedRoute from "./components/protected-routes/ProtectedRoutes.tsx";
 
 function App() {
@@ -63,8 +64,10 @@ function App() {
         {/* Login Route */}
         {/* <Route path="/login" element={<Login_Page1 />} /> */}
         <Route path="/login" element={<SaaS_Login />} />
+        
+
         <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/reset-password/" element={<ResetPassword />} />
 
         {/* Company specific route */}
 

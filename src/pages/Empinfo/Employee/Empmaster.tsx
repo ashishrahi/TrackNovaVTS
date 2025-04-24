@@ -2,12 +2,15 @@ import * as React from "react";
 import Paper from "@mui/material/Paper";
 import { useEffect, useState } from "react";
 import {
+  Avatar,
   Box,
   Button,
   Container,
   Divider,
+  IconButton,
   Stack,
   TextField,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
@@ -39,6 +42,10 @@ import { Language } from "react-transliterate";
 import DataGrids from "../../../utils/Datagrids";
 import dayjs from "dayjs";
 import { getISTDate } from "../../../utils/Constant";
+import UploadCSVButton from "../../../components/UI/UploadCSVButton";
+import Papa from 'papaparse'
+import { Cancel, CheckCircle } from "@mui/icons-material";
+
 
 interface MenuPermission {
   isAdd: boolean;
@@ -55,10 +62,117 @@ export default function Empmaster() {
   const { defaultValues } = getISTDate();
   let navigate = useNavigate();
   const { t } = useTranslation();
+      const { defaultValuestime } = getISTDate();
+  
 
   useEffect(() => {
     fetchZonesData();
-  }, [isLoading]);
+  }, [isLoading,status]);
+
+
+  //Upload CSV File
+  const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    // initialization of files
+
+    const file = event.target.files?.[0];
+    
+    // If files is not found
+    if (!file) return;
+    
+    //file pass as parameter in Papa parse library
+    Papa.parse(file, {
+      header: true,
+      skipEmptyLines: true,
+      complete: function (results: Papa.ParseResult<any>) {
+        uploadCSVData(results.data);
+      },
+    });
+  };
+
+  // upload csv file
+  const uploadCSVData = async (data: any[]) => {
+    try {
+      // updated values of Data
+      const formattedData = data.map(row => ({
+        empName:row["Emp Name"],
+        empCode: row["Employee Name"],
+        empFatherName: row["Father Name"],
+        empMotherName: row["Mother Name"],
+        empMobileNo: row["Mobile No."],
+        empEmail:row["Emp Email"],
+        empPanNumber: row["Emp Pan Number"],
+        empPerAddress: row["Emp Per Address"],
+        empLocalAddress: row["Emp Local Address"],
+        empspauseName: "",
+        empStatus: row["Emp Status"],
+        empAddharNo: row["Emp Addhar No."],
+        empDob: row["Emp Dob"],
+        empJoiningDate: row["Emp Joining Date"],
+        empretirementDate: row["Emp Retirement Date"],
+        empDesignation: row["Emp Designation Date"],
+        empDeptName: row["Emp Department Name"],
+        empStateId: row["Emp State Name"],
+        empCountryID: row["Emp Country Name"],
+        empCityId: row["Emp City Name"],
+        empPincode: row["Emp Pincode"],
+        createdBy: "",
+        updatedBy: "",
+        createdOn: defaultValues,
+        updatedOn: defaultValues,
+        imageFile: "",
+        signatureFile: "",
+        email: row["Emp Email"],
+        dlno: row["Emp DLNO"],
+        gender: row["Gender"],
+        departmentName: row["Department Name"],
+        designationName: row["Designation Name"],
+        empStateName: row["Emp State Name"],
+        empCountryName: row["Emp Country Name"],
+        empCityName: row["Emp City Name"],
+        srno: 0,
+        
+      
+        
+      }));
+      console.log('formattedData:',formattedData)
+      // Post updated Data to 
+      const response = await api.post("Employee/ImportEmployee", formattedData);
+      // Data posted successfully
+      if (response?.data?.isSuccess) {
+      // response message
+        toast.success(response.data.mesg);
+        fetchZonesData();
+      } else {
+        toast.error(response.data.mesg);
+      }
+    } catch (err) {
+      console.error("Upload failed", err);
+      toast.error("Something went wrong while uploading CSV.");
+    }
+  };
+
+// Change Status of active and inactive
+const handleStatusChange = async (id: string, currentStatus: string) => {
+  const newStatus = currentStatus === "Active" ? "Inactive" : "Active";
+
+  try {
+    const response = await api.post("Employee/Empstatus", {
+      id,
+      status: newStatus,
+    });
+    
+
+    if (response.data.status === 1) {
+      toast.success(response.data.message);
+      fetchZonesData(); 
+    } else {
+      toast.error(response.data.message);
+    }
+  } catch (error) {
+    console.error("Status update failed:", error);
+
+  }
+};
 
 
   const routeChangeEdit = (row: any) => {
@@ -83,7 +197,7 @@ export default function Empmaster() {
       "userId": ""
 
     };
-    console.log("collectData " + JSON.stringify(collectData));
+    // console.log("collectData " + JSON.stringify(collectData));
     api
       .post(`Employee/DeleteEmployee`, collectData)
       .then((response) => {
@@ -113,6 +227,7 @@ export default function Empmaster() {
       reject,
     });
   };
+  
 
   const fetchZonesData = async () => {
     try {
@@ -155,6 +270,7 @@ export default function Empmaster() {
         collectData
       );
       const data = response.data.data;
+      console.log("Data:",data)
       const IndentWithIds = data.map((Item: any, index: any) => ({
         ...Item,
         serialNo: index + 1,
@@ -165,6 +281,92 @@ export default function Empmaster() {
 
       if (data.length > 0) {
         const columns: GridColDef[] = [
+          
+          {
+            field: "serialNo",
+            headerName: t("text.SrNo"),
+            flex: 1,
+            headerClassName: "MuiDataGrid-colCell",
+          },
+         
+          {
+            field: "imageFile",
+            headerName: "Avatar",
+            flex: 1,
+            headerClassName: "MuiDataGrid-colCell",
+            sortable: false,
+            filterable: false,
+            renderCell: (params) => (
+              <Avatar
+                alt={params.row.name || "Avatar"} 
+                src={`data:image/jpeg;base64,${params.row.imageFile}`}
+                sx={{ width: 32, height: 32 }}
+              />
+            ),
+          },
+          
+          {
+            field: "empName",
+            headerName: t("text.Empname"),
+            flex: 1,
+            headerClassName: "MuiDataGrid-colCell",
+          },
+          // {
+          //   field: "departmentName",
+          //   headerName: t("text.Department"),
+          //   flex: 1,
+          //   headerClassName: "MuiDataGrid-colCell",
+          // },
+          // {
+          //   field: "designationName",
+          //   headerName: t("text.Designation"),
+          //   flex: 1,
+          //   headerClassName: "MuiDataGrid-colCell",
+          // },
+          {
+            field: "empCode",
+            headerName: t("text.Code"),
+            flex: 1,
+            headerClassName: "MuiDataGrid-colCell",
+          },
+          {
+            field: "empMobileNo",
+            headerName: t("text.Mobileno"),
+            flex: 1,
+            headerClassName: "MuiDataGrid-colCell",
+          },
+          {
+            field: "empPerAddress",
+            headerName: t("text.Address"),
+            flex: 1,
+            headerClassName: "MuiDataGrid-colCell",
+          },
+          {
+            field: "empStatus",
+            headerName: t("text.empStatus"),
+            flex: 1,
+            headerClassName: "MuiDataGrid-colCell",
+            renderCell: (params) => {
+              const status = params.value;
+              const label = status === "Active" ? "Active" : "Sleep";
+              const color = status === "Active" ? "success" : "default"; // You can use "error" if you prefer red for sleep/inactive
+              const chipStyle = {
+                cursor: "pointer",
+              };
+          
+              return (
+                <Chip
+                  label={label}
+                  color={color}
+                  size="small"
+                  onClick={() => handleStatusChange(params.row.id, status)}
+                  sx={chipStyle}
+                />
+              );
+            },
+          }
+          ,
+          
           {
             field: "actions",
             headerClassName: "MuiDataGrid-colCell",
@@ -207,48 +409,6 @@ export default function Empmaster() {
             },
           },
 
-          {
-            field: "serialNo",
-            headerName: t("text.SrNo"),
-            flex: 1,
-            headerClassName: "MuiDataGrid-colCell",
-          },
-          {
-            field: "empName",
-            headerName: t("text.Empname"),
-            flex: 1,
-            headerClassName: "MuiDataGrid-colCell",
-          },
-          // {
-          //   field: "departmentName",
-          //   headerName: t("text.Department"),
-          //   flex: 1,
-          //   headerClassName: "MuiDataGrid-colCell",
-          // },
-          // {
-          //   field: "designationName",
-          //   headerName: t("text.Designation"),
-          //   flex: 1,
-          //   headerClassName: "MuiDataGrid-colCell",
-          // },
-          {
-            field: "empCode",
-            headerName: t("text.Code"),
-            flex: 1,
-            headerClassName: "MuiDataGrid-colCell",
-          },
-          {
-            field: "empMobileNo",
-            headerName: t("text.Mobileno"),
-            flex: 1,
-            headerClassName: "MuiDataGrid-colCell",
-          },
-          {
-            field: "empPerAddress",
-            headerName: t("text.Address"),
-            flex: 1,
-            headerClassName: "MuiDataGrid-colCell",
-          },
 
         ];
         setColumns(columns as any);
@@ -335,6 +495,16 @@ export default function Empmaster() {
             {/* ) } */}
 
           </Stack>
+
+          <Grid item xs={12} md={4}>
+          <UploadCSVButton onUpload={handleCSVUpload} />
+          </Grid>
+
+          <Grid item xs={12} md={4}>
+                    {/* <UploadCSVButton 
+                    onUpload={handleCSVUpload} 
+                    /> */}
+                    </Grid>
 
           <DataGrids
             isLoading={isLoading}

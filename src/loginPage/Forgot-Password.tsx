@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+
 import {
   Grid,
   TextField,
@@ -14,10 +15,15 @@ import { toast } from "react-toastify";
 import api from "../utils/Url";
 import logo from "../assets/images/qq.png";
 import BgImg1 from "./images/vtsbg.webp";
+import ReCAPTCHA from "react-google-recaptcha";  // Import ReCAPTCHA
 
 const ForgotPassword = () => {
   const [loading, setLoading] = useState(false);
+  const [captchaValue, setCaptchaValue] = useState<string | null>(null);  // State to store CAPTCHA response
   const navigate = useNavigate();
+
+
+
 
   const validationSchema = Yup.object({
     username: Yup.string().required("Username is required"),
@@ -28,25 +34,35 @@ const ForgotPassword = () => {
       username: "",
     },
     validationSchema,
-    
     onSubmit: async (values, { setErrors, resetForm }) => {
+      if (!captchaValue) {
+        toast.error("Please complete the CAPTCHA.");
+        return;
+      }
+
       setLoading(true);
       try {
-        const response = await api.post("/v2/auth/forgot-password", values);
-        if (response.status === 200 && response.data?.isSuccess) {
+        const response = await api.post("/v2/auth/forgot-password", {
+          ...values,
+          captchaResponse: captchaValue,  // Include CAPTCHA response in the request
+        });
+
+        if (response.data?.isSuccess === true) {
           toast.success(response.data?.message || "Reset link sent to your email.");
           resetForm();
-        } else {
-          toast.error(response.data?.ErrorMessage || "Reset failed.");
-          setErrors({ username: response.data?.ErrorMessage || "Invalid username" });
-        }
+          navigate('/login')
+        } 
       } catch (error: any) {
-        setErrors({ username: error?.response?.data?.ErrorMessage || "Something went wrong" });
+        toast.error(error?.response?.data?.ErrorMessage);
       } finally {
         setLoading(false);
       }
     },
   });
+
+  const handleCaptchaChange = (value: string | null) => {
+    setCaptchaValue(value);  // Update CAPTCHA response when it's solved
+  };
 
   return (
     <Grid
@@ -74,11 +90,11 @@ const ForgotPassword = () => {
         <img
           src={logo}
           alt="Logo"
-          style={{ width: "80px", height: "80px", marginBottom: "1rem",justifyContent:'center' }}
+          style={{ width: "80px", height: "80px", marginBottom: "1rem", justifyContent: 'center' }}
         />
         <Typography
           variant="h5"
-          sx={{ color: "#000", fontWeight: "bold", marginBottom: "1rem" }}
+          sx={{ color: "#000", marginBottom: "1rem" }}
         >
           Forgot Password
         </Typography>
@@ -103,10 +119,24 @@ const ForgotPassword = () => {
               input: { color: "#000", padding: ".8rem" },
             }}
             error={formik.touched.username && Boolean(formik.errors.username)}
-            helperText = {formik.touched.username && formik.errors.username}
+            helperText={formik.touched.username && formik.errors.username}
           />
-         
 
+          {/* Add Google reCAPTCHA widget */}
+         {formik.values.username && <ReCAPTCHA
+            sitekey="6Lfooh0rAAAAALlE37NmDvpRTqOwlvBseKKxQEkA" // Your reCAPTCHA site key
+            onChange={handleCaptchaChange}  // Handle the response
+            style={{
+              display: 'block',
+              margin: '0 auto',
+              marginTop: '20px',
+              width: '100%',
+              maxWidth: '400px',
+              marginBottom: "20px"
+            }}
+
+          />
+}
           {loading ? (
             <CircularProgress size={24} sx={{ color: "green", marginBottom: "1rem" }} />
           ) : (
@@ -118,7 +148,6 @@ const ForgotPassword = () => {
                 borderRadius: "8px",
                 backgroundColor: "#003380",
                 color: "#fff",
-                fontWeight: "bold",
                 padding: "0.8rem",
                 marginBottom: "1rem",
                 "&:hover": {
@@ -135,7 +164,7 @@ const ForgotPassword = () => {
           variant="text"
           fullWidth
           onClick={() => navigate("/login")}
-          sx={{ textTransform: "none", color: "#003380", fontWeight: "bold" }}
+          sx={{ textTransform: "none", color: "#003380" }}
         >
           Back to Login
         </Button>

@@ -171,19 +171,10 @@ const SaaS_Login = () => {
           },
           input: { color: "#000", padding: ".8rem" },
         }}
+        error = {formik.touched.username && Boolean(formik.errors.username)}
+        helperText ={formik.touched.username && formik.errors.username}
       />
-      {formik.touched.username && formik.errors.username && (
-        <Typography
-          sx={{
-            color: "red",
-            fontSize: "0.875rem",
-            textAlign: "left",
-            marginBottom: "1rem",
-          }}
-        >
-          {formik.errors.username}
-        </Typography>
-      )}
+      
 
       <TextField
         id="password"
@@ -212,19 +203,9 @@ const SaaS_Login = () => {
             </InputAdornment>
           ),
         }}
+        error = {formik.touched.password && Boolean(formik.errors.password)}
+        helperText ={formik.touched.password && formik.errors.password}
       />
-      {formik.touched.password && formik.errors.password && (
-        <Typography
-          sx={{
-            color: "red",
-            fontSize: "0.875rem",
-            textAlign: "left",
-            marginBottom: "1rem",
-          }}
-        >
-          {formik.errors.password}
-        </Typography>
-      )}
 
       {/* <FormControlLabel
         control={
@@ -247,9 +228,10 @@ const SaaS_Login = () => {
       <Typography
         variant="body2"
         sx={{
+          
           textAlign: "right",
           color: "#003380",
-          textDecoration: "underline",
+          textDecoration: "none",
           cursor: "pointer",
           marginBottom: "1rem",
           "&:hover": {
@@ -273,7 +255,7 @@ const SaaS_Login = () => {
             borderRadius: "8px",
             backgroundColor: "#003380",
             color: "#fff",
-            fontWeight: "bold",
+            // fontWeight: "bold",
             padding: "0.8rem",
             marginBottom: "1rem",
             "&:hover": {

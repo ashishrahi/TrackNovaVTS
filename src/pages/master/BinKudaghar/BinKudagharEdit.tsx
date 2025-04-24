@@ -374,7 +374,6 @@ const BinKudagharEdit = (props: Props) => {
                       label={<CustomLabel text={t("text.EnterBinAreaName")} />}
                       name="areaWardMaster.areaName"
                       id="areaWardMaster.areaName"
-                      placeholder={t("text.EnterBinAreaName")}
                       error={formik.touched.areaWardMaster?.areaName && Boolean(formik.errors.areaWardMaster?.areaName)}
                     />
                   )}

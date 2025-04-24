@@ -59,16 +59,17 @@ const Editdesignationform = (props: Props) => {
             "createdOn": defaultValues,
             "updatedOn": defaultValues
         },
-        onSubmit: async (values, { setSubmitting }) => {
+        onSubmit: async (values, { setSubmitting,resetForm }) => {
             try {
               const response = await api.post(
                 "Designation/AddUpdateDesignationmaster",
                 { ...values }
               );
           
-              if (response?.data?.isSuccess) {
+              if (response?.data?.isSuccess === 1) {
                 toast.success(response?.data?.mesg);
                 navigate("/Employee/designation");
+                resetForm();
               } else {
                 toast.error(response?.data?.mesg || "Something went wrong.");
               }

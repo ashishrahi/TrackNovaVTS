@@ -6,6 +6,8 @@ import {
   Box,
   CircularProgress,
   Typography,
+  InputAdornment,
+  IconButton,
 } from "@mui/material";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -14,12 +16,15 @@ import { toast } from "react-toastify";
 import api from "../utils/Url";
 import BgImg1 from "./images/vtsbg.webp";
 import logo from "../assets/images/qq.png";
+import { Visibility, VisibilityOff } from "@mui/icons-material";
 
 const ResetPassword = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   const [token, setToken] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  
 
   // Extract token from query string
   useEffect(() => {
@@ -29,7 +34,7 @@ const ResetPassword = () => {
       setToken(tokenParam);
     } else {
       toast.error("Invalid or missing token.");
-      navigate("/forgot-password");
+      navigate("/reset-password");
     }
   }, [location, navigate]);
 
@@ -56,12 +61,10 @@ const ResetPassword = () => {
           password: values.newPassword,
         });
 
-        if (response.status === 200 && response.data?.isSuccess) {
-          toast.success("Password reset successfully.");
+        if (response.data?.isSuccess === true) {
+          toast.success(response?.data?.message);
           navigate("/login");
-        } else {
-          toast.error(response.data?.ErrorMessage || "Reset failed.");
-        }
+        } 
       } catch (error: any) {
         toast.error(error?.response?.data?.ErrorMessage || "Something went wrong.");
       } finally {
@@ -101,9 +104,26 @@ const ResetPassword = () => {
           <TextField
             id="newPassword"
             name="newPassword"
-            type="password"
+            type={showPassword ?"text":"password"}
             label="New Password"
             fullWidth
+             sx={{
+                      marginBottom: "0.5rem",
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "8px",
+                        backgroundColor: "#fff",
+                      },
+                      input: { color: "#000", padding: ".8rem" },
+                    }}
+                    InputProps={{
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
+                            {showPassword ? <VisibilityOff /> : <Visibility />}
+                          </IconButton>
+                        </InputAdornment>
+                      ),
+                    }}
             margin="normal"
             value={formik.values.newPassword}
             onChange={formik.handleChange}
@@ -115,10 +135,20 @@ const ResetPassword = () => {
           <TextField
             id="confirmPassword"
             name="confirmPassword"
-            type="password"
+            type={showPassword ?"text":"password"}
+
             label="Confirm Password"
             fullWidth
             margin="normal"
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
+                    {showPassword ? <VisibilityOff /> : <Visibility />}
+                  </IconButton>
+                </InputAdornment>
+              ),
+            }}
             value={formik.values.confirmPassword}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
@@ -138,7 +168,7 @@ const ResetPassword = () => {
                 padding: "0.8rem",
                 borderRadius: "8px",
                 backgroundColor: "#003380",
-                fontWeight: "bold",
+                // fontWeight: "bold",
                 "&:hover": {
                   backgroundColor: "#002766",
                 },
@@ -148,6 +178,14 @@ const ResetPassword = () => {
             </Button>
           )}
         </form>
+           <Button
+                  variant="text"
+                  fullWidth
+                  onClick={() => navigate("/login")}
+                  sx={{ textTransform: "none", color: "#003380" }}
+                >
+                  Back to Login
+                </Button>
       </Box>
     </Grid>
   );
