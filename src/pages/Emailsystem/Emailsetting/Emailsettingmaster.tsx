@@ -10,17 +10,19 @@ import {
   Grid,
   Typography,
   Container,
+  Button,
   // Input,
   // TextField,
 } from "@mui/material";
 // import EditIcon from "@mui/icons-material/Edit";
 import Switch from "@mui/material/Switch";
-import {  useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import Chip from "@mui/material/Chip";
 import { useTranslation } from "react-i18next";
 import Paper from "@mui/material/Paper";
 import { toast } from "react-toastify";
 import ToastApp from "../../../ToastApp";
+import AddCircleIcon from "@mui/icons-material/AddCircle";
 // import DeleteIcon from "@mui/icons-material/Delete";
 import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -36,6 +38,7 @@ import "react-transliterate/dist/index.css";
 // import CustomDataGrids from "../../../utils/CustomDataGrids";
 // import CustomDataGrid from "../../../utils/CustomDatagrid";
 import DataGrids from "../../../utils/Datagrids";
+import { useNavigate } from "react-router-dom";
 
 interface MenuPermission {
   isAdd: boolean;
@@ -60,12 +63,12 @@ export default function ZoneMaster() {
   });
 
   const [updateEmailToggle, setUpdateEmailToggle] = useState(false);
-
+  const navigate = useNavigate()
   const { t } = useTranslation();
 
 
   useEffect(() => {
-   
+
     fetchZonesData();
   }, []);
 
@@ -80,7 +83,7 @@ export default function ZoneMaster() {
   ) => {
     // console.log("value:",value)
     const collectData = {
-      
+
       "id": value?.id,
       "name": value?.name,
       "email": value?.email,
@@ -89,7 +92,7 @@ export default function ZoneMaster() {
       "port": 0,
       "isTls": true,
       "isSSl": true,
-      
+
       "srno": 0,
       "isActive": event.target.checked,
       // user_ID: Userid,
@@ -97,18 +100,18 @@ export default function ZoneMaster() {
     };
     // console.log("collect Data addUpdate", collectData)
     api.post(`Comm/UpsertEmailSetting`, collectData)
-    .then((response) => {
-      if (response.data.isSuccess === true || response.data.status == 1) {
-        toast.success(response.data.message);
-        fetchZonesData();
-      } else {
-        toast.error(response.data.message);
-        setUpdateEmailToggle(false);
-      }
-    })
-    .catch((err)=>{
-      toast.error(err.response.data.message);
-    })
+      .then((response) => {
+        if (response?.data?.isSuccess === true || response?.data?.status == 1) {
+          toast.success(response.data.message);
+          fetchZonesData();
+        } else {
+          toast.error(response.data.message);
+          setUpdateEmailToggle(false);
+        }
+      })
+      .catch((err) => {
+        toast.error(err.response.data.message);
+      })
   };
 
   const routeChangeEdit = (row: any) => {
@@ -128,7 +131,7 @@ export default function ZoneMaster() {
         "pageSize": 0,
         "intnotnullvalue1": 0,
         "userId": "",
-      
+
         "str1": "",
         "str2": "",
         "str3": "",
@@ -226,23 +229,23 @@ export default function ZoneMaster() {
           },
 
           {
-                        field: "serialNo",
-                        headerName: t("text.SrNo"),
-                        flex: 1,
-                        // headerClassName: "MuiDataGrid-colCell",
-                      },
-                      {
-                        field: "name",
-                        headerName: t("text.name"),
-                        flex: 1,
-                        // headerClassName: "MuiDataGrid-colCell",
-                      },
-                      {
-                        field: "email",
-                        headerName: t("text.email12"),
-                        flex: 1,
-                        // headerClassName: "MuiDataGrid-colCell",
-                      },
+            field: "serialNo",
+            headerName: t("text.SrNo"),
+            flex: 1,
+            // headerClassName: "MuiDataGrid-colCell",
+          },
+          {
+            field: "userName",
+            headerName: t("text.name"),
+            flex: 1,
+            // headerClassName: "MuiDataGrid-colCell",
+          },
+          {
+            field: "email",
+            headerName: t("text.email12"),
+            flex: 1,
+            // headerClassName: "MuiDataGrid-colCell",
+          },
           {
             field: "isActive",
             headerName: t("text.Status"),
@@ -276,10 +279,10 @@ export default function ZoneMaster() {
     }
   };
 
-  useEffect(()=>{
+  useEffect(() => {
     fetchZonesData()
     setUpdateEmailToggle(true);
-  },[updateEmailToggle])
+  }, [updateEmailToggle])
 
   const adjustedColumns = columns.map((column: any) => ({
     ...column,
@@ -299,16 +302,16 @@ export default function ZoneMaster() {
 
   const formik = useFormik({
     initialValues: {
-     "id": 0,
-  "name": "",
-  "email": "",
-  "password": "",
-  "host": "",
-  "port": 0,
-  "isTls": true,
-  "isSSl": true,
-  "isActive": true,
-  "srno": 0
+      "id": 0,
+      "name": "",
+      "email": "",
+      "password": "",
+      "host": "",
+      "port": 0,
+      "isTls": true,
+      "isSSl": true,
+      "isActive": true,
+      "srno": 0
     },
     validationSchema: validationSchema,
     onSubmit: async (values) => {
@@ -316,7 +319,7 @@ export default function ZoneMaster() {
 
       // console.log("before submitting value check", values);
       const response = await api.post(`Comm/UpsertEmailSetting`, values);
-      if (response.data.isSuccess) {
+      if (response?.data?.isSuccess) {
         formik.setFieldValue("name", "");
         formik.setFieldValue("email", "");
         fetchZonesData();
@@ -328,7 +331,13 @@ export default function ZoneMaster() {
     },
   });
 
-  const handleSubmitWrapper = async() => {
+  const routeChangeAdd = () => {
+    let path = `/emailsystem/addemailsettings`;
+    navigate(path);
+  };
+
+
+  const handleSubmitWrapper = async () => {
     await formik.handleSubmit();
   };
 
@@ -347,7 +356,7 @@ export default function ZoneMaster() {
             width: "100%",
             overflow: "hidden",
           }}
-          style={{ padding: "0.625rem" }} 
+          style={{ padding: "0.625rem" }}
 
         >
           <ConfirmDialog />
@@ -358,8 +367,8 @@ export default function ZoneMaster() {
                 gutterBottom
                 variant="h5"
                 component="div"
-                sx={{ padding: "1.25rem" }} 
-                 align="left"
+                sx={{ padding: "1.25rem" }}
+                align="left"
               >
                 {t("text.Emailsettingmaster")}
               </Typography>
@@ -383,7 +392,21 @@ export default function ZoneMaster() {
           <Divider />
 
           <Box height={10} />
-          
+
+          <Stack direction="row" spacing={2} classes="my-2 mb-2">
+            {/* {permissionData?.isAdd == true && ( */}
+            <Button
+              onClick={routeChangeAdd}
+              variant="contained"
+              endIcon={<AddCircleIcon />}
+              size="large"
+              style={{ backgroundColor: `var(--header-background)` }}
+            >
+              {t("text.add")}
+            </Button>
+            {/* ) } */}
+          </Stack>
+
 
           {isLoading ? (
             <div
@@ -407,6 +430,6 @@ export default function ZoneMaster() {
         </Paper>
       </Card>
       <ToastApp />
-    </Container>
-  );
+    </Container>
+  );
 };

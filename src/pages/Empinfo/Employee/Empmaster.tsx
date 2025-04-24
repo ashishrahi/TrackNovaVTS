@@ -2,12 +2,15 @@ import * as React from "react";
 import Paper from "@mui/material/Paper";
 import { useEffect, useState } from "react";
 import {
+  Avatar,
   Box,
   Button,
   Container,
   Divider,
+  IconButton,
   Stack,
   TextField,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
@@ -41,6 +44,7 @@ import dayjs from "dayjs";
 import { getISTDate } from "../../../utils/Constant";
 import UploadCSVButton from "../../../components/UI/UploadCSVButton";
 import Papa from 'papaparse'
+import { Cancel, CheckCircle } from "@mui/icons-material";
 
 
 interface MenuPermission {
@@ -63,7 +67,7 @@ export default function Empmaster() {
 
   useEffect(() => {
     fetchZonesData();
-  }, [isLoading]);
+  }, [isLoading,status]);
 
 
   //Upload CSV File
@@ -147,7 +151,28 @@ export default function Empmaster() {
     }
   };
 
+// Change Status of active and inactive
+const handleStatusChange = async (id: string, currentStatus: string) => {
+  const newStatus = currentStatus === "Active" ? "Inactive" : "Active";
 
+  try {
+    const response = await api.post("Employee/Empstatus", {
+      id,
+      status: newStatus,
+    });
+    
+
+    if (response.data.status === 1) {
+      toast.success(response.data.message);
+      fetchZonesData(); 
+    } else {
+      toast.error(response.data.message);
+    }
+  } catch (error) {
+    console.error("Status update failed:", error);
+
+  }
+};
 
 
   const routeChangeEdit = (row: any) => {
@@ -172,7 +197,7 @@ export default function Empmaster() {
       "userId": ""
 
     };
-    console.log("collectData " + JSON.stringify(collectData));
+    // console.log("collectData " + JSON.stringify(collectData));
     api
       .post(`Employee/DeleteEmployee`, collectData)
       .then((response) => {
@@ -202,6 +227,7 @@ export default function Empmaster() {
       reject,
     });
   };
+  
 
   const fetchZonesData = async () => {
     try {
@@ -244,6 +270,7 @@ export default function Empmaster() {
         collectData
       );
       const data = response.data.data;
+      console.log("Data:",data)
       const IndentWithIds = data.map((Item: any, index: any) => ({
         ...Item,
         serialNo: index + 1,
@@ -254,6 +281,92 @@ export default function Empmaster() {
 
       if (data.length > 0) {
         const columns: GridColDef[] = [
+          
+          {
+            field: "serialNo",
+            headerName: t("text.SrNo"),
+            flex: 1,
+            headerClassName: "MuiDataGrid-colCell",
+          },
+         
+          {
+            field: "imageFile",
+            headerName: "Avatar",
+            flex: 1,
+            headerClassName: "MuiDataGrid-colCell",
+            sortable: false,
+            filterable: false,
+            renderCell: (params) => (
+              <Avatar
+                alt={params.row.name || "Avatar"} 
+                src={`data:image/jpeg;base64,${params.row.imageFile}`}
+                sx={{ width: 32, height: 32 }}
+              />
+            ),
+          },
+          
+          {
+            field: "empName",
+            headerName: t("text.Empname"),
+            flex: 1,
+            headerClassName: "MuiDataGrid-colCell",
+          },
+          // {
+          //   field: "departmentName",
+          //   headerName: t("text.Department"),
+          //   flex: 1,
+          //   headerClassName: "MuiDataGrid-colCell",
+          // },
+          // {
+          //   field: "designationName",
+          //   headerName: t("text.Designation"),
+          //   flex: 1,
+          //   headerClassName: "MuiDataGrid-colCell",
+          // },
+          {
+            field: "empCode",
+            headerName: t("text.Code"),
+            flex: 1,
+            headerClassName: "MuiDataGrid-colCell",
+          },
+          {
+            field: "empMobileNo",
+            headerName: t("text.Mobileno"),
+            flex: 1,
+            headerClassName: "MuiDataGrid-colCell",
+          },
+          {
+            field: "empPerAddress",
+            headerName: t("text.Address"),
+            flex: 1,
+            headerClassName: "MuiDataGrid-colCell",
+          },
+          {
+            field: "empStatus",
+            headerName: t("text.empStatus"),
+            flex: 1,
+            headerClassName: "MuiDataGrid-colCell",
+            renderCell: (params) => {
+              const status = params.value;
+              const label = status === "Active" ? "Active" : "Sleep";
+              const color = status === "Active" ? "success" : "default"; // You can use "error" if you prefer red for sleep/inactive
+              const chipStyle = {
+                cursor: "pointer",
+              };
+          
+              return (
+                <Chip
+                  label={label}
+                  color={color}
+                  size="small"
+                  onClick={() => handleStatusChange(params.row.id, status)}
+                  sx={chipStyle}
+                />
+              );
+            },
+          }
+          ,
+          
           {
             field: "actions",
             headerClassName: "MuiDataGrid-colCell",
@@ -296,48 +409,6 @@ export default function Empmaster() {
             },
           },
 
-          {
-            field: "serialNo",
-            headerName: t("text.SrNo"),
-            flex: 1,
-            headerClassName: "MuiDataGrid-colCell",
-          },
-          {
-            field: "empName",
-            headerName: t("text.Empname"),
-            flex: 1,
-            headerClassName: "MuiDataGrid-colCell",
-          },
-          // {
-          //   field: "departmentName",
-          //   headerName: t("text.Department"),
-          //   flex: 1,
-          //   headerClassName: "MuiDataGrid-colCell",
-          // },
-          // {
-          //   field: "designationName",
-          //   headerName: t("text.Designation"),
-          //   flex: 1,
-          //   headerClassName: "MuiDataGrid-colCell",
-          // },
-          {
-            field: "empCode",
-            headerName: t("text.Code"),
-            flex: 1,
-            headerClassName: "MuiDataGrid-colCell",
-          },
-          {
-            field: "empMobileNo",
-            headerName: t("text.Mobileno"),
-            flex: 1,
-            headerClassName: "MuiDataGrid-colCell",
-          },
-          {
-            field: "empPerAddress",
-            headerName: t("text.Address"),
-            flex: 1,
-            headerClassName: "MuiDataGrid-colCell",
-          },
 
         ];
         setColumns(columns as any);

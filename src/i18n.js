@@ -1613,6 +1613,7 @@ const resources = {
         correctionDate:"Correction Date",
         PageName:"Page Name",
         SendEmail:"Send Email",
+        AddEmailSetting:"Add Email Settings",
         UpdateSendEmail:"Update Send Email",
         Latitude:"Latitude",
 

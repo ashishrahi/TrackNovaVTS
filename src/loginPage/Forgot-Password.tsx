@@ -47,16 +47,13 @@ const ForgotPassword = () => {
           captchaResponse: captchaValue,  // Include CAPTCHA response in the request
         });
 
-        if (response.data?.status === 1) {
+        if (response.data?.isSuccess === true) {
           toast.success(response.data?.message || "Reset link sent to your email.");
           resetForm();
           navigate('/login')
-        } else {
-          toast.error(response.data?.ErrorMessage || "Reset failed.");
-          setErrors({ username: response.data?.ErrorMessage || "Invalid username" });
-        }
+        } 
       } catch (error: any) {
-        setErrors({ username: error?.response?.data?.ErrorMessage || "Something went wrong" });
+        toast.error(error?.response?.data?.ErrorMessage);
       } finally {
         setLoading(false);
       }
@@ -126,7 +123,7 @@ const ForgotPassword = () => {
           />
 
           {/* Add Google reCAPTCHA widget */}
-          <ReCAPTCHA
+         {formik.values.username && <ReCAPTCHA
             sitekey="6Lfooh0rAAAAALlE37NmDvpRTqOwlvBseKKxQEkA" // Your reCAPTCHA site key
             onChange={handleCaptchaChange}  // Handle the response
             style={{
@@ -139,7 +136,7 @@ const ForgotPassword = () => {
             }}
 
           />
-
+}
           {loading ? (
             <CircularProgress size={24} sx={{ color: "green", marginBottom: "1rem" }} />
           ) : (

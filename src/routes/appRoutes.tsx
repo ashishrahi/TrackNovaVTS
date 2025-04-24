@@ -82,6 +82,7 @@ import BinKudagharEdit from "../pages/master/BinKudaghar/BinKudagharEdit";
 import TrackingReportData from "../pages/Reports/TrackingReportData/TrackingReportData";
 import WardMaster from "../pages/master/WardMaster/WardMaster";
 import PageNotFound from "../pages/PageNotFound/PageNotFound";
+import AddEmailSetting from "../pages/Emailsystem/Emailsetting/AddEmailSetting";
 
 
 // For managing admin bdashboard
@@ -324,6 +325,11 @@ const appRoutes: RouteType[] = [
         state: "emailsystem.Editgroupmaster",
       },
 
+      {
+        path: "/emailsystem/addemailsettings",
+        element: <AddEmailSetting />,
+        state: "emailsystem.emailMaster",
+      },
       {
         path: "/emailsystem/emailsettings",
         element: <Emailsettingmaster />,

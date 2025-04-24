@@ -61,12 +61,10 @@ const ResetPassword = () => {
           password: values.newPassword,
         });
 
-        if (response.data?.status === 1) {
-          toast.success("Password reset successfully.");
+        if (response.data?.isSuccess === true) {
+          toast.success(response?.data?.message);
           navigate("/login");
-        } else {
-          toast.error(response.data?.ErrorMessage || "Reset failed.");
-        }
+        } 
       } catch (error: any) {
         toast.error(error?.response?.data?.ErrorMessage || "Something went wrong.");
       } finally {
