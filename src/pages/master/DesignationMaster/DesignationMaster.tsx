@@ -87,28 +87,45 @@ export default function DesignationMaster() {
   // }, [isLoading]);
 
   //Upload CSV File
+  const expectedHeaders = ['Designation Name', 'Designation Code']; // Define your expected headers
+
   const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     // initialization of files
-
     const file = event.target.files?.[0];
-
-    // If files is not found
+  
+    // If file is not found
     if (!file) return;
-
-    //file pass as parameter in Papa parse library
+  
+    // Parse the file using Papa Parse
     Papa.parse(file, {
       header: true,
       skipEmptyLines: true,
       complete: function (results: Papa.ParseResult<any>) {
+        // Validate headers
+        const headers = Object.keys(results.data[0]);
+        const isValid = validateHeaders(headers);
+  
+        if (!isValid) {
+          toast.error("CSV headers do not match the expected format.");
+          return;
+        }
+  
+        // Proceed with uploading data if headers are valid
         uploadCSVData(results.data);
       },
     });
   };
-
-  // upload csv file
+  
+  // Header validation function
+  const validateHeaders = (headers: string[]) => {
+    // Check if the headers match the expected headers
+    return expectedHeaders.every(header => headers.includes(header));
+  };
+  
+  // upload csv data
   const uploadCSVData = async (data: any[]) => {
     try {
-      // updated values of Data
+      // Format data
       const formattedData = data.map(row => ({
         designationName: row['Designation Name'],
         designationCode: row['Designation Code'],
@@ -117,12 +134,12 @@ export default function DesignationMaster() {
         createdOn: defaultValuestime,
         updatedOn: defaultValuestime,
       }));
-      // console.log('formattedData:',formattedData)
-      // Post updated Data to 
+  
+      // Post the data to the API
       const response = await api.post("Designation/ImportDesignation", formattedData);
+      
       // Data posted successfully
       if (response?.data?.isSuccess) {
-        // response message
         toast.success(response.data.mesg);
         getList();
       } else {
@@ -133,6 +150,7 @@ export default function DesignationMaster() {
       toast.error("Something went wrong while uploading CSV.");
     }
   };
+  
 
 
 
@@ -387,6 +405,9 @@ export default function DesignationMaster() {
                     label={t("text.enterDesName")}
                     value={formik.values.designationName}
                     onChangeText={(text: string) => handleConversionChange('designationName', text)}
+                    InputLabelProps={{
+                      shrink: !!formik.values.designationName || undefined, // floats only if there's text
+                    }}
                     required={true}
                     lang={"lang"}
                   />

@@ -104,52 +104,71 @@ export default function Unitmaster() {
   };
 
   //Upload CSV File
-     const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-        // initialization of files
+    // Function to handle the CSV file upload
+const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+  // Initialization of files
+  const file = event.target.files?.[0];
   
-        const file = event.target.files?.[0];
-        
-        // If files is not found
-        if (!file) return;
-        
-        //file pass as parameter in Papa parse library
-        Papa.parse(file, {
-          header: true,
-          skipEmptyLines: true,
-          complete: function (results: Papa.ParseResult<any>) {
-            uploadCSVData(results.data);
-          },
-        });
-      };
-    
-      // upload csv file
-      const uploadCSVData = async (data: any[]) => {
-        try {
-          // updated values of Data
-          const formattedData = data.map(row => ({
-            unitName: row['Unit Name'],
-            unitShortname: row['Unit Short Name'],
-            createdBy: "", // or logged-in user
-            updatedBy: "",
-            createdOn: defaultValuestime,
-            updatedOn: defaultValuestime,
-          }));
-          console.log('formattedData:',formattedData)
-          // Post updated Data to 
-          const response = await api.post("UnitMaster/ImportUnits", formattedData);
-          // Data posted successfully
-          if (response?.data?.isSuccess) {
-          // response message
-            toast.success(response.data.mesg);
-            fetchZonesData();
-          } else {
-            toast.error(response.data.mesg);
-          }
-        } catch (err) {
-          console.error("Upload failed", err);
-          toast.error("Something went wrong while uploading CSV.");
-        }
-      };
+  // If file is not found, exit the function
+  if (!file) return;
+  
+  // Parse file using PapaParse library
+  Papa.parse(file, {
+    header: true,
+    skipEmptyLines: true,
+    complete: function (results: Papa.ParseResult<any>) {
+      // Validate the CSV data before uploading
+      const isValid = validateCSVData(results.data);
+
+      if (!isValid) {
+        toast.error("CSV data is invalid. Please ensure the correct format.");
+        return;
+      }
+
+      // If validation passes, upload the formatted data
+      uploadCSVData(results.data);
+    },
+  });
+};
+
+// Function to validate CSV data (optional but recommended)
+const validateCSVData = (data: any[]) => {
+  // Ensure that each row has the required fields and is not empty
+  return data.every(row => row['Unit Name'] && row['Unit Short Name']);
+};
+
+// Function to upload CSV data
+const uploadCSVData = async (data: any[]) => {
+  try {
+    // Format the data with additional fields for tracking
+    const formattedData = data.map(row => ({
+      unitName: row['Unit Name'],
+      unitShortname: row['Unit Short Name'],
+      createdBy: "", // or get the logged-in user info here
+      updatedBy: "",
+      createdOn: defaultValuestime,
+      updatedOn: defaultValuestime,
+    }));
+
+    console.log('Formatted Data:', formattedData);
+
+    // Post the formatted data to the backend
+    const response = await api.post("UnitMaster/ImportUnits", formattedData);
+
+    // Handle the server response
+    if (response?.data?.isSuccess) {
+      toast.success(response.data.mesg);
+      fetchZonesData();  // Call to refresh the zones data
+    } else {
+      toast.error(response.data.mesg);  // Error message from server
+    }
+  } catch (err) {
+    // Catch and log errors, then notify the user
+    console.error("Upload failed", err);
+    toast.error("Something went wrong while uploading the CSV.");
+  }
+};
+
 
   const routeChangeEdit = (row: any) => {
     formik.setFieldValue("unitId", row.unitId);

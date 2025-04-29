@@ -91,54 +91,76 @@ export default function StateMaster() {
     getCountryName();
   }, [isLoading]);
 
-    // Function of Upload CSV File
-    const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-      // initialization of files
+  // Define the expected headers for validation
+const expectedHeaders = ['Country Name', 'State Name', 'State Code']; // Adjust headers as per your CSV structure
 
-      const file = event.target.files?.[0];
-      
-      // If files is not found
-      if (!file) return;
-      
-      //file pass as parameter in Papa parse library
-      Papa.parse(file, {
-        header: true,
-        skipEmptyLines: true,
-        complete: function (results: Papa.ParseResult<any>) {
-          uploadCSVData(results.data);
-        },
-      });
-    };
+// Function to handle the CSV file upload
+const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+  // Initialization of files
+  const file = event.target.files?.[0];
   
-    // upload csv file
-    const uploadCSVData = async (data: any[]) => {
-      try {
-        // updated values of Data
-        const formattedData = data.map(row => ({
-          countryName: row['Country Name'],
-          stateName: row['State Name'],
-          stateCode: row['State Code'],
-          createdBy: "", // or logged-in user
-          updatedBy: "",
-          createdOn: defaultValuestime,
-          updatedOn: defaultValuestime,
-        }));
-        console.log('formattedData:',formattedData)
-        // Post updated Data to 
-        const response = await api.post("State/ImportStates", formattedData);
-        // Data posted successfully
-        if (response?.data?.isSuccess) {
-        // response message
-          toast.success(response.data.mesg);
-          getCountryName();
-        } else {
-          toast.error(response.data.mesg);
-        }
-      } catch (err) {
-        console.error("Upload failed", err);
-        toast.error("Something went wrong while uploading CSV.");
+  // If file is not found, exit the function
+  if (!file) return;
+  
+  // Pass file as parameter to PapaParse library
+  Papa.parse(file, {
+    header: true,
+    skipEmptyLines: true,
+    complete: function (results: Papa.ParseResult<any>) {
+      // Validate the headers before processing the data
+      const headers = Object.keys(results.data[0]);
+      const isValid = validateHeaders(headers);
+
+      // If headers don't match, show an error and stop the process
+      if (!isValid) {
+        toast.error("CSV headers do not match the expected format.");
+        return;
       }
-    };
+
+      // Proceed with uploading the data if headers are valid
+      uploadCSVData(results.data);
+    },
+  });
+};
+
+// Header validation function
+const validateHeaders = (headers: string[]) => {
+  // Check if all expected headers are present in the CSV
+  return expectedHeaders.every(header => headers.includes(header));
+};
+
+// Function to upload CSV data
+const uploadCSVData = async (data: any[]) => {
+  try {
+    // Format the data based on CSV content
+    const formattedData = data.map(row => ({
+      countryName: row['Country Name'],
+      stateName: row['State Name'],
+      stateCode: row['State Code'],
+      createdBy: "", // or logged-in user
+      updatedBy: "",
+      createdOn: defaultValuestime,
+      updatedOn: defaultValuestime,
+    }));
+    
+    console.log('formattedData:', formattedData);
+
+    // Post the formatted data to the server
+    const response = await api.post("State/ImportStates", formattedData);
+
+    // Handle the server response
+    if (response?.data?.isSuccess) {
+      toast.success(response.data.mesg);
+      getCountryName();  // Call function to refresh the list
+    } else {
+      toast.error(response.data.mesg);
+    }
+  } catch (err) {
+    console.error("Upload failed", err);
+    toast.error("Something went wrong while uploading CSV.");
+  }
+};
+
 // Fetched Country Name
   const getCountryName = () => {
     const collectData = {

@@ -7,7 +7,7 @@ interface CustomLabelProps {
 }
 
 const CustomLabel: React.FC<CustomLabelProps> = ({ text, required, value }) => (
-  <label style={{ color: "#000" }}>
+  <label >
       {text}
       {required && (
           <span style={{ color: value ? 'green' : 'red' }}>*</span>
