@@ -55,11 +55,11 @@ const TranslateTextField: React.FC<ReusableTextFieldProps> = ({
       sx={{
         "& .MuiInputBase-root": {
           fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
-          fontWeight: 400,
-          fontSize: "1rem",
+          // fontWeight: 400,
+          // fontSize: "1rem",
           lineHeight: "1.5em",
           letterSpacing: "0.00938em",
-          color: "rgba(0, 0, 0, 0.87)",
+          // color: "rgba(0, 0, 0, 0.87)",
           boxSizing: "border-box",
           cursor: "text",
           display: "block",
@@ -67,7 +67,7 @@ const TranslateTextField: React.FC<ReusableTextFieldProps> = ({
           borderRadius: "4px",
         },
         "& .MuiInputBase-input": {
-          font: "inherit",
+          // font: "inherit",
           letterSpacing: "inherit",
           color: "currentColor",
           padding: "8.5px 14px",
@@ -78,12 +78,12 @@ const TranslateTextField: React.FC<ReusableTextFieldProps> = ({
           minWidth: 0,
         },
         "& .MuiOutlinedInput-notchedOutline": {
-          border: "1px solid rgba(0, 0, 0, 0.23)",
-          borderRadius: "inherit",
+          // border: "1px solid rgba(0, 0, 0, 0.23)",
+          // borderRadius: "inherit",
         },
         "& .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline":
           {
-            borderColor: "#1976d2",
+            // borderColor: "#1976d2",
           },
         "& .MuiOutlinedInput-root.Mui-error .MuiOutlinedInput-notchedOutline": {
           borderColor: "red",

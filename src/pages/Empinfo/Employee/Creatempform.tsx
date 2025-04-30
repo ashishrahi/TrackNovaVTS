@@ -1608,9 +1608,7 @@ const EmployeeAdd = (props: Props) => {
                         }}
                       />
                     ) : (
-                      <img
-
-                        src={"data:image/png;base64," + formik.values.imageFile}
+                      <img src={"data:image/png;base64," + formik.values.imageFile}
                         style={{
                           width: 150,
                           height: 100,

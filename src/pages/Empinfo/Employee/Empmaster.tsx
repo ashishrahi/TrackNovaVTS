@@ -1,6 +1,10 @@
 import * as React from "react";
 import Paper from "@mui/material/Paper";
 import { useEffect, useState } from "react";
+import DownloadIcon from '@mui/icons-material/Download';
+import CircularProgress from '@mui/material/CircularProgress';
+
+
 import {
   Avatar,
   Box,
@@ -35,7 +39,6 @@ import {
 } from "@mui/x-data-grid";
 import Switch from "@mui/material/Switch";
 import Chip from "@mui/material/Chip";
-import CircularProgress from "@mui/material/CircularProgress";
 import api from "../../../utils/Url";
 import Languages from "../../../Languages";
 import { Language } from "react-transliterate";
@@ -45,13 +48,16 @@ import { getISTDate } from "../../../utils/Constant";
 import UploadCSVButton from "../../../components/UI/UploadCSVButton";
 import Papa from 'papaparse'
 import { Cancel, CheckCircle } from "@mui/icons-material";
+import moment from "moment";
 
 
 interface MenuPermission {
+  
   isAdd: boolean;
   isEdit: boolean;
   isPrint: boolean;
   isDel: boolean;
+
 }
 
 export default function Empmaster() {
@@ -62,26 +68,155 @@ export default function Empmaster() {
   const { defaultValues } = getISTDate();
   let navigate = useNavigate();
   const { t } = useTranslation();
-      const { defaultValuestime } = getISTDate();
-  
+  const { defaultValuestime } = getISTDate();
+  const [downloading, setDownloading] = useState(false);
+  const [countries, setCountries] = useState([]);
+const [states, setStates] = useState([]);
+const [cities, setCities] = useState([]);
+const [designations,setDesignations] = useState([])
+const [departments,setDepartments] = useState([])
+
+console.log('states:',states)
+
+
+
 
   useEffect(() => {
+    fetchDataForCSV()
     fetchZonesData();
-  }, [isLoading,status]);
 
+  }, [isLoading, status]);
+
+  const fetchDataForCSV = async () => {
+    try {
+      
+      // Country
+      const countryRes = await api.post("/Country/GetCountryMaster",{"countryId": -1}); 
+      
+      // State
+      const stateRes = await api.post("/State/GetStateMaster",{
+        stateId: -1,
+        countryId: -1,
+      });
+      // City 
+      const cityRes = await api.post("/M10_District/GetDistrictMaster",{
+        
+          cityId: -1,
+          stateId: -1,
+      }); 
+
+      // Designation
+      const desigRes = await api.post("/Designation/GetDesignationmaster",{
+          "designationId": -1
+        })
+        // Department
+        const departRes = await api.post("/Department/GetDepartmentmaster", {
+          "departmentId": -1,
+          "departmentName": ""})
+
+      setCountries(countryRes?.data?.data|| []);
+      setStates(stateRes.data?.data || []);
+      setCities(cityRes.data?.data || [])
+      setDesignations(desigRes?.data?.data || [])
+      setDepartments(departRes?.data?.data || [])
+    } catch (err) {
+      console.error("Failed to fetch country/state data", err);
+    }
+  };
+
+  // downloadCsv
+  const handleDownloadTemplate = async () => {
+    try {
+      setDownloading(true);
+  
+      const collectData = { pageNo: 0, pageSize: 0 };
+      const response = await api.post(`Employee/GetEmployee`, collectData);
+      const employees = response?.data?.data;
+  
+      if (!Array.isArray(employees) || employees.length === 0) {
+        throw new Error("No employee data available.");
+      }
+  
+      const excludedHeaders = ["_id", "empid", "userId", "roleId", "imageFile", "signatureFile"];
+  
+      const headerNameMap: Record<string, string> = {
+        empCountryID: "Country",
+        empStateId: "State",
+        empCityId: "City",
+        empDesignationId: "Designation",
+        empDeptId: "Department",
+      };
+  
+      const filteredHeaders = Object.keys(employees[0]).filter(
+        (key) => !excludedHeaders.includes(key)
+      );
+  
+      // Map keys to readable header names
+      const csvHeaders = filteredHeaders.map((key) => headerNameMap[key] || key);
+  
+      const rows = employees.map((emp) =>
+        filteredHeaders.map((header) => {
+          if (header === "empCountryID") {
+            const country = countries.find((c) => c.countryId === emp.empCountryID);
+            return `"${country?.countryName || ""}"`;
+          }
+          if (header === "empStateId") {
+            const state = states.find((s) => s.stateId === emp.empStateId);
+            return `"${state?.stateName || ""}"`;
+          }
+          if (header === "empCityId") {
+            const city = cities.find((c) => c.cityId === emp.empCityId);
+            return `"${city?.cityName || ""}"`;
+          }
+          if (header === "empDesignationId") {
+            const designation = designations.find((d) => d.designationId === emp.empDesignationId);
+            return `"${designation?.designationName || ""}"`;
+          }
+          if (header === "empDeptId") {
+            const department = departments.find((d) => d.departmentId === emp.empDeptId);
+            return `"${department?.departmentName || ""}"`;
+          }
+  
+          return `"${emp[header] ?? ""}"`;
+        }).join(",")
+      );
+  
+      const csvContent = [csvHeaders.join(","), ...rows].join("\n");
+  
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+  
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", "EmployeeData.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+  
+      toast.success("📄 CSV file has been downloaded");
+    } catch (error) {
+      console.error("Failed to download template:", error);
+      toast.error("Failed to download the CSV file.");
+    } finally {
+      setDownloading(false);
+    }
+  };
+  
+  
 
   //Upload CSV File
   const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     // initialization of files
 
     const file = event.target.files?.[0];
-    
+
     // If files is not found
     if (!file) return;
-    
+
     //file pass as parameter in Papa parse library
     Papa.parse(file, {
       header: true,
+      dynamicTyping: false,
       skipEmptyLines: true,
       complete: function (results: Papa.ParseResult<any>) {
         uploadCSVData(results.data);
@@ -92,54 +227,48 @@ export default function Empmaster() {
   // upload csv file
   const uploadCSVData = async (data: any[]) => {
     try {
-      // updated values of Data
       const formattedData = data.map(row => ({
-        empName:row["Emp Name"],
-        empCode: row["Employee Name"],
-        empFatherName: row["Father Name"],
-        empMotherName: row["Mother Name"],
-        empMobileNo: row["Mobile No."],
-        empEmail:row["Emp Email"],
-        empPanNumber: row["Emp Pan Number"],
-        empPerAddress: row["Emp Per Address"],
-        empLocalAddress: row["Emp Local Address"],
+        empName: row["empName"],
+        empCode: row["empCode"],
+        empFatherName: row["empFatherName"],
+        empMotherName: row["empMotherName"],
+        empMobileNo: row["empMobileNo"],
+        empEmail: row["empEmail"],
+        empPanNumber: row["empPanNumber"],
+        empPerAddress: row["empPerAddress"],
+        empLocalAddress: row["empLocalAddress"],
         empspauseName: "",
-        empStatus: row["Emp Status"],
-        empAddharNo: row["Emp Addhar No."],
-        empDob: row["Emp Dob"],
-        empJoiningDate: row["Emp Joining Date"],
-        empretirementDate: row["Emp Retirement Date"],
-        empDesignation: row["Emp Designation Date"],
-        empDeptName: row["Emp Department Name"],
-        empStateId: row["Emp State Name"],
-        empCountryID: row["Emp Country Name"],
-        empCityId: row["Emp City Name"],
-        empPincode: row["Emp Pincode"],
+        empStatus: row["empStatus"],
+        empAddharNo: String(row["empAddharNo"]).replace(/[^0-9]/g, ""), 
+        empDob: parseDate(row["empDob"]),
+        empJoiningDate: parseDate(row["empJoiningDate"]),
+        empretirementDate: parseDate(row["empretirementDate"]),
+        empDesignation: row["Designation"],
+        empDeptName: row["Department"],
+        empState: row["State"],
+        empCountry: row["Country"],
+        empCity: row["City"],
+        empPincode: row["empPincode"],
         createdBy: "",
         updatedBy: "",
         createdOn: defaultValues,
         updatedOn: defaultValues,
         imageFile: "",
         signatureFile: "",
-        email: row["Emp Email"],
-        dlno: row["Emp DLNO"],
-        gender: row["Gender"],
-        departmentName: row["Department Name"],
-        designationName: row["Designation Name"],
+        email: row["email"],
+        dlno: row["dlno"],
+        gender: row["gender"],
+        departmentName: row["departmentName"],
+        designationName: row["designationName"],
         empStateName: row["Emp State Name"],
-        empCountryName: row["Emp Country Name"],
-        empCityName: row["Emp City Name"],
+        empCountryName: row["countryName"],
+        empCityName: row["cityName"],
         srno: 0,
-        
-      
-        
       }));
-      console.log('formattedData:',formattedData)
-      // Post updated Data to 
+  
+      console.log('formattedData:', formattedData);
       const response = await api.post("Employee/ImportEmployee", formattedData);
-      // Data posted successfully
       if (response?.data?.isSuccess) {
-      // response message
         toast.success(response.data.mesg);
         fetchZonesData();
       } else {
@@ -150,29 +279,35 @@ export default function Empmaster() {
       toast.error("Something went wrong while uploading CSV.");
     }
   };
+  
+  // Utility: Convert DD-MM-YYYY to JS Date
+  const parseDate = (value: string) => {
+    const date = moment(value, ["DD-MM-YYYY", "YYYY-MM-DD"], true);
+    return date.isValid() ? date.toDate() : null;
+  };
 
-// Change Status of active and inactive
-const handleStatusChange = async (id: string, currentStatus: string) => {
-  const newStatus = currentStatus === "Active" ? "Inactive" : "Active";
+  // Change Status of active and inactive
+  const handleStatusChange = async (id: string, currentStatus: string) => {
+    const newStatus = currentStatus === "Active" ? "Inactive" : "Active";
 
-  try {
-    const response = await api.post("Employee/Empstatus", {
-      id,
-      status: newStatus,
-    });
-    
+    try {
+      const response = await api.post("Employee/Empstatus", {
+        id,
+        status: newStatus,
+      });
 
-    if (response.data.status === 1) {
-      toast.success(response.data.message);
-      fetchZonesData(); 
-    } else {
-      toast.error(response.data.message);
+
+      if (response.data.status === 1) {
+        toast.success(response.data.message);
+        fetchZonesData();
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error) {
+      console.error("Status update failed:", error);
+
     }
-  } catch (error) {
-    console.error("Status update failed:", error);
-
-  }
-};
+  };
 
 
   const routeChangeEdit = (row: any) => {
@@ -227,7 +362,7 @@ const handleStatusChange = async (id: string, currentStatus: string) => {
       reject,
     });
   };
-  
+
 
   const fetchZonesData = async () => {
     try {
@@ -270,7 +405,7 @@ const handleStatusChange = async (id: string, currentStatus: string) => {
         collectData
       );
       const data = response.data.data;
-      console.log("Data:",data)
+      console.log("Data:", data)
       const IndentWithIds = data.map((Item: any, index: any) => ({
         ...Item,
         serialNo: index + 1,
@@ -281,14 +416,14 @@ const handleStatusChange = async (id: string, currentStatus: string) => {
 
       if (data.length > 0) {
         const columns: GridColDef[] = [
-          
+
           {
             field: "serialNo",
             headerName: t("text.SrNo"),
             flex: 1,
             headerClassName: "MuiDataGrid-colCell",
           },
-         
+
           {
             field: "imageFile",
             headerName: "Avatar",
@@ -298,13 +433,13 @@ const handleStatusChange = async (id: string, currentStatus: string) => {
             filterable: false,
             renderCell: (params) => (
               <Avatar
-                alt={params.row.name || "Avatar"} 
+                alt={params.row.name || "Avatar"}
                 src={`data:image/jpeg;base64,${params.row.imageFile}`}
                 sx={{ width: 32, height: 32 }}
               />
             ),
           },
-          
+
           {
             field: "empName",
             headerName: t("text.Empname"),
@@ -353,7 +488,7 @@ const handleStatusChange = async (id: string, currentStatus: string) => {
               const chipStyle = {
                 cursor: "pointer",
               };
-          
+
               return (
                 <Chip
                   label={label}
@@ -366,7 +501,7 @@ const handleStatusChange = async (id: string, currentStatus: string) => {
             },
           }
           ,
-          
+
           {
             field: "actions",
             headerClassName: "MuiDataGrid-colCell",
@@ -495,16 +630,24 @@ const handleStatusChange = async (id: string, currentStatus: string) => {
             {/* ) } */}
 
           </Stack>
+          {/* Upload Button */}
+          {/* <Grid item xs={12} md={4}>
+            <UploadCSVButton onUpload={handleCSVUpload} />
+          </Grid> */}
+          {/*  */}
+          <Box height={10} />
 
           <Grid item xs={12} md={4}>
-          <UploadCSVButton onUpload={handleCSVUpload} />
+            <Button
+              variant="outlined"
+              onClick={handleDownloadTemplate}
+              startIcon={downloading ? <CircularProgress size={18} /> : <DownloadIcon />}
+              disabled={downloading}
+            >
+              {downloading ? "Downloading..." : "CSV Template"}
+            </Button>
           </Grid>
 
-          <Grid item xs={12} md={4}>
-                    {/* <UploadCSVButton 
-                    onUpload={handleCSVUpload} 
-                    /> */}
-                    </Grid>
 
           <DataGrids
             isLoading={isLoading}
