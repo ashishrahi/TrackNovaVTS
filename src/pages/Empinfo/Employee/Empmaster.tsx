@@ -48,6 +48,7 @@ import { getISTDate } from "../../../utils/Constant";
 import UploadCSVButton from "../../../components/UI/UploadCSVButton";
 import Papa from 'papaparse'
 import { Cancel, CheckCircle } from "@mui/icons-material";
+import moment from "moment";
 
 
 interface MenuPermission {
@@ -75,6 +76,8 @@ const [cities, setCities] = useState([]);
 const [designations,setDesignations] = useState([])
 const [departments,setDepartments] = useState([])
 
+console.log('states:',states)
+
 
 
 
@@ -96,7 +99,11 @@ const [departments,setDepartments] = useState([])
         countryId: -1,
       });
       // City 
-      const cityRes = await api.post("/M10_District/GetDistrictMaster"); 
+      const cityRes = await api.post("/M10_District/GetDistrictMaster",{
+        
+          cityId: -1,
+          stateId: -1,
+      }); 
 
       // Designation
       const desigRes = await api.post("/Designation/GetDesignationmaster",{
@@ -108,7 +115,7 @@ const [departments,setDepartments] = useState([])
           "departmentName": ""})
 
       setCountries(countryRes?.data?.data|| []);
-      setStates(stateRes.data?.data?.data || []);
+      setStates(stateRes.data?.data || []);
       setCities(cityRes.data?.data || [])
       setDesignations(desigRes?.data?.data || [])
       setDepartments(departRes?.data?.data || [])
@@ -121,7 +128,6 @@ const [departments,setDepartments] = useState([])
   const handleDownloadTemplate = async () => {
     try {
       setDownloading(true);
-
   
       const collectData = { pageNo: 0, pageSize: 0 };
       const response = await api.post(`Employee/GetEmployee`, collectData);
@@ -132,47 +138,47 @@ const [departments,setDepartments] = useState([])
       }
   
       const excludedHeaders = ["_id", "empid", "userId", "roleId", "imageFile", "signatureFile"];
+  
       const headerNameMap: Record<string, string> = {
-        empCountryID: "countryName",
-        empStateID: "stateName",
-        empCityId: "cityName",
-        empDesignationId: "designationName",
-        empDeptId: "departmentName",
+        empCountryID: "Country",
+        empStateId: "State",
+        empCityId: "City",
+        empDesignationId: "Designation",
+        empDeptId: "Department",
       };
   
       const filteredHeaders = Object.keys(employees[0]).filter(
         (key) => !excludedHeaders.includes(key)
       );
   
+      // Map keys to readable header names
       const csvHeaders = filteredHeaders.map((key) => headerNameMap[key] || key);
-      const rows = employees.map((emp) =>
-
-        filteredHeaders
-          .map((header) => {
-            if (header === "empCountryID") {
-              const country = countries.find((c) => c.countryId === emp.empCountryID);
-              return `"${country?.countryName || ""}"`;
-            }
-            if (header === "empStateId") {
-              const state = states.find((s) => s.stateId === emp.empStateId);
-              return `"${state?.stateName || ""}"`;
-            }
-            if (header === "empCityId") {
-              const city = cities.find((s) => s.cityId === emp.empCityId);
-              return `"${city?.cityName || ""}"`;
-            }
-            if (header === "empDesignationId") {
-              const designation = designations.find((s) => s.designationId === emp.empDesignationId);
-              return `"${designation?.designationName || ""}"`;
-            }
-            if (header === "empDeptId") {
-              const department = departments.find((s) => s.departmentId === emp.empDeptId);
-              return `"${department?.departmentName || ""}"`;
-            }
   
-            return `"${emp[header] ?? ""}"`;
-          })
-          .join(",")
+      const rows = employees.map((emp) =>
+        filteredHeaders.map((header) => {
+          if (header === "empCountryID") {
+            const country = countries.find((c) => c.countryId === emp.empCountryID);
+            return `"${country?.countryName || ""}"`;
+          }
+          if (header === "empStateId") {
+            const state = states.find((s) => s.stateId === emp.empStateId);
+            return `"${state?.stateName || ""}"`;
+          }
+          if (header === "empCityId") {
+            const city = cities.find((c) => c.cityId === emp.empCityId);
+            return `"${city?.cityName || ""}"`;
+          }
+          if (header === "empDesignationId") {
+            const designation = designations.find((d) => d.designationId === emp.empDesignationId);
+            return `"${designation?.designationName || ""}"`;
+          }
+          if (header === "empDeptId") {
+            const department = departments.find((d) => d.departmentId === emp.empDeptId);
+            return `"${department?.departmentName || ""}"`;
+          }
+  
+          return `"${emp[header] ?? ""}"`;
+        }).join(",")
       );
   
       const csvContent = [csvHeaders.join(","), ...rows].join("\n");
@@ -196,6 +202,7 @@ const [departments,setDepartments] = useState([])
     }
   };
   
+  
 
   //Upload CSV File
   const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -209,6 +216,7 @@ const [departments,setDepartments] = useState([])
     //file pass as parameter in Papa parse library
     Papa.parse(file, {
       header: true,
+      dynamicTyping: false,
       skipEmptyLines: true,
       complete: function (results: Papa.ParseResult<any>) {
         uploadCSVData(results.data);
@@ -219,7 +227,6 @@ const [departments,setDepartments] = useState([])
   // upload csv file
   const uploadCSVData = async (data: any[]) => {
     try {
-      // updated values of Data
       const formattedData = data.map(row => ({
         empName: row["empName"],
         empCode: row["empCode"],
@@ -232,15 +239,15 @@ const [departments,setDepartments] = useState([])
         empLocalAddress: row["empLocalAddress"],
         empspauseName: "",
         empStatus: row["empStatus"],
-        empAddharNo: row["empAddharNo"],
-        empDob: row["empDob"],
-        empJoiningDate: row["empJoiningDate"],
-        empretirementDate: row["empretirementDate"],
-        empDesignation: row["empDesignation"],
-        empDeptName: row["empDeptName"],
-        empState: row["empStateName"],
-        empCountry: row["countryName"],
-        empCityId: row["cityName"],
+        empAddharNo: String(row["empAddharNo"]).replace(/[^0-9]/g, ""), 
+        empDob: parseDate(row["empDob"]),
+        empJoiningDate: parseDate(row["empJoiningDate"]),
+        empretirementDate: parseDate(row["empretirementDate"]),
+        empDesignation: row["Designation"],
+        empDeptName: row["Department"],
+        empState: row["State"],
+        empCountry: row["Country"],
+        empCity: row["City"],
         empPincode: row["empPincode"],
         createdBy: "",
         updatedBy: "",
@@ -257,16 +264,11 @@ const [departments,setDepartments] = useState([])
         empCountryName: row["countryName"],
         empCityName: row["cityName"],
         srno: 0,
-
-
-
       }));
-      console.log('formattedData:', formattedData)
-      // Post updated Data to 
+  
+      console.log('formattedData:', formattedData);
       const response = await api.post("Employee/ImportEmployee", formattedData);
-      // Data posted successfully
       if (response?.data?.isSuccess) {
-        // response message
         toast.success(response.data.mesg);
         fetchZonesData();
       } else {
@@ -276,6 +278,12 @@ const [departments,setDepartments] = useState([])
       console.error("Upload failed", err);
       toast.error("Something went wrong while uploading CSV.");
     }
+  };
+  
+  // Utility: Convert DD-MM-YYYY to JS Date
+  const parseDate = (value: string) => {
+    const date = moment(value, ["DD-MM-YYYY", "YYYY-MM-DD"], true);
+    return date.isValid() ? date.toDate() : null;
   };
 
   // Change Status of active and inactive
@@ -623,9 +631,9 @@ const [departments,setDepartments] = useState([])
 
           </Stack>
           {/* Upload Button */}
-          <Grid item xs={12} md={4}>
+          {/* <Grid item xs={12} md={4}>
             <UploadCSVButton onUpload={handleCSVUpload} />
-          </Grid>
+          </Grid> */}
           {/*  */}
           <Box height={10} />
 

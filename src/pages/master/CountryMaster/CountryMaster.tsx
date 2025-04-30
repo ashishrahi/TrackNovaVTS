@@ -89,7 +89,7 @@ const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
 
       // If headers don't match, show an error and stop the process
       if (!isValid) {
-        toast.error("CSV headers do not match the expected format.");
+        toast.error("CSV Column do not match the downloaded format.");
         return;
       }
 

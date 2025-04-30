@@ -106,7 +106,7 @@ export default function DesignationMaster() {
         const isValid = validateHeaders(headers);
   
         if (!isValid) {
-          toast.error("CSV headers do not match the expected format.");
+          toast.error("CSV Column do not match the downloaded format.");
           return;
         }
   

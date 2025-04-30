@@ -121,7 +121,7 @@ const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
       const isValid = validateCSVData(results.data);
 
       if (!isValid) {
-        toast.error("CSV data is invalid. Please ensure the correct format.");
+        toast.error("CSV Column do not match the downloaded format.");
         return;
       }
 
