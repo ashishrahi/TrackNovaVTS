@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Draggable from "react-draggable";
 import { toast } from "react-toastify";
+// import loading from '../../components/Loading/Loading'
 
 // Components
 import Sidebar from "../common/Sidebar";
@@ -23,6 +24,7 @@ import "../common/ThemeStyle.css";
 import Login_Page1 from "../../loginPage/Login_Page1";
 import { RootState } from "../../redux/store";
 import SaaS_Login from "../../loginPage/SaaS_Login";
+import Loading from "../../components/Loading/Loading";
 
 const MainLayout = () => {
   const location = useLocation();
@@ -33,6 +35,16 @@ const MainLayout = () => {
   const [menuItems, setMenuItems] = useState<any>([]);
   const [isHovered, setIsHovered] = useState(false);
   const [isChatBotOpen, setIsChatBotOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+
+  useEffect(() => {
+  const timer = setTimeout(() => {
+    setLoading(false)
+  }, 5000);
+  return()=>clearTimeout(timer);
+  }, [])
+  
 
   // Redux selectors
   const permissions = useSelector((state: any) =>
@@ -217,6 +229,8 @@ const MainLayout = () => {
 
   return (
     <Box>
+      {loading ? (<Loading/>):(
+      <>
       <Box sx={{ display: "flex" }}>
         {/* <h1 className="text-5xl">i am box</h1> */}
         {}
@@ -289,6 +303,8 @@ const MainLayout = () => {
       </Box >
       <CookieConsent />
       <ChatBot open={isChatBotOpen} onClose={() => setIsChatBotOpen(false)} />
+      </>
+      )}
     </Box >
 
 

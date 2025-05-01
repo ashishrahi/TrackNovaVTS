@@ -1,0 +1,80 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import Logo1 from '../../assets/images/Login.png';
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      delayChildren: 0.3,
+      staggerChildren: 0.2,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { y: 20, opacity: 0 },
+  visible: { y: 0, opacity: 1 },
+};
+
+const Loading = () => {
+  return (
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        width: '100vw',
+        height: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center',
+        zIndex: 1300, // Higher zIndex for modal-style overlay
+        backdropFilter: 'blur(4px)',
+        backgroundColor: 'rgba(0, 0, 0, 0.5)', // Modal-style dark transparency
+      }}
+    >
+      <motion.img
+        src={Logo1}
+        alt="Vehicle Tracking"
+        variants={itemVariants}
+        style={{ width: 100, marginBottom: 30 }}
+      />
+
+      <motion.div
+        variants={itemVariants}
+        style={{ display: 'flex', gap: '12px', alignItems: 'flex-end' }}
+      >
+        {[0, 1, 2].map((i) => (
+          <motion.span
+            key={i}
+            style={{
+              width: 12,
+              height: 12,
+              borderRadius: '50%',
+              backgroundColor: '#1976d2',
+              display: 'inline-block',
+            }}
+            animate={{
+              y: [0, -10, 0],
+            }}
+            transition={{
+              duration: 0.6,
+              repeat: Infinity,
+              repeatType: 'loop',
+              delay: i * 0.2,
+              ease: 'easeInOut',
+            }}
+          />
+        ))}
+      </motion.div>
+    </motion.div>
+  );
+};
+
+export default Loading;

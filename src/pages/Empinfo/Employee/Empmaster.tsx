@@ -3,7 +3,7 @@ import Paper from "@mui/material/Paper";
 import { useEffect, useState } from "react";
 import DownloadIcon from '@mui/icons-material/Download';
 import CircularProgress from '@mui/material/CircularProgress';
-
+import VisibilityIcon from '@mui/icons-material/Visibility';
 
 import {
   Avatar,
@@ -52,7 +52,7 @@ import moment from "moment";
 
 
 interface MenuPermission {
-  
+
   isAdd: boolean;
   isEdit: boolean;
   isPrint: boolean;
@@ -71,12 +71,12 @@ export default function Empmaster() {
   const { defaultValuestime } = getISTDate();
   const [downloading, setDownloading] = useState(false);
   const [countries, setCountries] = useState([]);
-const [states, setStates] = useState([]);
-const [cities, setCities] = useState([]);
-const [designations,setDesignations] = useState([])
-const [departments,setDepartments] = useState([])
+  const [states, setStates] = useState([]);
+  const [cities, setCities] = useState([]);
+  const [designations, setDesignations] = useState([])
+  const [departments, setDepartments] = useState([])
 
-console.log('states:',states)
+  console.log('states:', states)
 
 
 
@@ -89,32 +89,33 @@ console.log('states:',states)
 
   const fetchDataForCSV = async () => {
     try {
-      
+
       // Country
-      const countryRes = await api.post("/Country/GetCountryMaster",{"countryId": -1}); 
-      
+      const countryRes = await api.post("/Country/GetCountryMaster", { "countryId": -1 });
+
       // State
-      const stateRes = await api.post("/State/GetStateMaster",{
+      const stateRes = await api.post("/State/GetStateMaster", {
         stateId: -1,
         countryId: -1,
       });
       // City 
-      const cityRes = await api.post("/M10_District/GetDistrictMaster",{
-        
-          cityId: -1,
-          stateId: -1,
-      }); 
+      const cityRes = await api.post("/M10_District/GetDistrictMaster", {
+
+        cityId: -1,
+        stateId: -1,
+      });
 
       // Designation
-      const desigRes = await api.post("/Designation/GetDesignationmaster",{
-          "designationId": -1
-        })
-        // Department
-        const departRes = await api.post("/Department/GetDepartmentmaster", {
-          "departmentId": -1,
-          "departmentName": ""})
+      const desigRes = await api.post("/Designation/GetDesignationmaster", {
+        "designationId": -1
+      })
+      // Department
+      const departRes = await api.post("/Department/GetDepartmentmaster", {
+        "departmentId": -1,
+        "departmentName": ""
+      })
 
-      setCountries(countryRes?.data?.data|| []);
+      setCountries(countryRes?.data?.data || []);
       setStates(stateRes.data?.data || []);
       setCities(cityRes.data?.data || [])
       setDesignations(desigRes?.data?.data || [])
@@ -128,17 +129,17 @@ console.log('states:',states)
   const handleDownloadTemplate = async () => {
     try {
       setDownloading(true);
-  
+
       const collectData = { pageNo: 0, pageSize: 0 };
       const response = await api.post(`Employee/GetEmployee`, collectData);
       const employees = response?.data?.data;
-  
+
       if (!Array.isArray(employees) || employees.length === 0) {
         throw new Error("No employee data available.");
       }
-  
+
       const excludedHeaders = ["_id", "empid", "userId", "roleId", "imageFile", "signatureFile"];
-  
+
       const headerNameMap: Record<string, string> = {
         empCountryID: "Country",
         empStateId: "State",
@@ -146,14 +147,14 @@ console.log('states:',states)
         empDesignationId: "Designation",
         empDeptId: "Department",
       };
-  
+
       const filteredHeaders = Object.keys(employees[0]).filter(
         (key) => !excludedHeaders.includes(key)
       );
-  
+
       // Map keys to readable header names
       const csvHeaders = filteredHeaders.map((key) => headerNameMap[key] || key);
-  
+
       const rows = employees.map((emp) =>
         filteredHeaders.map((header) => {
           if (header === "empCountryID") {
@@ -172,27 +173,34 @@ console.log('states:',states)
             const designation = designations.find((d) => d.designationId === emp.empDesignationId);
             return `"${designation?.designationName || ""}"`;
           }
+          if (header === "empAddharNo") {
+            return `"'\t${emp[header] ?? ""}"`; // Ensures it's treated as string in Excel
+          }
+          if (header === "empDob" || header === "empJoiningDate" || header === "empretirementDate") {
+            return `"${emp[header] ? new Date(emp[header]).toLocaleDateString() : ""}"`; // Format date if not null
+          }
+
           if (header === "empDeptId") {
             const department = departments.find((d) => d.departmentId === emp.empDeptId);
             return `"${department?.departmentName || ""}"`;
           }
-  
+
           return `"${emp[header] ?? ""}"`;
         }).join(",")
       );
-  
+
       const csvContent = [csvHeaders.join(","), ...rows].join("\n");
-  
+
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
-  
+
       const link = document.createElement("a");
       link.href = url;
       link.setAttribute("download", "EmployeeData.csv");
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-  
+
       toast.success("📄 CSV file has been downloaded");
     } catch (error) {
       console.error("Failed to download template:", error);
@@ -201,9 +209,6 @@ console.log('states:',states)
       setDownloading(false);
     }
   };
-  
-  
-
   //Upload CSV File
   const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     // initialization of files
@@ -216,8 +221,9 @@ console.log('states:',states)
     //file pass as parameter in Papa parse library
     Papa.parse(file, {
       header: true,
-      dynamicTyping: false,
       skipEmptyLines: true,
+      dynamicTyping: false,
+
       complete: function (results: Papa.ParseResult<any>) {
         uploadCSVData(results.data);
       },
@@ -239,12 +245,12 @@ console.log('states:',states)
         empLocalAddress: row["empLocalAddress"],
         empspauseName: "",
         empStatus: row["empStatus"],
-        empAddharNo: String(row["empAddharNo"]).replace(/[^0-9]/g, ""), 
+        empAddharNo: row["empAddharNo"],
         empDob: parseDate(row["empDob"]),
         empJoiningDate: parseDate(row["empJoiningDate"]),
         empretirementDate: parseDate(row["empretirementDate"]),
         empDesignation: row["Designation"],
-        empDeptName: row["Department"],
+        empDepartment: row["Department"],
         empState: row["State"],
         empCountry: row["Country"],
         empCity: row["City"],
@@ -253,33 +259,24 @@ console.log('states:',states)
         updatedBy: "",
         createdOn: defaultValues,
         updatedOn: defaultValues,
-        imageFile: "",
-        signatureFile: "",
-        email: row["email"],
-        dlno: row["dlno"],
-        gender: row["gender"],
-        departmentName: row["departmentName"],
-        designationName: row["designationName"],
-        empStateName: row["Emp State Name"],
-        empCountryName: row["countryName"],
-        empCityName: row["cityName"],
+        empImageFile: "",
+        empSignatureFile: "",
+        empDlno: row["dlno"],
+        empGender: row["gender"],
         srno: 0,
       }));
-  
+
       console.log('formattedData:', formattedData);
       const response = await api.post("Employee/ImportEmployee", formattedData);
-      if (response?.data?.isSuccess) {
-        toast.success(response.data.mesg);
+      if (response?.data?.status === 1) {
+        toast.success(response?.data?.message);
         fetchZonesData();
-      } else {
-        toast.error(response.data.mesg);
       }
-    } catch (err) {
-      console.error("Upload failed", err);
-      toast.error("Something went wrong while uploading CSV.");
+    } catch (error: any) {
+      toast.error(error.ErrorMessage);
     }
   };
-  
+
   // Utility: Convert DD-MM-YYYY to JS Date
   const parseDate = (value: string) => {
     const date = moment(value, ["DD-MM-YYYY", "YYYY-MM-DD"], true);
@@ -516,6 +513,14 @@ console.log('states:',states)
                   sx={{ alignItems: "center", marginTop: "5px" }}
                 >
                   {/* {permissionData?.isEdit ? ( */}
+                  <VisibilityIcon
+                    style={{
+                      fontSize: "20px",
+                      color: "green",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => routeChangeEdit({ ...params.row, isViewModal: true })}
+                  />
                   <EditIcon
                     style={{
                       fontSize: "20px",
@@ -631,9 +636,9 @@ console.log('states:',states)
 
           </Stack>
           {/* Upload Button */}
-          {/* <Grid item xs={12} md={4}>
+          <Grid item xs={12} md={4}>
             <UploadCSVButton onUpload={handleCSVUpload} />
-          </Grid> */}
+          </Grid>
           {/*  */}
           <Box height={10} />
 
