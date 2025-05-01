@@ -23,6 +23,7 @@ const resources = {
         EnterDesignationCode:"Enter Designation Code",
         EnterDesignation:"Enter Designation Name",
         EditEmployeeRegistration:"Edit Employee Registration" , 
+        ViewEmployeeRegistration:"View Employee Details" , 
         empStatus:"Select Status",
         EnterCode:"Enter Code",
         SelectZone:"Select Zone",

@@ -40,6 +40,8 @@ import { Language } from "react-transliterate";
 import "react-transliterate/dist/index.css";
 import TranslateTextField from "../../../TranslateTextField";
 import dayjs from "dayjs";
+import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
+
 
 const style = {
   position: "absolute" as "absolute",
@@ -70,7 +72,7 @@ const genderOptions = [
 const Editempform = (props: Props) => {
 
   const { defaultValues } = getISTDate();
-  
+
   const { i18n, t } = useTranslation();
 
   const location = useLocation();
@@ -92,6 +94,7 @@ const Editempform = (props: Props) => {
   //   { value: "-1", label: t("text.SelectGender") },
   // ]);
   // const [Role, setRole] = useState<any>([{ value: "-1", label: t("text.SelectRole") }]);
+  const { isViewModal } = location.state || {};
 
   useEffect(() => {
 
@@ -103,7 +106,7 @@ const Editempform = (props: Props) => {
     // setCity();
     // getGender();
     //   getRole();
-  
+
   }, []);
 
   const getEmpDesignation = () => {
@@ -127,7 +130,8 @@ const Editempform = (props: Props) => {
   const getDepartment = () => {
     const collectData = {
       departmentId: -1,
-      "departmentName": ""};
+      "departmentName": ""
+    };
     api
       .post(`Department/GetDepartmentmaster`, collectData)
       .then((res) => {
@@ -218,7 +222,7 @@ const Editempform = (props: Props) => {
       setImg(formik.values.signatureFile);
     }
   };
-  
+
   const ConvertBase64 = (file: File): Promise<string> => {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -314,7 +318,7 @@ const Editempform = (props: Props) => {
         return value && value.trim() !== "";
       }
     ),
-   // EmpCode
+    // EmpCode
     empCode: Yup.string().test(
       "required",
       t("text.EmpCodeRequired"),
@@ -523,13 +527,23 @@ const Editempform = (props: Props) => {
         }}
       >
         <CardContent>
+          <PictureAsPdfIcon
+            style={{
+              fontSize: "30px",
+              color: "darkred",
+              cursor: "pointer",
+              marginBottom:'20px'
+            }}
+            // onClick={() => handlePdfClick(params.row)}
+          />
           <Typography
             variant="h5"
             textAlign="center"
             style={{ fontSize: "18px", fontWeight: 500 }}
           >
-            {t("text.EditEmployeeRegistration")}
+            {isViewModal ? t("text.ViewEmployeeRegistration") : t("text.EditEmployeeRegistration")}
           </Typography>
+
 
           <Grid item sm={4} xs={12}>
             <Typography style={{ marginTop: "-75px" }}>
@@ -572,6 +586,7 @@ const Editempform = (props: Props) => {
                     </span>
                   }
                   value={formik.values.empName}
+                  disabled={isViewModal}
                   placeholder={t("text.EnterEmployeeName")}
                   size="small"
                   fullWidth
@@ -596,6 +611,7 @@ const Editempform = (props: Props) => {
                 <TextField
                   id="empCode"
                   name="empCode"
+                  disabled={isViewModal}
                   label={
                     <span>
                       {t("text.EnterEmployeeCode")} {" "}
@@ -635,6 +651,8 @@ const Editempform = (props: Props) => {
                 <TextField
                   id="empFatherName"
                   name="empFatherName"
+                  disabled={isViewModal}
+
                   label={
                     <span>
                       {t("text.EnterFatherName")} {" "}
@@ -672,6 +690,7 @@ const Editempform = (props: Props) => {
               <Grid item lg={4} xs={12}>
                 <TextField
                   id="empMotherName"
+                  disabled={isViewModal}
                   name="empMotherName"
                   label={t("text.EnterMotherName")}
                   value={formik.values.empMotherName}
@@ -687,6 +706,8 @@ const Editempform = (props: Props) => {
               <Grid item lg={4} xs={12}>
                 <TextField
                   id="empMobileNo"
+                  disabled={isViewModal}
+
                   name="empMobileNo"
                   inputProps={{ maxLength: 10 }}
                   label={
@@ -705,6 +726,7 @@ const Editempform = (props: Props) => {
                   }
                   value={formik.values.empMobileNo}
                   placeholder={t("text.EnterMobileNo")}
+
                   size="small"
                   fullWidth
                   style={{
@@ -730,6 +752,8 @@ const Editempform = (props: Props) => {
                 <TextField
                   id="email"
                   name="email"
+                  disabled={isViewModal}
+
                   label={
                     <span>
                       {t("text.EnterEmail")} {" "}
@@ -765,6 +789,8 @@ const Editempform = (props: Props) => {
                 <TextField
                   id="empPanNumber"
                   name="empPanNumber"
+                  disabled={isViewModal}
+
                   label={
                     <span>
                       {t("text.EnterPanNo")} {" "}
@@ -804,6 +830,7 @@ const Editempform = (props: Props) => {
                 <TextField
                   id="empAddharNo"
                   name="empAddharNo"
+                  disabled={isViewModal}
                   label={
                     <span>
                       {t("text.EnterAdharNumber")} {" "}
@@ -838,6 +865,7 @@ const Editempform = (props: Props) => {
                 <TextField
                   id="dlno"
                   name="dlno"
+                  disabled={isViewModal}
                   label={t("text.EnterDrivingLicense")}
                   value={formik.values.dlno}
                   placeholder={t("text.EnterDrivingLicense")}
@@ -854,6 +882,7 @@ const Editempform = (props: Props) => {
                   id="empDob"
                   type="date"
                   name="empDob"
+                  disabled={isViewModal}
                   label={
                     <span>
                       {t("text.EnterDOB")} {" "}
@@ -894,6 +923,7 @@ const Editempform = (props: Props) => {
                 <TextField
                   id="empJoiningDate"
                   name="empJoiningDate"
+                  disabled={isViewModal}
                   type="date"
                   InputLabelProps={{ shrink: true }}
                   label={
@@ -938,6 +968,7 @@ const Editempform = (props: Props) => {
               <Grid item lg={4} xs={12}>
                 <TextField
                   id="empretirementDate"
+                  disabled={isViewModal}
                   name="empretirementDate"
                   label={t("text.EnterRetirementDate")}
                   value={formik.values.empretirementDate}
@@ -957,6 +988,7 @@ const Editempform = (props: Props) => {
                   disablePortal
                   id="combo-box-demo"
                   options={EmpDesignation}
+                  disabled={isViewModal}
                   fullWidth
                   style={{
                     backgroundColor: "white",
@@ -1007,6 +1039,7 @@ const Editempform = (props: Props) => {
                   disablePortal
                   id="combo-box-demo"
                   options={Department}
+                  disabled={isViewModal}
                   fullWidth
                   size="small"
                   value={
@@ -1054,6 +1087,7 @@ const Editempform = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
+                  disabled={isViewModal}
                   options={Country}
                   fullWidth
                   size="small"
@@ -1103,6 +1137,7 @@ const Editempform = (props: Props) => {
               <Grid item lg={4} xs={12}>
                 <Autocomplete
                   disablePortal
+                  disabled={isViewModal}
                   id="combo-box-state"
                   options={StateOption} // State options
                   fullWidth
@@ -1144,6 +1179,7 @@ const Editempform = (props: Props) => {
               <Grid item lg={4} xs={12}>
                 <Autocomplete
                   disablePortal
+                  disabled={isViewModal}
                   id="combo-box-city"
                   options={City} // City options
                   fullWidth
@@ -1266,6 +1302,7 @@ const Editempform = (props: Props) => {
               <Grid item lg={4} xs={12}>
                 <Autocomplete
                   disablePortal
+                  disabled={isViewModal}
                   id="combo-box-demo"
                   options={genderOptions}
                   fullWidth
@@ -1311,6 +1348,7 @@ const Editempform = (props: Props) => {
                 <TextField
                   id="empLocalAddress"
                   name="empLocalAddress"
+                  disabled={isViewModal}
                   label={t("text.EnterLocalAddress")}
                   value={formik.values.empLocalAddress}
                   placeholder={t("text.EnterLocalAddress")}
@@ -1328,6 +1366,7 @@ const Editempform = (props: Props) => {
                 <TextField
                   id="empPerAddress"
                   name="empPerAddress"
+                  disabled={isViewModal}
                   label={
                     <span>
                       {t("text.EnterPermanentAddress")} {" "}
@@ -1370,6 +1409,7 @@ const Editempform = (props: Props) => {
                 <TextField
                   id="empPincode"
                   name="empPincode"
+                  disabled={isViewModal}
                   label={
                     <span>
                       {t("text.EnterPincode")} {" "}
@@ -1407,6 +1447,7 @@ const Editempform = (props: Props) => {
                 <Autocomplete
                   disablePortal
                   id="combo-box-demo"
+                  disabled={isViewModal}
                   options={unitOptions}
                   fullWidth
                   size="small"
@@ -1431,8 +1472,9 @@ const Editempform = (props: Props) => {
                   item
                   style={{ marginBottom: "30px", marginTop: "30px" }}
                 >
-                  <TextField
+                  {isViewModal ? "Photograph" : <TextField
                     type="file"
+                    disabled={isViewModal}
                     inputProps={{ accept: "image/*" }}
                     InputLabelProps={{ shrink: true }}
                     label={
@@ -1444,7 +1486,7 @@ const Editempform = (props: Props) => {
                     fullWidth
                     style={{ backgroundColor: "white" }}
                     onChange={(e) => otherDocChangeHandler(e, "imageFile")}
-                  />
+                  />}
                 </Grid>
                 <Grid xs={12} md={4} sm={4} item></Grid>
 
@@ -1460,6 +1502,7 @@ const Editempform = (props: Props) => {
                     {formik.values.imageFile == "" ? (
                       <img
                         // src={nopdf}
+
                         style={{
                           width: 150,
                           height: 100,
@@ -1527,21 +1570,21 @@ const Editempform = (props: Props) => {
                   item
                   style={{ marginBottom: "30px", marginTop: "30px" }}
                 >
-                  <TextField
-                    type="file"
-                    inputProps={{ accept: "image/*" }}
-                    InputLabelProps={{ shrink: true }}
-                    label={
-                      <strong style={{ color: "#000" }}>
-                        {t("text.AttachedSignature")}
-                      </strong>
-                    }
-                    size="small"
-                    fullWidth
-                    style={{ backgroundColor: "white" }}
-                    onChange={(e) => otherDocChangeHandler(e, "signatureFile")}
-                  />
-                </Grid>
+                  {isViewModal ? " Signature" :
+                    <TextField
+                      type="file"
+                      inputProps={{ accept: "image/*" }}
+                      InputLabelProps={{ shrink: true }}
+                      label={
+                        <strong style={{ color: "#000" }}>
+                          {t("text.AttachedSignature")}
+                        </strong>
+                      }
+                      size="small"
+                      fullWidth
+                      style={{ backgroundColor: "white" }}
+                      onChange={(e) => otherDocChangeHandler(e, "signatureFile")}
+                    />}    </Grid>
                 <Grid xs={12} md={4} sm={4} item></Grid>
 
                 <Grid xs={12} md={4} sm={4} item>
@@ -1618,7 +1661,7 @@ const Editempform = (props: Props) => {
 
               <Grid item lg={6} sm={6} xs={12}>
                 <Grid>
-                  <Button
+                  {isViewModal ? "" : <Button
                     type="submit"
                     fullWidth
                     style={{
@@ -1628,12 +1671,12 @@ const Editempform = (props: Props) => {
                     }}
                   >
                     {t("text.update")}
-                  </Button>
+                  </Button>}
                 </Grid>
               </Grid>
 
               <Grid item lg={6} sm={6} xs={12}>
-                <Button
+                {isViewModal ? "" : <Button
                   type="reset"
                   fullWidth
                   style={{
@@ -1644,7 +1687,7 @@ const Editempform = (props: Props) => {
                   onClick={(e) => formik.resetForm()}
                 >
                   {t("text.reset")}
-                </Button>
+                </Button>}
               </Grid>
 
             </Grid>
