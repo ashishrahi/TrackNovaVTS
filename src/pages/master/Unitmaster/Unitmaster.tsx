@@ -186,7 +186,7 @@ const uploadCSVData = async (data: any[]) => {
       unitId: delete_id
     };
 
-    console.log("collectData " + JSON.stringify(collectData));
+    // console.log("collectData " + JSON.stringify(collectData));
     api
       .delete(`UnitMaster/DeleteUnitMaster`, { data: collectData })
       .then((response) => {

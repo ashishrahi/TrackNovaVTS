@@ -808,6 +808,14 @@ const appRoutes: RouteType[] = [
               displayText: "Zone zone",
             },
           },
+          {
+            path: "/Admin/masters/Country",
+            element: <CountryMaster />,
+            state: "masters.CountryMaster",
+            sidebarProps: {
+              displayText: "Country",
+            },
+          },
 
           {
             path: "/Admin/masters/city",
@@ -826,14 +834,7 @@ const appRoutes: RouteType[] = [
             },
           },
 
-          {
-            path: "/Admin/masters/Country",
-            element: <CountryMaster />,
-            state: "masters.CountryMaster",
-            sidebarProps: {
-              displayText: "Country",
-            },
-          },
+          
 
 
           {

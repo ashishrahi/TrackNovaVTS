@@ -69,6 +69,7 @@ const CreateCompany = (props: Props) => {
   const [StateOption, setStateOption] = useState<any>([
     { value: "-1", label: t("text.state") },
   ]);
+console.log('StateOptions:',StateOption)
   const [Country, setCountry] = useState<any>([
     { value: "-1", label: t("text.country") },
   ]);
@@ -83,7 +84,6 @@ const CreateCompany = (props: Props) => {
   const companies = useSelector((state: RootState) => state.companySlice.companies
     .find(company => company._id === location?.state));
 
-  console.log("companis", companies)
 
   useEffect(() => {
     // getEmpDesignation();
@@ -125,15 +125,14 @@ const CreateCompany = (props: Props) => {
       countryId: -1,
     };
     const response = await api.post(`Country/GetCountryMaster`, collectData);
-    const data = response.data.data;
-    const arr = [];
-    for (let index = 0; index < data.length; index++) {
-      arr.push({
-        label: data[index]["countryName"],
-        value: data[index]["countryId"],
-      });
-    }
+    const data = response?.data?.data;
+    console.log('data:',data)
+    const arr = data.map((item:any) => ({
+      label: item.countryName,
+      value: item.countryId,
+    }));
     setCountry(arr);
+    
   };
 
 
@@ -402,7 +401,7 @@ const CreateCompany = (props: Props) => {
     validationSchema: validationSchema,
 
     onSubmit: async (values) => {
-      // console.log("values:", values)
+      console.log("values:", values)
       try {
         const response = await api.post(
           `Employee/AddUpdakjhgteEmployee`, values
@@ -938,7 +937,7 @@ const CreateCompany = (props: Props) => {
                   size="small"
                   // name="subscription.plan"
                   // options={["India"]}
-                  value={companies?.country}
+                  value={Country.find((c) => c.label === formik.values.country) || null}
                   options={Country}
                   onChange={(event, newValue) => formik.setFieldValue("country", newValue?.label)}
                   onBlur={formik.handleBlur}
@@ -977,9 +976,12 @@ const CreateCompany = (props: Props) => {
                   fullWidth
                   id="state"
                   size="small"
+                  getOptionLabel={(option) => option?.label || ""}
                   // name="subscription.plan"
                   // options={["Uttar Pradesh"]}
-                  value={companies?.state}
+                  // value={companies?.state}
+                  value={StateOption.find((c) =>formik.values.state) || null}
+
                   options={StateOption}
 
                   onChange={(event, newValue) => formik.setFieldValue("state", newValue?.label)}
@@ -1014,15 +1016,16 @@ const CreateCompany = (props: Props) => {
 
               {/* City */}
               <Grid item lg={4} xs={12}>
+                
                 <Autocomplete
                   fullWidth
                   id="city"
                   size="small"
                   // name="subscription.plan"
                   // options={["Kanpur"]}
-                  value={companies?.city}
+                  // value={companies?.city}
+                  value={City.find((c) =>  formik.values.city) || null}
                   options={City}
-
                   onChange={(event, newValue) => formik.setFieldValue("city", newValue?.label)}
                   onBlur={formik.handleBlur}
                   renderInput={(params) => (
@@ -1355,7 +1358,9 @@ const CreateCompany = (props: Props) => {
                             id="admin.role"
                             size="small"
                             // name="subscription.plan"
-                            value={companies?.admin.role}
+                            // value={companies?.admin.role}
+                            value={formik.values.admin.role}
+
                             options={roleList}
                             onChange={(event, newValue) => formik.setFieldValue("admin.role", newValue)}
                             onBlur={formik.handleBlur}
@@ -1416,7 +1421,7 @@ const CreateCompany = (props: Props) => {
                             id="subscription.plan"
                             size="small"
                             // name="subscription.plan"
-                            value={companies?.subscription.plan}
+                            value={formik.values.subscription.plan}
                             options={planValues}
                             onChange={(event, newValue) => formik.setFieldValue("subscription.plan", newValue)}
                             onBlur={formik.handleBlur}

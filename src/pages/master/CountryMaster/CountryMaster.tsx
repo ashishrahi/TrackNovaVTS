@@ -1,16 +1,7 @@
 import * as React from "react";
 import Paper from "@mui/material/Paper";
 import { useEffect, useState } from "react";
-import {
-  Box,
-  Button,
-  Container,
-  Divider,
-  Skeleton,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
+import { Box, Button, Container, Divider, Skeleton, Stack, TextField,Typography,} from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import Card from "@mui/material/Card";
 import Grid from "@mui/material/Grid";
@@ -56,22 +47,26 @@ export default function CountryMaster() {
   const [editId, setEditId] = useState<any>(-1);
   const location = useLocation();
   const [isLoading, setIsLoading] = useState(true);
+
   // const [permissionData, setPermissionData] = useState<MenuPermission>({
   //   isAdd: false,
   //   isEdit: false,
   //   isPrint: false,
   //   isDel: false,
   // });
+
   const permissionData = useSelector((state: RootState) => state?.authSlice?.authUserData?.data?.permissions);
 
   // const [lang, setLang] = useState<Language>("en");
 
   // Function of Upload CSV File
- // Define the expected headers for validation
+
+  // Define the expected headers for validation
 const expectedHeaders = ['Country Name', 'Country Code']; // Adjust as per your CSV structure
 
 // Function to handle the CSV file upload
 const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+
   // Initialization of files
   const file = event.target.files?.[0];
   
@@ -348,24 +343,28 @@ const uploadCSVData = async (data: any[]) => {
     },
     validationSchema: validationSchema,
     onSubmit: async (values) => {
-      values.countryId = editId;
-
-      const response = await api.post(
-        `Country/AddUpdateCountryMaster`,
-        values
-      );
-      if (response.data.isSuccess) {
-        setToaster(false);
-        toast.success(response.data.mesg);
-        formik.resetForm();
-        getList();
-        setEditId(-1);
-      } else {
+      try {
+        values.countryId = editId;
+    
+        const response = await api.post(`Country/AddUpdateCountryMaster`, values);
+    
+        if (response?.data?.isSuccess) {
+          setToaster(false);
+          toast.success(response?.data?.mesg);
+          formik.resetForm();
+          getList();
+          setEditId(-1);
+        } else {
+          setToaster(true);
+          toast.error(response.data.mesg);
+        }
+      } catch (error) {
         setToaster(true);
-        toast.error(response.data.mesg);
+        toast.error("Something went wrong while saving the country details.");
+        console.error("Submit error:", error);
       }
-
-    },
+    }
+    
   });
 
   const requiredFields = ["countryName"];

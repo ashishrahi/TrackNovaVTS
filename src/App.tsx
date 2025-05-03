@@ -16,6 +16,7 @@ import Loading from './components/Loading/Loading.tsx'
 import ForgotPassword from "./loginPage/Forgot-Password.tsx";
 import ResetPassword from "./loginPage/ResetPassword.tsx";
 import ProtectedRoute from "./components/protected-routes/ProtectedRoute.tsx";
+import { RootState } from "./redux/store.ts";
 
 // import ProtectedRoute from "./components/protected-routes/ProtectedRoutes.tsx";
 
@@ -26,6 +27,8 @@ function App() {
   const { isSuccess: loginSuccessStatus, message: loginMessage } = useSelector(
     (state: any) => state?.authSlice?.authUserData || {}
   );
+
+
 
   // ✅ Show toast only once after login success
   useEffect(() => {
@@ -55,7 +58,7 @@ function App() {
             <Company /> 
           </ProtectedRoute>
         }>
-          <Route index element={<CompanyMaster />} /> {/* Default component for /company */}
+          <Route index element={<CompanyMaster/>} /> {/* Default component for /company */}
           <Route path="edit" element={<EditCompany />} />
           <Route path="view" element={<ViewCompany />} />
           <Route path="create" element={<CreateCompany />} />

@@ -11,7 +11,6 @@ import {
   AccordionDetails,
 } from "@mui/material";
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import React, { useEffect, useState } from "react";
 import ArrowBackSharpIcon from "@mui/icons-material/ArrowBackSharp";
@@ -123,7 +122,7 @@ const CreateCompany = (props: Props) => {
 
     // Company
     companyName: Yup.string().required(t("text.companyNameRequired")).min(3),
-    fleetSize: Yup.number().min(1, "Fleet size must be greater than zero").required(t("text.fleetSizeRequired")).min(3),
+    fleetSize: Yup.number().min(1, "Fleet size must be greater than zero").required(t("text.fleetSizeRequired")),
     companyPhone: Yup.string().required(t("text.phoneNameRequired")).min(10),
     aadhaar: Yup.string()
       .required(t("text.AadhaarRequired"))
@@ -131,11 +130,9 @@ const CreateCompany = (props: Props) => {
         val ? val.replace(/\D/g, "").length === 12 : true
       ),
     pan: Yup.string()
-      .required(t("text.panRequired")),
-    // .matches(/^[A-Z]{5}[0-9]{4}[A-Z]$/, t("text.invalidPAN")),
-    pincode: Yup.string().test(
-      "required",
-      t("text.pincodeRequired"),
+      .required(t("text.panRequired"))
+    .matches(/^[A-Z]{5}[0-9]{4}[A-Z]$/, t("text.panValidation")),
+    pincode: Yup.string().test("required",t("text.pincodeRequired"),
       function (value: any) {
         return value && value.trim() !== "";
       }
@@ -238,17 +235,14 @@ const CreateCompany = (props: Props) => {
       formik.setFieldValue("database.dbName", dbName);
       formik.setFieldValue("pan", values.pan.toUpperCase());
         const response = await api.post("/v2/company/register", values);
+        console.log("respohs euisbg", response)
         if (response?.data?.isSuccess) {
           toast.success(response.data.message);
           navigate(-1);
-        } else {
-          toast.error(response.data.ErrorMessage || response.data.message);
-        }
+        } 
       } catch (error: any) {
-        setIsLoading(false);
-        setToaster(true);
-        console.error("Error:", error);
-        toast.error(error.response.data.ErrorMessage || "Try Again");
+        console.log('CompnayError:',error)
+        toast.error(error?.response?.data?.ErrorMessage || "Try Again");
       }
     },
   });
@@ -543,7 +537,7 @@ const CreateCompany = (props: Props) => {
                 style={{ backgroundColor: "white" }}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={Boolean(formik.touched.companyEmail && formik.errors.companyEmail)}
+                error={formik.touched.companyEmail && Boolean(formik.errors.companyEmail)}
                 helperText={formik.touched.companyEmail && formik.errors.companyEmail}
               />
 
@@ -583,7 +577,7 @@ const CreateCompany = (props: Props) => {
                 }}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={Boolean(formik.touched.pan && formik.errors.pan)}
+                error={formik.touched.pan && Boolean(formik.errors.pan)}
                 helperText={formik.touched.pan && formik.errors.pan}
 
               />
@@ -622,7 +616,7 @@ const CreateCompany = (props: Props) => {
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
                 inputProps={{ maxLength: 12 }}
-                error={Boolean(formik.touched.aadhaar && formik.errors.aadhaar)}
+                error={formik.touched.aadhaar && Boolean(formik.errors.aadhaar)}
                 helperText={formik.touched.aadhaar && formik.errors.aadhaar}
               />
             </Grid>
@@ -657,7 +651,7 @@ const CreateCompany = (props: Props) => {
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
                 // inputProps={{ maxLength: 12 }}
-                error={Boolean(formik.touched.companyAddress && formik.errors.companyAddress)}
+                error={formik.touched.companyAddress && Boolean(formik.errors.companyAddress)}
                 helperText={formik.touched.companyAddress && formik.errors.companyAddress}
               />
             </Grid>
@@ -690,7 +684,7 @@ const CreateCompany = (props: Props) => {
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
                 inputProps={{ maxLength: 12 }}
-                error={Boolean(formik.touched.pincode && formik.errors.pincode)}
+                error={formik.touched.pincode && Boolean(formik.errors.pincode)}
                 helperText={formik.touched.pincode && formik.errors.pincode}
               />
               {/* {formik.touched.pincode && formik.errors.pincode ? (
@@ -733,9 +727,7 @@ const CreateCompany = (props: Props) => {
                       </span>
                     }
                     // required
-                    error={
-                      Boolean(formik.touched.country) && Boolean(formik.errors.country)
-                    }
+                    error={formik.touched.country && Boolean(formik.errors.country)}
                     helperText={formik.touched.country && formik.errors.country}
                   />
                 )}
@@ -781,9 +773,7 @@ const CreateCompany = (props: Props) => {
                         )}
                       </span>
                     }
-                    error={
-                      Boolean(formik.touched.state) && Boolean(formik.errors.state)
-                    }
+                    error={formik.touched.state && Boolean(formik.errors.state)}
                     helperText={formik.touched.state && formik.errors.state}
                   />
                 )}
@@ -824,7 +814,7 @@ const CreateCompany = (props: Props) => {
                         )}
                       </span>
                     }
-                    error={Boolean(formik.touched.city) && Boolean(formik.errors.city)}
+                    error={formik.touched.city && Boolean(formik.errors.city)}
                     helperText={formik.touched.city && formik.errors.city}
                   />
                 )}
@@ -876,7 +866,7 @@ const CreateCompany = (props: Props) => {
                           disabled={!formik.values.companyName}
                           onChange={formik.handleChange}
                           onBlur={formik.handleBlur}
-                          error={Boolean(formik.touched.admin?.name) && Boolean(formik.errors.admin?.name)}
+                          error={formik.touched.admin?.name && Boolean(formik.errors.admin?.name)}
                           helperText={formik.touched.admin?.name && formik.errors.admin?.name} />
                       </Grid>
 
@@ -973,7 +963,7 @@ const CreateCompany = (props: Props) => {
                               }
                               // required
                               error={
-                                Boolean(formik.touched.admin?.role) && Boolean(formik.errors.admin?.role)
+                                formik.touched.admin?.role && Boolean(formik.errors.admin?.role)
                               }
                               helperText={formik.touched.admin?.role && formik.errors.admin?.role}
                             />
@@ -1033,7 +1023,7 @@ const CreateCompany = (props: Props) => {
                               }
                               // required
                               error={
-                                Boolean(formik.touched.subscription?.plan) && Boolean(formik.errors.subscription?.plan)
+                              formik.touched.subscription?.plan && Boolean(formik.errors.subscription?.plan)
                               }
                               helperText={formik.touched.subscription?.plan && formik.errors.subscription?.plan}
                             />
@@ -1141,7 +1131,7 @@ const CreateCompany = (props: Props) => {
                               }
                               // required
                               error={
-                                Boolean(formik.touched.subscription?.status) && Boolean(formik.errors.subscription?.status)
+                                formik.touched.subscription?.status && Boolean(formik.errors.subscription?.status)
                               }
                               helperText={formik.touched.subscription?.status && formik.errors.subscription?.status}
                             />
@@ -1243,7 +1233,7 @@ const CreateCompany = (props: Props) => {
                               }
                               // required
                               error={
-                                Boolean(formik.touched.database?.backupEnabled) && Boolean(formik.errors.subscription?.plan)
+                                formik.touched.database?.backupEnabled && Boolean(formik.errors.subscription?.plan)
                               }
                               helperText={formik.touched.database?.backupEnabled && formik.errors.database?.backupEnabled}
                             />

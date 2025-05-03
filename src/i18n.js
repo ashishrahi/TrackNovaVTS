@@ -1639,6 +1639,7 @@ const resources = {
         companyEmailRequired: "Company Email is required",
         pan:"Enter Pan Number No.",
         panRequired: "PAN number is required",   
+        panValidation: "PAN number validation failed",
         Aadhaar :"Enter Aadhaar No.",
         AadhaarRequired :"Aadhaar no. is required",
         companyAddress:"Company Address",

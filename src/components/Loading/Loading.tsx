@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Logo1 from '../../assets/images/Login.png';
-
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -19,6 +18,7 @@ const itemVariants = {
 };
 
 const Loading = () => {
+
   return (
     <motion.div
       variants={containerVariants}

@@ -481,7 +481,7 @@ export default function Empmaster() {
             renderCell: (params) => {
               const status = params.value;
               const label = status === "Active" ? "Active" : "Sleep";
-              const color = status === "Active" ? "success" : "default"; // You can use "error" if you prefer red for sleep/inactive
+              const color = status === "Active" ? "success" : "default"; 
               const chipStyle = {
                 cursor: "pointer",
               };

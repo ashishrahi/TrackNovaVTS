@@ -36,8 +36,8 @@ const MainLayout = () => {
   const [isHovered, setIsHovered] = useState(false);
   const [isChatBotOpen, setIsChatBotOpen] = useState(false);
   const [loading, setLoading] = useState(true);
-
-
+  const companies = useSelector((state:RootState) => state.companySlice.companies);
+console.log('companies:',companies)
   useEffect(() => {
   const timer = setTimeout(() => {
     setLoading(false)

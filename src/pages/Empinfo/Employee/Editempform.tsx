@@ -41,6 +41,7 @@ import "react-transliterate/dist/index.css";
 import TranslateTextField from "../../../TranslateTextField";
 import dayjs from "dayjs";
 import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
+import { jsPDF } from "jspdf";
 
 
 const style = {
@@ -205,6 +206,15 @@ const Editempform = (props: Props) => {
   const handlePanClose = () => {
     setPanOpen(false);
   };
+
+  // handlePdfClick
+  const handlePdfClick = () => {
+    const doc = new jsPDF();
+    doc.text("Hello, this is your PDF content!", 10, 10); // Add text to PDF
+    doc.save("employeeDetails.pdf");
+  };
+
+
   const modalOpenHandle = (event: any) => {
     setPanOpen(true);
     if (event === "imageFile") {
@@ -527,15 +537,20 @@ const Editempform = (props: Props) => {
         }}
       >
         <CardContent>
-          <PictureAsPdfIcon
-            style={{
-              fontSize: "30px",
-              color: "darkred",
-              cursor: "pointer",
-              marginBottom:'20px'
-            }}
-            // onClick={() => handlePdfClick(params.row)}
-          />
+          {isViewModal ? <Button
+            disableRipple
+            onClick={handlePdfClick}
+
+          >
+            <PictureAsPdfIcon
+              style={{
+                fontSize: "25px",
+                color: "darkred",
+                cursor: "pointer",
+                marginBottom: '20px'
+              }}
+            /></Button> :
+            ""}
           <Typography
             variant="h5"
             textAlign="center"
@@ -568,10 +583,11 @@ const Editempform = (props: Props) => {
             {toaster === false ? "" : <ToastApp />}
             <Grid item xs={12} container spacing={2}>
               <Grid item lg={4} xs={12}>
+
                 <TextField
                   id="empName"
                   name="empName"
-                  label={
+                  label={isViewModal ? "Employee Name" :
                     <span>
                       {t("text.EnterEmployeeName")} {" "}
                       {requiredFields.includes("empName") && (
@@ -587,11 +603,30 @@ const Editempform = (props: Props) => {
                   }
                   value={formik.values.empName}
                   disabled={isViewModal}
-                  placeholder={t("text.EnterEmployeeName")}
+                  // placeholder={t("text.EnterEmployeeName")}
                   size="small"
                   fullWidth
-                  style={{
+                  sx={{
                     backgroundColor: "white",
+                    "& .MuiOutlinedInput-root": {
+                      "& fieldset": {
+                        border: "none", // remove the outline
+                      },
+                    },
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
                     borderColor:
                       formik.touched.empName && formik.errors.empName
                         ? "red"
@@ -599,12 +634,10 @@ const Editempform = (props: Props) => {
                   }}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
+                  error={formik.touched.empName && Boolean(formik.errors.empName)}
+                  helperText={formik.touched.empName && formik.errors.empName}
                 />
-                {formik.touched.empName && formik.errors.empName ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {String(formik.errors.empName)}
-                  </div>
-                ) : null}
+
               </Grid>
 
               <Grid item lg={4} xs={12}>
@@ -612,7 +645,7 @@ const Editempform = (props: Props) => {
                   id="empCode"
                   name="empCode"
                   disabled={isViewModal}
-                  label={
+                  label={isViewModal ? "Employee Code" :
                     <span>
                       {t("text.EnterEmployeeCode")} {" "}
                       {requiredFields.includes("empCode") && (
@@ -630,8 +663,23 @@ const Editempform = (props: Props) => {
                   placeholder={t("text.EnterEmployeeCode")}
                   size="small"
                   fullWidth
-                  style={{
+                  sx={{
                     backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
+
                     borderColor:
                       formik.touched.empCode && formik.errors.empCode
                         ? "red"
@@ -639,12 +687,10 @@ const Editempform = (props: Props) => {
                   }}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
+                  error={formik.touched.empCode && Boolean(formik.errors.empCode)}
+                  helperText={formik.touched.empCode && formik.errors.empCode}
                 />
-                {formik.touched.empCode && formik.errors.empCode ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {String(formik.errors.empCode)}
-                  </div>
-                ) : null}
+
               </Grid>
 
               <Grid item lg={4} xs={12}>
@@ -653,7 +699,7 @@ const Editempform = (props: Props) => {
                   name="empFatherName"
                   disabled={isViewModal}
 
-                  label={
+                  label={isViewModal ? "Father Name" :
                     <span>
                       {t("text.EnterFatherName")} {" "}
                       {requiredFields.includes("empFatherName") && (
@@ -671,8 +717,22 @@ const Editempform = (props: Props) => {
                   placeholder={t("text.EnterFatherName")}
                   size="small"
                   fullWidth
-                  style={{
+                  sx={{
                     backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
                   }}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
@@ -692,12 +752,29 @@ const Editempform = (props: Props) => {
                   id="empMotherName"
                   disabled={isViewModal}
                   name="empMotherName"
-                  label={t("text.EnterMotherName")}
+                  label={isViewModal ? "Mother Name" : t("text.EnterMotherName")}
                   value={formik.values.empMotherName}
                   placeholder={t("text.EnterMotherName")}
                   size="small"
                   fullWidth
-                  style={{ backgroundColor: "white" }}
+                  sx={{
+                    backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
+
+                  }}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                 />
@@ -707,10 +784,9 @@ const Editempform = (props: Props) => {
                 <TextField
                   id="empMobileNo"
                   disabled={isViewModal}
-
                   name="empMobileNo"
                   inputProps={{ maxLength: 10 }}
-                  label={
+                  label={isViewModal ? "Mobile No" :
                     <span>
                       {t("text.EnterMobileNo")} {" "}
                       {requiredFields.includes("empMobileNo") && (
@@ -729,8 +805,23 @@ const Editempform = (props: Props) => {
 
                   size="small"
                   fullWidth
-                  style={{
+                  sx={{
                     backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
+
                     borderColor:
                       formik.touched.empMobileNo && formik.errors.empMobileNo
                         ? "red"
@@ -754,7 +845,7 @@ const Editempform = (props: Props) => {
                   name="email"
                   disabled={isViewModal}
 
-                  label={
+                  label={isViewModal ? "Email" :
                     <span>
                       {t("text.EnterEmail")} {" "}
                       {requiredFields.includes("email") && (
@@ -774,7 +865,22 @@ const Editempform = (props: Props) => {
                   size="small"
                   type="email"
                   fullWidth
-                  style={{ backgroundColor: "white" }}
+                  sx={{   // backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
+                  }}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                 />
@@ -791,7 +897,7 @@ const Editempform = (props: Props) => {
                   name="empPanNumber"
                   disabled={isViewModal}
 
-                  label={
+                  label={isViewModal ? "PAN Number" :
                     <span>
                       {t("text.EnterPanNo")} {" "}
                       {requiredFields.includes("empPanNumber") && (
@@ -809,8 +915,22 @@ const Editempform = (props: Props) => {
                   placeholder={t("text.EnterPanNo")}
                   size="small"
                   fullWidth
-                  style={{
-                    backgroundColor: "white",
+                  sx={{
+                    // backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
                     borderColor:
                       formik.touched.empPanNumber && formik.errors.empPanNumber
                         ? "red"
@@ -831,7 +951,7 @@ const Editempform = (props: Props) => {
                   id="empAddharNo"
                   name="empAddharNo"
                   disabled={isViewModal}
-                  label={
+                  label={isViewModal ? "AddharNo" :
                     <span>
                       {t("text.EnterAdharNumber")} {" "}
                       {requiredFields.includes("empAddharNo") && (
@@ -849,7 +969,22 @@ const Editempform = (props: Props) => {
                   placeholder={t("text.EnterAdharNumber")}
                   size="small"
                   fullWidth
-                  style={{ backgroundColor: "white" }}
+                  sx={{  // backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
+                  }}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   inputProps={{ maxLength: 12 }}
@@ -866,12 +1001,28 @@ const Editempform = (props: Props) => {
                   id="dlno"
                   name="dlno"
                   disabled={isViewModal}
-                  label={t("text.EnterDrivingLicense")}
+                  label={isViewModal ? "Driving License" : t("text.EnterDrivingLicense")}
                   value={formik.values.dlno}
                   placeholder={t("text.EnterDrivingLicense")}
                   size="small"
                   fullWidth
-                  style={{ backgroundColor: "white" }}
+                  sx={{
+                    // backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
+                  }}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                 />
@@ -883,7 +1034,7 @@ const Editempform = (props: Props) => {
                   type="date"
                   name="empDob"
                   disabled={isViewModal}
-                  label={
+                  label={isViewModal ? "DOB" :
                     <span>
                       {t("text.EnterDOB")} {" "}
                       {requiredFields.includes("empDob") && (
@@ -901,8 +1052,22 @@ const Editempform = (props: Props) => {
                   placeholder={t("text.EnterDOB")}
                   size="small"
                   fullWidth
-                  style={{
+                  sx={{
                     backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
                     borderColor:
                       formik.touched.empDob && formik.errors.empDob
                         ? "red"
@@ -926,7 +1091,7 @@ const Editempform = (props: Props) => {
                   disabled={isViewModal}
                   type="date"
                   InputLabelProps={{ shrink: true }}
-                  label={
+                  label={isViewModal ? "Joining Date" :
                     <span>
                       {t("text.EnterJoiningDate")} {" "}
                       {requiredFields.includes("empJoiningDate") && (
@@ -946,8 +1111,22 @@ const Editempform = (props: Props) => {
                   placeholder={t("text.EnterJoiningDate")}
                   size="small"
                   fullWidth
-                  style={{
+                  sx={{
                     backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
                     borderColor:
                       formik.touched.empJoiningDate &&
                         formik.errors.empJoiningDate
@@ -970,14 +1149,30 @@ const Editempform = (props: Props) => {
                   id="empretirementDate"
                   disabled={isViewModal}
                   name="empretirementDate"
-                  label={t("text.EnterRetirementDate")}
+                  label={isViewModal ? "Retirement Date" : t("text.EnterRetirementDate")}
                   value={formik.values.empretirementDate}
                   placeholder={t("text.EnterRetirementDate")}
                   InputLabelProps={{ shrink: true }}
                   size="small"
                   type="date"
                   fullWidth
-                  style={{ backgroundColor: "white" }}
+                  sx={{
+                    // backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
+                  }}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                 />
@@ -990,8 +1185,22 @@ const Editempform = (props: Props) => {
                   options={EmpDesignation}
                   disabled={isViewModal}
                   fullWidth
-                  style={{
-                    backgroundColor: "white",
+                  sx={{
+                    // backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
                   }}
                   size="small"
                   value={
@@ -1042,6 +1251,23 @@ const Editempform = (props: Props) => {
                   disabled={isViewModal}
                   fullWidth
                   size="small"
+                  sx={{
+                    // backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
+                  }}
                   value={
                     Department.find(
                       (option: any) => option.value === formik.values.empDeptId
@@ -1058,7 +1284,7 @@ const Editempform = (props: Props) => {
                   renderInput={(params) => (
                     <TextField
                       {...params}
-                      label={
+                      label={isViewModal ? "Department" :
                         <span>
                           {t("text.SelectDepartment")}{" "}
                           {requiredFields.includes("empDeptId") && (
@@ -1091,7 +1317,24 @@ const Editempform = (props: Props) => {
                   options={Country}
                   fullWidth
                   size="small"
-
+                  sx={{
+                    backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
+                  }}
                   value={
                     Country.find(
                       (option: any) => option.value === formik.values.empCountryID
@@ -1108,7 +1351,7 @@ const Editempform = (props: Props) => {
                   renderInput={(params) => (
                     <TextField
                       {...params}
-                      label={
+                      label={isViewModal ? "Country" :
                         <span>
                           {t("text.SelectCountry")}  {""}
                           {requiredFields.includes("empCountryID") && (
@@ -1142,6 +1385,23 @@ const Editempform = (props: Props) => {
                   options={StateOption} // State options
                   fullWidth
                   size="small"
+                  sx={{
+                    backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
+                  }}
                   value={
                     // Match the selected value with the options
                     StateOption.find((option: any) => option.value === formik.values.empStateId) || null
@@ -1156,7 +1416,7 @@ const Editempform = (props: Props) => {
                   renderInput={(params) => (
                     <TextField
                       {...params}
-                      label={
+                      label={isViewModal ? "State" :
                         <span>
                           {t("text.SelectState")}{" "}
                           {requiredFields.includes("empStateId") && (
@@ -1184,6 +1444,23 @@ const Editempform = (props: Props) => {
                   options={City} // City options
                   fullWidth
                   size="small"
+                  sx={{
+                    // backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
+                  }}
                   value={
                     // Match the selected value with the options
                     City.find((option: any) => option.value === formik.values.empCityId) || null
@@ -1195,7 +1472,7 @@ const Editempform = (props: Props) => {
                   renderInput={(params) => (
                     <TextField
                       {...params}
-                      label={
+                      label={isViewModal ? "City" :
                         <span>
                           {t("text.SelectCity")}{" "}
                           {requiredFields.includes("empCityId") && (
@@ -1305,6 +1582,23 @@ const Editempform = (props: Props) => {
                   disabled={isViewModal}
                   id="combo-box-demo"
                   options={genderOptions}
+                  sx={{
+                    backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
+                  }}
                   fullWidth
                   size="small"
                   value={
@@ -1320,7 +1614,7 @@ const Editempform = (props: Props) => {
                   renderInput={(params) => (
                     <TextField
                       {...params}
-                      label={
+                      label={isViewModal ? "Gender" :
                         <span>
                           {t("text.SelectGender")} {""}
                           {requiredFields.includes("gender") && (
@@ -1349,14 +1643,30 @@ const Editempform = (props: Props) => {
                   id="empLocalAddress"
                   name="empLocalAddress"
                   disabled={isViewModal}
-                  label={t("text.EnterLocalAddress")}
+                  label={isViewModal ? "Local Address" : t("text.EnterLocalAddress")}
                   value={formik.values.empLocalAddress}
                   placeholder={t("text.EnterLocalAddress")}
                   inputProps={{}}
                   size="small"
+                  sx={{
+                    // backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
+                  }}
                   type="text"
                   fullWidth
-                  style={{ backgroundColor: "white" }}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                 />
@@ -1367,7 +1677,7 @@ const Editempform = (props: Props) => {
                   id="empPerAddress"
                   name="empPerAddress"
                   disabled={isViewModal}
-                  label={
+                  label={isViewModal ? "Permanent Address" :
                     <span>
                       {t("text.EnterPermanentAddress")} {" "}
                       {requiredFields.includes("empPerAddress") && (
@@ -1387,8 +1697,22 @@ const Editempform = (props: Props) => {
                   placeholder={t("text.EnterPermanentAddress")}
                   size="small"
                   fullWidth
-                  style={{
+                  sx={{
                     backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
                     borderColor:
                       formik.touched.empPerAddress &&
                         formik.errors.empPerAddress
@@ -1410,7 +1734,29 @@ const Editempform = (props: Props) => {
                   id="empPincode"
                   name="empPincode"
                   disabled={isViewModal}
-                  label={
+                  sx={{
+                    backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
+                    borderColor:
+                      formik.touched.empPerAddress &&
+                        formik.errors.empPerAddress
+                        ? "red"
+                        : "initial",
+                  }}
+                  label={isViewModal ? "Pincode" :
                     <span>
                       {t("text.EnterPincode")} {" "}
                       {requiredFields.includes("empPincode") && (
@@ -1449,6 +1795,28 @@ const Editempform = (props: Props) => {
                   id="combo-box-demo"
                   disabled={isViewModal}
                   options={unitOptions}
+                  sx={{
+                    // backgroundColor: "white",
+                    ...(isViewModal && {
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          border: "none", // remove the outline
+                        },
+                      },
+                      "& .MuiInputBase-input.Mui-disabled": {
+                        WebkitTextFillColor: "black", // normal font color
+                        opacity: 1,                   // remove faded look
+                      },
+                      "& .Mui-disabled": {
+                        color: "black",              // label or other text
+                      },
+                    }),
+                    borderColor:
+                      formik.touched.empPerAddress &&
+                        formik.errors.empPerAddress
+                        ? "red"
+                        : "initial",
+                  }}
                   fullWidth
                   size="small"
                   onChange={(event: any, newValue: any) => {

@@ -326,13 +326,10 @@ const EmployeeAdd = (props: Props) => {
       }
     ),
 
-    empMobileNo: Yup.string().test(
-      "required",
-      t("text.MobNoRequired"),
-      function (value: any) {
-        return value && value.trim() !== "";
-      }
-    ),
+    empMobileNo: Yup.string()
+    .required(t("text.MobNoRequired"))
+    .matches(/^[6-9]\d{9}$/, t("text.ValidMobileNo")),
+  
 
     empPanNumber: Yup.string()
       .matches(
