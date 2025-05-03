@@ -21,6 +21,7 @@ const ForgotPassword = () => {
   const [loading, setLoading] = useState(false);
   const [captchaValue, setCaptchaValue] = useState<string | null>(null);  // State to store CAPTCHA response
   const navigate = useNavigate();
+  const siteKey: string = import.meta.env.VITE_GOOGLE_CAPTCHA_SITE_KEY;
 
 
 
@@ -124,7 +125,7 @@ const ForgotPassword = () => {
 
           {/* Add Google reCAPTCHA widget */}
          {formik.values.username && <ReCAPTCHA
-            sitekey="6Lfooh0rAAAAALlE37NmDvpRTqOwlvBseKKxQEkA" // Your reCAPTCHA site key
+            sitekey={siteKey} // Your reCAPTCHA site key
             onChange={handleCaptchaChange}  // Handle the response
             style={{
               display: 'block',

@@ -72,6 +72,7 @@ import { toast } from "react-toastify";
 import MenuOpenIcon from '@mui/icons-material/MenuOpen';
 import { RootState } from "../../redux/store";
 import DrawerMenu from "../sidebarMenuItemDesktop/DrawerMenu";
+import LiveHomePickup from "../LiveHomePickup/LiveHomePickup";
 
 const drawerWidth = 280;
 
@@ -611,7 +612,7 @@ export default function MiniDrawer({ items }: any) {
       dispatch(removeAuthData());
       dispatch(removeLoggedInUser());
       console.log("role is:", role)
-      if(["Admin", "User"].includes(role)){
+      if (["Admin", "User"].includes(role)) {
         dispatch(removeSaasLoginToken());
       }
       navigate(response?.data?.data?.navigateTo)
@@ -692,6 +693,9 @@ export default function MiniDrawer({ items }: any) {
 
   return (
     <Box >
+
+      {/* Header */}
+
       <AppBar
         position="fixed"
         open={open}
@@ -726,11 +730,11 @@ export default function MiniDrawer({ items }: any) {
               edge="start"
               sx={{
                 ml: 1,
-                ...(open && !isMobile && { display:'none' }),
+                ...(open && !isMobile && { display: 'none' }),
               }}
             >
-              {isMobile  ? (
-                <MenuIcon  fontSize="large" />
+              {isMobile ? (
+                <MenuIcon fontSize="large" />
               ) : (
                 <ChevronRightIcon fontSize="large" />
               )}
@@ -744,7 +748,10 @@ export default function MiniDrawer({ items }: any) {
               onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.1)")}
               onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
             />}
+
           </Box>
+
+
           <Box
             sx={{
               display: "flex",
@@ -789,6 +796,8 @@ export default function MiniDrawer({ items }: any) {
               </Fade>
             )}
           </Box>
+
+
           <IconButton
             onClick={handleClick}
             size="small"
@@ -799,6 +808,7 @@ export default function MiniDrawer({ items }: any) {
           >
             <Avatar sx={{ width: 40, height: 40 }} />
           </IconButton>
+
           <Menu
             anchorEl={anchorEl}
             id="account-menu"
@@ -836,12 +846,14 @@ export default function MiniDrawer({ items }: any) {
               </ListItemIcon>
               {(userData?.EmpName) || "Guest"}
             </MenuItem>
+
             <MenuItem onClick={handleMyProfileClick}>
               <ListItemIcon>
                 <MdAccountCircle {...iconStyle} />
               </ListItemIcon>
               My Profile
             </MenuItem>
+
             <Divider />
             <MenuItem
               onClick={() => {
@@ -883,7 +895,9 @@ export default function MiniDrawer({ items }: any) {
               Logout
             </MenuItem>
           </Menu>
+
         </Toolbar>
+
         <Box
           sx={{
             display: "flex",
@@ -970,7 +984,10 @@ export default function MiniDrawer({ items }: any) {
           </Box>
         </Box>
 
+
       </AppBar>
+
+
       <DrawerMenu
         open={mobileDrawerOpen}
         onClose={handleMobileDrawerClose}
@@ -988,6 +1005,7 @@ export default function MiniDrawer({ items }: any) {
         filteredItems={filteredItems}
         drawerStyles={drawerStyles}
       />
+      {/* Sidebar alomg with menus */}
 
       <Drawer
         variant={isMobile ? 'temporary' : 'permanent'}
@@ -1072,36 +1090,42 @@ export default function MiniDrawer({ items }: any) {
             />
           </Paper>
         )}
+
         <Divider />
-        <List sx={{ padding: 0 }}>
-          <ListItem
-            disablePadding
-            sx={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              padding: 0,
-              "&:hover": { cursor: "pointer", backgroundColor: "inherit" },
+
+        <List sx={{ paddingX: 0.5 }}>
+
+          {/* Live Button */}
+          <ListItemButton
+            onClick={()=> navigate("/pickups/kuda")}
+          >
+            <LiveHomePickup />
+          </ListItemButton>
+
+          {/* Home Button */}
+          <ListItemButton
+            sx={{ justifyContent: open ? "initial" : "center", backgroundColor: "inherit" }}
+            onClick={() => {
+              routeChangeHome();
+              setHomeColor("#FF0000");
             }}
           >
-            <ListItemButton
-              sx={{ justifyContent: open ? "initial" : "center", px: 4.5, backgroundColor: "inherit" }}
-              onClick={() => {
-                routeChangeHome();
-                setHomeColor("#FF0000");
-              }}
+            <ListItemIcon
+              sx={{ minWidth: 0, mr: open ? 1 : "auto", justifyContent: "center", color: homeColor }}
             >
-              <ListItemIcon
-                sx={{ minWidth: 0, mr: open ? 1 : "auto", justifyContent: "center", color: homeColor }}
-              >
-                <HomeIcon />
-              </ListItemIcon>
-              <ListItemText primary="Home" sx={{ opacity: open ? 1 : 0 }} />
-            </ListItemButton>
-          </ListItem>
+              <HomeIcon />
+
+            </ListItemIcon>
+            <ListItemText primary="Home" sx={{ opacity: open ? 1 : 0 }} />
+          </ListItemButton>
+
         </List>
+        
         {renderMenu(filteredItems)}
       </Drawer>
+
+
+      {/* for theme */}
       <Dialog
         open={showThemeMenu}
         onClose={() => setShowThemeMenu(false)}
@@ -1185,6 +1209,7 @@ export default function MiniDrawer({ items }: any) {
         </DialogActions>
       </Dialog>
 
+      {/* User Info when click on profile */}
       <SwipeableDrawer
         anchor="left"
         open={profileDrawerOpen}

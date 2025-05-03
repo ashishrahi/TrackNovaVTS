@@ -90,6 +90,7 @@ import CreateCompany from "../pages/Company/CreateCompany";
 import EditCompany from "../pages/Company/EditCompany";
 import CompanyMaster from "../pages/Company/CompanyMaster";
 import { Companies } from "../pages";
+import ZoneMapSelector from "../components/ZoneMapSelector/ZoneMapSelector";
 
 const appRoutes: RouteType[] = [
 
@@ -126,7 +127,8 @@ const appRoutes: RouteType[] = [
   //   ]
   // },
 
-  // "/home" => Dashboard
+  //------------- Home ----------->
+
   {
     path: "/home",
     state: "home",
@@ -136,6 +138,20 @@ const appRoutes: RouteType[] = [
       icon: <HomeIcon />,
     },
   },
+
+
+  //------------- Live ----------->
+
+  {
+    path: "/pickups/kuda",
+    state: "home",
+    element: <ZoneMapSelector />,
+    sidebarProps: {
+      displayText: "pickups",
+      icon: <HomeIcon />,
+    }
+  },
+
 
   //------------- storemanagement ----------->
 
