@@ -4,7 +4,10 @@ import useRefreshToken from "../hooks/useRefreshToken.js";
 import { useEffect } from "react";
 import { addAuthData, addSaaSLoginToken, removeAuthData, removeLoggedInUser, removeSaasLoginToken } from "../redux/features/authSlice.js";
 import { RootState } from "../redux/store.js";
-export const HOST_URL = "http://localhost:5000/api/";
+
+
+// export const HOST_URL = "http://localhost:5000/api/";
+export const HOST_URL = "http://160.25.62.109:8153/api/";
 export const Bot_URL = "http://103.12.1.132:8171/";
 export const NodeApi_URL = "http://103.12.1.132:8204/api/";
 export const GLOBAL_URL = "http://localhost:5000/api/v1";
