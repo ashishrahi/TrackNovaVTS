@@ -39,7 +39,7 @@ import { Language } from "react-transliterate";
 import Languages from "../../../Languages";
 import DeleteIcon from '@mui/icons-material/Delete';
 import { getISTDate } from "../../../utils/Constant";
-import api_other from "../../../utils/Url2";
+import { api2 as api_other } from "../../../utils/Url";
 import TranslateTextField from "../../../TranslateTextField";
 type Props = {};
 const Createdesignationform = (props: Props) => {

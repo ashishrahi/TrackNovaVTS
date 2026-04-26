@@ -36,7 +36,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 import api from "../../../utils/Url";
 import DataGrids from "../../../utils/Datagrids";
 import dayjs from "dayjs";
-import api2 from "../../../utils/Url2";
+import { api2 } from "../../../utils/Url";
 interface MenuPermission {
   isAdd: boolean;
   isEdit: boolean;

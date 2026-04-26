@@ -21,6 +21,7 @@ import WbSunnyIcon from "@mui/icons-material/WbSunny";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import NightsStayIcon from "@mui/icons-material/NightsStay";
 import { MdAccountCircle, MdTranslate, MdSettings, MdColorLens, MdHelp, MdExitToApp, MdPerson, MdWork, MdCake, MdWc, MdCall, MdEmail, MdCancel, MdCheckCircle } from "react-icons/md";
+import PaletteOutlinedIcon from "@mui/icons-material/PaletteOutlined";
 import {
   Avatar,
   Dialog,
@@ -34,8 +35,6 @@ import {
 } from "@mui/material";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import logo from "../../assets/images/recyclebinLogo.png";
-import loged from "../../assets/images/DrawerLogo.png";
 import CloseIcon from "@mui/icons-material/Close";
 import dayjs from "dayjs";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
@@ -62,17 +61,29 @@ import {
   Flag,
 } from "@mui/icons-material";
 import api from "../../utils/Url";
+import { getApiErrorMessage } from "../../api/errorMessage";
 import { FaRegFolderOpen } from "react-icons/fa6";
 import DescriptionIcon from '@mui/icons-material/Description';
 import { Tooltip } from '@mui/material';
 import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "../../redux/store";
 import { removeAuthData, removeLoggedInUser, removeSaasLoginToken } from "../../redux/features/authSlice";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "react-toastify";
 import MenuOpenIcon from '@mui/icons-material/MenuOpen';
-import { RootState } from "../../redux/store";
 import DrawerMenu from "../sidebarMenuItemDesktop/DrawerMenu";
 import LiveHomePickup from "../LiveHomePickup/LiveHomePickup";
+import NotificationCenter from "../layout/NotificationCenter";
+import { useAppBranding } from "../../hooks/useAppBranding";
+import { resetTenantBranding } from "../../redux/features/tenantBrandingSlice";
+import { BrandLogoOrInitial } from "./BrandLogoOrInitial";
+import {
+  getInitialSidebarExpandedForPaint,
+  getSidebarNarrowFromWindow,
+  readDesktopSidebarExpanded,
+  writeDesktopSidebarExpanded,
+  sidebarNarrowMql,
+} from "../../config/layoutBreakpoints";
 
 const drawerWidth = 280;
 
@@ -274,11 +285,11 @@ const TimeDateDisplay = React.memo(() => {
 
 export default function MiniDrawer({ items }: any) {
   const theme = useTheme();
-  const [open, setOpen] = React.useState(true);
+  const [open, setOpen] = React.useState(getInitialSidebarExpandedForPaint);
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [profileDrawerOpen, setProfileDrawerOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-  const [openlogo, setOpenlogo] = React.useState(true);
+  const [openlogo, setOpenlogo] = React.useState(getInitialSidebarExpandedForPaint);
   const [homeColor, setHomeColor] = React.useState("inherit");
   const { t } = useTranslation();
   const iconStyle = { color: "#42aeee", size: 24, fontSize: "24px" };
@@ -292,7 +303,8 @@ export default function MiniDrawer({ items }: any) {
 
   const userData = useSelector((state: any) => state?.authSlice?.loggedInUser);
   const userLoginDetails = useSelector((state: any) => state?.authSlice?.authUserData?.data?.userDetail);
-  const role = useSelector((state: RootState) => state?.authSlice?.saasLoginToken?.role)
+  const saasRole = useSelector((s: RootState) => s.authSlice?.saasLoginToken?.role as string | undefined);
+  const branding = useAppBranding();
 
   const [mobileDrawerOpen, setMobileDrawerOpen] = React.useState(false);
 
@@ -303,6 +315,22 @@ export default function MiniDrawer({ items }: any) {
   const handleMobileDrawerClose = () => {
     setMobileDrawerOpen(false);
   };
+
+  const isNarrow = useMediaQuery(sidebarNarrowMql, {
+    defaultMatches:
+      typeof window !== "undefined" ? getSidebarNarrowFromWindow() : false,
+  });
+
+  React.useLayoutEffect(() => {
+    if (isNarrow) {
+      setOpen(false);
+      setOpenlogo(false);
+    } else {
+      const expanded = readDesktopSidebarExpanded();
+      setOpen(expanded);
+      setOpenlogo(expanded);
+    }
+  }, [isNarrow]);
 
   const themes = [
     { name: "light-theme", icon: <Brightness5 /> },
@@ -345,9 +373,15 @@ export default function MiniDrawer({ items }: any) {
     [items, searchMenuItems]
   );
 
-  const handleNavigation = React.useCallback((path: string) => {
-    navigate(path);
-  }, [navigate]);
+  const handleNavigation = React.useCallback(
+    (path: string) => {
+      navigate(path);
+      if (isNarrow) {
+        setMobileDrawerOpen(false);
+      }
+    },
+    [navigate, isNarrow]
+  );
 
   const handleAutocompleteChange = React.useCallback(
     (event: any, value: any) => {
@@ -377,14 +411,23 @@ export default function MiniDrawer({ items }: any) {
     [items]
   );
 
+  const setExpanded = React.useCallback(
+    (expanded: boolean) => {
+      setOpen(expanded);
+      setOpenlogo(expanded);
+      if (!isNarrow) {
+        writeDesktopSidebarExpanded(expanded);
+      }
+    },
+    [isNarrow]
+  );
+
   const handleDrawerOpen = () => {
-    setOpen(true);
-    setOpenlogo(true);
+    setExpanded(true);
   };
 
   const handleDrawerClose = () => {
-    setOpen(false);
-    setOpenlogo(false);
+    setExpanded(false);
   };
 
   const handleMenuClick = (menu: any, level: number) => {
@@ -393,6 +436,9 @@ export default function MiniDrawer({ items }: any) {
       toggleMenu(menu.menuId, level);
     } else if (menu.path) {
       navigate(menu.path);
+      if (isNarrow) {
+        setMobileDrawerOpen(false);
+      }
     }
   };
 
@@ -409,8 +455,8 @@ export default function MiniDrawer({ items }: any) {
   // const menus = useSelector((state: any)=> state?.authUserData?.data?.permissions)
 
   const renderMenu = (menus: any[], level = 0) => {
-    const isMobile = typeof window !== "undefined" && window.innerWidth < 600;
-    return (openlogo || isMobile) ? (
+    const isCompactViewport = typeof window !== "undefined" && window.innerWidth < 600;
+    return (openlogo || isCompactViewport) ? (
 
       <Box
 
@@ -597,27 +643,28 @@ export default function MiniDrawer({ items }: any) {
 
   const routeChangeHome = () => {
     navigate("/home");
+    if (isNarrow) {
+      setMobileDrawerOpen(false);
+    }
   };
 
   const Logout = async () => {
     try {
-      const response = await api.get("Auth/Logout");
-      if (response.status !== 200) {
-        return toast.error(response.data.ErrorMessage || response.data.message)
+      const response = await api.post("/v2/auth/logout");
+      const body = response?.data;
+      if (body && body.isSuccess === false) {
+        return toast.error(body?.message || "Logout failed");
       }
-
       localStorage.setItem("loginSuccessStatus", "false");
       localStorage.setItem("isLoggedIn", "false");
       sessionStorage.clear();
       dispatch(removeAuthData());
       dispatch(removeLoggedInUser());
-      console.log("role is:", role)
-      if (["Admin", "User"].includes(role)) {
-        dispatch(removeSaasLoginToken());
-      }
-      navigate(response?.data?.data?.navigateTo)
-    } catch (error: any) {
-      toast.error(error.response.data.ErrorMessage || error.response.data.message)
+      dispatch(removeSaasLoginToken());
+      dispatch(resetTenantBranding());
+      navigate(body?.data?.navigateTo ?? "/login", { replace: true });
+    } catch (error: unknown) {
+      toast.error(getApiErrorMessage(error, "Logout failed"));
     }
   };
 
@@ -657,7 +704,6 @@ export default function MiniDrawer({ items }: any) {
   const segments = currentPathname.split("/").filter(Boolean);
 
   const [showThemeMenu, setShowThemeMenu] = React.useState(false);
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const [selectedTheme, setSelectedTheme] = React.useState(() => {
     const storedTheme = localStorage.getItem("theme");
     return storedTheme ? storedTheme : themes[0]["name"];
@@ -670,14 +716,12 @@ export default function MiniDrawer({ items }: any) {
 
   React.useEffect(() => {
     setFilteredItems(items || []);
-    console.log("filteredItems chnages component re-rendered")
-    console.log("filteredItems", filteredItems)
+  }, [items]);
 
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 1000);
+  React.useEffect(() => {
+    const timer = window.setTimeout(() => setIsLoading(false), 1000);
     return () => clearTimeout(timer);
-  }, [isLoading])
+  }, []);
 
   // React.useEffect(()=>{
   //   console.log("i am rerendered beacuse items permission chnaged")
@@ -700,8 +744,8 @@ export default function MiniDrawer({ items }: any) {
         position="fixed"
         open={open}
         sx={{
-          width: isMobile ? '100%' : open ? `calc(100% - 280px)` : '100%',
-          ml: isMobile ? 0 : open ? `280px` : 0,
+          width: isNarrow ? '100%' : open ? `calc(100% - 280px)` : '100%',
+          ml: isNarrow ? 0 : open ? `280px` : 0,
         }}
       >
         <Toolbar
@@ -726,28 +770,38 @@ export default function MiniDrawer({ items }: any) {
             <IconButton
               color="inherit"
               aria-label="open drawer"
-              onClick={isMobile ? handleMobileDrawerOpen : handleDrawerOpen}
+              onClick={isNarrow ? handleMobileDrawerOpen : handleDrawerOpen}
               edge="start"
               sx={{
                 ml: 1,
-                ...(open && !isMobile && { display: 'none' }),
+                ...(open && !isNarrow && { display: 'none' }),
               }}
             >
-              {isMobile ? (
+              {isNarrow ? (
                 <MenuIcon fontSize="large" />
               ) : (
                 <ChevronRightIcon fontSize="large" />
               )}
             </IconButton>
 
-            {!openlogo && <img src={logo} width={60} height={60}
-              style={{
-                transition: "transform 0.3s ease-in-out",
-                cursor: "pointer",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.1)")}
-              onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-            />}
+            {!openlogo && (
+              <Box
+                sx={{
+                  transition: "transform 0.3s ease-in-out",
+                  cursor: "pointer",
+                  "&:hover": { transform: "scale(1.1)" },
+                }}
+              >
+                <BrandLogoOrInitial
+                  logoSrc={branding.logoSrc}
+                  companyName={branding.companyName}
+                  isSuperAdmin={branding.isSuperAdmin}
+                  accentColor={branding.primaryColor}
+                  width={60}
+                  height={60}
+                />
+              </Box>
+            )}
 
           </Box>
 
@@ -791,14 +845,15 @@ export default function MiniDrawer({ items }: any) {
                     transition: "all 0.3s ease-in-out",
                   }}
                 >
-                  Vehicle Tracking System
+                  {branding.companyName}
                 </Typography>
               </Fade>
             )}
           </Box>
 
-
-          <IconButton
+          <Box sx={{ display: "flex", alignItems: "center" }}>
+            <NotificationCenter isMobile={isNarrow} />
+            <IconButton
             onClick={handleClick}
             size="small"
             sx={{ ml: 2 }}
@@ -808,6 +863,7 @@ export default function MiniDrawer({ items }: any) {
           >
             <Avatar sx={{ width: 40, height: 40 }} />
           </IconButton>
+          </Box>
 
           <Menu
             anchorEl={anchorEl}
@@ -867,12 +923,30 @@ export default function MiniDrawer({ items }: any) {
               </ListItemIcon>
               Translate -- {newLanguage}
             </MenuItem>
-            <MenuItem>
+            <MenuItem
+              onClick={() => {
+                handleClose();
+                navigate("/account/subscription");
+              }}
+            >
               <ListItemIcon>
                 <MdSettings size={24} />
               </ListItemIcon>
-              Settings
+              Plans & billing
             </MenuItem>
+            {saasRole === "Admin" && (
+              <MenuItem
+                onClick={() => {
+                  handleClose();
+                  navigate("/account/branding");
+                }}
+              >
+                <ListItemIcon>
+                  <PaletteOutlinedIcon fontSize="small" />
+                </ListItemIcon>
+                Company branding
+              </MenuItem>
+            )}
             <MenuItem onClick={() => setShowThemeMenu(!showThemeMenu)}>
               <ListItemIcon>
                 <MdColorLens size={24} />
@@ -989,11 +1063,15 @@ export default function MiniDrawer({ items }: any) {
 
 
       <DrawerMenu
+        isNarrow={isNarrow}
         open={mobileDrawerOpen}
         onClose={handleMobileDrawerClose}
         openlogo={openlogo}
         isLoading={isLoading}
-        loged={loged}
+        logoSrc={branding.logoSrc}
+        companyName={branding.companyName}
+        isSuperAdmin={branding.isSuperAdmin}
+        accentColor={branding.primaryColor}
         allMenuNames={allMenuNames}
         homeColor={homeColor}
         handleDrawerClose={handleDrawerClose}
@@ -1005,31 +1083,22 @@ export default function MiniDrawer({ items }: any) {
         filteredItems={filteredItems}
         drawerStyles={drawerStyles}
       />
-      {/* Sidebar alomg with menus */}
+      {/* Desktop / tablet ≥1024px: permanent mini drawer; &lt;1024: DrawerMenu + hamburger */}
 
+      {!isNarrow && (
       <Drawer
-        variant={isMobile ? 'temporary' : 'permanent'}
+        variant="permanent"
         open={open}
         PaperProps={{
           sx: {
-            // display: { xs: 'none', lg: 'none' },
-            width: isMobile ? 0 : 240,
-            flexShrink: 1,
-            '& .MuiDrawer-paper': {
-              width: 240,
-              boxSizing: 'border-box',
-              display: isMobile ? 'none' : 'none',
-
-            },
-            display: { xs: 'none', sm: 'block' }, // Hide on xs (mobile), show on sm+
-
+            width: 240,
+            flexShrink: 0,
             backgroundColor: drawerStyles,
             color: `var(--drawer-color)`,
             overflowY: "auto",
             "&::-webkit-scrollbar": { display: "none" },
             scrollbarWidth: "none",
             msOverflowStyle: "none",
-
           },
         }}
       >
@@ -1037,7 +1106,16 @@ export default function MiniDrawer({ items }: any) {
           <Stack sx={{ width: "100%", height: "16vh", marginBottom: '2vh' }} direction="row" justifyContent="center">
             {openlogo ? (
               <Box sx={{ mt: { xs: "0.5rem", lg: "2rem" } }}>
-                {!isLoading ? (<img src={loged} width={100} height={100} />) : <Skeleton
+                {!isLoading ? (
+                  <BrandLogoOrInitial
+                    logoSrc={branding.logoSrc}
+                    companyName={branding.companyName}
+                    isSuperAdmin={branding.isSuperAdmin}
+                    accentColor={branding.primaryColor}
+                    width={100}
+                    height={100}
+                  />
+                ) : <Skeleton
                   variant="circular"
                   width={100}
                   height={100}
@@ -1097,7 +1175,10 @@ export default function MiniDrawer({ items }: any) {
 
           {/* Live Button */}
           <ListItemButton
-            onClick={()=> navigate("/pickups/kuda")}
+            onClick={() => {
+              navigate("/pickups/kuda");
+            }}
+            sx={{ minHeight: 48 }}
           >
             <LiveHomePickup />
           </ListItemButton>
@@ -1123,6 +1204,7 @@ export default function MiniDrawer({ items }: any) {
         
         {renderMenu(filteredItems)}
       </Drawer>
+      )}
 
 
       {/* for theme */}

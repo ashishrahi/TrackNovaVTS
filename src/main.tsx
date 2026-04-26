@@ -1,5 +1,5 @@
 import ReactDOM from 'react-dom/client';
-import { Provider, useDispatch } from 'react-redux';
+import { Provider } from 'react-redux';
 import App from './App';
 import { store } from './redux/store';
 import reportWebVitals from './reportWebVitals';
@@ -11,48 +11,48 @@ import i18n from './i18n';
 import theme from './components/Theme/theme';
 
 import './index.css';
-import api, { useAxiosPrivate } from './utils/Url';
+import { useAxiosPrivate, runSessionRefresh } from './utils/Url';
 import { useEffect, useState } from 'react';
-import { addAuthData, addSaaSLoginToken } from './redux/features/authSlice';
 
 const AxiosInterceptor = () => {
-  useAxiosPrivate(); // ✅ Runs once when app loads
-  return null; // No UI rendering
+  useAxiosPrivate();
+  return null;
 };
 
 const CallingRefreshRoute = () => {
-  const dispatch = useDispatch();
- 
-  const [isRefreshing, setIsRefreshing] = useState(true); // Track refresh status
+  const [isRefreshing, setIsRefreshing] = useState(true);
 
   useEffect(() => {
     async function reloadVerifyUser() {
       try {
-        console.log("🔄 Refreshing Token...");
-        const response: any = await api.post("/v2/auth/refresh"); // Step 1: Run refresh API
-                    
-        if (response?.data?.data?.token) {
-          const { token, navigateTo, role}  = response?.data?.data
-          console.log("✅ Token Refreshed!", response?.data?.data?.token);
-          dispatch(addAuthData(response?.data?.data)); // Step 2: Save token
-          dispatch(addSaaSLoginToken({accessToken: token, navigateTo: navigateTo, role: role}));
+        await runSessionRefresh();
+        // runSessionRefresh updates Redux; cookie session restored for F5
+      } catch (error: unknown) {
+        try {
+          localStorage.setItem("loginSuccessStatus", "false");
+          localStorage.setItem("isLoggedIn", "false");
+        } catch {
+          // ignore
         }
-      } catch (error) {
-        localStorage.setItem("loginSuccessStatus", "false");
-        localStorage.setItem("isLoggedIn", "false");
-        console.error("❌ Refresh Token Failed:", error);
+        const status = (error as { response?: { status?: number } })?.response?.status;
+        if (status === 401) {
+          // No valid refresh cookie (signed out) — not an app error; no noisy logging
+        } else {
+          console.error("Session refresh failed:", error);
+        }
+      } finally {
+        setIsRefreshing(false);
       }
-      setIsRefreshing(false); // Step 3: Now API calls can start
     }
 
-    reloadVerifyUser();
+    void reloadVerifyUser();
   }, []);
 
-  if (isRefreshing) return null; // 🚀 Step 4: Block rendering until refresh completes
+  if (isRefreshing) return null;
 
   return (
     <>
-      <AxiosInterceptor /> {/* ✅ Now runs after refresh is complete */}
+      <AxiosInterceptor />
       <App />
     </>
   );
@@ -75,7 +75,4 @@ root.render(
   </Provider>
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();

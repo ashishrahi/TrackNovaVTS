@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import Logo1 from '../../assets/images/Login.png';
+import { useAppBranding } from '../../hooks/useAppBranding';
+import { BrandLogoOrInitial } from '../common/BrandLogoOrInitial';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -19,6 +20,7 @@ const itemVariants = {
 };
 
 const Loading = () => {
+  const branding = useAppBranding();
   return (
     <motion.div
       variants={containerVariants}
@@ -39,12 +41,19 @@ const Loading = () => {
         backgroundColor: 'rgba(0, 0, 0, 0.5)', // Modal-style dark transparency
       }}
     >
-      <motion.img
-        src={Logo1}
-        alt="Vehicle Tracking"
-        variants={itemVariants}
-        style={{ width: 100, marginBottom: 30 }}
-      />
+      <motion.div variants={itemVariants} style={{ marginBottom: 30 }}>
+        <BrandLogoOrInitial
+          logoSrc={branding.logoSrc}
+          companyName={branding.companyName}
+          isSuperAdmin={branding.isSuperAdmin}
+          accentColor={branding.primaryColor}
+          width={100}
+          height={100}
+        />
+      </motion.div>
+      <motion.div variants={itemVariants} style={{ marginBottom: 16, fontWeight: 700, color: "#fff" }}>
+        {branding.companyName}
+      </motion.div>
 
       <motion.div
         variants={itemVariants}

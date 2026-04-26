@@ -19,6 +19,10 @@ interface CustomDataGridProps {
     columns: any[]; 
     pageSizeOptions?: number[];
     initialPageSize?: number;
+    /** When false, hides the MUI quick filter in the grid toolbar (use page-level search instead). */
+    showQuickFilter?: boolean;
+    /** Forwarded to MUI DataGrid (e.g. paginationMode, rowCount, onPaginationModelChange). */
+    [key: string]: any;
   }
 
 
@@ -28,9 +32,10 @@ const DataGrids: React.FC<CustomDataGridProps> = ({
   columns,
   pageSizeOptions = [5, 10, 25, 50, 100],
   initialPageSize = 5,
-  
-  ...otherProps
+  showQuickFilter = true,
+  ...restProps
 }) => {
+  const { sx: userSx, ...dataGridRest } = restProps as { sx?: object;[k: string]: any };
 
   // const [selectedTheme, setShowThemeMenu] = useState("");
   // console.log('CheckTheme',selectedTheme)
@@ -105,10 +110,10 @@ const DataGrids: React.FC<CustomDataGridProps> = ({
             }}
             slotProps={{
                 toolbar: {
-                  showQuickFilter: true,
+                  showQuickFilter,
                 },
               }}
-            
+            {...dataGridRest}
               sx={{
                 '& .MuiDataGrid-columnHeaders': {
                   backgroundColor:`var(--grid-headerBackground)`,
@@ -144,7 +149,8 @@ const DataGrids: React.FC<CustomDataGridProps> = ({
                 },
                 '& .MuiDataGrid-colCell' :{
                   fontSize: '15px !important',
-                }
+                },
+                ...(userSx && typeof userSx === 'object' ? userSx : {}),
               }}
           />
         </div>

@@ -37,7 +37,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import ToastApp from "../../../ToastApp";
 import CustomLabel from "../../../CustomLable";
-import api_other from "../../../utils/Url2";
+import { api2 as api_other } from "../../../utils/Url";
 import { Language } from "react-transliterate";
 import Languages from "../../../Languages";
 import ButtonWithLoader from "../../../utils/ButtonWithLoader";

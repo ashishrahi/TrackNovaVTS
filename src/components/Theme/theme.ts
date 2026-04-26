@@ -3,18 +3,37 @@ import palette from "./palette";
 import typography from "./typography";
 import shape from "./shape";
 import spacing from "./spacing";
-import shadows from "./shadows";
 import components from "./components";
-import breakpoints from "./breakpoints";
 
 const theme = createTheme({
-  // palette,
-  // breakpoints,
+  palette,
   typography,
-  // shape,
-  // spacing,
-  // shadows,
-  // components,
+  shape,
+  spacing,
+  components: {
+    ...components,
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          borderRadius: "12px",
+          boxShadow: "0px 2px 12px rgba(15, 23, 42, 0.08)",
+        },
+      },
+    },
+    MuiPaper: {
+      styleOverrides: {
+        root: {
+          backgroundImage: "none",
+        },
+        rounded: {
+          borderRadius: "12px",
+        },
+        outlined: {
+          borderColor: "rgba(15, 23, 42, 0.08)",
+        },
+      },
+    },
+  },
 });
 
 export default theme;

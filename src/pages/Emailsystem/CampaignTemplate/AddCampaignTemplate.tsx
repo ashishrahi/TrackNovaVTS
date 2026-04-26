@@ -30,20 +30,19 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import axios from "axios";
 import { Navigate, useNavigate, useLocation } from "react-router-dom";
-import HOST_URL1 from "../../../utils/Url";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useTranslation } from "react-i18next";
 import { Flip, toast, ToastContainer } from "react-toastify";
 import ToastApp from "../../../ToastApp";
 import CustomLabel from "../../../CustomLable";
-import api_other from "../../../utils/Url2";
 import { Language } from "react-transliterate";
 import Languages from "../../../Languages";
 import ButtonWithLoader from "../../../utils/ButtonWithLoader";
 import DeleteIcon from '@mui/icons-material/Delete';
 import { getISTDate, getId } from '../../../utils/Constant'
 import api from "../../../utils/Url";
+import { getApiErrorMessage, getMessageFromApiData } from "../../../api/errorMessage";
 import { useSelector } from "react-redux";
 type Props = {};
 
@@ -116,12 +115,12 @@ const AddCampagianTemplate = (props: Props) => {
 
         } else {
           // setToaster(true);
-          toast.error(response.data.message);
+          toast.error(getMessageFromApiData(response.data, "Request failed"));
         }
       } catch (error: any) {
         console.log(error)
         // setToaster(true);
-        toast.error(error.response.data.ErrorMessage || error.response.data.message,
+        toast.error(getApiErrorMessage(error, "Request failed"),
           {
             position: "top-center",
             autoClose: 4000,

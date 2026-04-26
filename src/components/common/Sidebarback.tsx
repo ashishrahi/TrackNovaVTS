@@ -34,8 +34,8 @@ import settings from "../../assets/images/settings.png";
 import trans from "../../assets/images/translation.png";
 import logout from "../../assets/images/logout.png";
 import logged from "../../assets/images/permission.png";
-import logo from "../../assets/images/recyclebinLogo.png";
-import loged from "../../assets/images/DrawerLogo.png";
+import logo from "../../assets/images/tracknova.jpg";
+import loged from "../../assets/images/tracknova.jpg";
 import CloseIcon from "@mui/icons-material/Close";
 import dayjs from "dayjs";
 import { Home } from "@mui/icons-material";
@@ -449,7 +449,7 @@ export default function MiniDrawer({ items }: any) {
               <MenuIcon fontSize="large" />
             </IconButton>
 
-            {!openlogo && <img src={logo} width={60} height={60} />}
+            {!openlogo && <img src={logo} width={60} height={60} alt="TrackNova Logo" style={{ objectFit: "contain" }} onError={(e) => { e.currentTarget.style.display = "none"; }} />}
           </div>
 
           <div style={{ fontSize: "25px" }}>
@@ -673,7 +673,7 @@ export default function MiniDrawer({ items }: any) {
                     paddingBottom: "25px",
                   }}
                 >
-                  <img src={loged} width={100} height={100} />
+                  <img src={loged} width={100} height={100} alt="TrackNova Logo" style={{ objectFit: "contain" }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
                 </div>
               ) : <div style={{ padding: 0 }}></div>}
             </Stack>

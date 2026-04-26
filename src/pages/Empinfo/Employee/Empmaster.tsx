@@ -40,6 +40,7 @@ import {
 import Switch from "@mui/material/Switch";
 import Chip from "@mui/material/Chip";
 import api from "../../../utils/Url";
+import { getApiErrorMessage } from "../../../api/errorMessage";
 import Languages from "../../../Languages";
 import { Language } from "react-transliterate";
 import DataGrids from "../../../utils/Datagrids";
@@ -273,7 +274,7 @@ export default function Empmaster() {
         fetchZonesData();
       }
     } catch (error: any) {
-      toast.error(error.ErrorMessage);
+      toast.error(getApiErrorMessage(error, "Import failed"));
     }
   };
 

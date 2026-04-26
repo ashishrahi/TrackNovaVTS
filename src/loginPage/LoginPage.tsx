@@ -11,14 +11,14 @@ import Typewriter from "../components/common/TypeWriter";
 // import Typewriter from "./LoginTypeWriter";
 import Divider from "@mui/material/Divider";
 import advPics from "../assets/images/headDoc.png";
-import logo from "../assets/images/Login.png";
+import logo from "../assets/images/tracknova.jpg";
 import { Button, CircularProgress, Grid } from "@mui/material";
 import { useFormik } from "formik";
 import { toast } from "react-toastify";
 import * as Yup from "yup";
 import { green } from "@mui/material/colors";
 import api from "../utils/Url";
-import api2 from "../utils/Url2";
+import { BRAND } from "../config/brand";
 
 function LoginPage() {
   const [isSignUpMode, setIsSignUpMode] = useState<boolean>(false);
@@ -152,7 +152,7 @@ function LoginPage() {
               style={{ height: "15vh", width: "15vh", margin: "10px" }}
             />
             <div>
-              <h3 className="loginh3">Vehicle Tracking System</h3>
+              <h3 className="loginh3">{BRAND.name}</h3>
             </div>
             <br />
             <i className="title">"Engage & Analyze: Your Tracking Made Simple!"</i>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import BgImg1 from "./images/vtsbg.webp";
+import BgImg1 from "../assets/images/login.webp";
 import {
   Grid,
   TextField,
@@ -17,10 +17,12 @@ import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import api from "../utils/Url"; // Assuming this is your Axios instance
-import logo from "../assets/images/qq.png";
+import logo from "../assets/images/tracknova.jpg";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import { useDispatch } from "react-redux";
 import { addAuthData } from "../redux/features/authSlice";
+import { getApiErrorMessage, getMessageFromApiData } from "../api/errorMessage";
+import { BRAND } from "../config/brand";
 
 const Login_Page1 = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -86,11 +88,11 @@ const Login_Page1 = () => {
           resetForm();
           // toast.success(response.data?.message || "Login Successful");
         } else {
-          toast.error(response.data?.mesg || "Login Failed");
-          setErrors({ username: response.data?.mesg || "Invalid credentials" });
+          toast.error(getMessageFromApiData(response.data, "Login Failed"));
+          setErrors({ username: getMessageFromApiData(response.data, "Invalid credentials") });
         }
       } catch (error: any) {
-        setErrors({ username: error.response.data.ErrorMessage || "Login failed. Please try again." });
+        setErrors({ username: getApiErrorMessage(error, "Login failed. Please try again.") });
       } finally {
         setLoading(false);
       }
@@ -139,14 +141,14 @@ const Login_Page1 = () => {
       >
         <img
           src={logo}
-          alt="Logo"
+          alt="TrackNova Logo"
           style={{ width: "80px", height: "80px", marginBottom: "1rem",marginLeft:'35%' }}
         />
         <Typography
           variant="h5"
           sx={{ color: "#000", fontWeight: "bold", marginBottom: "1rem" }}
         >
-          Vehicle Tracking System
+          {BRAND.name}
         </Typography>
 
         <form onSubmit={formik.handleSubmit}>

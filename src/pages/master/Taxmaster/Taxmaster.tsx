@@ -216,9 +216,9 @@ const uploadCSVData = async (data: any[]) => {
         const collectData = {
             taxId: delete_id,
         };
-        console.log("collectData " + JSON.stringify(collectData));
+        // console.log("collectData " + JSON.stringify(collectData));
         api
-            .delete(`TaxMaster/DeleteTaxMaster`, { data: collectData })
+            .post("TaxMaster/DeleteTaxMaster", { data: collectData })
             .then((response) => {
                 if (response.data.isSuccess) {
                     toast.success(response.data.mesg);
@@ -351,6 +351,8 @@ const uploadCSVData = async (data: any[]) => {
 
     const validationSchema = Yup.object({
         taxName: Yup.string().required("require tax Name"),
+        taxPercentage: Yup.number().required("require tax Name"),
+
     });
 
     const requiredFields = ["taxName"];
@@ -457,6 +459,7 @@ const uploadCSVData = async (data: any[]) => {
 
                             <Grid item xs={12} sm={3} lg={3}>
                                 <TextField
+                                type="number"
                                     label={
                                         <CustomLabel
                                             text={t("text.entertaxPercentage")}

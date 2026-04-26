@@ -188,7 +188,7 @@ export default function RoleMaster() {
         values.rolePermissions = updatedItems
       }
       const response = await api.post(`Auth/AddUpdateRoleMaster`, values);
-      if (response.data.isSuccess) {
+      if (response?.data?.isSuccess) {
         toast.success(response.data.mesg);
         navigate("/admin/security/roles");
         setOpen(false);
@@ -734,12 +734,9 @@ export default function RoleMaster() {
                   style={{ marginBottom: "10px" }}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
+                  error = {formik.touched.roleName && Boolean(formik.errors.roleName)}
+                  helperText = {formik.touched.roleName && formik.errors.roleName}
                 />
-                {formik.touched.roleName && formik.errors.roleName ? (
-                  <div style={{ color: "red", margin: "5px" }}>
-                    {String(formik.errors.roleName)}
-                  </div>
-                ) : null}
               </Grid>
 
               <Grid item lg={3} sm={3}>

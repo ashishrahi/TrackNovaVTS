@@ -46,6 +46,7 @@ import { Flip, toast, ToastContainer } from "react-toastify";
 import ToastApp from "../../../ToastApp";
 // import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import api from "../../../utils/Url";
+import { getApiErrorMessage, getMessageFromApiData } from "../../../api/errorMessage";
 import { getISTDate } from "../../../utils/Constant";
 import CustomLabel from "../../../CustomLable";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
@@ -254,7 +255,7 @@ export default function UserPermissionMaster() {
         });
     } catch (error: any) {
       if (error.response) {
-        toast.error(error.response.data?.message || "Failed to fetch role data.");
+        toast.error(getApiErrorMessage(error, "Failed to fetch role data."));
       } else if (error.request) {
         toast.error("No response from server. Please check your internet connection.");
       } else {
@@ -313,7 +314,7 @@ export default function UserPermissionMaster() {
     }
     catch (error: any) {
       if (error.response) {
-        toast.error(error.response.data?.message || "Failed to fetch employee data.");
+        toast.error(getApiErrorMessage(error, "Failed to fetch employee data."));
       } else if (error.request) {
         toast.error("No response from server. Please check your internet connection.");
       } else {
@@ -416,7 +417,7 @@ export default function UserPermissionMaster() {
           getList();
         }
         else {
-          toast.error(response.data.ErrorMessage || response.data.message, {
+          toast.error(getMessageFromApiData(response.data, "Save failed"), {
             position: "top-center",
             autoClose: 5000,
             hideProgressBar: false,
@@ -429,7 +430,7 @@ export default function UserPermissionMaster() {
           });
         }
       } catch (error: any) {
-        toast.error(error.response.data.ErrorMessage || error.response.data.message,
+        toast.error(getApiErrorMessage(error, "Save failed"),
           {
             position: "top-center",
             autoClose: 5000,
@@ -554,7 +555,7 @@ export default function UserPermissionMaster() {
       });
     } catch (error: any) {
       if (error.response) {
-        toast.error(error.response.data?.message || "Failed to fetch employee data.");
+        toast.error(getApiErrorMessage(error, "Failed to fetch employee data."));
       } else if (error.request) {
         toast.error("No response from server. Please check your internet connection.");
       } else {
@@ -1056,7 +1057,14 @@ export default function UserPermissionMaster() {
               </Grid>
               <Grid container spacing={2}>
                 <Grid md={12} item>
-                  <TableContainer sx={{ maxHeight: "65vh" }}>
+                  <TableContainer
+                    sx={{
+                      maxHeight: "min(65vh, 560px)",
+                      overflow: "auto",
+                      overscrollBehavior: "contain",
+                      WebkitOverflowScrolling: "touch",
+                    }}
+                  >
                     <table
                       style={{
                         width: "100%",

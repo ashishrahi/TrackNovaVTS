@@ -9,22 +9,23 @@ const components: Components = {
         padding: "0.625rem 1.25rem", // 10px 20px
         fontWeight: 600,
         boxShadow: "none",
+        transition: "background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease",
         "&:hover": {
-          boxShadow: "0rem 0.125rem 0.3125rem rgba(0, 0, 0, 0.2)", // 0px 2px 5px
+          boxShadow: "0 2px 8px rgba(0, 26, 77, 0.12)",
         },
       },
-      containedPrimary: {
-        backgroundColor: "#1976D2",
+      containedPrimary: ({ theme }) => ({
+        backgroundColor: theme.palette.primary.main,
         "&:hover": {
-          backgroundColor: "#1565C0",
+          backgroundColor: theme.palette.primary.dark,
         },
-      },
-      containedSecondary: {
-        backgroundColor: "#FF4081",
+      }),
+      containedSecondary: ({ theme }) => ({
+        backgroundColor: theme.palette.secondary.main,
         "&:hover": {
-          backgroundColor: "#E91E63",
+          backgroundColor: theme.palette.secondary.dark,
         },
-      },
+      }),
     },
   },
 
@@ -79,14 +80,25 @@ const components: Components = {
   // },
 
   // TextField
+  MuiOutlinedInput: {
+    styleOverrides: {
+      root: ({ theme }) => ({
+        borderRadius: "0.5rem",
+        transition: "box-shadow 0.2s ease, border-color 0.2s ease",
+        "&.Mui-focused": {
+          boxShadow: `0 0 0 3px ${theme.palette.mode === "light" ? "rgba(0, 51, 128, 0.1)" : "rgba(0, 51, 128, 0.22)"}`,
+        },
+        "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+          borderColor: theme.palette.primary.main,
+        },
+      }),
+    },
+  },
   MuiTextField: {
     styleOverrides: {
       root: {
         "& .MuiOutlinedInput-root": {
           borderRadius: "0.5rem", // 8px
-          "&.Mui-focused fieldset": {
-            borderColor: "#1976D2",
-          },
         },
       },
     },
@@ -111,14 +123,14 @@ const components: Components = {
   // Autocomplete
   MuiAutocomplete: {
     styleOverrides: {
-      root: {
+      root: ({ theme }) => ({
         "& .MuiOutlinedInput-root": {
           borderRadius: "0.5rem", // 8px
           "&.Mui-focused fieldset": {
-            borderColor: "#1976D2",
+            borderColor: theme.palette.primary.main,
           },
         },
-      },
+      }),
       // paper: {
       //   borderRadius: "0.75rem", // 12px
       //   boxShadow: "0rem 0.25rem 0.625rem rgba(0, 0, 0, 0.1)", // 0px 4px 10px

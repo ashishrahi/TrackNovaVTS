@@ -15,18 +15,18 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import React, { ReactNode, useEffect, useState } from "react";
 import ArrowBackSharpIcon from "@mui/icons-material/ArrowBackSharp";
-import { useLocation, useNavigate, useSearchParams, } from "react-router-dom";
+import { useLocation, useNavigate, useParams, useSearchParams, } from "react-router-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import ToastApp from "../../ToastApp";
-import api2 from "../../utils/Url";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Checkbox from "@mui/material/Checkbox";
 import { getISTDate } from "../../utils/Constant";
 import { url } from "inspector";
 import api from "../../utils/Url";
+import { getApiErrorMessage } from "../../api/errorMessage";
 import Languages from "../../Languages";
 import { Language } from "react-transliterate";
 import "react-transliterate/dist/index.css";
@@ -34,7 +34,6 @@ import TranslateTextField from "../../TranslateTextField";
 import { Password } from "@mui/icons-material";
 import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
-import { useParams } from "react-router-dom";
 
 const style = {
   position: "absolute" as "absolute",
@@ -79,11 +78,46 @@ console.log('StateOptions:',StateOption)
   //   { value: "-1", label: t("text.SelectGender") },
   // ]);
   // const [Role, setRole] = useState<any>([{ value: "-1", label: t("text.SelectRole") }]);
+  const { id: routeId } = useParams<{ id: string }>();
   const location = useLocation();
+  const list = useSelector((state: RootState) => state.companySlice.companies);
+  const fromState = location.state as (typeof list)[number] | undefined;
+  const id = routeId || fromState?._id;
+  const fromListOrState =
+    (id ? list.find((c) => c._id === id) : undefined) ||
+    (fromState && id && fromState._id === id ? fromState : undefined);
 
-  const companies = useSelector((state: RootState) => state.companySlice.companies
-    .find(company => company._id === location?.state));
+  const [companyRow, setCompanyRow] = useState<typeof fromListOrState | null>(
+    fromListOrState ?? null
+  );
+  const [companyLoadError, setCompanyLoadError] = useState(false);
 
+  useEffect(() => {
+    if (fromListOrState) {
+      setCompanyRow(fromListOrState);
+    }
+  }, [fromListOrState, id]);
+
+  useEffect(() => {
+    if (!id) return;
+    if (fromListOrState) return;
+    let cancel = false;
+    (async () => {
+      try {
+        const res = await api.get(`/v2/company/${id}`);
+        const d = res?.data?.data;
+        if (!cancel && d) setCompanyRow(d);
+        else if (!cancel) setCompanyLoadError(true);
+      } catch {
+        if (!cancel) setCompanyLoadError(true);
+      }
+    })();
+    return () => {
+      cancel = true;
+    };
+  }, [id, fromListOrState]);
+
+  const companies = companyRow;
 
   useEffect(() => {
     // getEmpDesignation();
@@ -272,10 +306,10 @@ console.log('StateOptions:',StateOption)
   ]);
 
   // Values For Plans
-  const planValues = ["Basic", "Pro", "Enterprises"];
+  const planValues = ["Basic", "Pro", "Enterprise", "Trial"];
 
   // Status for Subscription
-  const statusValues = ["Active", "Suspended", "Expired"]
+  const statusValues = ["Pending", "Active", "Suspended", "Expired"]
 
   // Status for Database Backup
   const statusBackup = ["Active", "Inactive"]
@@ -284,6 +318,11 @@ console.log('StateOptions:',StateOption)
   const roleList = ["SuperAdmin", "Admin", "User"]
 
   // Validation For Schema
+
+  const toDateInput = (d: unknown) =>
+    d == null || d === "" ? "" : String(d).split("T")[0];
+  const backupToForm = (b: unknown) =>
+    b === true || b === "Active" ? "Active" : "Inactive";
 
   const validationSchema = Yup.object({
 
@@ -336,7 +375,7 @@ console.log('StateOptions:',StateOption)
         .min(Yup.ref("fromDate"), "To date must be after From date"),
 
       status: Yup.string()
-        .oneOf(["Active", "Suspended", "Expired"], "Invalid status")
+        .oneOf(["Pending", "Active", "Suspended", "Expired"], "Invalid status")
         .required(t("text.status.name")),
     }),
 
@@ -353,18 +392,19 @@ console.log('StateOptions:',StateOption)
 
 
   const formik = useFormik({
+    enableReinitialize: true,
     initialValues: {
       // sortOrder: 0,
       // checked: true,
       // userId: localStorage.getItem("useR_ID"),
 
-      "companyName": companies?.companyName,
+      "companyName": companies?.companyName ?? "",
       "industryType": companies?.industryType,
       "fleetSize": companies?.fleetSize, // default value is zero
-      "companyPhone": companies?.companyPhone,
-      "companyEmail": companies?.companyEmail,
+      "companyPhone": companies?.companyPhone ?? "",
+      "companyEmail": companies?.companyEmail ?? "",
       "pan": companies?.pan,
-      "companyAddress": companies?.companyAddress,
+      "companyAddress": companies?.companyAddress ?? "",
       "pincode": companies?.pincode,
       "city": companies?.city,
       "state": companies?.state,
@@ -372,20 +412,26 @@ console.log('StateOptions:',StateOption)
       "aadhaar": companies?.aadhaar,
       "admin": {
         "name": companies?.admin?.name,
-        "email": companies?.admin.email,
-        "phone": companies?.admin.phone,
-        "role": companies?.admin.role,
+        "email": companies?.admin?.email,
+        "phone": companies?.admin?.phone,
+        "role": companies?.admin?.role,
         // "password": null
       },
       "subscription": {
-        "plan": companies?.subscription.plan,
-        "fromDate": companies?.subscription.fromDate.split("T")[0],
-        "toDate": companies?.subscription.toDate.split("T")[0],
-        "status": companies?.subscription.status,
+        "plan": companies?.subscription?.plan,
+        "fromDate": toDateInput(
+          companies?.fromDate ?? companies?.subscription?.fromDate
+        ),
+        "toDate": toDateInput(
+          companies?.toDate ?? companies?.subscription?.toDate
+        ),
+        "status": companies?.subscription?.status,
       },
       "database": {
-        "dbName": companies?.database.dbName,
-        "backupEnabled": companies?.database.backupEnabled
+        "dbName": companies?.database?.dbName,
+        "backupEnabled": backupToForm(companies?.database?.backupEnabled) as
+          | "Active"
+          | "Inactive",
       },
       // "registerModel": {
       //   "id": "",
@@ -401,23 +447,45 @@ console.log('StateOptions:',StateOption)
     validationSchema: validationSchema,
 
     onSubmit: async (values) => {
-      console.log("values:", values)
+      if (!id) {
+        toast.error("Missing company id");
+        return;
+      }
       try {
-        const response = await api.post(
-          `Employee/AddUpdakjhgteEmployee`, values
-
-        );
-        if (response.data.status === 1) {
+        const backupStr =
+          values.database.backupEnabled === true ||
+          values.database.backupEnabled === "Active"
+            ? "Active"
+            : "Inactive";
+        const body = {
+          ...values,
+          pan: String(values.pan).toUpperCase(),
+          aadhaar: String(values.aadhaar ?? "").replace(/\D/g, "").slice(0, 12),
+          subscription: {
+            plan: values.subscription.plan,
+            fromDate: values.subscription.fromDate,
+            toDate: values.subscription.toDate,
+            status: values.subscription.status,
+          },
+          database: {
+            dbName: values.database.dbName,
+            backupEnabled: backupStr,
+          },
+        };
+        const response = await api.patch(`/v2/company/${id}`, body);
+        if (response?.data?.isSuccess) {
           setToaster(false);
-          toast.success(response.data.message);
-          navigate("/employeeinfo/employee");
+          toast.success(
+            response?.data?.message || "Company updated"
+          );
+          navigate("/company/list", { replace: true });
         } else {
-          toast.error(response.data.message);
+          toast.error(response?.data?.message || "Update failed");
         }
       } catch (error) {
         setToaster(true);
         console.error("Error:", error);
-        toast.error("An error occurred. Please try again.");
+        toast.error(getApiErrorMessage(error, "An error occurred. Please try again."));
       }
     },
   });
@@ -457,6 +525,21 @@ console.log('StateOptions:',StateOption)
     e.preventDefault();
     formik.handleSubmit();
     console.log("I am after clicked")
+  }
+
+  if (id && !companies && companyLoadError) {
+    return (
+      <div className="wrapper" style={{ padding: 24 }}>
+        {t("text.editCompanyRegistration")} — could not load company. Try back from the list.
+      </div>
+    );
+  }
+  if (id && !companies) {
+    return (
+      <div className="wrapper" style={{ padding: 24 }}>
+        Loading…
+      </div>
+    );
   }
 
   return (
@@ -1616,7 +1699,10 @@ console.log('StateOptions:',StateOption)
                             size="small"
                             // name="subscription.plan"
                             options={statusBackup}
-                            onChange={(event, newValue) => formik.setFieldValue("database.backupEnabled", newValue)}
+                            value={formik.values.database.backupEnabled ?? null}
+                            onChange={(event, newValue) =>
+                              formik.setFieldValue("database.backupEnabled", newValue ?? "Inactive")
+                            }
                             onBlur={formik.handleBlur}
                             // value={companies.database.backupEnabled}
                             renderInput={(params) => (

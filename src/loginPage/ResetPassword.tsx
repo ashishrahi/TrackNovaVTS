@@ -14,8 +14,9 @@ import * as Yup from "yup";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import api from "../utils/Url";
-import BgImg1 from "./images/vtsbg.webp";
-import logo from "../assets/images/qq.png";
+import { getApiErrorMessage } from "../api/errorMessage";
+import BgImg1 from "../assets/images/login.webp";
+import logo from "../assets/images/tracknova.jpg";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 
 const ResetPassword = () => {
@@ -66,7 +67,7 @@ const ResetPassword = () => {
           navigate("/login");
         } 
       } catch (error: any) {
-        toast.error(error?.response?.data?.ErrorMessage || "Something went wrong.");
+        toast.error(getApiErrorMessage(error, "Something went wrong."));
       } finally {
         setLoading(false);
       }
@@ -95,7 +96,7 @@ const ResetPassword = () => {
           textAlign: "center",
         }}
       >
-        <img src={logo} alt="Logo" style={{ width: "80px", marginBottom: "1rem" }} />
+        <img src={logo} alt="TrackNova Logo" style={{ width: "80px", marginBottom: "1rem" }} />
         <Typography variant="h5" fontWeight="bold" gutterBottom>
           Reset Password
         </Typography>

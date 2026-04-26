@@ -8,8 +8,8 @@ const BreadcrumbsComponent = () => {
     return (
         <Breadcrumbs aria-label="breadcrumb" sx={{ mb: 2 }}>
             {/* Home Link */}
-            <Link component={RouterLink} to="/" color="inherit" underline="hover">
-                Home
+            <Link component={RouterLink} to="/company/list" color="inherit" underline="hover">
+                Company
             </Link>
 
             {/* Dynamically generated breadcrumb links */}

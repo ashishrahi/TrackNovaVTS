@@ -1,27 +1,29 @@
 import React, { useState } from "react";
 
 import {
-  Grid,
   TextField,
   Button,
   Box,
   CircularProgress,
+  Link,
   Typography,
 } from "@mui/material";
+import Grid from "@mui/material/Grid";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link as RouterLink } from "react-router-dom";
 import { toast } from "react-toastify";
 import api from "../utils/Url";
-import logo from "../assets/images/qq.png";
-import BgImg1 from "./images/vtsbg.webp";
+import { getApiErrorMessage } from "../api/errorMessage";
+import logo from "../assets/images/tracknova.jpg";
+import BgImg1 from "./images/bgVTS.jpg";
 import ReCAPTCHA from "react-google-recaptcha";  // Import ReCAPTCHA
+import { BRAND } from "../config/brand";
 
 const ForgotPassword = () => {
   const [loading, setLoading] = useState(false);
   const [captchaValue, setCaptchaValue] = useState<string | null>(null);  // State to store CAPTCHA response
   const navigate = useNavigate();
-  const siteKey: string = import.meta.env.VITE_GOOGLE_CAPTCHA_SITE_KEY;
 
 
 
@@ -53,8 +55,8 @@ const ForgotPassword = () => {
           resetForm();
           navigate('/login')
         } 
-      } catch (error: any) {
-        toast.error(error?.response?.data?.ErrorMessage);
+      } catch (error: unknown) {
+        toast.error(getApiErrorMessage(error, "Could not send reset link."));
       } finally {
         setLoading(false);
       }
@@ -79,25 +81,31 @@ const ForgotPassword = () => {
     >
       <Box
         sx={{
-          borderRadius: "1.5rem",
-          padding: "2rem",
+          borderRadius: 2,
+          p: { xs: 2.5, sm: 3.5 },
           width: "100%",
-          maxWidth: "400px",
-          backgroundColor: "#ffffff",
-          boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.1)",
+          maxWidth: 400,
+          backgroundColor: "background.paper",
+          boxShadow: (t) => t.shadows[4],
+          border: "1px solid",
+          borderColor: "divider",
           textAlign: "center",
         }}
       >
-        <img
-          src={logo}
-          alt="Logo"
-          style={{ width: "80px", height: "80px", marginBottom: "1rem", justifyContent: 'center' }}
-        />
+        <Typography variant="body2" sx={{ mb: 1.5, textAlign: "right" }}>
+          <Link component={RouterLink} to="/" color="primary" fontWeight={600} underline="hover">
+            ← Back to website
+          </Link>
+        </Typography>
+        <Box display="flex" justifyContent="center" sx={{ mb: 1.5 }}>
+          <img src={logo} alt="TrackNova Logo" width={80} height={80} style={{ display: "block" }} />
+        </Box>
         <Typography
           variant="h5"
-          sx={{ color: "#000", marginBottom: "1rem" }}
+          component="h1"
+          sx={{ color: "text.primary", fontWeight: 800, mb: 2, letterSpacing: "-0.02em" }}
         >
-          Forgot Password
+          Forgot password
         </Typography>
 
         <form onSubmit={formik.handleSubmit}>
@@ -111,21 +119,14 @@ const ForgotPassword = () => {
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             fullWidth
-            sx={{
-              marginBottom: "0.5rem",
-              "& .MuiOutlinedInput-root": {
-                borderRadius: "8px",
-                backgroundColor: "#fff",
-              },
-              input: { color: "#000", padding: ".8rem" },
-            }}
+            sx={{ mb: 0.5 }}
             error={formik.touched.username && Boolean(formik.errors.username)}
             helperText={formik.touched.username && formik.errors.username}
           />
 
           {/* Add Google reCAPTCHA widget */}
          {formik.values.username && <ReCAPTCHA
-            sitekey={siteKey} // Your reCAPTCHA site key
+            sitekey="6Lfooh0rAAAAALlE37NmDvpRTqOwlvBseKKxQEkA" // Your reCAPTCHA site key
             onChange={handleCaptchaChange}  // Handle the response
             style={{
               display: 'block',
@@ -139,24 +140,17 @@ const ForgotPassword = () => {
           />
 }
           {loading ? (
-            <CircularProgress size={24} sx={{ color: "green", marginBottom: "1rem" }} />
+            <Box sx={{ display: "flex", justifyContent: "center", py: 1, mb: 1 }}>
+              <CircularProgress size={28} color="primary" />
+            </Box>
           ) : (
             <Button
               type="submit"
               variant="contained"
               fullWidth
-              sx={{
-                borderRadius: "8px",
-                backgroundColor: "#003380",
-                color: "#fff",
-                padding: "0.8rem",
-                marginBottom: "1rem",
-                "&:hover": {
-                  backgroundColor: "#002766",
-                },
-              }}
+              sx={{ py: 1.25, mb: 1, textTransform: "none", fontWeight: 700 }}
             >
-              Send Reset Link
+              Send reset link
             </Button>
           )}
         </form>
@@ -165,9 +159,9 @@ const ForgotPassword = () => {
           variant="text"
           fullWidth
           onClick={() => navigate("/login")}
-          sx={{ textTransform: "none", color: "#003380" }}
+          sx={{ textTransform: "none", color: "primary.main", fontWeight: 600 }}
         >
-          Back to Login
+          Back to log in
         </Button>
       </Box>
     </Grid>

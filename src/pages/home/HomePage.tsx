@@ -77,6 +77,9 @@ import {
 } from "@mui/icons-material";
 import PersonIcon from "@mui/icons-material/Person";
 import { PieChartShimmer } from "../../components/shimmerUi/index.tsx";
+import EmptyState from "../../components/ui/EmptyState";
+import ListSkeleton from "../../components/ui/ListSkeleton";
+import { SAAS_DATA_GRID_HEIGHT_PX } from "../../components/ui/dataGridDefaults";
 
 const style = {
   position: "absolute" as "absolute",
@@ -1952,15 +1955,7 @@ export default function HomePage() {
 
                     <Grid item xs={12} sm={12} lg={12}>
                       {isLoading1 ? (
-                        <div
-                          style={{
-                            display: "flex",
-                            justifyContent: "center",
-                            alignItems: "center",
-                          }}
-                        >
-                          <CircularProgress />
-                        </div>
+                        <ListSkeleton rows={5} />
                       ) : (
                         <>
                           {zones1 && zones1.length > 0 ? (
@@ -1969,7 +1964,8 @@ export default function HomePage() {
                               rows={zones1}
                               columns={adjustedColumns1}
                               rowSpacingType="border"
-                              autoHeight
+                              disableRowSelectionOnClick
+                              autoHeight={false}
                               slots={{
                                 toolbar: GridToolbar,
                               }}
@@ -1991,6 +1987,7 @@ export default function HomePage() {
                               }}
                               sx={{
                                 border: 0,
+                                height: SAAS_DATA_GRID_HEIGHT_PX,
                                 "& .MuiDataGrid-columnHeaders": {
                                   backgroundColor: "#42b6f5", // Header background color
                                   color: "white", // Header text color
@@ -2001,7 +1998,10 @@ export default function HomePage() {
                               }}
                             />
                           ) : (
-                            <div>No data found</div>
+                            <EmptyState
+                              title="No data"
+                              description="Try adjusting filters or refreshing the dashboard."
+                            />
                           )}
                         </>
                       )}
@@ -2082,7 +2082,8 @@ export default function HomePage() {
                               rows={zones2}
                               columns={adjustedColumns2}
                               rowSpacingType="border"
-                              //autoHeight
+                              disableRowSelectionOnClick
+                              autoHeight={false}
                               slots={{
                                 toolbar: GridToolbar,
                               }}
@@ -2102,7 +2103,6 @@ export default function HomePage() {
                                   showQuickFilter: true,
                                 },
                               }}
-                              autoHeight
                               sx={{
                                 border: 0,
                                 "& .MuiDataGrid-columnHeaders": {
@@ -2120,13 +2120,16 @@ export default function HomePage() {
                                   wordWrap: "break-word",
                                   overflowWrap: "break-word",
                                 },
-                                height: 400,
+                                height: SAAS_DATA_GRID_HEIGHT_PX,
                                 // width:450,
                                 //overflowX: "auto",
                               }}
                             />
                           ) : (
-                            <div>No data found</div>
+                            <EmptyState
+                              title="No data"
+                              description="Try adjusting filters or refreshing the dashboard."
+                            />
                           )}
                         </>
                       )}
@@ -2184,7 +2187,8 @@ export default function HomePage() {
                               rows={zones3}
                               columns={adjustedColumns3}
                               rowSpacingType="border"
-                              autoHeight
+                              disableRowSelectionOnClick
+                              autoHeight={false}
                               slots={{
                                 toolbar: GridToolbar,
                               }}
@@ -2206,6 +2210,7 @@ export default function HomePage() {
                               }}
                               sx={{
                                 border: 0,
+                                height: SAAS_DATA_GRID_HEIGHT_PX,
                                 "& .MuiDataGrid-columnHeaders": {
                                   backgroundColor: "#42b6f5", // Header background color
                                   color: "white", // Header text color
@@ -2221,7 +2226,10 @@ export default function HomePage() {
                               }}
                             />
                           ) : (
-                            <div>No data found</div>
+                            <EmptyState
+                              title="No data"
+                              description="Try adjusting filters or refreshing the dashboard."
+                            />
                           )}
                         </>
                       )}
@@ -2357,15 +2365,7 @@ export default function HomePage() {
                   >
                     <Grid item xs={12} sm={12} lg={12}>
                       {isLoading ? (
-                        <div
-                          style={{
-                            display: "flex",
-                            justifyContent: "center",
-                            alignItems: "center",
-                          }}
-                        >
-                          <CircularProgress />
-                        </div>
+                        <ListSkeleton rows={4} />
                       ) : (
                         <>
                           {zones && zones.length > 0 ? (
@@ -2373,7 +2373,8 @@ export default function HomePage() {
                               rows={zones}
                               columns={adjustedColumns}
                               rowSpacingType="border"
-                              autoHeight
+                              disableRowSelectionOnClick
+                              autoHeight={false}
                               slots={{
                                 toolbar: GridToolbar,
                               }}
@@ -2395,6 +2396,7 @@ export default function HomePage() {
                               }}
                               sx={{
                                 border: 0,
+                                height: SAAS_DATA_GRID_HEIGHT_PX,
                                 "& .MuiDataGrid-columnHeaders": {
                                   backgroundColor: "#42b6f5", // Header background color
                                   color: "white", // Header text color
@@ -2405,7 +2407,10 @@ export default function HomePage() {
                               }}
                             />
                           ) : (
-                            <div>No data found</div>
+                            <EmptyState
+                              title="No data"
+                              description="Try adjusting filters or refreshing the dashboard."
+                            />
                           )}
                         </>
                       )}
@@ -2488,19 +2493,25 @@ export default function HomePage() {
                               rows={zones4}
                               columns={adjustedColumns4}
                               rowSpacingType="border"
-                              //autoHeight
-                              // checkboxSelection
+                              disableRowSelectionOnClick
+                              autoHeight={false}
                               slots={{
                                 toolbar: GridToolbar,
                               }}
-
+                              pageSizeOptions={[5, 10, 25, 50, 100].map(
+                                (size) => ({
+                                  value: size,
+                                  label: `${size}`,
+                                })
+                              )}
+                              initialState={{
+                                pagination: { paginationModel: { pageSize: 5, page: 0 } },
+                              }}
                               slotProps={{
                                 toolbar: {
                                   showQuickFilter: true,
                                 },
                               }}
-
-                              // autoHeight={true}
                               sx={{
                                 border: 0,
                                 "& .MuiDataGrid-columnHeaders": {
@@ -2519,12 +2530,15 @@ export default function HomePage() {
                                   overflowWrap: "break-word",
                                 },
 
-                                height: 400,
+                                height: SAAS_DATA_GRID_HEIGHT_PX,
 
                               }}
                             />
                           ) : (
-                            <div>No data found</div>
+                            <EmptyState
+                              title="No data"
+                              description="Try adjusting filters or refreshing the dashboard."
+                            />
                           )}
                         </>
                       )}
@@ -2618,21 +2632,25 @@ export default function HomePage() {
                               rows={zones5}
                               columns={adjustedColumns5}
                               rowSpacingType="border"
-                              // autoHeight
-                              // checkboxSelection
-
+                              disableRowSelectionOnClick
+                              autoHeight={false}
                               slots={{
                                 toolbar: GridToolbar,
                               }}
-
-
+                              pageSizeOptions={[5, 10, 25, 50, 100].map(
+                                (size) => ({
+                                  value: size,
+                                  label: `${size}`,
+                                })
+                              )}
+                              initialState={{
+                                pagination: { paginationModel: { pageSize: 5, page: 0 } },
+                              }}
                               slotProps={{
                                 toolbar: {
                                   showQuickFilter: true,
                                 },
                               }}
-
-                              autoHeight={false}
                               sx={{
                                 border: 0,
                                 "& .MuiDataGrid-columnHeaders": {
@@ -2650,11 +2668,14 @@ export default function HomePage() {
                                   wordWrap: "break-word",
                                   overflowWrap: "break-word",
                                 },
-                                height: 400,
+                                height: SAAS_DATA_GRID_HEIGHT_PX,
                                 overflowY: "hidden",
                               }} />
                           ) : (
-                            <div>No data found</div> // Message when no data is present
+                            <EmptyState
+                              title="No data"
+                              description="Try adjusting filters or refreshing the dashboard."
+                            />
                           )}
                         </>
                       )}
@@ -2743,21 +2764,25 @@ export default function HomePage() {
                               rows={zones9}
                               columns={adjustedColumns10}
                               rowSpacingType="border"
-                              // autoHeight
-                              // checkboxSelection
-
+                              disableRowSelectionOnClick
+                              autoHeight={false}
                               slots={{
                                 toolbar: GridToolbar,
                               }}
-
-
+                              pageSizeOptions={[5, 10, 25, 50, 100].map(
+                                (size) => ({
+                                  value: size,
+                                  label: `${size}`,
+                                })
+                              )}
+                              initialState={{
+                                pagination: { paginationModel: { pageSize: 5, page: 0 } },
+                              }}
                               slotProps={{
                                 toolbar: {
                                   showQuickFilter: true,
                                 },
                               }}
-
-                              autoHeight={false}
                               sx={{
                                 border: 0,
                                 "& .MuiDataGrid-columnHeaders": {
@@ -2775,12 +2800,15 @@ export default function HomePage() {
                                   wordWrap: "break-word",
                                   overflowWrap: "break-word",
                                 },
-                                height: 400,
+                                height: SAAS_DATA_GRID_HEIGHT_PX,
                                 overflowY: "auto",
                               }}
                             />
                           ) : (
-                            <div>No data found</div> // Message when no data is present
+                            <EmptyState
+                              title="No data"
+                              description="Try adjusting filters or refreshing the dashboard."
+                            />
                           )}
                         </>
                       )}

@@ -12,8 +12,8 @@ import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import api from "../utils/Url"; // Make sure this is your API utility file
-import logo from "../assets/images/qq.png";
-// import api2 from "../utils/Url2";
+import { getMessageFromApiData } from "../api/errorMessage";
+import logo from "../assets/images/tracknova.jpg";
 // import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 // import useLocalStorage from "use-local-storage";
 // import loginImg from "./images/login-hero-img.png";
@@ -21,6 +21,7 @@ import "./login_page.css";
 import VtsLoginImg from "./images/vts-login-img.jpg";
 // import BgImg from "./images/background.jpeg";
 import "./index.css";
+import { BRAND } from "../config/brand";
 
 
 
@@ -83,7 +84,7 @@ const Login_Page = () => {
           //   setLoading(false);
           // }, 1000);
         } else {
-          toast.error(response.ErrorMessage);
+          toast.error(getMessageFromApiData(response, "Login failed"));
           setLoading(false);
         }
       } catch (error) {
@@ -124,7 +125,7 @@ const Login_Page = () => {
           sx={{ textAlign: "center", m: "0px", p: "0px" }}
         >
           <Grid item xs={12} sm={6} md={6}>
-            <img className="login-img" src={VtsLoginImg} alt="" />
+            <img className="login-img" src={VtsLoginImg} alt="TrackNova Logo" />
           </Grid>
 
           <Grid
@@ -138,13 +139,13 @@ const Login_Page = () => {
             <Box sx={{ textAlign: "center", marginBottom: 2 }}>
               <img
                 src={logo}
-                alt="Logo"
+                alt="TrackNova Logo"
                 style={{ width: "7rem", height: "7rem" }}
               />
 
               <div style={{ margin: "0", padding: "0" }}>
                 <h2 className="loginh3" style={{ margin: "0", padding: "0" }}>
-                  Vehicle Tracking System
+                  {BRAND.name}
                 </h2>
               </div>
               <br />

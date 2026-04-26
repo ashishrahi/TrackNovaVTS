@@ -1,5 +1,5 @@
-import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import { ReactNode, useEffect, useState } from "react";
 import { Box, CssBaseline, Toolbar, useMediaQuery, Theme } from "@mui/material";
 import Sidebar from "./Sidebar.tsx";
 import Header from "./Appbar.tsx";
@@ -9,11 +9,12 @@ import { removeCompanies } from "../../redux/features/companySlice.ts";
 
 const drawerWidth = 240;
 
-const Company = () => {
+type CompanyProps = { children?: ReactNode };
+
+const Company = ({ children }: CompanyProps) => {
     const [mobileOpen, setMobileOpen] = useState(false);
     const isSmallScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
     const dispatch = useDispatch();
-    const navigate = useNavigate();
     const location = useLocation();
 
     const handleDrawerToggle = () => {
@@ -26,12 +27,11 @@ const Company = () => {
         // }
       }, [location])
 
-    useEffect(()=>{
-
-        return ()=>{
+    useEffect(() => {
+        return () => {
             dispatch(removeCompanies());
-        }
-    })
+        };
+    }, [dispatch]);
 
     return (
         <Box sx={{ height: "100vh", bgcolor: "background.default" }}>
@@ -58,8 +58,8 @@ const Company = () => {
                 {/* Breadcrumbs Component */}
                 <BreadcrumbsComponent />
 
-                {/* Page Content */}
-                <Outlet />
+                {/* Page Content (nested routes or explicit child for list/edit/view) */}
+                {children ?? <Outlet />}
             </Box>
         </Box>
     );

@@ -35,6 +35,7 @@ import ToastApp from "../../../ToastApp";
 import { getISTDate } from "../../../utils/Constant";
 // import { url } from "inspector";
 import api from "../../../utils/Url";
+import { getApiErrorMessage, getMessageFromApiData } from "../../../api/errorMessage";
 // import Languages from "../../../Languages";
 // import { Language } from "react-transliterate";
 import "react-transliterate/dist/index.css";
@@ -485,12 +486,12 @@ const EmployeeAdd = (props: Props) => {
           toast.success(response.data.message);
           navigate("/employeeinfo/employee");
         } else {
-          toast.error(response.data.message);
+          toast.error(getMessageFromApiData(response.data, "An error occurred. Please try again."));
         }
       } catch (error:any) {
         setToaster(true);
         console.error("Error:", error);
-        toast.error(error.response.data.ErrorMessage || "An error occurred. Please try again.");
+        toast.error(getApiErrorMessage(error, "An error occurred. Please try again."));
       }
     },
   });
@@ -690,6 +691,7 @@ const EmployeeAdd = (props: Props) => {
 
               <Grid item lg={4} xs={12}>
                 <TextField
+                type="number"
                   id="empMobileNo"
                   name="empMobileNo"
                   inputProps={{ maxLength: 10 }}
@@ -843,6 +845,7 @@ const EmployeeAdd = (props: Props) => {
                 <TextField
                   id="dlno"
                   name="dlno"
+                  inputProps={{ maxLength: 16 }}
                   label={t("text.EnterDrivingLicense")}
                   value={formik.values.empAddharNo ? formik.values.dlno : ""}
                   disabled={!formik.values.empAddharNo}

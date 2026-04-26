@@ -27,7 +27,7 @@ import { Navigate, useNavigate, useLocation } from "react-router-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useTranslation } from "react-i18next";
-import { toast } from "react-toastify";
+import { Flip, toast } from "react-toastify";
 import ToastApp from "../../../ToastApp";
 // import CustomLabel from "../../../CustomLable";
 // import api2 from "../../../utils/Url";
@@ -37,6 +37,7 @@ import Checkbox from "@mui/material/Checkbox";
 import { getISTDate } from "../../../utils/Constant";
 // import { url } from "inspector";
 import api from "../../../utils/Url";
+import { getApiErrorMessage, getMessageFromApiData } from "../../../api/errorMessage";
 import Languages from "../../../Languages";
 import { Language } from "react-transliterate";
 import "react-transliterate/dist/index.css";
@@ -107,11 +108,11 @@ const Creategroupmaster = (props: Props) => {
           toast.success(response.data.message);
           navigate("/emailsystem/group");
         } else {
-          toast.error(response.data.message);
+          toast.error(getMessageFromApiData(response.data, "Request failed"));
         }
       } catch (error:any) {
         // console.log("error ius",)
-        toast.error(error.response.data.ErrorMessage || error.response.data.message, 
+        toast.error(getApiErrorMessage(error, "Request failed"), 
           {
             position: "top-center",
             autoClose: 4000,

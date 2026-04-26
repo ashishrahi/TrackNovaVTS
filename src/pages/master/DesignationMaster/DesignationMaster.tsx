@@ -409,11 +409,11 @@ export default function DesignationMaster() {
                       shrink: !!formik.values.designationName || undefined, // floats only if there's text
                     }}
                     required={true}
-                    lang={"lang"}
+                    lang={"lang"}a
+                    error = {formik.touched.designationName && Boolean(formik.errors.designationName)}
+                    helperText = {formik.touched.designationName && formik.errors.designationName}
                   />
-                  {formik.touched.designationName && formik.errors.designationName ? (
-                    <div style={{ color: "red", margin: "5px" }}>{formik.errors.designationName}</div>
-                  ) : null}
+                  
                 </Grid>
 
 
@@ -430,6 +430,8 @@ export default function DesignationMaster() {
                     style={{ backgroundColor: "white" }}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
+                    error={formik.touched.designationCode && Boolean(formik.errors.designationCode)}
+                    helperText = {formik.touched.designationCode && formik.errors.designationCode}
                   />
                 </Grid>
                 <Grid item xs={2} sx={{ m: -1 }}>

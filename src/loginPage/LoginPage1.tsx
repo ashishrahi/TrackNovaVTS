@@ -5,10 +5,10 @@ import * as Yup from 'yup';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import api from "../utils/Url"; // Make sure this is your API utility file
-import logo from '../assets/images/qq.png';
-import api2 from '../utils/Url2';
+import logo from '../assets/images/tracknova.jpg';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import useLocalStorage from 'use-local-storage';
+import { BRAND } from "../config/brand";
 
 const LoginPage1 = () => {
    const [isSignUpMode, setIsSignUpMode] = useState<boolean>(false);
@@ -93,7 +93,7 @@ const LoginPage1 = () => {
       },
       validationSchema: validationSchema,
       onSubmit: async (values) => {
-         const response = await api2.post(
+         const response = await api.post(
             `Auth/USERLOGIN`,
             values
          );
@@ -112,13 +112,13 @@ const LoginPage1 = () => {
                <Box sx={{ textAlign: 'center', marginBottom: 2 }}>
                   <img
                      src={logo}
-                     alt="Logo"
+                     alt="TrackNova Logo"
                      style={{ width: '180px', height: 'auto' }}
                   />
 
 
                   <div style={{ margin: '0', padding: '0' }}>
-                     <h2 className="loginh3" style={{ margin: '0', padding: '0' }}>Vehicle Tracking System</h2>
+                     <h2 className="loginh3" style={{ margin: '0', padding: '0' }}>{BRAND.name}</h2>
                   </div>
                   <br />
                   <i className="title">"Engage & Analyze: Your Tracking Made Simple!"</i>

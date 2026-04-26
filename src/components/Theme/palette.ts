@@ -1,16 +1,17 @@
 import { PaletteOptions } from "@mui/material/styles";
 
+/** VTS brand — unified with `src/components/public/publicBrand.ts` (VTS_BRAND). */
 const palette: PaletteOptions = {
   primary: {
-    main: "#1976D2",
-    light: "#63A4FF",
-    dark: "#004BA0",
+    main: "#003380",
+    light: "#1e4a8a",
+    dark: "#001a4d",
     contrastText: "#FFFFFF",
   },
   secondary: {
-    main: "#FF4081",
-    light: "#FF79B0",
-    dark: "#C60055",
+    main: "#0d4f8b",
+    light: "#3b6fa3",
+    dark: "#083358",
     contrastText: "#FFFFFF",
   },
   background: {

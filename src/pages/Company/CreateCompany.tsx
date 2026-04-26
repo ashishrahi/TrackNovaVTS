@@ -20,7 +20,7 @@ import * as Yup from "yup";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import ToastApp from "../../ToastApp";
-import api2 from "../../utils/Url";
+import { getApiErrorMessage } from "../../api/errorMessage";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Checkbox from "@mui/material/Checkbox";
 import { getISTDate } from "../../utils/Constant";
@@ -104,10 +104,10 @@ const CreateCompany = (props: Props) => {
   
 
   // Values For Plans
-  const planValues = ["Basic", "Pro", "Enterprise"];
+  const planValues = ["Basic", "Pro", "Enterprise", "Trial"];
 
   // Status for Subscription
-  const statusValues = ["Active", "Suspended", "Expired"]
+  const statusValues = ["Pending", "Active", "Suspended", "Expired"]
 
   // Status for Database Backup
   const statusBackup = ["Active", "Inactive"]
@@ -121,54 +121,54 @@ const CreateCompany = (props: Props) => {
 
 
     // Company
-    companyName: Yup.string().required(t("text.companyNameRequired")).min(3),
-    fleetSize: Yup.number().min(1, "Fleet size must be greater than zero").required(t("text.fleetSizeRequired")),
-    companyPhone: Yup.string().required(t("text.phoneNameRequired")).min(10),
-    aadhaar: Yup.string()
-      .required(t("text.AadhaarRequired"))
-      .test("len", ("Aadhaar number must be exactly 12 digits"), (val: any) =>
-        val ? val.replace(/\D/g, "").length === 12 : true
-      ),
-    pan: Yup.string()
-      .required(t("text.panRequired"))
-    .matches(/^[A-Z]{5}[0-9]{4}[A-Z]$/, t("text.panValidation")),
-    pincode: Yup.string().test("required",t("text.pincodeRequired"),
-      function (value: any) {
-        return value && value.trim() !== "";
-      }
-    ),
-    companyEmail: Yup.string().email().required(t("text.companyEmailRequired")),
-    companyAddress: Yup.string().required(t("text.addressRequired")),
-    city: Yup.string().required(t("text.cityRequired")),
-    state: Yup.string().required(t("text.stateRequired")),
-    country: Yup.string().required(t("text.countryRequired")),
+    // companyName: Yup.string().required(t("text.companyNameRequired")).min(3),
+    // fleetSize: Yup.number().min(1, "Fleet size must be greater than zero").required(t("text.fleetSizeRequired")),
+    // companyPhone: Yup.string().required(t("text.phoneNameRequired")).min(10),
+    // aadhaar: Yup.string()
+    //   .required(t("text.AadhaarRequired"))
+    //   .test("len", ("Aadhaar number must be exactly 12 digits"), (val: any) =>
+    //     val ? val.replace(/\D/g, "").length === 12 : true
+    //   ),
+    // pan: Yup.string()
+    //   .required(t("text.panRequired"))
+    // .matches(/^[A-Z]{5}[0-9]{4}[A-Z]$/, t("text.panValidation")),
+    // pincode: Yup.string().test("required",t("text.pincodeRequired"),
+    //   function (value: any) {
+    //     return value && value.trim() !== "";
+    //   }
+    // ),
+    // companyEmail: Yup.string().email().required(t("text.companyEmailRequired")),
+    // companyAddress: Yup.string().required(t("text.addressRequired")),
+    // city: Yup.string().required(t("text.cityRequired")),
+    // state: Yup.string().required(t("text.stateRequired")),
+    // country: Yup.string().required(t("text.countryRequired")),
 
 
 
 
     // Admin
-    admin: Yup.object().shape({
-      name: Yup.string().required(t("text.admin.adminNameRequired")),
-      email: Yup.string().email().required(t("text.admin.emailRequired")),
-      role: Yup.string().oneOf(["SuperAdmin", "Admin", "User"], "Invalid status").required(t("text.admin.roleRequired")),
-      phone: Yup.string().min(10).max(10).required(t("text.admin.phoneRequired")),
+    // admin: Yup.object().shape({
+    //   name: Yup.string().required(t("text.admin.adminNameRequired")),
+    //   email: Yup.string().email().required(t("text.admin.emailRequired")),
+    //   role: Yup.string().oneOf(["SuperAdmin", "Admin", "User"], "Invalid status").required(t("text.admin.roleRequired")),
+    //   phone: Yup.string().min(10).max(10).required(t("text.admin.phoneRequired")),
 
-    }),
+    // }),
 
     // Subscription 
-    subscription: Yup.object({
-      plan: Yup.mixed()
-        .oneOf(planValues, "Invalid subscription plan")
-        .required("Subscription plan is required"),
-      fromDate: Yup.date().required(t("text.subscription.fromDateRequired")),
-      toDate: Yup.date()
-        .required(t("text.subscription.toDateRequired"))
-        .min(Yup.ref("fromDate"), "To date must be after From date"),
+    // subscription: Yup.object({
+    //   plan: Yup.mixed()
+    //     .oneOf(planValues, "Invalid subscription plan")
+    //     .required("Subscription plan is required"),
+    //   fromDate: Yup.date().required(t("text.subscription.fromDateRequired")),
+    //   toDate: Yup.date()
+    //     .required(t("text.subscription.toDateRequired"))
+    //     .min(Yup.ref("fromDate"), "To date must be after From date"),
 
-      status: Yup.string()
-        .oneOf(["Active", "Suspended", "Expired"], "Invalid status")
-        .required(t("text.status.name")),
-    }),
+    //   status: Yup.string()
+    //     .oneOf(["Active", "Suspended", "Expired"], "Invalid status")
+    //     .required(t("text.status.name")),
+    // }),
 
     // Database
     // database: Yup.object({
@@ -238,11 +238,13 @@ const CreateCompany = (props: Props) => {
         console.log("respohs euisbg", response)
         if (response?.data?.isSuccess) {
           toast.success(response.data.message);
-          navigate(-1);
-        } 
+          navigate("/company/list", { replace: true });
+        }
       } catch (error: any) {
         console.log('CompnayError:',error)
-        toast.error(error?.response?.data?.ErrorMessage || "Try Again");
+        toast.error(getApiErrorMessage(error, "Try Again"));
+      } finally {
+        setIsLoading(false);
       }
     },
   });

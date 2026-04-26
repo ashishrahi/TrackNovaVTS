@@ -1,34 +1,12 @@
-import api from "../utils/Url"
-// import { useDispatch } from "react-redux"
-// import { useAxiosPrivate } from "../utils/Url";
-// import { updateAccessToken, addAuthData } from "../redux/features/authSlice.js";
+import { runSessionRefresh } from "../utils/Url";
 
-// it will return refresh fb which return accessToken and backend send refresh token in httpOnly cookie
-function useRefreshToken(){
-    // const dispatch = useDispatch();
-    
-
-    const refresh = async ()=>{
-        try {
-            const response = await api.post("/v2/auth/refresh", {
-                withCredentials: true // for sending httpOnly cookie
-            })
-            // in response with get refresh token and accessToken
-            // now we update new access token to redux store
-            
-            
-            console.log("for generating new data", response?.data);
-            // console.log("token only",response.data.data.token)
-            // dispatch(addAuthData(response?.data))
-            // dispatch(updateAccessToken(response?.data?.data?.token))
-            // return response?.data?.data?.token
-            return response?.data
-        } catch (error) {
-            console.log(error.message);
-            return null;
-        }
-    }
-    return  refresh;
+/**
+ * @returns {() => Promise<unknown>} Rejects on refresh failure (no more silent `null`). Uses single-flight with other callers.
+ */
+function useRefreshToken() {
+  return async function refresh() {
+    return runSessionRefresh();
+  };
 }
 
 export default useRefreshToken;

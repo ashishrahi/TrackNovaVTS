@@ -21,6 +21,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { Flip, toast } from "react-toastify";
 import api from "../../../utils/Url";
+import { getApiErrorMessage, getMessageFromApiData } from "../../../api/errorMessage";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";
 import ButtonWithLoader from "../../../utils/ButtonWithLoader";
@@ -81,10 +82,10 @@ const CreatemaileventForm = () => {
                     toast.success(response?.data?.message);
                     navigate(-1 || "/emailsystem/emaileventsettings");
                 } else {
-                    toast.error(response.data.message);
+                    toast.error(getMessageFromApiData(response.data, "Request failed"));
                 }
             } catch (error: any) {
-                toast.error(error.response.data.ErrorMessage || error.response.data.message, {
+                toast.error(getApiErrorMessage(error, "Request failed"), {
                     position: "top-center",
                     autoClose: 4000,
                     hideProgressBar: false,

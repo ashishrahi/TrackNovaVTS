@@ -1,8 +1,9 @@
-import { ReactNode } from "react";
+import { ReactNode, Suspense } from "react";
 import { Route } from "react-router-dom";
 import PageWrapper from "../components/layout/PageWrapper";
 import appRoutes from "./appRoutes";
 import { RouteType } from "./config";
+import Loading from "../components/Loading/Loading";
 
 const generateRoute = (routes: RouteType[]): ReactNode => {
   return routes.map((route, index) => (
@@ -12,7 +13,7 @@ const generateRoute = (routes: RouteType[]): ReactNode => {
         index
         path={route.path}
         element={<PageWrapper state={route.state}>
-          {route.element}
+          <Suspense fallback={<Loading />}>{route.element}</Suspense>
         </PageWrapper>}
         key={index}
       />
@@ -21,7 +22,7 @@ const generateRoute = (routes: RouteType[]): ReactNode => {
         path={route.path}
         element={
           <PageWrapper state={route.child ? undefined : route.state}>
-            {route.element}
+            <Suspense fallback={<Loading />}>{route.element}</Suspense>
           </PageWrapper>
         }
         key={index}

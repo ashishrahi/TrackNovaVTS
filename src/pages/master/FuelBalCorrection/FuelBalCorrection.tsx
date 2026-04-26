@@ -43,6 +43,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
 import CircularProgress from "@mui/material/CircularProgress";
 import api from "../../../utils/Url";
+import { getApiErrorMessage } from "../../../api/errorMessage";
 import { useFormik } from "formik";
 import CustomLabel from "../../../CustomLable";
 import DownloadIcon from "@mui/icons-material/Download";
@@ -378,7 +379,7 @@ export default function FuelBalCorrection() {
       }
     } catch (error:any) {
       console.error("Error fetching data:", error);
-      toast.error(error.response.data.ErrorMessage || error.response.data.message);
+      toast.error(getApiErrorMessage(error, "Request failed"));
       // setLoading(false);
     }
   };

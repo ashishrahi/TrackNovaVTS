@@ -1,199 +1,99 @@
-import { useState } from "react";
-import {
-    Drawer,
-    List,
-    ListItem,
-    ListItemButton,
-    ListItemIcon,
-    ListItemText,
-    Box,
-    Collapse,
-    Typography,
-    Divider
-} from "@mui/material";
-import ExpandLess from "@mui/icons-material/ExpandLess";
-import ExpandMore from "@mui/icons-material/ExpandMore";
-import SettingsIcon from "@mui/icons-material/Settings";
-import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-import BusinessIcon from "@mui/icons-material/Business";
-import PeopleIcon from "@mui/icons-material/People";
-import SecurityIcon from "@mui/icons-material/Security";
-import { useNavigate } from "react-router-dom";
+import { Box, Divider, Drawer, List, ListItemButton, ListItemIcon, ListItemText, Typography, useMediaQuery, useTheme } from "@mui/material";
+import AddBusinessIcon from "@mui/icons-material/AddBusiness";
+import ListAltIcon from "@mui/icons-material/ListAlt";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const drawerWidth = 240;
 
-// Sidebar menu structure with subheadings
-const menuItems = [
-    {
-        title: "Admin Panel",
-        items: [
-            {
-                name: "Admin",
-                icon: <BusinessIcon />,
-                subItems: [
-                    { name: "Profile", path: "", icon: <PeopleIcon /> },
-                    { name: "Security", path: "", icon: <SecurityIcon /> }
-                ]
-            }
-        ]
-    },
-    {
-        title: "Company Management",
-        items: [
-            {
-                name: "Company",
-                icon: <BusinessIcon />,
-                subItems: [
-                    { name: "CompanyList", path: "/company", icon: <PeopleIcon /> },
-                    { name: "Security", path: "", icon: <SecurityIcon /> }
-                ]
-            }
-        ]
-    },
-    {
-        title: "Settings",
-        items: [
-            {
-                name: "Settings",
-                icon: <SettingsIcon />,
-                subItems: [
-                    { name: "Profile Settings", path: "", icon: <AccountCircleIcon /> },
-                    { name: "Security Settings", path: "", icon: <SecurityIcon /> }
-                ]
-            }
-        ]
-    }
+const companyNavItems = [
+  { name: "Company List", path: "/company/list", icon: <ListAltIcon /> },
+  { name: "Add Company", path: "/company/create", icon: <AddBusinessIcon /> },
 ];
 
-const Sidebar = ({ mobileOpen, handleDrawerToggle }: { mobileOpen: boolean; handleDrawerToggle: () => void }) => {
-    const [openMenus, setOpenMenus] = useState<{ [key: string]: boolean }>({});
-    const navigate = useNavigate();
-    const handleToggle = (menuName: string) => {
-        setOpenMenus((prev) => ({ ...prev, [menuName]: !prev[menuName] }));
-    };
+const Sidebar = ({
+  mobileOpen,
+  handleDrawerToggle,
+}: {
+  mobileOpen: boolean;
+  handleDrawerToggle: () => void;
+}) => {
+  const theme = useTheme();
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
+  const navigate = useNavigate();
+  const location = useLocation();
 
-    return (
-        <>
-            {/* Permanent Drawer for Desktop */}
-            <Drawer
-                variant="permanent"
-                sx={{
-                    width: drawerWidth,
-                    flexShrink: 0,
-                    [`& .MuiDrawer-paper`]: {
-                        width: drawerWidth,
-                        boxSizing: "border-box",
-                        backgroundColor: "rgba(255, 255, 255, 0.1)", // Semi-transparent background
-                        backdropFilter: "blur(10px)", // Blur effect
-                        WebkitBackdropFilter: "blur(10px)", // For Safari
-                    },
-                    display: { xs: "none", sm: "block" },
-                }}
-                open
-            >
-                <Box sx={{ marginTop: "30%", padding: 2 }}>
-                    <List>
-                        {menuItems.map((section, sectionIndex) => (
-                            <div key={sectionIndex}>
-                                {/* Subheading */}
-                                <Typography variant="subtitle2" sx={{ pl: 2, mt: 2, fontWeight: "bold", color: "gray" }}>
-                                    {section.title}
-                                </Typography>
-                                <Divider sx={{ mb: 1 }} />
+  const isActive = (path: string) => location.pathname === path || (path === "/company/list" && location.pathname === "/company");
 
-                                {section.items.map((menu, menuIndex) => (
-                                    <div key={menuIndex}>
-                                        {/* Parent Menu Item */}
-                                        <ListItem disablePadding>
-                                            <ListItemButton onClick={() => handleToggle(menu.name)}>
-                                                <ListItemIcon sx={{ color: "#1976D2" }}>{menu.icon}</ListItemIcon>
-                                                <ListItemText primary={menu.name} />
-                                                {openMenus[menu.name] ? <ExpandLess /> : <ExpandMore />}
-                                            </ListItemButton>
-                                        </ListItem>
+  const listBody = (
+    <Box sx={{ marginTop: { xs: 4, sm: "30%" }, padding: 2 }}>
+      <Typography variant="subtitle2" sx={{ pl: 2, mt: 1, fontWeight: "bold", color: "text.secondary" }}>
+        Company
+      </Typography>
+      <Divider sx={{ mb: 1 }} />
+      <List component="nav" dense>
+        {companyNavItems.map((item) => (
+          <ListItemButton
+            key={item.path}
+            selected={isActive(item.path)}
+            onClick={() => {
+              navigate(item.path);
+              if (isSmallScreen) handleDrawerToggle();
+            }}
+            sx={{
+              borderRadius: 1,
+              mb: 0.5,
+              "&.Mui-selected": {
+                bgcolor: "action.selected",
+              },
+            }}
+          >
+            <ListItemIcon sx={{ color: "primary.main", minWidth: 40 }}>{item.icon}</ListItemIcon>
+            <ListItemText primary={item.name} primaryTypographyProps={{ fontWeight: isActive(item.path) ? 600 : 400 }} />
+          </ListItemButton>
+        ))}
+      </List>
+    </Box>
+  );
 
-                                        {/* Submenu Items (Collapsible) */}
-                                        <Collapse in={openMenus[menu.name]} timeout="auto" unmountOnExit>
-                                            <List component="div" disablePadding sx={{ pl: 4 }}>
-                                                {menu.subItems.map((subItem, subIndex) => (
-                                                    <ListItem key={subIndex} disablePadding>
-                                                        <ListItemButton component="a" onClick={(e)=> {
-                                                            e.preventDefault();
-                                                            navigate(subItem.path)
-                                                        }} >
-                                                            <ListItemIcon sx={{ color: "#1976D2" }}>{subItem.icon}</ListItemIcon>
-                                                            <ListItemText primary={subItem.name} />
-                                                        </ListItemButton>
-                                                    </ListItem>
-                                                ))}
-                                            </List>
-                                        </Collapse>
-                                    </div>
-                                ))}
-                            </div>
-                        ))}
-                    </List>
-                </Box>
-            </Drawer>
+  return (
+    <>
+      <Drawer
+        variant="permanent"
+        sx={{
+          width: drawerWidth,
+          flexShrink: 0,
+          [`& .MuiDrawer-paper`]: {
+            width: drawerWidth,
+            boxSizing: "border-box",
+            backgroundColor: "rgba(255, 255, 255, 0.92)",
+            backdropFilter: "blur(10px)",
+            WebkitBackdropFilter: "blur(10px)",
+          },
+          display: { xs: "none", sm: "block" },
+        }}
+        open
+      >
+        {listBody}
+      </Drawer>
 
-            {/* Temporary Drawer for Mobile */}
-            <Drawer
-                variant="temporary"
-                open={mobileOpen}
-                onClose={handleDrawerToggle}
-                sx={{
-                    display: { xs: "block", sm: "none" },
-                    "& .MuiDrawer-paper": {
-                        width: drawerWidth,
-                        backgroundColor: "rgba(255, 255, 255, 0.1)", // Semi-transparent background
-                        backdropFilter: "blur(10px)", // Blur effect
-                        WebkitBackdropFilter: "blur(10px)", // For Safari
-                    },
-                }}
-            >
-                <Box sx={{ marginTop: "30%", padding: 2 }}>
-                    <List>
-                        {menuItems.map((section, sectionIndex) => (
-                            <div key={sectionIndex}>
-                                {/* Subheading */}
-                                <Typography variant="subtitle2" sx={{ pl: 2, mt: 2, fontWeight: "bold", color: "gray" }}>
-                                    {section.title}
-                                </Typography>
-                                <Divider sx={{ mb: 1 }} />
-
-                                {section.items.map((menu, menuIndex) => (
-                                    <div key={menuIndex}>
-                                        {/* Parent Menu Item */}
-                                        <ListItem disablePadding>
-                                            <ListItemButton onClick={() => handleToggle(menu.name)}>
-                                                <ListItemIcon sx={{ color: "#1976D2" }}>{menu.icon}</ListItemIcon>
-                                                <ListItemText primary={menu.name} />
-                                                {openMenus[menu.name] ? <ExpandLess /> : <ExpandMore />}
-                                            </ListItemButton>
-                                        </ListItem>
-
-                                        {/* Submenu Items (Collapsible) */}
-                                        <Collapse in={openMenus[menu.name]} timeout="auto" unmountOnExit>
-                                            <List component="div" disablePadding sx={{ pl: 4 }}>
-                                                {menu.subItems.map((subItem, subIndex) => (
-                                                    <ListItem key={subIndex} disablePadding>
-                                                        <ListItemButton component="a" href={subItem.path}>
-                                                            <ListItemIcon sx={{ color: "#1976D2" }}>{subItem.icon}</ListItemIcon>
-                                                            <ListItemText primary={subItem.name} />
-                                                        </ListItemButton>
-                                                    </ListItem>
-                                                ))}
-                                            </List>
-                                        </Collapse>
-                                    </div>
-                                ))}
-                            </div>
-                        ))}
-                    </List>
-                </Box>
-            </Drawer>
-        </>
-    );
+      <Drawer
+        variant="temporary"
+        open={mobileOpen}
+        onClose={handleDrawerToggle}
+        sx={{
+          display: { xs: "block", sm: "none" },
+          "& .MuiDrawer-paper": {
+            width: drawerWidth,
+            backgroundColor: "rgba(255, 255, 255, 0.95)",
+            backdropFilter: "blur(10px)",
+            WebkitBackdropFilter: "blur(10px)",
+          },
+        }}
+      >
+        {listBody}
+      </Drawer>
+    </>
+  );
 };
 
 export default Sidebar;

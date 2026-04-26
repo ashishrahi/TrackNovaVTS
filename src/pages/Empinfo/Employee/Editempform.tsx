@@ -1186,7 +1186,7 @@ const Editempform = (props: Props) => {
                   disabled={isViewModal}
                   fullWidth
                   sx={{
-                    // backgroundColor: "white",
+                    backgroundColor: "white",
                     ...(isViewModal && {
                       "& .MuiOutlinedInput-root": {
                         "& fieldset": {
@@ -1216,7 +1216,7 @@ const Editempform = (props: Props) => {
                   renderInput={(params) => (
                     <TextField
                       {...params}
-                      label={
+                      label={isViewModal ? "Designation" :
                         <span>
                           {t("text.SelectDesignation")} {" "}
                           {requiredFields.includes("empDesignationId") && (

@@ -1,5 +1,5 @@
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import { Box, Typography, Toolbar } from "@mui/material";
+import { Box, Typography, Toolbar, useMediaQuery } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Draggable from "react-draggable";
@@ -11,22 +11,27 @@ import Sidebar from "../common/Sidebar";
 // import SidebarShimmerUI from "../common/SidebarShimmerUI";
 import ChatBot from "../../pages/ChatBot/ChatBot";
 import CookieConsent from "../../utils/CookieConsent";
+import { useLoadTenantBranding } from "../../hooks/useLoadTenantBranding";
+import { useAppBranding } from "../../hooks/useAppBranding";
+import { APP_TITLE, getBrandedAppTitle } from "../../config/brand";
 
 // Utilities and configs
 import api from "../../utils/Url";
 import sizeConfigs from "../../configs/sizeConfigs";
 import { loggedInUserData, removeLoggedInUser } from "../../redux/features/authSlice";
+import { getSidebarNarrowFromWindow, sidebarNarrowMql } from "../../config/layoutBreakpoints";
 
 // Assets
 import ChatBotIcon from "../../assets/images/chatBot1.png";
 import "../common/ThemeStyle.css";
 // import { MainShimmerUi } from "../shimmerUi";
-import Login_Page1 from "../../loginPage/Login_Page1";
-import { RootState } from "../../redux/store";
-import SaaS_Login from "../../loginPage/SaaS_Login";
-import Loading from "../../components/Loading/Loading";
-
 const MainLayout = () => {
+  useLoadTenantBranding();
+  const { companyName, isSuperAdmin } = useAppBranding();
+  const isSidebarNarrow = useMediaQuery(sidebarNarrowMql, {
+    defaultMatches:
+      typeof window !== "undefined" ? getSidebarNarrowFromWindow() : false,
+  });
   const location = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -35,15 +40,6 @@ const MainLayout = () => {
   const [menuItems, setMenuItems] = useState<any>([]);
   const [isHovered, setIsHovered] = useState(false);
   const [isChatBotOpen, setIsChatBotOpen] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const companies = useSelector((state:RootState) => state.companySlice.companies);
-console.log('companies:',companies)
-  useEffect(() => {
-  const timer = setTimeout(() => {
-    setLoading(false)
-  }, 5000);
-  return()=>clearTimeout(timer);
-  }, [])
   
 
   // Redux selectors
@@ -218,6 +214,10 @@ console.log('companies:',companies)
   //   // }
   // }, [navigate])
 
+  useEffect(() => {
+    document.title = isSuperAdmin ? APP_TITLE : getBrandedAppTitle(companyName);
+  }, [companyName, isSuperAdmin]);
+
   // Do not remove this
   useEffect(() => {
     // it is for refresing the side bar menu name
@@ -229,7 +229,6 @@ console.log('companies:',companies)
 
   return (
     <Box>
-      {loading ? (<Loading/>):(
       <>
       <Box sx={{ display: "flex" }}>
         {/* <h1 className="text-5xl">i am box</h1> */}
@@ -239,20 +238,23 @@ console.log('companies:',companies)
           sx={{
 
             flexGrow: 1,
-            px: 2,
-            py: 2,
-            width: `calc(100% - ${sizeConfigs.sidebar.width})`,
+            px: { xs: 1, sm: 2, md: 2.5 },
+            py: { xs: 1, sm: 2 },
+            width: isSidebarNarrow ? "100%" : `calc(100% - ${sizeConfigs.sidebar.width})`,
             minHeight: "100vh",
+            maxWidth: "100%",
             backgroundColor: `var(--main-background)`,
             backgroundImage: `var(--background-image)`,
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",
-            overflow: "hidden"
+            overflowX: "hidden",
+            overflowY: "auto",
+            boxSizing: "border-box",
           }}
         >
           <Toolbar />
-          <div style={{ marginTop: "10vh" }} />
+          <Box sx={{ mt: { xs: "64px", sm: "72px", md: "10vh" } }} />
 
           <Outlet />
 
@@ -304,7 +306,6 @@ console.log('companies:',companies)
       <CookieConsent />
       <ChatBot open={isChatBotOpen} onClose={() => setIsChatBotOpen(false)} />
       </>
-      )}
     </Box >
 
 
