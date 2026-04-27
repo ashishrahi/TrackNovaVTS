@@ -6,9 +6,9 @@ import {
   removeAuthData,
   removeLoggedInUser,
   removeSaasLoginToken,
-} from "../redux/features/authSlice.js";
-import { resetTenantBranding } from "../redux/features/tenantBrandingSlice.js";
-import { store } from "../redux/store.js";
+} from "../redux/features/authSlice";
+import { resetTenantBranding } from "../redux/features/tenantBrandingSlice";
+import { store } from "../redux/store";
 import { extractTokenBundle } from "../api/authPayload";
 import {
   getApiBaseUrl,

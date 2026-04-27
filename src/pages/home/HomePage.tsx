@@ -77,9 +77,9 @@ import {
 } from "@mui/icons-material";
 import PersonIcon from "@mui/icons-material/Person";
 import { PieChartShimmer } from "../../components/shimmerUi/index.tsx";
-import EmptyState from "../../components/ui/EmptyState";
-import ListSkeleton from "../../components/ui/ListSkeleton";
-import { SAAS_DATA_GRID_HEIGHT_PX } from "../../components/ui/dataGridDefaults";
+import EmptyState from "../../components/UI/EmptyState";
+import ListSkeleton from "../../components/UI/ListSkeleton";
+import { SAAS_DATA_GRID_HEIGHT_PX } from "../../components/UI/dataGridDefaults";
 
 const style = {
   position: "absolute" as "absolute",
