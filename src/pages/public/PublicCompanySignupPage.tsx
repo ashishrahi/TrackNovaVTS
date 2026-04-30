@@ -132,8 +132,10 @@ const PublicCompanySignupPage = () => {
                 workspaceSlug?: string;
                 companyCode?: string;
                 temporaryPassword?: string;
+                redirectUrl?: string;
               }
             | undefined;
+          /** Workspace URL resolved after signup; provisioning status is polled on the success screen. */
           const fallbackUser = buildTrackNovaSignInUsername(values.contactName.trim(), phone) || "";
           const signInUsername = data?.username ?? data?.signInUsername ?? fallbackUser;
           navigate("/signup-success", {
@@ -143,6 +145,7 @@ const PublicCompanySignupPage = () => {
               workspaceSlug: data?.workspaceSlug,
               companyCode: data?.companyCode,
               temporaryPassword: data?.temporaryPassword,
+              redirectUrl: data?.redirectUrl,
             },
             replace: true,
           });

@@ -56,3 +56,10 @@ export function getTenantDefaultLogoUrl(): string | null {
 export function getAppRootDomain(): string {
   return import.meta.env.VITE_ROOT_DOMAIN?.trim().toLowerCase() || "";
 }
+
+/** Same apex as backend `TENANT_BASE_HOST` for `{slug}.{base}` parsing. */
+export function getTenantBaseHost(): string {
+  const explicit = import.meta.env.VITE_TENANT_BASE_HOST?.trim().toLowerCase();
+  if (explicit) return explicit;
+  return getAppRootDomain();
+}

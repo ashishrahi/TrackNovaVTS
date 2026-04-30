@@ -11,9 +11,7 @@ import {
    TextareaAutosize,
 } from "@mui/material";
 import React, { useState } from "react";
-import ArrowBackSharpIcon from "@mui/icons-material/ArrowBackSharp";
-import axios from "axios";
-import { Navigate, useNavigate, useLocation } from "react-router-dom";
+import ArrowBackSharpIcon from "@mui/icons-material/ArrowBackSharp";import { Navigate, useNavigate, useLocation } from "react-router-dom";
 import HOST_URL from "../../../utils/Url";
 import { useFormik } from "formik";
 import * as Yup from "yup";

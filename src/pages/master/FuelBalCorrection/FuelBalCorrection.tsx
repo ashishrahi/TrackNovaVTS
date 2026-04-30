@@ -7,9 +7,7 @@ import "react-transliterate/dist/index.css";
 import TranslateTextField from "../../../utils/TranslateTextField";
 import DataGrids from "../../../utils/Datagrids";
 import React, { useEffect, useState } from "react";
-import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";
-import axios from "axios";
-import { getISTDate } from "../../../utils/Constant";
+import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";import { getISTDate } from "../../../utils/Constant";
 import HOST_URL from "../../../utils/Url";
 import Card from "@mui/material/Card";
 import {

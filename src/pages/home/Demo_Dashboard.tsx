@@ -10,7 +10,6 @@ import Toolbar from "@mui/material/Toolbar";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import CloseIcon from "@mui/icons-material/Close";
-import axios from "axios";
 import HOST_URL from "../../utils/Url";
 
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";

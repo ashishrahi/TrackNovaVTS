@@ -16,6 +16,7 @@ import {
   getNodeApiBaseUrl,
   getGlobalApiV1Url,
 } from "../config/env";
+import { resolveClientTenantHint } from "./tenantHostname";
 
 /**
  * @deprecated Use getApiBaseUrl() — kept for string concatenation in legacy pages.
@@ -35,9 +36,31 @@ export const Node = axios.create({
 });
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE || HOST_URL,
+  baseURL: getApiBaseUrl(),
   headers: { "Content-Type": "application/json" },
   withCredentials: true,
+});
+
+api.interceptors.request.use((config) => {
+  const hint = resolveClientTenantHint();
+  if (!hint) return config;
+  config.headers = config.headers ?? {};
+  const h = config.headers as Record<string, unknown>;
+  /** Allow per-request overrides (e.g. SuperAdmin tooling). */
+  const existing =
+    h["x-tenant-id"] ?? h["X-Tenant-Id"] ?? (h as { get?: (k: string) => unknown }).get?.("x-tenant-id");
+  if (existing != null && String(existing).trim() !== "") {
+    return config;
+  }
+  if (typeof (config.headers as { set?: (k: string, v: string) => void }).set === "function") {
+    (config.headers as { set: (k: string, v: string) => void }).set(
+      "x-tenant-id",
+      hint
+    );
+  } else {
+    (config.headers as Record<string, string>)["x-tenant-id"] = hint;
+  }
+  return config;
 });
 
 /** Single-flight: concurrent 401s await one /v2/auth/refresh. */
