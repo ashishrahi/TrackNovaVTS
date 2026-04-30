@@ -37,13 +37,12 @@ import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import ToastApp from "../../../ToastApp";
 import CustomLabel from "../../../CustomLable";
-import { api2 as api_other } from "../../../utils/Url";
+import api from "../../../utils/Url";
 import { Language } from "react-transliterate";
 import Languages from "../../../Languages";
 import ButtonWithLoader from "../../../utils/ButtonWithLoader";
 import DeleteIcon from '@mui/icons-material/Delete';
 import { getISTDate, getId } from '../../../utils/Constant'
-import api from "../../../utils/Url";
 type Props = {};
 
 

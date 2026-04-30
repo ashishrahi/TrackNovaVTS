@@ -42,7 +42,6 @@ import Languages from "../../../Languages";
 import { Language } from "react-transliterate";
 import "react-transliterate/dist/index.css";
 import TranslateTextField from "../../../TranslateTextField";
-import { api2 } from "../../../utils/Url";
 type Props = {};
 
 

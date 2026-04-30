@@ -35,7 +35,7 @@ export const Node = axios.create({
 });
 
 const api = axios.create({
-  baseURL: HOST_URL,
+  baseURL: import.meta.env.VITE_API_BASE || HOST_URL,
   headers: { "Content-Type": "application/json" },
   withCredentials: true,
 });
@@ -111,39 +111,6 @@ function isRefreshEndpoint(config: InternalAxiosRequestConfig) {
   const u = String(config?.url || "");
   return u.includes("/v2/auth/refresh");
 }
-
-// --- Legacy: sessionStorage "token" (same API base as VITE_API_BASE) ---
-
-const sessionTokenApi = axios.create({
-  baseURL: HOST_URL,
-  headers: { "Content-Type": "application/json" },
-});
-
-sessionTokenApi.interceptors.request.use(
-  (config) => {
-    const raw = sessionStorage.getItem("token");
-    const token = raw?.replace(/^"(.*)"$/, "$1");
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
-
-sessionTokenApi.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (error.response?.status === 401) {
-      // keep legacy pages in control; no hard redirect
-    }
-    return Promise.reject(error);
-  }
-);
-
-/** @deprecated Use default `api` (SaaS) where possible. Same base URL as `api`. */
-export const api2 = sessionTokenApi;
-export const apiSession = sessionTokenApi;
 
 // Default export: primary authenticated client (useAxiosPrivate attaches SaaS access token)
 export function useAxiosPrivate() {

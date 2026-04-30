@@ -1,3 +1,4 @@
+/** @deprecated Legacy hook; interceptor ownership moved to src/utils/Url.ts. */
 import { useEffect } from "react";
 import useRefreshToken from "./useRefreshToken";
 import api from "../utils/Url";

@@ -14,7 +14,7 @@ export function getApiBaseUrl(): string {
   if (v) return ensureTrailingSlash(v);
 
   return import.meta.env.PROD
-    ? "https://tracknovaapi-1.onrender.com/api/"
+    ? "https://api-v1.ashishrahidev.site/api/"
     : "http://localhost:5000/api/";
 }
 
@@ -23,7 +23,7 @@ export function getGlobalApiV1Url(): string {
   if (v) return v.replace(/\/?$/, "");
 
   return import.meta.env.PROD
-    ? "https://tracknovaapi-1.onrender.com/api/v1"
+    ? "https://api-v1.ashishrahidev.site/api/v1"
     : "http://localhost:5000/api/v1";
 }
 
@@ -31,14 +31,14 @@ export function getBotApiBaseUrl(): string {
   const v = import.meta.env.VITE_BOT_API_BASE?.trim();
   if (v) return ensureTrailingSlash(v);
 
-  return "http://103.12.1.132:8171/";
+  return import.meta.env.DEV ? "http://localhost:8171/" : "";
 }
 
 export function getNodeApiBaseUrl(): string {
   const v = import.meta.env.VITE_NODE_API_BASE?.trim();
   if (v) return ensureTrailingSlash(v);
 
-  return "http://103.12.1.132:8204/api/";
+  return import.meta.env.DEV ? "http://localhost:8204/api/" : "";
 }
 
 export function getGoogleCaptchaSiteKey(): string {

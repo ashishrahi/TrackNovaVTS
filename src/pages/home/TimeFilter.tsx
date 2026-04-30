@@ -8,9 +8,7 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import Button from "@mui/material/Button";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { Box, Stack,Checkbox ,FormControlLabel, Grid, Card} from "@mui/material";
-import axios from "axios";
 import { VehicleRfid } from "../../type";
-import HOST_URL from '../../utils/Url';
 import api from "../../utils/Url";
 
 
@@ -62,8 +60,6 @@ export default function TimeFilter() {
         `eScrapSolidWasteReport/GetVehicleRfid`
       )
       .then((res) => {
-        //http://103.20.213.26:48950 --(dummy api)
-        //http://103.20.213.26:7080
         // console.log(res.data.result[0].vehicleNo)
         // console.log(res.data.result)
         setVehicleList(res.data.result);

@@ -13,7 +13,7 @@ import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import Typography from "@mui/material/Typography";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { Card } from "@mui/material";
-import axios from "axios";
+import api from "../utils/Url";
 import { useNavigate } from 'react-router-dom';
 
 function Copyright(props: any) {
@@ -61,7 +61,7 @@ export default function Login() {
       packageID:"1",
     }
     console.log(collectData)
-    axios.post(`https://localhost:59928/api/Login/authentication`,collectData)
+    api.post(`/Login/authentication`,collectData)
     .then(res=>{
       console.log(res.data)
       if(res.data.isSuccess){

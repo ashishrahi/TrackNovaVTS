@@ -37,7 +37,6 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { getISTDate } from "../../../utils/Constant";
 import TranslateTextField from "../../../TranslateTextField";
 import dayjs from "dayjs";
-import { api2 as api_other } from "../../../utils/Url";
 
 type Props = {};
 

@@ -37,7 +37,6 @@ import Languages from "../../../Languages";
 import { Language } from "react-transliterate";
 import DataGrids from "../../../utils/Datagrids";
 import dayjs from "dayjs";
-import { api2 as api_other } from "../../../utils/Url";
 
 interface MenuPermission {
   isAdd: boolean;
